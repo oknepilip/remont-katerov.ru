@@ -1024,7 +1024,7 @@ modal.onclick=function(e){if(e.target===modal)closeMd();};
     if (e.target === document.getElementById('modal-' + id)) closeModal(id);
   }
   // ─── FORM SUBMIT (global scope for onclick attr) ───
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
     const btn = e.target;
     const consent = document.getElementById('f-consent');
@@ -1043,29 +1043,8 @@ modal.onclick=function(e){if(e.target===modal)closeMd();};
       setTimeout(() => { inp.style.borderColor = ''; }, 2000);
       return;
     }
-    const TG_TOKEN = '8691318456:AAFYNVVEnJYbdeeBBP39J4V0KBP6ZlNBdVI';
-    const TG_CHAT  = '937891299';
-    const text = `📬 *Новая заявка с сайта*\n\n📞 Телефон: ${phone}${work ? '\n💬 Проблема: ' + work : ''}\n\n🌐 remont-katerov.ru`;
-    btn.textContent = 'Отправляем…';
-    btn.disabled = true;
-    try {
-      const res = await fetch('https://soft-cherry-0d1a.pilipenko470.workers.dev/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token: TG_TOKEN, chat_id: TG_CHAT, text: text, parse_mode: 'Markdown' })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        btn.textContent = 'Заявка отправлена ✓';
-        document.getElementById('f-phone').value = '';
-        document.getElementById('f-work').value = '';
-      } else {
-        throw new Error(data.description);
-      }
-    } catch (err) {
-      btn.textContent = 'Ошибка — попробуйте ещё раз';
-      btn.disabled = false;
-    }
+    const text = `Здравствуйте! Телефон: ${phone}.${work ? '\nЗадача: ' + work : ''}`;
+    window.location.href = `https://wa.me/79217727177?text=${encodeURIComponent(text)}`;
   }
 </script>
 
