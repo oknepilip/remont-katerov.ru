@@ -66,7 +66,7 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Портфолио и каталог -->
+  <!-- Портфолио -->
   <url>
     <loc>https://remontkaterov.ru/works.html</loc>
     <lastmod>2026-06-02</lastmod>
@@ -74,19 +74,6 @@
     <priority>0.8</priority>
   </url>
 
-  <url>
-    <loc>https://remontkaterov.ru/engines.html</loc>
-    <lastmod>2026-06-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
 
-  <!-- База знаний -->
-  <url>
-    <loc>https://remontkaterov.ru/knowledge.html</loc>
-    <lastmod>2026-06-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
 
 </urlset>
