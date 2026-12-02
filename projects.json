@@ -1,5 +1,305 @@
 [
   {
+    "tag": "МЕХАНИКА",
+    "title": "Подвесной мотор V6: головки блока",
+    "sub": "Разборка и дефектация головок блока, притирка клапанов, замена поршневых колец и сальников коленвала",
+    "cover": "images/raboty/v6-golovki-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/v6-golovki-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/v6-golovki-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/v6-golovki-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/v6-golovki-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/v6-golovki-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/v6-golovki-6.webp"
+      }
+    ]
+  },
+  {
+    "tag": "ТО",
+    "title": "Генератор Whisper Power",
+    "sub": "Замена крыльчатки насоса забортной воды, масляного и топливного фильтров",
+    "cover": "images/raboty/whisper-power-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/whisper-power-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/whisper-power-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/whisper-power-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/whisper-power-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/whisper-power-5.webp"
+      }
+    ]
+  },
+  {
+    "tag": "ТО",
+    "title": "Volvo Penta D4",
+    "sub": "Замена импеллеров, топливных, масляных и воздушных фильтров",
+    "cover": "images/raboty/volvo-penta-d4-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/volvo-penta-d4-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/volvo-penta-d4-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/volvo-penta-d4-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/volvo-penta-d4-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/volvo-penta-d4-5.webp"
+      }
+    ]
+  },
+  {
+    "tag": "МЕХАНИКА",
+    "title": "Червячный редуктор",
+    "sub": "Разборка, замена уплотнений и прокладок, сборка и опрессовка",
+    "cover": "images/raboty/chervyachnyj-reduktor-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/chervyachnyj-reduktor-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/chervyachnyj-reduktor-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/chervyachnyj-reduktor-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/chervyachnyj-reduktor-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/chervyachnyj-reduktor-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/chervyachnyj-reduktor-6.webp"
+      }
+    ]
+  },
+  {
+    "tag": "ЭЛЕКТРИКА",
+    "title": "Выключатели массы",
+    "sub": "Установка и подписывание выключателей аккумуляторных батарей Blue Sea Systems",
+    "cover": "images/raboty/vyklyuchateli-massy-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/vyklyuchateli-massy-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/vyklyuchateli-massy-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/vyklyuchateli-massy-3.webp"
+      }
+    ]
+  },
+  {
+    "tag": "ТО",
+    "title": "Сезонное ТО подвесных моторов",
+    "sub": "Замена крыльчаток помпы, свечей, термостатов, анодов и топливных фильтров",
+    "cover": "images/raboty/sezonnoe-to-plm-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/sezonnoe-to-plm-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/sezonnoe-to-plm-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/sezonnoe-to-plm-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/sezonnoe-to-plm-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/sezonnoe-to-plm-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/sezonnoe-to-plm-6.webp"
+      }
+    ]
+  },
+  {
+    "tag": "СИСТЕМЫ",
+    "title": "Насос водоснабжения и краны",
+    "sub": "Замена насоса Jabsco Par-Max 2.9 и шаровых кранов в системе пресной воды",
+    "cover": "images/raboty/nasos-i-krany-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/nasos-i-krany-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/nasos-i-krany-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/nasos-i-krany-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/nasos-i-krany-4.webp"
+      }
+    ]
+  },
+  {
+    "tag": "КОРПУС",
+    "title": "Замена участков обшивки",
+    "sub": "Вырезка повреждённых участков, вварка новых листов и проварка набора",
+    "cover": "images/raboty/zamena-obshivki-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/zamena-obshivki-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/zamena-obshivki-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/zamena-obshivki-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/zamena-obshivki-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/zamena-obshivki-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/zamena-obshivki-6.webp"
+      }
+    ]
+  },
+  {
+    "tag": "КОРПУС",
+    "title": "Мокрый утеплитель под полом",
+    "sub": "Вскрытие пола, удаление намокшего утеплителя и подготовка к новой изоляции",
+    "cover": "images/raboty/mokryj-uteplitel-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mokryj-uteplitel-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mokryj-uteplitel-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mokryj-uteplitel-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mokryj-uteplitel-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mokryj-uteplitel-5.webp"
+      }
+    ]
+  },
+  {
+    "tag": "ДИАГНОСТИКА",
+    "title": "Замер компрессии",
+    "sub": "Проверка компрессии по цилиндрам перед ремонтом и после него",
+    "cover": "images/raboty/zamer-kompressii-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/zamer-kompressii-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/zamer-kompressii-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/zamer-kompressii-3.webp"
+      }
+    ]
+  },
+  {
+    "tag": "МЕХАНИКА",
+    "title": "Дизель-генератор 10 кВт",
+    "sub": "Ремонт цилиндропоршневой группы и топливной аппаратуры, проверка щита управления",
+    "cover": "images/raboty/dizel-generator-10kvt-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-generator-10kvt-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-generator-10kvt-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-generator-10kvt-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-generator-10kvt-4.webp"
+      }
+    ]
+  },
+  {
     "tag": "КОРПУС",
     "title": "Ремонт алюминиевого корпуса и реданов",
     "sub": "Демонтаж листа и подготовка набора, монтаж нового листа. Демонтаж старого редана, изготовление и монтаж нового редана.",
