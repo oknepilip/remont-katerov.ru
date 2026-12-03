@@ -68,7 +68,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 {body}
 </main>
 <section class="call">
-  <p>Позвоните — инженер ответит и проконсультирует.</p>
+  <p>Позвоните или напишите в Telegram или MAX на этот номер — инженер ответит и проконсультирует.</p>
   <a class="call-phone" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
 </section>
 <footer class="foot">
