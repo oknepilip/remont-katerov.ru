@@ -228,34 +228,6 @@
     ]
   },
   {
-    "tag": "КОРПУС",
-    "title": "Мокрый утеплитель под полом",
-    "sub": "Вскрытие пола, удаление намокшего утеплителя и подготовка к новой изоляции",
-    "cover": "images/raboty/mokryj-uteplitel-1.webp",
-    "media": [
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/mokryj-uteplitel-1.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/mokryj-uteplitel-2.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/mokryj-uteplitel-3.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/mokryj-uteplitel-4.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/mokryj-uteplitel-5.webp"
-      }
-    ]
-  },
-  {
     "tag": "ДИАГНОСТИКА",
     "title": "Замер компрессии",
     "sub": "Проверка компрессии по цилиндрам перед ремонтом и после него",
