@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -16,14 +18,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L1FT8KJJ5V"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L1FT8KJJ5V');</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Наши работы — Судоремонт remont-katerov.ru</title>
+  <title>Выполненные работы: ремонт катеров, моторов и яхт — фото | remont-katerov.ru</title>
   <meta name="description" content="Портфолио выполненных судоремонтных работ: ремонт двигателей, электрики, корпуса, интерьеров. Реализованные проекты в Санкт-Петербурге и по всему миру.">
   <meta name="keywords" content="наши работы судоремонт, портфолио судоремонт, ремонт судов примеры, реализованные проекты судоремонт">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://remont-katerov.ru/works.html">
-  <meta property="og:title" content="Наши работы — Судоремонт remont-katerov.ru">
+  <meta property="og:title" content="Выполненные работы: ремонт катеров, моторов и яхт — фото | remont-katerov.ru">
   <meta property="og:description" content="Портфолио выполненных проектов по ремонту и обслуживанию судов различных классов.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://remont-katerov.ru/works.html">
@@ -251,7 +251,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       padding: 0 60px;
       display: flex; flex-direction: column; justify-content: center;
       overflow: hidden;
-      background: url('hero-bg.jpg') 65% 40% / cover no-repeat;
+      background: url('hero-bg.webp') 65% 40% / cover no-repeat;
     }
     .page-hero::before {
       content: ''; position: absolute; inset: 0; z-index: 0;
@@ -361,6 +361,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       background: var(--navy); border-color: var(--navy); color: #fff;
     }
     .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 60px; }
+    .works-all{max-width:1100px;margin:0 auto;padding:10px 60px 60px;font-size:15px;color:var(--mid)} .works-all h2{font-size:20px;color:var(--navy);margin-bottom:12px} .works-all li{margin:5px 0} .works-all a{color:var(--accent)} @media(max-width:768px){.works-all{padding:10px 20px 40px}}
+    a.work-item { display: block; color: inherit; text-decoration: none; }
     .work-item {
       background: var(--navy); aspect-ratio: 4/3;
       position: relative; overflow: hidden; cursor: pointer;
@@ -609,7 +611,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <nav id="mainNav">
   <a href="index.html" class="logo">
-    <div class="logo-icon"><img src="logo.jpg" alt="remont-katerov.ru"></div>
+    <div class="logo-icon"><img src="logo-128.webp" alt="remont-katerov.ru"></div>
     <div style="display:flex;flex-direction:column;">
       <div class="logo-name">REMONT-KATEROV.RU</div>
       <div class="logo-sub">Профессиональный судоремонт</div>
@@ -647,7 +649,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- Левая часть: заголовок -->
     <div class="page-hero-left">
       <div class="page-eyebrow">Портфолио</div>
-      <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:clamp(52px,7vw,100px);line-height:0.92;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.6s 0.35s both;">НАШИ <em style="font-style:normal;color:var(--accent2);">РАБОТЫ</em></h1>
+      <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:clamp(52px,7vw,100px);line-height:0.92;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.6s 0.35s both;">ВЫПОЛНЕННЫЕ <em style="font-style:normal;color:var(--accent2);">РАБОТЫ</em></h1>
       <p class="page-hero-desc">Реализованные проекты по ремонту и обслуживанию катеров, яхт и маломерных судов.</p>
       <a href="#works" class="hero-scroll-cta">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
@@ -670,6 +672,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div class="works-grid">
   </div>
+  <nav class="works-all" aria-label="Список работ"><h2>Все работы списком</h2><ul><li><a href="/raboty/podvesnoj-motor-v6-golovki-bloka.html">Подвесной мотор V6: головки блока</a> — Разборка и дефектация головок блока, притирка клапанов, замена поршневых колец и сальников коленвала</li><li><a href="/raboty/generator-whisper-power.html">Генератор Whisper Power</a> — Замена крыльчатки насоса забортной воды, масляного и топливного фильтров</li><li><a href="/raboty/volvo-penta-d4.html">Volvo Penta D4</a> — Замена импеллеров, топливных, масляных и воздушных фильтров</li><li><a href="/raboty/chervyachnyj-reduktor.html">Червячный редуктор</a> — Разборка, замена уплотнений и прокладок, сборка и опрессовка</li><li><a href="/raboty/vyklyuchateli-massy.html">Выключатели массы</a> — Установка и подписывание выключателей аккумуляторных батарей Blue Sea Systems</li><li><a href="/raboty/sezonnoe-to-podvesnyh-motorov.html">Сезонное ТО подвесных моторов</a> — Замена крыльчаток помпы, свечей, термостатов, анодов и топливных фильтров</li><li><a href="/raboty/nasos-vodosnabzheniya-i-krany.html">Насос водоснабжения и краны</a> — Замена насоса Jabsco Par-Max 2.9 и шаровых кранов в системе пресной воды</li><li><a href="/raboty/zamena-uchastkov-obshivki.html">Замена участков обшивки</a> — Вырезка повреждённых участков, вварка новых листов и проварка набора</li><li><a href="/raboty/zamer-kompressii.html">Замер компрессии</a> — Проверка компрессии по цилиндрам перед ремонтом и после него</li><li><a href="/raboty/dizel-generator-10-kvt.html">Дизель-генератор 10 кВт</a> — Ремонт цилиндропоршневой группы и топливной аппаратуры, проверка щита управления</li><li><a href="/raboty/remont-alyuminievogo-korpusa-i-redanov.html">Ремонт алюминиевого корпуса и реданов</a> — Демонтаж листа и подготовка набора, монтаж нового листа. Демонтаж старого редана, изготовление и монтаж нового редана.</li><li><a href="/raboty/generator-podvesnogo-lodochnogo-motora.html">Генератор подвесного лодочного мотора</a> — Ремонт генератора ПЛМ</li><li><a href="/raboty/volvo-penta-dph-c.html">VOLVO PENTA DPH C</a> — Устранение эмульсии и замена шестерней в колонке DPH C</li><li><a href="/raboty/ks110-rulevoe-ustrojstvo.html">КС110 Рулевое устройство</a> — Замена рулевой рейки на КС110</li><li><a href="/raboty/mercury-qsd-4-2.html">Mercury QSD 4.2</a> — Поставка и установка стационарного двигателя Mercury QSD 4.2 350 ЛС</li><li><a href="/raboty/north-silver-1440.html">North Silver 1440</a> — Грунтовка и покраска самополирующимся необрастающим покрытием</li><li><a href="/raboty/mercury-verado-i-tohatsu.html">Mercury Verado и Tohatsu</a> — Спасение утопленных ПЛМ Mercury и Tohatsu</li><li><a href="/raboty/yamz-238-nd4-4.html">ямз-238-нд4-4</a> — Регулировка топливной аппаратуры (ТНВД, форсунки), замена распылителей,регулировка зазоров клапанов</li><li><a href="/raboty/gruntovka-i-pokraska-alyuminiya.html">Грунтовка и покраска алюминия</a> — Грунтовка и покраска алюминиевого катера</li><li><a href="/raboty/nanni-z6-300.html">Nanni Z6.300</a> — Поставка запчастей и ТО 1000 часов Nanni Z6.300</li><li><a href="/raboty/volvo-penta-dph-c-2.html">Volvo Penta DPH C</a> — Замена уплотнений редуктора. Переуплотнение Volvo Penta DPH C</li><li><a href="/raboty/to-volvo-penta-d6.html">ТО Volvo Penta D6</a> — Плановое ТО Volvo Penta D6</li><li><a href="/raboty/udalenie-starogo-lkp.html">Удаление старого ЛКП</a> — Нежно удаляем с алюминиевого кратие старую краску и грунт</li></ul></nav>
 
   <!-- ── MODAL ── -->
   
@@ -844,7 +847,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       filterBar.querySelector('[data-filter="all"]').addEventListener('click', () => applyFilter('all'));
 
       projects.forEach((p, i) => {
-        const item = document.createElement('div');
+        const item = document.createElement('a');
+        item.href = '/raboty/' + p.slug + '.html';
         item.className = 'work-item reveal';
         item.style.transitionDelay = (i * 0.07).toFixed(2) + 's';
         item.dataset.tag         = p.tag;
@@ -856,7 +860,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const coverHTML = isVid
           ? `<video src="${p.cover}" muted loop playsinline preload="metadata" autoplay
                style="width:100%;height:100%;object-fit:cover;display:block;"></video>`
-          : `<img src="${p.cover}" alt="${p.title}" loading="lazy"
+          : `<img src="${p.thumb||p.cover}" alt="${p.title}" loading="lazy"
                style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;">`;
 
         const videoBadge = isVid
@@ -877,7 +881,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="work-sub">${p.sub}</div>
           </div>`;
 
-        item.addEventListener('click', () => openMd(item));
         grid.appendChild(item);
       });
 
@@ -1001,7 +1004,7 @@ window.openMd = function openMd(item){
   document.body.classList.add('modal-open');modal.classList.add('open');
 }
 window.closeMd = function closeMd(){modal.classList.remove('open');document.body.classList.remove('modal-open');slider.querySelectorAll('video').forEach(function(v){v.pause();});}
-document.querySelectorAll('.work-item').forEach(function(item){item.onclick=function(){openMd(item);};});
+
 closeBtn.onclick=closeMd;
 modal.onclick=function(e){if(e.target===modal)closeMd();};
 })();</script>

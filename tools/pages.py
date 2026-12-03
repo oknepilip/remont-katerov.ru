@@ -1,0 +1,340 @@
+# -*- coding: utf-8 -*-
+"""Сборка поисковых страниц remont-katerov.ru:
+  raboty/<slug>.html       — страница каждой работы из projects.json
+  marki/<slug>.html        — ремонт и ТО по маркам (тексты в brands_content.py)
+  baza-znanij/<slug>.html  — статьи (HTML из tools/articles/)
+  dokumenty/...            — каталог документов из tools/docs_registry.json
+  sitemap.xml
+Запуск из корня репозитория:  python3 tools/pages.py
+"""
+import os, re, json, html, sys, datetime, collections, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import brands_content as B
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://remontkaterov.ru"
+PHONE, PHONE_TXT = "+79217727177", "+7 921 772-71-77"
+TODAY = datetime.date.today().isoformat()
+e = html.escape
+os.chdir(ROOT)
+
+METRIKA = """<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109135905','ym');ym(109135905,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/109135905" style="position:absolute;left:-9999px" alt=""></div></noscript>"""
+
+PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
+
+ORG = {"@type": "LocalBusiness", "@id": SITE + "/#org", "name": "Ремонт катеров — remont-katerov.ru",
+       "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "telephone": PHONE_TXT,
+       "address": {"@type": "PostalAddress", "streetAddress": "пр. Крузенштерна, 18", "addressLocality": "Санкт-Петербург", "postalCode": "199155", "addressCountry": "RU"}}
+
+SITEMAP = []  # (path, priority)
+
+
+def ld(*objs):
+    return "".join('<script type="application/ld+json">%s</script>' % json.dumps(dict({"@context": "https://schema.org"}, **o), ensure_ascii=False) for o in objs)
+
+
+def crumbs(items):
+    nav = '<nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a>' + "".join(
+        f' <span>›</span> <a href="{p}">{e(n)}</a>' if p else f' <span>›</span> <span>{e(n)}</span>' for n, p in items) + '</nav>'
+    data = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": SITE + "/"}] +
+            [{"@type": "ListItem", "position": i + 2, "name": n, **({"item": SITE + p} if p else {})} for i, (n, p) in enumerate(items)]}
+    return nav, data
+
+
+def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority="0.6"):
+    canon = SITE + path
+    og = f'<meta property="og:image" content="{SITE}/{image}">' if image else ''
+    doc = f"""<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+{'<meta name="robots" content="noindex">' if noindex else ''}
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<link rel="stylesheet" href="/assets/pages.css?v=1">
+{ld(*jsonld)}
+{METRIKA}
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/logo-128.webp" alt="" width="40" height="40"><b>remont-katerov.ru</b></a>
+  <nav><a href="/#services">Услуги</a><a href="/works.html">Работы</a><a class="tel" href="tel:{PHONE}">{PHONE_TXT}</a></nav>
+</header>
+<main>
+{body}
+</main>
+<section class="call">
+  <p>Позвоните — инженер ответит и проконсультирует.</p>
+  <a class="call-phone" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
+</section>
+<footer class="foot">
+  <div><b>remont-katerov.ru</b> — ремонт катеров и яхт в Санкт-Петербурге</div>
+  <div class="foot-links"><a href="/service-mechanika.html">Ремонт моторов</a><a href="/service-korpus.html">Корпус</a><a href="/service-elektrika.html">Электрика</a><a href="/marki/mercury.html">Mercury</a><a href="/marki/volvo-penta.html">Volvo Penta</a><a href="/marki/yamaha.html">Yamaha</a><a href="/marki/suzuki.html">Suzuki</a></div>
+  <div class="foot-legal">ООО «Маньяна Менеджмент» · ИНН 7814833438 · ОГРН 1247800002890 · Санкт-Петербург, пр. Крузенштерна, 18</div>
+</footer>
+<a class="m-call" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
+</body>
+</html>
+"""
+    out = path.lstrip("/")
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    open(out, "w", encoding="utf-8").write(doc)
+    if not noindex:
+        SITEMAP.append((path, priority))
+
+
+def render_blocks(blocks):
+    out = []
+    for kind, val in blocks:
+        if kind == "ul":
+            out.append("<ul>" + "".join(f"<li>{e(x)}</li>" for x in val) + "</ul>")
+        else:
+            out.append(f"<{kind}>{e(val)}</{kind}>")
+    return "\n".join(out)
+
+
+# ─── Транслитерация для адресов ───
+TR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя", ["a","b","v","g","d","e","e","zh","z","i","j","k","l","m","n","o","p","r","s","t","u","f","h","c","ch","sh","shch","","y","","e","yu","ya"]))
+def slugify(s):
+    s = "".join(TR.get(c, c) for c in s.lower())
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return re.sub(r"-{2,}", "-", s)[:70].strip("-")
+
+
+# ═══ 1. Работы ═══
+TAG_SERVICE = {"МЕХАНИКА": ("/service-mechanika.html", "Ремонт лодочных моторов и двигателей"), "ТО": ("/service-mechanika.html", "Техническое обслуживание двигателей"),
+               "ЭЛЕКТРИКА": ("/service-elektrika.html", "Ремонт судовой электрики"), "КОРПУС": ("/service-korpus.html", "Ремонт корпуса катеров и яхт"),
+               "ДИАГНОСТИКА": ("/service-diagnostika.html", "Диагностика катеров и яхт"), "ЗАПЧАСТИ": ("/service-zapchasti.html", "Запчасти для лодочных моторов"),
+               "СИСТЕМЫ": ("/service-mechanika.html", "Ремонт судовых систем")}
+VIDEO = re.compile(r"\.(mp4|webm|mov|ogg)$", re.I)
+
+projects = json.load(open("projects.json", encoding="utf-8"))
+used = set()
+for p in projects:
+    if not p.get("slug"):
+        base = slugify(p["title"]) or "rabota"
+        s, n = base, 2
+        while s in used:
+            s, n = f"{base}-{n}", n + 1
+        p["slug"] = s
+    used.add(p["slug"])
+json.dump(projects, open("projects.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+open("projects.json", "a").write("\n")
+
+def brand_of(text):
+    t = text.lower()
+    for slug, b in B.BRANDS.items():
+        if any(k in t for k in b["works_kw"]):
+            return slug
+    return None
+
+for p in projects:
+    path = f"/raboty/{p['slug']}.html"
+    svc_url, svc_name = TAG_SERVICE.get(p["tag"], ("/#services", "Услуги"))
+    title_txt = p["title"][0].upper() + p["title"][1:]
+    full_title = f"{title_txt} — {p['tag'].lower()}, фото работы | ремонт катеров в СПб"
+    desc = f"{p['sub'].rstrip('.')}. Выполненная работа remont-katerov.ru, Санкт-Петербург. Фото до и после, +7 (921) 772-71-77."
+    gallery = []
+    for i, m in enumerate(p["media"], 1):
+        u = m["dataUrl"]
+        if VIDEO.search(u):
+            gallery.append(f'<figure><video src="/{u}" controls muted playsinline preload="metadata"></video></figure>')
+        else:
+            gallery.append(f'<figure><img src="/{u}" alt="{e(title_txt)} — фото {i}" loading="{"eager" if i == 1 else "lazy"}"></figure>')
+    same = [q for q in projects if q is not p and q["tag"] == p["tag"]][:3]
+    others = same + [q for q in projects if q is not p and q not in same][:3 - len(same)]
+    rel = "".join(f'<a class="card" href="/raboty/{q["slug"]}.html"><img src="/{q.get("thumb") or q["cover"]}" alt="" loading="lazy"><span>{e(q["tag"])}</span><b>{e(q["title"])}</b></a>' for q in others if not VIDEO.search(q.get("thumb") or q["cover"]))
+    b = brand_of(p["title"] + " " + p["sub"])
+    brand_link = f'<p>Подробнее о ремонте и обслуживании: <a href="/marki/{b}.html">{B.BRANDS[b]["name"]}</a>.</p>' if b else ""
+    nav, crumbs_ld = crumbs([("Работы", "/works.html"), (title_txt, None)])
+    body = f"""{nav}
+<article class="work">
+  <span class="tag">{e(p['tag'])}</span>
+  <h1>{e(title_txt)}</h1>
+  <p class="lead">{e(p['sub'])}</p>
+  <div class="gallery">{''.join(gallery)}</div>
+  <p>Работу выполнили инженеры remont-katerov.ru в Санкт-Петербурге. Похожие задачи решаем в мастерской и с выездом на борт: <a href="{svc_url}">{svc_name.lower()}</a>.</p>
+  {brand_link}
+</article>
+<section class="related"><h2>Другие работы</h2><div class="cards">{rel}</div><p><a href="/works.html">Все выполненные работы →</a></p></section>"""
+    img = None if VIDEO.search(p["cover"]) else p["cover"]
+    page(path, full_title, desc, body, [crumbs_ld], image=img, priority="0.6")
+
+
+# ═══ 2. Статьи базы знаний ═══
+META = json.load(open("tools/articles/_meta.json", encoding="utf-8"))
+ARTICLES = []
+for slug, m in META.items():
+    src = f"tools/articles/{slug}.html"
+    if not os.path.exists(src):
+        continue
+    content = open(src, encoding="utf-8").read()
+    cat = m.get("cat", "").split("·")[0].strip().capitalize()
+    nav, crumbs_ld = crumbs([("База знаний", "/knowledge.html"), (m["title"], None)])
+    art_ld = {"@type": "Article", "headline": m["title"], "description": m.get("lead", ""), "inLanguage": "ru", "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": SITE + f"/baza-znanij/{slug}.html"}
+    body = f"""{nav}
+<article class="text">
+  <span class="tag">{e(cat)}</span>
+  <h1>{e(m['title'])}</h1>
+  <p class="lead">{e(m.get('lead', ''))}</p>
+  {content}
+  <p class="note">Статья носит справочный характер. Интервалы и параметры для конкретного двигателя смотрите в руководстве производителя.</p>
+</article>"""
+    page(f"/baza-znanij/{slug}.html", f"{m['title']} — база знаний remont-katerov.ru", (m.get("lead") or m["title"])[:200], body, [crumbs_ld, art_ld], priority="0.6")
+    ARTICLES.append((slug, m))
+
+
+# ═══ 3. Каталог документов ═══
+OFFICIAL = ("operatorsguides.brp.com", "pubs.volvopenta.com", "yamaha-motor.co.jp", "global.yamaha-motor.com", "tohatsu.com", "tohatsu.co.uk",
+            "marine.suzuki.de", "hondappsv.com", "powerequipment.honda.com", "honda.co.jp", "torqeedo.com", "furuno.com", "vetus.com", "indmar.com",
+            "aftermarket.zf.com", "epropulsion.com", "craftsmanmarine.com", "twindisc.com", "crusaderengines.com", "pcmengines.com",
+            "marinepowerusa.com", "lombardini-marine.de", "parsunpower.com", "mercurymarine.com", "volvopenta.com", "suzukimarine.com",
+            "yamahaoutboards.com", "raymarine.com", "garmin.com", "simrad-yachting.com", "lowrance.com", "standardhorizon.com", "icomamerica.com",
+            "yanmar.com", "cummins.com", "nanni-diesel.com", "steyr-motors.com", "beta-marine.co.uk", "solediesel.com", "kodiakmarine.com")
+def official(u):
+    host = urllib.parse.urlparse(u or "").netloc.lower()
+    return bool(host) and any(host == d or host.endswith("." + d) for d in OFFICIAL)
+
+GROUP = {"Каталоги деталей": "Каталоги деталей", "Ремонт, монтаж и обслуживание": "Ремонт и обслуживание", "Бюллетени": "Сервисные бюллетени",
+         "Электрика и приборы": "Электрика и приборы", "Технические данные": "Технические данные", "Установка и спецификации": "Установка и спецификации"}
+GROUP_ORDER = ["Руководства по эксплуатации", "Ремонт и обслуживание", "Каталоги деталей", "Сервисные бюллетени", "Электрика и приборы", "Технические данные", "Установка и спецификации"]
+GSLUG = {"Руководства по эксплуатации": "rukovodstva", "Ремонт и обслуживание": "remont", "Каталоги деталей": "katalogi", "Сервисные бюллетени": "byulleteni",
+         "Электрика и приборы": "elektrika", "Технические данные": "tehdannye", "Установка и спецификации": "ustanovka"}
+BRAND_NAME = {"mercury": "Mercury", "yamaha": "Yamaha", "suzuki": "Suzuki", "volvo penta": "Volvo Penta", "honda": "Honda", "tohatsu": "Tohatsu",
+              "evinrude": "Evinrude", "johnson": "Johnson", "sea-doo": "Sea-Doo", "parsun": "Parsun", "torqeedo": "Torqeedo", "nissan marine": "Nissan Marine"}
+
+def clean_title(fn):
+    t = re.sub(r"\.(pdf|docx?|pptx|html?)$", "", fn, flags=re.I)
+    t = re.sub(r"\s*—\s*JLM Marine, веб-каталог", "", t)
+    t = re.sub(r"(\s*\[[A-Z]{2}(?:\s*/\s*[A-Z]{2})*\])+$", "", t)
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+docs = json.load(open("tools/docs_registry.json", encoding="utf-8"))
+by_brand = collections.defaultdict(list)
+for brand, typ, cat, lang, pages_n, fn, url in docs:
+    key = brand.strip().lower()
+    by_brand[key].append({"t": clean_title(fn), "g": GROUP.get(typ, "Руководства по эксплуатации"), "c": cat, "l": lang or "", "p": pages_n or "", "u": url if official(url) else ""})
+
+brands_sorted = sorted(by_brand, key=lambda k: -len(by_brand[k]))
+big = [k for k in brands_sorted if len(by_brand[k]) >= 10]
+small = [k for k in brands_sorted if len(by_brand[k]) < 10]
+def bname(k):
+    if k in BRAND_NAME: return BRAND_NAME[k]
+    names = collections.Counter()
+    return k.upper() if len(k) <= 4 else k.title()
+def bslug(k): return slugify(k) or "prochie"
+
+def rows(items):
+    out = []
+    for d in sorted(items, key=lambda x: x["t"].lower()):
+        act = f'<a href="{e(d["u"])}" target="_blank" rel="noopener nofollow">На сайте производителя</a>' if d["u"] else f'<button type="button" data-ask>Запросить</button>'
+        meta = " · ".join(x for x in [d["l"], f'{d["p"]} стр.' if d["p"] else ""] if x)
+        out.append(f'<tr><td>{e(d["t"])}<small>{e(meta)}</small></td><td>{act}</td></tr>')
+    return "<table class=\"docs\"><tbody>" + "".join(out) + "</tbody></table>"
+
+ASK_JS = """<script>document.addEventListener('click',function(ev){var b=ev.target.closest('[data-ask]');if(!b)return;var t=b.closest('tr').querySelector('td').childNodes[0].textContent.trim();location.href='https://wa.me/79217727177?text='+encodeURIComponent('Здравствуйте! Нужен документ: '+t);});</script>"""
+CHUNK = 600
+DOC_PAGES = []  # (brand key, name, count, path)
+
+def doc_intro(name):
+    return (f"<p>Руководства по эксплуатации, руководства по ремонту, каталоги деталей и сервисные бюллетени {e(name)}. "
+            "Где документ опубликован производителем, даём ссылку на его сайт. Остальные документы есть в нашей библиотеке — нажмите «Запросить», и мастер пришлёт нужный файл или ответит на вопрос по нему.</p>")
+
+def build_brand_docs(key, items, name, slug):
+    groups = collections.OrderedDict((g, []) for g in GROUP_ORDER)
+    for d in items: groups.setdefault(d["g"], []).append(d)
+    base = f"/dokumenty/{slug}.html"
+    sections, toc = [], []
+    for g, lst in groups.items():
+        if not lst: continue
+        if len(lst) > CHUNK:
+            lst = sorted(lst, key=lambda x: x["t"].lower())
+            parts = [lst[i:i + CHUNK] for i in range(0, len(lst), CHUNK)]
+            links = []
+            for n, part in enumerate(parts, 1):
+                sub = f"/dokumenty/{slug}-{GSLUG[g]}-{n}.html"
+                rng = f"{part[0]['t'][:28]} … {part[-1]['t'][:28]}"
+                links.append(f'<li><a href="{sub}">{e(g)}, часть {n}</a> <small>{e(rng)}</small></li>')
+                nav, cl = crumbs([("Документация", "/dokumenty/"), (name, base), (f"{g}, часть {n}", None)])
+                body = f'{nav}<article class="text wide"><h1>{e(g)} {e(name)} — часть {n}</h1>{doc_intro(name)}<input class="filter" type="search" placeholder="Модель или год, например F150 2015" data-filter>{rows(part)}</article>{ASK_JS}{FILTER_JS}'
+                page(sub, f"{g} {name} — часть {n} | документация", f"{g} {name}: {len(part)} документов. Модели и годы выпуска, ссылки на сайт производителя, запрос документа.", body, [cl], priority="0.4")
+            sections.append(f'<h2 id="{GSLUG[g]}">{e(g)} <small>{len(lst)}</small></h2><ul class="parts">{"".join(links)}</ul>')
+        else:
+            sections.append(f'<h2 id="{GSLUG[g]}">{e(g)} <small>{len(lst)}</small></h2>{rows(lst)}')
+        toc.append(f'<a href="#{GSLUG[g]}">{e(g)} · {len(lst)}</a>')
+    nav, cl = crumbs([("Документация", "/dokumenty/"), (name, None)])
+    bl = next((s for s, b in B.BRANDS.items() if b["doc_brand"] == key), None)
+    svc = f'<p>Ремонт и обслуживание: <a href="/marki/{bl}.html">{e(name)} — регламент ТО и запчасти</a>.</p>' if bl else ""
+    body = f'{nav}<article class="text wide"><h1>Документация {e(name)}</h1>{doc_intro(name)}{svc}<p class="toc">{"".join(toc)}</p><input class="filter" type="search" placeholder="Модель, например DF140 или F150" data-filter>{"".join(sections)}</article>{ASK_JS}{FILTER_JS}'
+    page(base, f"Документация {name}: руководства, каталоги деталей — {len(items)} документов", f"Руководства по эксплуатации и ремонту, каталоги деталей {name}: {len(items)} документов. Ссылки на сайт производителя и запрос документа у мастера.", body, [cl], priority="0.5")
+    DOC_PAGES.append((key, name, len(items), base))
+
+FILTER_JS = """<script>(function(){var f=document.querySelector('[data-filter]');if(!f)return;f.addEventListener('input',function(){var q=f.value.trim().toLowerCase().split(/\\s+/);document.querySelectorAll('table.docs tr').forEach(function(r){var t=r.textContent.toLowerCase();r.hidden=!q.every(function(w){return t.indexOf(w)>-1;});});});})();</script>"""
+
+for k in big:
+    build_brand_docs(k, by_brand[k], bname(k), bslug(k))
+if small:
+    items = [dict(d, t=f"{bname(k)} — {d['t']}" if bname(k).lower() not in d["t"].lower() else d["t"]) for k in small for d in by_brand[k]]
+    build_brand_docs("prochie", items, "других производителей", "prochie")
+
+# поисковый индекс для knowledge.html (компактный)
+index = [[d["t"], bslug(k) if k in big else "prochie", d["g"][:1], d["u"]] for k in by_brand for d in by_brand[k]]
+json.dump(index, open("dokumenty/search.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+nav, cl = crumbs([("Документация", None)])
+lst = "".join(f'<li><a href="{p}">{e(n if k != "prochie" else "Другие производители")}</a> <small>{c}</small></li>' for k, n, c, p in DOC_PAGES)
+body = f"""{nav}<article class="text wide"><h1>Документация для лодочных моторов и судовых двигателей</h1>
+<p>Библиотека мастерской: {len(docs)} документов — руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Найдите модель — откроем документ на сайте производителя или пришлём его по запросу.</p>
+<input class="filter" type="search" placeholder="Модель, например DF140, F150, D4" id="docq"><p id="docn" class="muted"></p><table class="docs" id="docres"><tbody></tbody></table>
+<h2>Производители</h2><ul class="brands">{lst}</ul>
+<p>Статьи механиков — в <a href="/knowledge.html">базе знаний</a>.</p></article>{ASK_JS}
+<script>(function(){{var q=document.getElementById('docq'),out=document.querySelector('#docres tbody'),n=document.getElementById('docn'),data=null;
+function run(){{var w=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);out.innerHTML='';if(!w.length||!data){{n.textContent='';return;}}
+var r=data.filter(function(d){{var t=d[0].toLowerCase();return w.every(function(x){{return t.indexOf(x)>-1;}});}});n.textContent='Найдено: '+r.length+(r.length>100?' (показаны первые 100)':'');
+r.slice(0,100).forEach(function(d){{var tr=document.createElement('tr'),td=document.createElement('td');td.textContent=d[0];tr.appendChild(td);var a=document.createElement('td');
+if(d[3]){{a.innerHTML='<a target="_blank" rel="noopener nofollow">На сайте производителя</a>';a.firstChild.href=d[3];}}else{{a.innerHTML='<button type="button" data-ask>Запросить</button>';}}tr.appendChild(a);out.appendChild(tr);}});}}
+q.addEventListener('focus',function(){{if(!data)fetch('/dokumenty/search.json').then(function(r){{return r.json();}}).then(function(j){{data=j;run();}});}});q.addEventListener('input',run);}})();</script>"""
+page("/dokumenty/index.html", "Документация для лодочных моторов: руководства и каталоги деталей", f"Библиотека: {len(docs)} руководств по эксплуатации и ремонту, каталогов деталей Yamaha, Mercury, Suzuki, Volvo Penta, Honda, Tohatsu и других.", body, [cl], priority="0.6")
+SITEMAP[-1] = ("/dokumenty/", "0.6")
+
+
+# ═══ 4. Страницы марок ═══
+for slug, b in B.BRANDS.items():
+    works = [p for p in projects if brand_of(p["title"] + " " + p["sub"]) == slug]
+    wk = "".join(f'<a class="card" href="/raboty/{q["slug"]}.html"><img src="/{q.get("thumb") or q["cover"]}" alt="" loading="lazy"><span>{e(q["tag"])}</span><b>{e(q["title"])}</b></a>' for q in works if not VIDEO.search(q.get("thumb") or q["cover"]))
+    works_html = f'<section class="related"><h2>Наши работы с {e(b["name"])}</h2><div class="cards">{wk}</div></section>' if wk else ""
+    dk = next((p for k, n, c, p in DOC_PAGES if k == b["doc_brand"]), None)
+    dcount = next((c for k, n, c, p in DOC_PAGES if k == b["doc_brand"]), 0)
+    docs_html = f'<div class="box"><h2>Документация {e(b["name"])}</h2><p>В библиотеке мастерской — {dcount} документов по {e(b["name"])}: руководства по эксплуатации и ремонту, каталоги деталей. <a href="{dk}">Найти документ по модели →</a></p></div>' if dk else ""
+    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in b["faq"])
+    other = " · ".join(f'<a href="/marki/{s}.html">{e(x["name"])}</a>' for s, x in B.BRANDS.items() if s != slug)
+    nav, cl = crumbs([("Марки", None), (b["name"], None)])
+    body = f"""{nav}
+<article class="text">
+  <span class="tag">Ремонт и ТО</span>
+  <h1>{b['h1']}</h1>
+  <p class="lead">{e(b['lead'])}</p>
+  {render_blocks(b['body'])}
+  {docs_html}
+  <h2>Вопросы и ответы</h2><div class="faq">{faq}</div>
+  <p class="muted">Другие марки: {other}</p>
+</article>
+{works_html}"""
+    faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in b["faq"]]}
+    svc_ld = {"@type": "Service", "name": b["title"], "serviceType": "Ремонт и техническое обслуживание лодочных моторов и судовых двигателей", "brand": b["name"], "areaServed": "Санкт-Петербург", "provider": ORG}
+    page(f"/marki/{slug}.html", b["title"], b["desc"], body, [cl, faq_ld, svc_ld], priority="0.8")
+
+
+# ═══ 5. sitemap.xml ═══
+STATIC = [("/", "1.0"), ("/works.html", "0.8"), ("/knowledge.html", "0.7")] + [(f"/{f}", "0.9") for f in sorted(os.listdir(".")) if f.startswith("service-") and f.endswith(".html")]
+seen, urls = set(), []
+for p, pr in STATIC + SITEMAP:
+    if p in seen: continue
+    seen.add(p)
+    urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>")
+open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
+print("pages:", len(SITEMAP), "| works:", len(projects), "| articles:", len(ARTICLES), "| doc pages:", len(DOC_PAGES), "| sitemap urls:", len(urls))
