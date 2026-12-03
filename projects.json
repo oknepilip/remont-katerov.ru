@@ -1,7 +1,7 @@
 [
   {
     "tag": "МЕХАНИКА",
-    "title": "Подвесной мотор V6: головки блока",
+    "title": "Yamaha 300 (V6): головки блока",
     "sub": "Разборка и дефектация головок блока, притирка клапанов, замена поршневых колец и сальников коленвала",
     "cover": "images/raboty/v6-golovki-1.webp",
     "media": [
@@ -31,7 +31,7 @@
       }
     ],
     "thumb": "images/thumbs/v6-golovki-1.webp",
-    "slug": "podvesnoj-motor-v6-golovki-bloka"
+    "slug": "yamaha-300-v6-golovki-bloka"
   },
   {
     "tag": "ТО",
