@@ -55,7 +55,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
-<link rel="stylesheet" href="/assets/pages.css?v=4">
+<link rel="stylesheet" href="/assets/pages.css?v=5">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -71,6 +71,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
   <p>Позвоните или напишите в Telegram или MAX на этот номер — инженер ответит и проконсультирует.</p>
   <a class="call-phone" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
   <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
+  <p class="call-clients">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
 </section>
 <footer class="foot">
   <div><b>remont-katerov.ru</b> — ремонт катеров и яхт в Санкт-Петербурге</div>
