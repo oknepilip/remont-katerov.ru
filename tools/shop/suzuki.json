@@ -7,7 +7,7 @@
 "title": "Комплект подключения одного двигателя серии AP с постовым ДУ без KSS (комплект 1Д-1П-№1 без KSS)",
 "kind": "kit",
 "price": 261900,
-"img": "https://images.1000size.ru/uploads/images/items/middle/komplekt-podklyucheniya-odnogo-dvigatelya-serii-ap-s-postovym-du-bez-kss-komplekt-1d-1p-1-bez-kss_777631_3498382521.jpg",
+"img": "/assets/shop/suzuki-komplekt-1d-1p-1-bez-kss.jpg",
 "sp": {}
 },
 {
@@ -16,7 +16,7 @@
 "title": "Комплект подключения одного мотора с врезным ду без KSS (комплект 1Д-1П-№2 без KSS)",
 "kind": "kit",
 "price": 384600,
-"img": "https://images.1000size.ru/uploads/images/items/middle/komplekt-podklyucheniya-odnogo-motora-s-vreznym-du-bez-kss-komplekt-1d-1p-2-bez-kss_825085_2864909969.jpg",
+"img": "/assets/shop/suzuki-komplekt-1d-1p-2-bez-kss.jpg",
 "sp": {}
 },
 {
@@ -25,7 +25,7 @@
 "title": "Комплект подключения одного двигателя серии AP с постовым ДУ с KSS (комплект 1Д-1П-№1 с KSS)",
 "kind": "kit",
 "price": 396300,
-"img": "https://images.1000size.ru/uploads/images/items/middle/komplekt-podklyucheniya-odnogo-dvigatelya-serii-ap-s-postovym-du-s-kss-komplekt-1d-1p-1-s-kss_777636_1447392425.jpg",
+"img": "/assets/shop/suzuki-komplekt-1d-1p-1-s-kss.jpg",
 "sp": {}
 },
 {
@@ -34,7 +34,7 @@
 "title": "Комплект подключения одного мотора с врезным ду с KSS (комплект 1Д-1П-№2 с KSS)",
 "kind": "kit",
 "price": 517600,
-"img": "https://images.1000size.ru/uploads/images/items/middle/komplekt-podklyucheniya-odnogo-motora-s-vreznym-du-s-kss-komplekt-1d-1p-2-s-kss_556148_1978621128.jpg",
+"img": "/assets/shop/suzuki-komplekt-1d-1p-2-s-kss.jpg",
 "sp": {}
 },
 {
@@ -43,7 +43,7 @@
 "title": "Комплект подключения двух двигателей серии AP с постовым ДУ без KSS (комплект 2Д-1П-№1 без KSS)",
 "kind": "kit",
 "price": 520600,
-"img": "https://images.1000size.ru/uploads/images/items/middle/komplekt-podklyucheniya-dvuh-dvigateley-serii-ap-s-postovym-du-bez-kss-komplekt-2d-1p-1-bez-kss_777637_3499200750.jpg",
+"img": "/assets/shop/suzuki-komplekt-2d-1p-1-bez-kss.jpg",
 "sp": {}
 },
 {
@@ -52,7 +52,7 @@
 "title": "Комплект подключения двух двигателей серии AP с постовым ДУ с KSS (комплект 2Д-1П-№1 с KSS)",
 "kind": "kit",
 "price": 655000,
-"img": "https://images.1000size.ru/uploads/images/items/middle/komplekt-podklyucheniya-dvuh-dvigateley-serii-ap-s-postovym-du-s-kss-komplekt-2d-1p-1-s-kss_777638_1027001118.jpg",
+"img": "/assets/shop/suzuki-komplekt-2d-1p-1-s-kss.jpg",
 "sp": {}
 },
 {
@@ -61,7 +61,7 @@
 "title": "Лодочный мотор Suzuki DF40ATHL",
 "kind": "motor",
 "price": 990200,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df40athl_894041_3911324648.jpg",
+"img": "/assets/shop/suzuki-df40athl.jpg",
 "sp": {
 "model": "DF40ATHL",
 "hp": "40 л.с.",
@@ -89,7 +89,7 @@
 "title": "Лодочный мотор Suzuki DF40ATS",
 "kind": "motor",
 "price": 1020100,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df40ats_682433.jpg",
+"img": "/assets/shop/suzuki-df40ats.jpg",
 "sp": {
 "model": "DF40ATS",
 "hp": "40 л.с.",
@@ -118,7 +118,7 @@
 "title": "Лодочный мотор Suzuki DF50ATL",
 "kind": "motor",
 "price": 1054800,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df50atl_682272.jpg",
+"img": "/assets/shop/suzuki-df50atl.jpg",
 "sp": {
 "model": "DF50ATL",
 "hp": "50 л.с.",
@@ -147,7 +147,7 @@
 "title": "Лодочный мотор Suzuki DF50ATS",
 "kind": "motor",
 "price": 1054800,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df50ats_682274.jpg",
+"img": "/assets/shop/suzuki-df50ats.jpg",
 "sp": {
 "model": "DF50ATS",
 "hp": "50 л.с.",
@@ -176,7 +176,7 @@
 "title": "Лодочный мотор Suzuki DF60ATS",
 "kind": "motor",
 "price": 1101000,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df60ats_682283.jpg",
+"img": "/assets/shop/suzuki-df60ats.jpg",
 "sp": {
 "model": "DF60ATS",
 "hp": "60 л.с.",
@@ -205,7 +205,7 @@
 "title": "Лодочный мотор Suzuki DF60ATL",
 "kind": "motor",
 "price": 1101000,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df60atl_682280.jpg",
+"img": "/assets/shop/suzuki-df60atl.jpg",
 "sp": {
 "model": "DF60ATL",
 "hp": "60 л.с.",
@@ -234,7 +234,7 @@
 "title": "Лодочный мотор Suzuki DF70ATL",
 "kind": "motor",
 "price": 1243700,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df70atl_682439.jpg",
+"img": "/assets/shop/suzuki-df70atl.jpg",
 "sp": {
 "model": "DF70ATL",
 "hp": "70 л.с.",
@@ -262,7 +262,7 @@
 "title": "Лодочный мотор Suzuki DF80ATL",
 "kind": "motor",
 "price": 1288100,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df80atl_682445.jpg",
+"img": "/assets/shop/suzuki-df80atl.jpg",
 "sp": {
 "model": "DF80ATL",
 "hp": "80 л.с.",
@@ -290,7 +290,7 @@
 "title": "Лодочный мотор Suzuki DF100BTL",
 "kind": "motor",
 "price": 1332400,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df100btl_682214.jpg",
+"img": "/assets/shop/suzuki-df100btl.jpg",
 "sp": {
 "model": "DF100BTL",
 "hp": "100 л.с.",
@@ -318,7 +318,7 @@
 "title": "Лодочный мотор Suzuki DF90ATL",
 "kind": "motor",
 "price": 1334400,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df90atl_682298.jpg",
+"img": "/assets/shop/suzuki-df90atl.jpg",
 "sp": {
 "model": "DF90ATL",
 "hp": "90 л.с.",
@@ -346,7 +346,7 @@
 "title": "Лодочный мотор Suzuki DF100BTX",
 "kind": "motor",
 "price": 1340100,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df100btx_682301.jpg",
+"img": "/assets/shop/suzuki-df100btx.jpg",
 "sp": {
 "model": "DF100BTX",
 "hp": "100 л.с.",
@@ -374,7 +374,7 @@
 "title": "Лодочный мотор Suzuki DF100BTX, белый",
 "kind": "motor",
 "price": 1401000,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df100btx-belyy_682457.jpg",
+"img": "/assets/shop/suzuki-df100btx-white.jpg",
 "sp": {
 "model": "DF100BTX",
 "hp": "100 л.с.",
@@ -402,7 +402,7 @@
 "title": "Лодочный мотор Suzuki DF115BTX",
 "kind": "motor",
 "price": 1479000,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df115btx_693110.jpg",
+"img": "/assets/shop/suzuki-df115btx.jpg",
 "sp": {
 "model": "DF115BTX",
 "hp": "115 л.с.",
@@ -429,7 +429,7 @@
 "title": "Лодочный мотор Suzuki DF140BTL",
 "kind": "motor",
 "price": 1534900,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df140btl_693113.jpg",
+"img": "/assets/shop/suzuki-df140btl.jpg",
 "sp": {
 "model": "DF140BTL",
 "hp": "140 л.с.",
@@ -456,7 +456,7 @@
 "title": "Лодочный мотор Suzuki DF115BTL MFG4",
 "kind": "motor",
 "price": 1549300,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df115btl-mfg4_918328_901408144.jpg",
+"img": "/assets/shop/suzuki-df115btl-mfg4.jpg",
 "sp": {
 "model": "DF115BTL",
 "hp": "115 л.с.",
@@ -483,7 +483,7 @@
 "title": "Лодочный мотор Suzuki DF140BTL MFG4",
 "kind": "motor",
 "price": 1612900,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df140btl-mfg4_910678_464653161.jpg",
+"img": "/assets/shop/suzuki-df140btl-mfg4.jpg",
 "sp": {
 "model": "DF140BTL",
 "hp": "140 л.с.",
@@ -510,7 +510,7 @@
 "title": "Лодочный мотор Suzuki DF140BTX MFG4",
 "kind": "motor",
 "price": 1620600,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df140btx-mfg4_885066_3777471197.jpg",
+"img": "/assets/shop/suzuki-df140btx-mfg4.jpg",
 "sp": {
 "model": "DF140BTX",
 "hp": "140 л.с.",
@@ -537,7 +537,7 @@
 "title": "Лодочный мотор Suzuki DF150ATL",
 "kind": "motor",
 "price": 1804800,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df150atl_682490.jpg",
+"img": "/assets/shop/suzuki-df150atl.jpg",
 "sp": {
 "model": "DF150ATL",
 "hp": "150 л.с.",
@@ -565,7 +565,7 @@
 "title": "Лодочный мотор Suzuki DF150ATX",
 "kind": "motor",
 "price": 1814500,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df150atx_682496.jpg",
+"img": "/assets/shop/suzuki-df150atx.jpg",
 "sp": {
 "model": "DF150ATX",
 "hp": "150 л.с.",
@@ -593,7 +593,7 @@
 "title": "Лодочный мотор Suzuki DF150APL",
 "kind": "motor",
 "price": 1864600,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df150apl_682475.jpg",
+"img": "/assets/shop/suzuki-df150apl.jpg",
 "sp": {
 "model": "DF150APL",
 "hp": "150 л.с.",
@@ -621,7 +621,7 @@
 "title": "Лодочный мотор Suzuki DF150APX",
 "kind": "motor",
 "price": 1874200,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df150apx_682481.jpg",
+"img": "/assets/shop/suzuki-df150apx.jpg",
 "sp": {
 "model": "DF150APX",
 "hp": "150 л.с.",
@@ -649,7 +649,7 @@
 "title": "Лодочный мотор Suzuki DF175ATL",
 "kind": "motor",
 "price": 1964900,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df175atl_682526.jpg",
+"img": "/assets/shop/suzuki-df175atl.jpg",
 "sp": {
 "model": "DF175ATL",
 "hp": "175 л.с.",
@@ -677,7 +677,7 @@
 "title": "Лодочный мотор Suzuki DF175ATX",
 "kind": "motor",
 "price": 1974500,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df175atx_682316.jpg",
+"img": "/assets/shop/suzuki-df175atx.jpg",
 "sp": {
 "model": "DF175ATX",
 "hp": "175 л.с.",
@@ -705,7 +705,7 @@
 "title": "Лодочный мотор Suzuki DF175APX",
 "kind": "motor",
 "price": 1982200,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df175apx_682520.jpg",
+"img": "/assets/shop/suzuki-df175apx.jpg",
 "sp": {
 "model": "DF175APX",
 "hp": "175 л.с.",
@@ -733,7 +733,7 @@
 "title": "Лодочный мотор Suzuki DF175ATX MFG4",
 "kind": "motor",
 "price": 2052600,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df175atx-mfg4_925586_3009913240.jpg",
+"img": "/assets/shop/suzuki-df175atx-mfg4.jpg",
 "sp": {
 "model": "DF175ATX",
 "hp": "175 л.с.",
@@ -760,7 +760,7 @@
 "title": "Лодочный мотор Suzuki DF200ATL",
 "kind": "motor",
 "price": 2119100,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df200atl_682235.jpg",
+"img": "/assets/shop/suzuki-df200atl.jpg",
 "sp": {
 "model": "DF200ATL",
 "hp": "200 л.с.",
@@ -788,7 +788,7 @@
 "title": "Лодочный мотор Suzuki DF200ATX",
 "kind": "motor",
 "price": 2128800,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df200atx_682238.jpg",
+"img": "/assets/shop/suzuki-df200atx.jpg",
 "sp": {
 "model": "DF200ATX",
 "hp": "200 л.с.",
@@ -816,7 +816,7 @@
 "title": "Лодочный мотор Suzuki DF200APL",
 "kind": "motor",
 "price": 2192400,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df200apl_682357.jpg",
+"img": "/assets/shop/suzuki-df200apl.jpg",
 "sp": {
 "model": "DF200APL",
 "hp": "200 л.с.",
@@ -844,7 +844,7 @@
 "title": "Лодочный мотор Suzuki DF200ATL MFG4",
 "kind": "motor",
 "price": 2197200,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df200atl-mfg4_910520_1684860157.jpg",
+"img": "/assets/shop/suzuki-df200atl-mfg4.jpg",
 "sp": {
 "model": "DF200ATL",
 "hp": "200 л.с.",
@@ -871,7 +871,7 @@
 "title": "Лодочный мотор Suzuki DF200APX",
 "kind": "motor",
 "price": 2202000,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df200apx_682362.jpg",
+"img": "/assets/shop/suzuki-df200apx.jpg",
 "sp": {
 "model": "DF200APX",
 "hp": "200 л.с.",
@@ -899,7 +899,7 @@
 "title": "Лодочный мотор Suzuki DF200ATL CAN",
 "kind": "motor",
 "price": 2202400,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df200atl-can_925851_1145575149.jpg",
+"img": "/assets/shop/suzuki-df200atl-can.jpg",
 "sp": {
 "model": "DF200ATL",
 "hp": "200 л.с.",
@@ -926,7 +926,7 @@
 "title": "Лодочный мотор Suzuki DF200ATX MFG4",
 "kind": "motor",
 "price": 2206800,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df200atx-mfg4_885068_4208296630.jpg",
+"img": "/assets/shop/suzuki-df200atx-mfg4.jpg",
 "sp": {
 "model": "DF200ATX",
 "hp": "200 л.с.",
@@ -953,7 +953,7 @@
 "title": "Лодочный мотор Suzuki DF200TX",
 "kind": "motor",
 "price": 2236700,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df200tx_19100_1802772461.jpg",
+"img": "/assets/shop/suzuki-df200tx.jpg",
 "sp": {
 "model": "DF200TX",
 "hp": "200 л.с.",
@@ -981,7 +981,7 @@
 "title": "Лодочный мотор Suzuki DF200APX, белый",
 "kind": "motor",
 "price": 2262500,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df200apx-belyy_682544.jpg",
+"img": "/assets/shop/suzuki-df200apx-white.jpg",
 "sp": {
 "model": "DF200APX",
 "hp": "200 л.с.",
@@ -1009,7 +1009,7 @@
 "title": "Лодочный мотор Suzuki DF225TX MFG4",
 "kind": "motor",
 "price": 2457500,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df225tx-mfg4_910521_2741976091.jpg",
+"img": "/assets/shop/suzuki-df225tx-mfg4.jpg",
 "sp": {
 "model": "DF225TX",
 "hp": "225 л.с.",
@@ -1036,7 +1036,7 @@
 "title": "Лодочный мотор Suzuki DF250TX",
 "kind": "motor",
 "price": 2531800,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df250tx_18907_4228337951.jpg",
+"img": "/assets/shop/suzuki-df250tx.jpg",
 "sp": {
 "model": "DF250TX",
 "hp": "250 л.с.",
@@ -1064,7 +1064,7 @@
 "title": "Лодочный мотор Suzuki DF250APX",
 "kind": "motor",
 "price": 2680200,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df250apx_682386.jpg",
+"img": "/assets/shop/suzuki-df250apx.jpg",
 "sp": {
 "model": "DF250APX",
 "hp": "250 л.с.",
@@ -1092,7 +1092,7 @@
 "title": "Лодочный мотор Suzuki DF300APX",
 "kind": "motor",
 "price": 2849900,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df300apx_682253.jpg",
+"img": "/assets/shop/suzuki-df300apx.jpg",
 "sp": {
 "model": "DF300APX",
 "hp": "300 л.с.",
@@ -1120,7 +1120,7 @@
 "title": "Лодочный мотор Suzuki DF325ATX",
 "kind": "motor",
 "price": 3706000,
-"img": "https://images.1000size.ru/uploads/images/items/middle/motor-lodochnyy-suzuki-df325atx_666049.jpg",
+"img": "/assets/shop/suzuki-df325atx.jpg",
 "sp": {
 "model": "DF325ATX",
 "hp": "325 л.с.",

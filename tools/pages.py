@@ -378,7 +378,7 @@ ORDER = (f'<div class="shop-order"><a class="call-phone" href="tel:{PHONE}">{PHO
          'Подтвердим наличие, срок поставки и выставим счёт. Работаем с физическими и юридическими лицами, в том числе по 44&#8209;ФЗ и 223&#8209;ФЗ.</p></div>')
 def card(o):
     sub = " · ".join(x for x in [o["sp"].get("hp"), sp_val("control", o["sp"].get("control", "")), ("транец " + o["sp"]["transom"]) if o["sp"].get("transom") else ""] if x)
-    return (f'<a class="shop-card" href="/magazin/{o["slug"]}.html"><span class="shop-img"><img src="{e(o["img"])}" alt="{e(o["title"])}" loading="lazy" referrerpolicy="no-referrer"></span>'
+    return (f'<a class="shop-card" href="/magazin/{o["slug"]}.html"><span class="shop-img"><img src="{e(o["img"])}" alt="{e(o["title"])}" loading="lazy"></span>'
             f'<b>{e(o["title"])}</b><span class="shop-sub">{e(sub)}</span><span class="shop-price">{rub(o["price"])}</span></a>')
 motors = [o for o in SHOP["items"] if o["kind"] == "motor"]
 kits = [o for o in SHOP["items"] if o["kind"] == "kit"]
@@ -418,7 +418,7 @@ for o in SHOP["items"]:
     body = f"""{nav}
 <article class="text wide">
   <div class="shop-item">
-    <div class="shop-item-img"><img src="{e(o["img"])}" alt="{e(o["title"])}" referrerpolicy="no-referrer"></div>
+    <div class="shop-item-img"><img src="{e(o["img"])}" alt="{e(o["title"])}"></div>
     <div>
       <p class="tag">Артикул {e(o["code"])}</p>
       <h1>{e(o["title"])}</h1>
@@ -433,7 +433,7 @@ for o in SHOP["items"]:
   <p>Выполняем предпродажную подготовку, установку на лодку, подключение управления и приборов, настройку и плановое обслуживание моторов Suzuki. Подробнее — на странице <a href="/marki/suzuki.html">ремонт и ТО Suzuki</a>.</p>
   {relh}
 </article>"""
-    prod = {"@type": "Product", "name": o["title"], "sku": o["code"], "brand": {"@type": "Brand", "name": "Suzuki"}, "image": o["img"],
+    prod = {"@type": "Product", "name": o["title"], "sku": o["code"], "brand": {"@type": "Brand", "name": "Suzuki"}, "image": SITE + o["img"],
             "offers": {"@type": "Offer", "price": o["price"], "priceCurrency": "RUB", "availability": "https://schema.org/PreOrder", "url": SITE + f"/magazin/{o['slug']}.html", "seller": {"@id": SITE + "/#org"}}}
     page(f"/magazin/{o['slug']}.html", f"{o['title']} — купить в Санкт-Петербурге, цена", desc, body, [cl, prod], priority="0.6")
 
