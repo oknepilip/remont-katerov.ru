@@ -95,7 +95,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=1">
-<link rel="stylesheet" href="/assets/pages.css?v=19">
+<link rel="stylesheet" href="/assets/pages.css?v=20">
 {ld(*jsonld)}
 {METRIKA}
 </head>

@@ -177,9 +177,6 @@ main:has(.shop-item) .text>p,main:has(.shop-item) .tbl{max-width:900px}
 @media(max-width:700px){.order-brands{flex-direction:column;align-items:flex-start;margin-top:-10px}}
 /* ═══ Страницы в стиле «Наших работ» ═══ */
 body.gen{background:#fff;color:var(--ink);font:17px/1.6 'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:400}
-body.gen .gen-hero{min-height:62svh}
-body.gen .gen-hero .page-hero-inner{min-height:62svh;padding-top:110px;padding-bottom:56px}
-body.gen .gen-hero.gen-hub,body.gen .gen-hero.gen-hub .page-hero-inner{min-height:78svh}
 body.gen .page-hero-left{max-width:1100px}
 body.gen .page-hero-desc{max-width:760px;font-size:17px}
 body.gen main{background:#fff;padding-top:28px}
@@ -195,7 +192,7 @@ body.gen .call{position:relative;z-index:2}
 .gen-foot-legal{text-align:center;margin-top:6px;font-size:12px;color:rgba(255,255,255,0.4)}
 .gen-foot-legal a{color:rgba(255,255,255,0.45)}
 body.gen .m-call{z-index:50}
-@media(max-width:760px){body.gen footer{padding:20px!important}body.gen .gen-hero .page-hero-inner{padding-top:90px}}
+@media(max-width:760px){body.gen footer{padding:20px!important}}
 body.gen .text ul.perks{padding:0}
 @media(max-width:600px){body.gen .page-hero-h1{font-size:clamp(26px,7.4vw,38px)!important;line-height:1.05!important}body.gen .gen-hub .page-hero-h1{font-size:clamp(34px,10vw,46px)!important}body.gen .page-hero-desc{font-size:15px}}
 /* библиотека: карточки */
