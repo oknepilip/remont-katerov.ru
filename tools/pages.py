@@ -95,7 +95,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=1">
-<link rel="stylesheet" href="/assets/pages.css?v=18">
+<link rel="stylesheet" href="/assets/pages.css?v=19">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -389,29 +389,76 @@ for slug, b in B.BRANDS.items():
 
 
 # ═══ 4b. Библиотека (хаб) ═══
-GROUPS = [("НЕИСПРАВНОСТИ", "Неисправности моторов"), ("ОБСЛУЖИВАНИЕ", "Обслуживание и сезонные работы"), ("МЕХАНИКА", "Механика и диагностика"), ("ЭЛЕКТРИКА", "Электрика"), ("КОРПУС", "Корпус: сварка и покраска")]
-secs = []
-for key, name in GROUPS:
-    items = [(s, m) for s, m in ARTICLES if m.get("cat", "").split("·")[0].strip() == key]
-    if not items: continue
-    cards = "".join(f'<a class="lib-card" href="/baza-znanij/{s}.html"><b>{e(m["title"])}</b><span>{e(m.get("lead", ""))}</span></a>' for s, m in items)
-    secs.append(f'<h2>{e(name)}</h2><div class="lib-grid">{cards}</div>')
-brands = "".join(f'<a class="lib-card" href="/marki/{s}.html"><b>{e(b["name"])}</b><span>Ремонт, ТО, оригинальные и неоригинальные запчасти</span></a>' for s, b in B.BRANDS.items())
+SECS = [("НЕИСПРАВНОСТИ", "Неисправности"), ("ОБСЛУЖИВАНИЕ", "Обслуживание"), ("МЕХАНИКА", "Механика"), ("ДИАГНОСТИКА", "Диагностика"), ("ЭЛЕКТРИКА", "Электрика"), ("КОРПУС", "Корпус"), ("ДОКУМЕНТАЦИЯ", "Документация"), ("МАРКИ", "Марки")]
+SEC_ORDER = {k: i for i, (k, _) in enumerate(SECS)}
+TOPICS = [("outboard", "Подвесные моторы"), ("inboard", "Стационарные двигатели"), ("season", "Сезонные работы"), ("welding", "Сварка"),
+          ("painting", "Покраска и покрытия"), ("inspect", "Осмотр и контроль"), ("electric", "Электрика и генераторы")]
+TOPIC_MAP = {
+    "outboard": ["motor-ne-zavoditsya", "motor-glohnet", "motor-ne-nabiraet-oboroty", "peregrev-lodochnogo-motora", "voda-v-reduktore", "maslo-v-reduktor", "svechi-lodochnogo-motora", "konservaciya-lodochnogo-motora", "raskonservaciya-lodochnogo-motora", "impeller-replacement"],
+    "inboard": ["impeller-replacement", "oil-analysis", "shaft-alignment", "volvo-penta-vodia-codes"],
+    "season": ["winterization-checklist", "konservaciya-lodochnogo-motora", "raskonservaciya-lodochnogo-motora", "maslo-v-reduktor"],
+    "welding": ["svarka-alyuminievogo-katera", "zamena-listov-obshivki"],
+    "painting": ["pokraska-alyuminievogo-katera", "antifouling-dlya-alyuminiya", "kogda-mozhno-krasit", "aluminium-sandblasting"],
+    "inspect": ["uzk-hull-survey", "oil-analysis", "thermal-imaging-electrics", "volvo-penta-vodia-codes", "zamena-listov-obshivki"],
+    "electric": ["parallel-generators", "thermal-imaging-electrics"],
+}
+def topics_of(slug): return " ".join(t for t, lst in TOPIC_MAP.items() if slug in lst)
+SEC_NAME = dict(SECS)
+def lib_card(href, sec, title, lead, topics="", extra=""):
+    q = e((title + " " + lead).lower())
+    return (f'<a class="lc{extra}" href="{href}" data-sec="{sec}" data-topics="{topics}" data-q="{q}" data-order="{SEC_ORDER.get(sec, 99)}" data-title="{e(title.lower())}">'
+            f'<span class="lc-sec">{e(SEC_NAME.get(sec, sec))}</span><b>{e(title)}</b><span class="lc-lead">{e(lead)}</span><span class="lc-go">Читать →</span></a>')
+cards = []
+for s, m in sorted(ARTICLES, key=lambda x: SEC_ORDER.get(x[1].get("cat", "").split("·")[0].strip(), 99)):
+    sec = m.get("cat", "").split("·")[0].strip()
+    cards.append(lib_card(f"/baza-znanij/{s}.html", sec, m["title"], m.get("lead", ""), topics_of(s)))
+cards.append(lib_card("/dokumenty/", "ДОКУМЕНТАЦИЯ", f"Каталог документации — {len(docs)} документов", "Руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Поиск по модели.", "outboard inboard", " lc-dark").replace("Читать →", "Открыть каталог →"))
+for s, b in B.BRANDS.items():
+    cards.append(lib_card(f"/marki/{s}.html", "МАРКИ", f'{b["name"]}: ремонт и ТО', "Что делаем с моторами марки, регламент обслуживания, оригинальные и неоригинальные запчасти.", "outboard inboard" if s == "volvo-penta" else "outboard"))
+present = {c.split('data-sec="')[1].split('"')[0] for c in cards}
+def chk(name, val, label): return f'<label class="fc"><input type="checkbox" name="{name}" value="{val}"><span>{label}</span></label>'
+filters = f"""<aside class="filters" id="filters">
+  <div class="f-head"><b>Фильтры</b><button type="button" class="f-reset" id="fReset">Сбросить</button></div>
+  <input class="f-search" id="fQ" type="search" placeholder="Поиск, например «редуктор»">
+  <fieldset><legend>Раздел</legend>{"".join(chk("sec", k, n) for k, n in SECS if k in present)}</fieldset>
+  <fieldset><legend>Тема</legend>{"".join(chk("topic", k, n) for k, n in TOPICS)}</fieldset>
+</aside>"""
+script = r"""<script>
+(function(){
+  var f=document.getElementById('filters'),grid=document.getElementById('grid'),cards=[].slice.call(grid.children),cnt=document.getElementById('cnt'),q=document.getElementById('fQ'),sort=document.getElementById('sort'),empty=document.getElementById('empty');
+  function vals(n){return [].slice.call(f.querySelectorAll('input[name='+n+']:checked')).map(function(i){return i.value})}
+  function apply(){
+    var sc=vals('sec'),tp=vals('topic'),s=q.value.trim().toLowerCase(),n=0;
+    cards.forEach(function(el){var d=el.dataset,t=d.topics.split(' '),ok=(!sc.length||sc.indexOf(d.sec)>=0)&&(!tp.length||tp.some(function(x){return t.indexOf(x)>=0}))&&(!s||d.q.indexOf(s)>=0);el.hidden=!ok;if(ok)n++});
+    var m=sort.value;cards.slice().sort(function(a,b){return m==='az'?a.dataset.title.localeCompare(b.dataset.title,'ru'):(a.dataset.order-b.dataset.order)}).forEach(function(el){grid.appendChild(el)});
+    cnt.textContent=n;empty.hidden=n>0;
+  }
+  f.addEventListener('change',apply);q.addEventListener('input',apply);sort.addEventListener('change',apply);
+  document.getElementById('fReset').onclick=function(){[].forEach.call(f.querySelectorAll('input[type=checkbox]'),function(i){i.checked=false});q.value='';apply()};
+  document.getElementById('fToggle').onclick=function(){document.body.classList.toggle('f-open')};
+  var h=location.hash.slice(1);if(h){var i=f.querySelector('input[value="'+h+'"]');if(i)i.checked=true;}
+  apply();
+})();
+</script>"""
 nav, cl = crumbs([("Библиотека", None)])
 body = f"""{nav}
 <article class="text wide">
   <h1>Библиотека <em>механика</em></h1>
-  <p class="lead">Статьи инженеров мастерской о неисправностях и обслуживании лодочных моторов и судовых двигателей, каталог технической документации и материалы по маркам.</p>
-  {''.join(secs)}
-  <h2>Документация</h2>
-  <div class="lib-grid"><a class="lib-card lib-docs" href="/dokumenty/"><b>Каталог документации — {len(docs)} документов</b><span>Руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Поиск по модели.</span></a></div>
-  <h2>Марки</h2>
-  <div class="lib-grid">{brands}</div>
-</article>"""
+  <p class="lead">Статьи инженеров мастерской о неисправностях и обслуживании лодочных моторов и судовых двигателей, сварке и покраске корпусов, каталог технической документации и материалы по маркам.</p>
+  <div class="shop-layout lib-layout">
+    {filters}
+    <div class="shop-main">
+      <div class="shop-bar"><button type="button" class="f-toggle" id="fToggle">Фильтры</button><span>Найдено: <b id="cnt">{len(cards)}</b></span>
+        <label class="sort">Сортировка <select id="sort"><option value="sec">по разделам</option><option value="az">по алфавиту</option></select></label></div>
+      <div class="lc-grid" id="grid">{"".join(cards)}</div>
+      <p class="shop-empty" id="empty" hidden>Ничего не найдено. Измените условия фильтра или поиск.</p>
+    </div>
+  </div>
+</article>
+{script}"""
 coll = {"@type": "CollectionPage", "name": "Библиотека механика", "url": SITE + "/biblioteka/", "hasPart": [{"@type": "Article", "headline": m["title"], "url": SITE + f"/baza-znanij/{s}.html"} for s, m in ARTICLES]}
-page("/biblioteka/index.html", "Библиотека: статьи о ремонте и обслуживании лодочных моторов", "Почему лодочный мотор не заводится, глохнет, перегревается; масло в редуктор, свечи, консервация на зиму. Статьи механиков и каталог документации.", body, [cl, coll], priority="0.8")
+page("/biblioteka/index.html", "Библиотека: статьи о ремонте, обслуживании, сварке и покраске судов", "Почему лодочный мотор не заводится, глохнет, перегревается; масло в редуктор, консервация на зиму; сварка алюминия и покраска корпуса. Статьи механиков и каталог документации.", body, [cl, coll], priority="0.8")
 SITEMAP[-1] = ("/biblioteka/", "0.8")
-
 
 # ═══ 4c. Магазин ═══
 SHOP = json.load(open("tools/shop/suzuki.json", encoding="utf-8"))
