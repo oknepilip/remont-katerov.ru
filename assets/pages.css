@@ -84,3 +84,5 @@ ul.parts small,ul.brands small{color:var(--mid)}
 .lib-card span{font-size:14px;color:#5a6a7e;line-height:1.45}
 .lib-docs{background:#1a2535;color:#fff}.lib-docs span{color:#c4cdd8}
 .call-clients{margin-top:14px;font-size:14px;color:#c4cdd8}
+.top .tel-box{display:flex;flex-direction:column;align-items:center;gap:4px}.top nav .tel-mail{font-size:12px;letter-spacing:.5px;text-transform:none;opacity:.85}
+@media(max-width:760px){.top .tel-box{display:none}}

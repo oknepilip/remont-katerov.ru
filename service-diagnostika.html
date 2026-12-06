@@ -2116,8 +2116,8 @@
       margin-top: 4px;
     }
     @media(max-width:600px){h1.hero-title{font-size:8.6vw!important;white-space:normal!important}}
-  .nav-phone-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.75);text-decoration:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:500;font-size:12px;letter-spacing:1.5px;white-space:nowrap;z-index:2;padding:8px 14px;transition:color .2s}
-  .nav-phone-center svg{width:13px;height:13px;fill:currentColor;flex-shrink:0}
+  .nav-phone-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,255,255,0.75);text-decoration:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:500;font-size:12px;letter-spacing:1.5px;white-space:nowrap;z-index:2;padding:4px 14px;transition:color .2s}
+  .nav-phone-center a{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}.nav-phone-center .npc-mail{font-size:11px;letter-spacing:1px;opacity:.8;text-transform:none}.nav-phone-center a:hover{color:#fff}.nav-phone-center svg{width:13px;height:13px;fill:currentColor;flex-shrink:0}
   .nav-phone-center:hover{color:#fff}
   @media(max-width:1180px){.nav-phone-center{display:none}}
 </style>
@@ -2136,7 +2136,7 @@
       <div class="logo-sub">Профессиональный судоремонт</div>
     </div>
   </a>
-  <a class="nav-phone-center" href="tel:+79217727177" aria-label="Позвонить: +7 921 772-71-77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+7 921 772-71-77</a>
+  <div class="nav-phone-center"><a class="npc-tel" href="tel:+79217727177" aria-label="Позвонить: +7 921 772-71-77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+7 921 772-71-77</a><a class="npc-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
 
   <button class="nav-burger" id="burger" aria-label="Меню" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -2393,7 +2393,6 @@
       </div>
       <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;">
         <button onclick="openModal('about')" class="footer-modal-btn">О нас</button>
-        <button onclick="openModal('licenses')" class="footer-modal-btn">Лицензии</button>
         <button onclick="openModal('career')" class="footer-modal-btn">Вакансии</button>
         <button onclick="openModal('privacy')" class="footer-modal-btn">Политика конфиденциальности</button>
         <button onclick="openModal('requisites')" class="footer-modal-btn">Реквизиты</button>
@@ -2414,7 +2413,6 @@
 <!-- MODALS -->
 <div class="modal-overlay" id="modal-privacy" onclick="closeModalOutside(event,'privacy')"><div class="modal-box"><div class="modal-header"><div><div class="modal-tag-sm">Документ</div><h3 class="modal-title">Положение о конфиденциальной информации</h3><div class="modal-sub">ООО «Маньяна Менеджмент» · Утверждено 26.02.2024</div></div><button class="modal-close" onclick="closeModal('privacy')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="modal-body"><div class="modal-section-title">1. Общие положения</div><p>Настоящее Положение устанавливает нормы о сведениях, составляющих коммерческую тайну, режиме коммерческой тайны и условиях её защиты.</p><div class="modal-section-title">2. Ответственность</div><p>Нарушение влечёт дисциплинарную, гражданско-правовую, административную или уголовную ответственность в соответствии с законодательством РФ.</p></div></div></div>
 <div class="modal-overlay" id="modal-about" onclick="closeModalOutside(event,'about')"><div class="modal-box"><div class="modal-header"><div><div class="modal-tag-sm">О компании</div><h3 class="modal-title">ООО «Маньяна Менеджмент»</h3><div class="modal-sub">Сервис и ремонт катеров и яхт · Санкт-Петербург</div></div><button class="modal-close" onclick="closeModal('about')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="modal-body"><p class="modal-lead">remont-katerov.ru — профессиональный сервисный центр по обслуживанию и ремонту маломерных судов: катеров, яхт, лодок.</p><p>Базируемся в Санкт-Петербурге, в порту «Морской Фасад». Выездные бригады работают по всему миру.</p></div></div></div>
-<div class="modal-overlay" id="modal-licenses" onclick="closeModalOutside(event,'licenses')"><div class="modal-box"><div class="modal-header"><div><div class="modal-tag-sm">Лицензии</div><h3 class="modal-title">Лицензии и сертификаты</h3></div><button class="modal-close" onclick="closeModal('licenses')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="modal-body"><p>Авторизованный сервисный партнёр Volvo Penta, Mercury Marine, Yamaha Motor.</p></div></div></div>
 <div class="modal-overlay" id="modal-career" onclick="closeModalOutside(event,'career')"><div class="modal-box"><div class="modal-header"><div><div class="modal-tag-sm">Карьера</div><h3 class="modal-title">Работа в remont-katerov.ru</h3></div><button class="modal-close" onclick="closeModal('career')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="modal-body"><p>Механик судовой, электрик, маляр, сварщик. Отправьте резюме: <a href="mailto:pilipenko@mmgmt.ru" style="color:var(--accent)">pilipenko@mmgmt.ru</a></p></div></div></div>
 <div class="modal-overlay" id="modal-requisites" onclick="closeModalOutside(event,'requisites')"><div class="modal-box"><div class="modal-header"><div><div class="modal-tag-sm">Реквизиты</div><h3 class="modal-title">ООО «Маньяна Менеджмент»</h3></div><button class="modal-close" onclick="closeModal('requisites')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="modal-body"><p>ИНН: 7814833438 · ОГРН: 1247800002890<br>г. Санкт-Петербург, пр. Крузенштерна, 18<br>АО «ТБанк» · БИК: 044525974<br>р/с: 40702810010001550082</p></div></div></div>
 

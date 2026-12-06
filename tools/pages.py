@@ -55,14 +55,14 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
-<link rel="stylesheet" href="/assets/pages.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=6">
 {ld(*jsonld)}
 {METRIKA}
 </head>
 <body>
 <header class="top">
   <a class="brand" href="/"><img src="/logo-128.webp" alt="" width="40" height="40"><b>remont-katerov.ru</b></a>
-  <nav><a href="/#services">Услуги</a><a href="/works.html">Работы</a><a href="/biblioteka/">Библиотека</a><a class="tel" href="tel:{PHONE}">{PHONE_TXT}</a></nav>
+  <nav><a href="/#services">Услуги</a><a href="/works.html">Работы</a><a href="/biblioteka/">Библиотека</a><span class="tel-box"><a class="tel" href="tel:{PHONE}">{PHONE_TXT}</a><a class="tel-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></span></nav>
 </header>
 <main>
 {body}
