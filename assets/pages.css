@@ -73,3 +73,5 @@ ul.parts small,ul.brands small{color:var(--mid)}
   .m-call{display:flex;justify-content:center;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--orange);font-size:20px;padding:12px}
   .m-call svg{background:none;padding:0}
 }
+.call-mail{margin:14px 0 0}.call-mail a{color:#c4cdd8;font-size:17px;letter-spacing:1px;text-decoration:none}.call-mail a:hover{color:#fff}
+.foot-legal a{color:#8a9ab5}

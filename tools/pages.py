@@ -23,7 +23,7 @@ METRIKA = """<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i]
 PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
 
 ORG = {"@type": "LocalBusiness", "@id": SITE + "/#org", "name": "Ремонт катеров — remont-katerov.ru",
-       "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "telephone": PHONE_TXT,
+       "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "telephone": PHONE_TXT, "email": "info@mmgmt.ru",
        "address": {"@type": "PostalAddress", "streetAddress": "пр. Крузенштерна, 18", "addressLocality": "Санкт-Петербург", "postalCode": "199155", "addressCountry": "RU"}}
 
 SITEMAP = []  # (path, priority)
@@ -55,7 +55,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
-<link rel="stylesheet" href="/assets/pages.css?v=1">
+<link rel="stylesheet" href="/assets/pages.css?v=2">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -70,11 +70,12 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <section class="call">
   <p>Позвоните или напишите в Telegram или MAX на этот номер — инженер ответит и проконсультирует.</p>
   <a class="call-phone" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
+  <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
 </section>
 <footer class="foot">
   <div><b>remont-katerov.ru</b> — ремонт катеров и яхт в Санкт-Петербурге</div>
   <div class="foot-links"><a href="/service-mechanika.html">Ремонт моторов</a><a href="/service-korpus.html">Корпус</a><a href="/service-elektrika.html">Электрика</a><a href="/marki/mercury.html">Mercury</a><a href="/marki/volvo-penta.html">Volvo Penta</a><a href="/marki/yamaha.html">Yamaha</a><a href="/marki/suzuki.html">Suzuki</a></div>
-  <div class="foot-legal">ООО «Маньяна Менеджмент» · ИНН 7814833438 · ОГРН 1247800002890 · Санкт-Петербург, пр. Крузенштерна, 18</div>
+  <div class="foot-legal">ООО «Маньяна Менеджмент» · ИНН 7814833438 · ОГРН 1247800002890 · Санкт-Петербург, пр. Крузенштерна, 18 · <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
 </footer>
 <a class="m-call" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
 </body>
