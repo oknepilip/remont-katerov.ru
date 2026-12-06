@@ -34,16 +34,55 @@ def ld(*objs):
 
 
 def crumbs(items):
-    nav = '<nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a>' + "".join(
-        f' <span>›</span> <a href="{p}">{e(n)}</a>' if p else f' <span>›</span> <span>{e(n)}</span>' for n, p in items) + '</nav>'
+    nav = '<div class="crumbs" role="navigation" aria-label="Навигация"><a href="/">Главная</a>' + "".join(
+        f' <span>›</span> <a href="{p}">{e(n)}</a>' if p else f' <span>›</span> <span>{e(n)}</span>' for n, p in items) + '</div>'
     data = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": SITE + "/"}] +
             [{"@type": "ListItem", "position": i + 2, "name": n, **({"item": SITE + p} if p else {})} for i, (n, p) in enumerate(items)]}
     return nav, data
 
 
+SITE_NAV = open("tools/site_nav.html", encoding="utf-8").read()
+SITE_MODALS = open("tools/site_modals.html", encoding="utf-8").read()
+SECTIONS = [("/raboty/", "Наши работы", "/works.html"), ("/biblioteka/", "Библиотека", "/biblioteka/"), ("/baza-znanij/", "Библиотека", "/biblioteka/"),
+            ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None)]
+def hero_split(body):
+    m = re.search(r"<h1>(.*?)</h1>", body, re.S)
+    if not m: return None, None, None, body
+    tag = None
+    mt = None
+    for mt in re.finditer(r'<(?:p|span) class="tag">(.*?)</(?:p|span)>', body[:m.start()], re.S): pass
+    if mt and m.start() - mt.end() < 40:
+        tag = mt.group(1); body = body[:mt.start()] + body[mt.end():]
+        m = re.search(r"<h1>(.*?)</h1>", body, re.S)
+    h1 = m.group(1); body = body[:m.start()] + body[m.end():]
+    lead = None
+    m2 = re.search(r'<p class="lead">(.*?)</p>', body, re.S)
+    if m2 and m2.start() - m.start() < 400:
+        lead = m2.group(1); body = body[:m2.start()] + body[m2.end():]
+    return h1, lead, tag, body
+def h1_size(h):
+    n = len(re.sub(r"<[^>]+>", "", h))
+    return "clamp(44px,6vw,92px)" if n <= 24 else ("clamp(34px,4.4vw,66px)" if n <= 50 else "clamp(28px,3.5vw,52px)")
+
 def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority="0.6"):
     canon = SITE + path
     og = f'<meta property="og:image" content="{SITE}/{image}">' if image else ''
+    sec = next((x for x in SECTIONS if path.startswith(x[0])), ("", "remont-katerov.ru", None))
+    navh = SITE_NAV
+    if sec[2]: navh = navh.replace(f'<a href="{sec[2]}">', f'<a href="{sec[2]}" class="active">', 1)
+    h1, lead, tag, body = hero_split(body)
+    hub = path.endswith("index.html")
+    hero = f"""<div class="page-hero gen-hero{' gen-hub' if hub else ''}">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="page-hero-left">
+      <div class="page-eyebrow">{e(sec[1])}{(" · " + tag) if tag else ""}</div>
+      <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:{h1_size(h1 or '')};line-height:0.98;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.6s 0.35s both;">{(h1 or e(title)).replace('<em>', '<em style="font-style:normal;color:var(--accent2);">')}</h1>
+      {f'<p class="page-hero-desc">{lead}</p>' if lead else ''}
+    </div>
+  </div>
+  <div class="page-hero-waterline"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,7 C100,2 200,12 300,7 C400,2 500,12 600,7 C700,2 800,12 900,7 C1000,2 1100,12 1200,7" stroke="rgba(212,90,0,0.45)" stroke-width="1.5" fill="none"/></svg></div>
+</div>"""
     doc = f"""<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -55,15 +94,14 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
-<link rel="stylesheet" href="/assets/pages.css?v=15">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/pages.css?v=18">
 {ld(*jsonld)}
 {METRIKA}
 </head>
-<body>
-<header class="top">
-  <a class="brand" href="/"><img src="/logo-128.webp" alt="" width="40" height="40"><b>remont-katerov.ru</b></a>
-  <nav><a href="/#services">Услуги</a><a href="/works.html">Работы</a><a href="/biblioteka/">Библиотека</a><a href="/magazin/">Магазин</a><span class="tel-box"><a class="tel" href="tel:{PHONE}">{PHONE_TXT}</a><a class="tel-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></span></nav>
-</header>
+<body class="gen">
+{navh}
+{hero}
 <main>
 {body}
 </main>
@@ -73,12 +111,25 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
   <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
   <p class="call-clients">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
 </section>
-<footer class="foot">
-  <div><b>remont-katerov.ru</b> — ремонт катеров и яхт в Санкт-Петербурге</div>
-  <div class="foot-links"><a href="/service-mechanika.html">Ремонт моторов</a><a href="/service-korpus.html">Корпус</a><a href="/service-elektrika.html">Электрика</a><a href="/marki/mercury.html">Mercury</a><a href="/marki/volvo-penta.html">Volvo Penta</a><a href="/marki/yamaha.html">Yamaha</a><a href="/marki/suzuki.html">Suzuki</a></div>
-  <div class="foot-legal">ООО «Маньяна Менеджмент» · ИНН 7814833438 · ОГРН 1247800002890 · Санкт-Петербург, пр. Крузенштерна, 18 · <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
+<footer style="position:relative;z-index:2;background:rgba(4,8,16,0.85);padding:20px 60px;">
+  <div class="footer-bottom">
+    <div style="display:flex;flex-direction:column;gap:2px;">
+      <div class="footer-logo-name" style="font-size:20px;"><span class="wavy-text" id="wavyFooter"></span></div>
+      <div class="footer-logo-name" style="font-size:12px;letter-spacing:5px;"><span class="wavy-text" id="wavyFooter2"></span></div>
+    </div>
+    <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;">
+      <button onclick="openModal('about')" class="footer-modal-btn">О нас</button>
+      <button onclick="openModal('career')" class="footer-modal-btn">Вакансии</button>
+      <button onclick="openModal('privacy')" class="footer-modal-btn">Политика конфиденциальности</button>
+      <button onclick="openModal('requisites')" class="footer-modal-btn">Реквизиты</button>
+    </div>
+  </div>
+  <div class="gen-foot-links">Ремонт и ТО: <a href="/marki/mercury.html">Mercury</a> · <a href="/marki/volvo-penta.html">Volvo Penta</a> · <a href="/marki/yamaha.html">Yamaha</a> · <a href="/marki/suzuki.html">Suzuki</a></div>
+  <div class="gen-foot-legal">ООО «Маньяна Менеджмент» · ИНН 7814833438 · ОГРН 1247800002890 · Санкт-Петербург · <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
 </footer>
 <a class="m-call" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
+{SITE_MODALS}
+<script src="/assets/site.js?v=1"></script>
 </body>
 </html>
 """
