@@ -55,14 +55,14 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
-<link rel="stylesheet" href="/assets/pages.css?v=6">
+<link rel="stylesheet" href="/assets/pages.css?v=8">
 {ld(*jsonld)}
 {METRIKA}
 </head>
 <body>
 <header class="top">
   <a class="brand" href="/"><img src="/logo-128.webp" alt="" width="40" height="40"><b>remont-katerov.ru</b></a>
-  <nav><a href="/#services">Услуги</a><a href="/works.html">Работы</a><a href="/biblioteka/">Библиотека</a><span class="tel-box"><a class="tel" href="tel:{PHONE}">{PHONE_TXT}</a><a class="tel-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></span></nav>
+  <nav><a href="/#services">Услуги</a><a href="/works.html">Работы</a><a href="/biblioteka/">Библиотека</a><a href="/magazin/">Магазин</a><span class="tel-box"><a class="tel" href="tel:{PHONE}">{PHONE_TXT}</a><a class="tel-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></span></nav>
 </header>
 <main>
 {body}
@@ -360,6 +360,82 @@ body = f"""{nav}
 coll = {"@type": "CollectionPage", "name": "Библиотека механика", "url": SITE + "/biblioteka/", "hasPart": [{"@type": "Article", "headline": m["title"], "url": SITE + f"/baza-znanij/{s}.html"} for s, m in ARTICLES]}
 page("/biblioteka/index.html", "Библиотека: статьи о ремонте и обслуживании лодочных моторов", "Почему лодочный мотор не заводится, глохнет, перегревается; масло в редуктор, свечи, консервация на зиму. Статьи механиков и каталог документации.", body, [cl, coll], priority="0.8")
 SITEMAP[-1] = ("/biblioteka/", "0.8")
+
+
+# ═══ 4c. Магазин ═══
+SHOP = json.load(open("tools/shop/suzuki.json", encoding="utf-8"))
+SP_LABELS = [("model", "Модель"), ("hp", "Мощность"), ("cc", "Рабочий объём"), ("cyl", "Цилиндров"), ("fuel", "Подача топлива"),
+             ("control", "Управление"), ("start", "Запуск"), ("trim", "Подъём (трим)"), ("transom", "Транец, мм"), ("ratio", "Редукция"),
+             ("rotation", "Вращение винта"), ("weight", "Сухой вес"), ("alt", "Генератор"), ("plug", "Свеча зажигания (NGK)"),
+             ("oil", "Масло в картере"), ("gearoil", "Масло в редукторе"), ("tank", "Топливный бак"), ("prop", "Винт в комплекте"), ("dims", "Габариты")]
+def sp_val(k, v):
+    v = v.replace("дист-е", "дистанционное").replace("12V ", "12 В, ").replace("A", " А") if k == "alt" else v.replace("дист-е", "дистанционное")
+    return v
+def rub(n): return f"{n:,}".replace(",", " ") + " ₽"
+UPD = datetime.date.fromisoformat(SHOP["updated"]).strftime("%d.%m.%Y")
+ORDER = (f'<div class="shop-order"><a class="call-phone" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>'
+         '<p>Позвоните или напишите в Telegram или MAX на этот номер, либо на <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>. '
+         'Подтвердим наличие, срок поставки и выставим счёт. Работаем с физическими и юридическими лицами, в том числе по 44&#8209;ФЗ и 223&#8209;ФЗ.</p></div>')
+def card(o):
+    sub = " · ".join(x for x in [o["sp"].get("hp"), sp_val("control", o["sp"].get("control", "")), ("транец " + o["sp"]["transom"]) if o["sp"].get("transom") else ""] if x)
+    return (f'<a class="shop-card" href="/magazin/{o["slug"]}.html"><span class="shop-img"><img src="{e(o["img"])}" alt="{e(o["title"])}" loading="lazy" referrerpolicy="no-referrer"></span>'
+            f'<b>{e(o["title"])}</b><span class="shop-sub">{e(sub)}</span><span class="shop-price">{rub(o["price"])}</span></a>')
+motors = [o for o in SHOP["items"] if o["kind"] == "motor"]
+kits = [o for o in SHOP["items"] if o["kind"] == "kit"]
+def hpnum(o):
+    m = re.match(r"(\d+)", o["sp"].get("hp", "0")); return int(m.group(1)) if m else 0
+groups = [("До 60 л.с.", 0, 60), ("70–100 л.с.", 61, 100), ("115–140 л.с.", 101, 140), ("150–200 л.с.", 141, 200), ("225–325 л.с.", 201, 999)]
+secs = "".join(f'<h2>{g}</h2><div class="shop-grid">{"".join(card(o) for o in motors if lo <= hpnum(o) <= hi)}</div>' for g, lo, hi in groups)
+nav, cl = crumbs([("Магазин", None)])
+body = f"""{nav}
+<article class="text wide">
+  <h1>Магазин: <em>лодочные моторы Suzuki</em></h1>
+  <p class="lead">Новые четырёхтактные подвесные моторы Suzuki от 40 до 325 л.с. и комплекты подключения. Поставка под заказ, предпродажная подготовка, установка и обслуживание — в нашей мастерской в Санкт-Петербурге.</p>
+  <p class="shop-note">Цены указаны на {UPD}. Наличие и срок поставки уточняйте по телефону.</p>
+  {secs}
+  <h2>Комплекты подключения</h2>
+  <div class="shop-grid">{"".join(card(o) for o in kits)}</div>
+  {ORDER}
+</article>"""
+listld = {"@type": "ItemList", "name": "Лодочные моторы Suzuki", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + f"/magazin/{o['slug']}.html"} for i, o in enumerate(SHOP["items"])]}
+page("/magazin/index.html", "Купить лодочный мотор Suzuki в Санкт-Петербурге — цены", "Лодочные моторы Suzuki 40–325 л.с. и комплекты подключения: цены, характеристики. Поставка под заказ, установка и обслуживание в мастерской в Санкт-Петербурге.", body, [cl, listld], priority="0.8")
+SITEMAP[-1] = ("/magazin/", "0.8")
+for o in SHOP["items"]:
+    sp = o["sp"]
+    rows_ = "".join(f"<tr><th>{lab}</th><td>{e(sp_val(k, sp[k]))}</td></tr>" for k, lab in SP_LABELS if sp.get(k))
+    if o["kind"] == "motor":
+        intro = (f'Четырёхтактный подвесной мотор Suzuki {e(sp.get("model", ""))} мощностью {e(sp.get("hp", ""))}: '
+                 f'{e(sp.get("cyl", ""))} цилиндра, рабочий объём {e(sp.get("cc", ""))}, впрыск топлива. '
+                 f'Управление {e(sp_val("control", sp.get("control", "")))}, транец {e(sp.get("transom", ""))} мм.').replace("6 цилиндра", "6 цилиндров").replace("впрыск топлива", "электронный впрыск топлива")
+        desc = f'{o["title"]}: {sp.get("hp","")}, {sp.get("cc","")}, транец {sp.get("transom","")}. Цена {rub(o["price"])}. Поставка, установка и обслуживание в Санкт-Петербурге.'
+    else:
+        intro = f'{e(o["title"])}. Подбираем комплект под конкретный мотор и пост управления, выполняем монтаж и настройку.'
+        desc = f'{o["title"]}. Цена {rub(o["price"])}. Подбор, монтаж и настройка в Санкт-Петербурге.'
+    spec = f'<h2>Характеристики</h2><div class="tbl"><table>{rows_}</table></div>' if rows_ else ""
+    rel = [x for x in SHOP["items"] if x["kind"] == o["kind"] and x is not o and (o["kind"] == "kit" or abs(hpnum(x) - hpnum(o)) <= 20)][:4]
+    relh = f'<h2>Похожие</h2><div class="shop-grid">{"".join(card(x) for x in rel)}</div>' if rel else ""
+    nav, cl = crumbs([("Магазин", "/magazin/"), (o["title"], None)])
+    body = f"""{nav}
+<article class="text wide">
+  <div class="shop-item">
+    <div class="shop-item-img"><img src="{e(o["img"])}" alt="{e(o["title"])}" referrerpolicy="no-referrer"></div>
+    <div>
+      <p class="tag">Артикул {e(o["code"])}</p>
+      <h1>{e(o["title"])}</h1>
+      <p class="shop-big-price">{rub(o["price"])}</p>
+      <p class="shop-note">Цена на {UPD}. Наличие и срок поставки уточняйте.</p>
+      <p>{intro}</p>
+      {ORDER}
+    </div>
+  </div>
+  {spec}
+  <h2>Установка и обслуживание</h2>
+  <p>Выполняем предпродажную подготовку, установку на лодку, подключение управления и приборов, настройку и плановое обслуживание моторов Suzuki. Подробнее — на странице <a href="/marki/suzuki.html">ремонт и ТО Suzuki</a>.</p>
+  {relh}
+</article>"""
+    prod = {"@type": "Product", "name": o["title"], "sku": o["code"], "brand": {"@type": "Brand", "name": "Suzuki"}, "image": o["img"],
+            "offers": {"@type": "Offer", "price": o["price"], "priceCurrency": "RUB", "availability": "https://schema.org/PreOrder", "url": SITE + f"/magazin/{o['slug']}.html", "seller": {"@id": SITE + "/#org"}}}
+    page(f"/magazin/{o['slug']}.html", f"{o['title']} — купить в Санкт-Петербурге, цена", desc, body, [cl, prod], priority="0.6")
 
 
 # ═══ 5. sitemap.xml ═══

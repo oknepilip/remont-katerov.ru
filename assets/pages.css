@@ -64,7 +64,8 @@ ul.parts small,ul.brands small{color:var(--mid)}
 .m-call{display:none}
 @media(max-width:760px){
   body{font-size:16px}
-  .top nav a:not(.tel):not([href="/biblioteka/"]){display:none}
+  .top nav a:not(.tel):not([href="/biblioteka/"]):not([href="/magazin/"]){display:none}
+  .top nav{gap:14px}.top nav a{font-size:12px;letter-spacing:.5px}
   .top .brand b{font-size:13px}
   .top nav .tel{display:none}
   .brand b{font-size:12px}
@@ -86,3 +87,22 @@ ul.parts small,ul.brands small{color:var(--mid)}
 .call-clients{margin-top:14px;font-size:14px;color:#c4cdd8}
 .top .tel-box{display:flex;flex-direction:column;align-items:center;gap:4px}.top nav .tel-mail{font-size:12px;letter-spacing:.5px;text-transform:none;opacity:.85}
 @media(max-width:760px){.top .tel-box{display:none}}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:14px 0 30px}
+.shop-card{display:flex;flex-direction:column;gap:6px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.shop-card:hover{border-color:#d45a00;transform:translateY(-2px)}
+.shop-img{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;background:#fff;margin-bottom:6px}
+.shop-img img{max-height:100%;object-fit:contain}
+.shop-card b{font-size:15px;line-height:1.3}
+.shop-sub{font-size:13px;color:#5a6a7e}
+.shop-price{margin-top:auto;font-size:19px;font-weight:700;color:#1a2535}
+.shop-note{font-size:14px;color:#5a6a7e}
+.shop-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:start;margin-bottom:24px}
+.shop-item-img{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;justify-content:center}
+.shop-item-img img{max-height:460px;object-fit:contain}
+.shop-big-price{font-size:30px;font-weight:700;margin:8px 0 2px;color:#1a2535}
+.shop-order{margin:20px 0;padding:18px 20px;background:#1a2535;color:#c4cdd8;border-radius:10px}
+.shop-order a{color:#fff}.shop-order p{margin:10px 0 0;font-size:14px;line-height:1.5}
+.shop-order .call-phone{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:700;text-decoration:none}
+.shop-order .call-phone svg{width:18px;height:18px}
+@media(max-width:760px){.shop-item{grid-template-columns:1fr;gap:16px}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-card{padding:10px}.shop-price{font-size:16px}}
+@media(max-width:440px){.top .brand b{display:none}}
