@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://remontkaterov.ru/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
   <url><loc>https://remontkaterov.ru/works.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://remontkaterov.ru/knowledge.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/biblioteka/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://remontkaterov.ru/service-diagnostika.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://remontkaterov.ru/service-elektrika.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://remontkaterov.ru/service-interer.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
@@ -43,6 +43,15 @@
   <url><loc>https://remontkaterov.ru/baza-znanij/uzk-hull-survey.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://remontkaterov.ru/baza-znanij/volvo-penta-vodia-codes.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://remontkaterov.ru/baza-znanij/winterization-checklist.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://remontkaterov.ru/baza-znanij/motor-ne-zavoditsya.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://remontkaterov.ru/baza-znanij/motor-glohnet.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://remontkaterov.ru/baza-znanij/motor-ne-nabiraet-oboroty.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://remontkaterov.ru/baza-znanij/peregrev-lodochnogo-motora.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://remontkaterov.ru/baza-znanij/voda-v-reduktore.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://remontkaterov.ru/baza-znanij/maslo-v-reduktor.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://remontkaterov.ru/baza-znanij/svechi-lodochnogo-motora.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://remontkaterov.ru/baza-znanij/konservaciya-lodochnogo-motora.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://remontkaterov.ru/baza-znanij/raskonservaciya-lodochnogo-motora.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://remontkaterov.ru/dokumenty/yamaha-rukovodstva-1.html</loc><lastmod>2026-12-06</lastmod><priority>0.4</priority></url>
   <url><loc>https://remontkaterov.ru/dokumenty/yamaha-rukovodstva-2.html</loc><lastmod>2026-12-06</lastmod><priority>0.4</priority></url>
   <url><loc>https://remontkaterov.ru/dokumenty/yamaha-katalogi-1.html</loc><lastmod>2026-12-06</lastmod><priority>0.4</priority></url>

@@ -55,14 +55,14 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
-<link rel="stylesheet" href="/assets/pages.css?v=2">
+<link rel="stylesheet" href="/assets/pages.css?v=4">
 {ld(*jsonld)}
 {METRIKA}
 </head>
 <body>
 <header class="top">
   <a class="brand" href="/"><img src="/logo-128.webp" alt="" width="40" height="40"><b>remont-katerov.ru</b></a>
-  <nav><a href="/#services">Услуги</a><a href="/works.html">Работы</a><a class="tel" href="tel:{PHONE}">{PHONE_TXT}</a></nav>
+  <nav><a href="/#services">Услуги</a><a href="/works.html">Работы</a><a href="/biblioteka/">Библиотека</a><a class="tel" href="tel:{PHONE}">{PHONE_TXT}</a></nav>
 </header>
 <main>
 {body}
@@ -168,6 +168,11 @@ for p in projects:
 
 # ═══ 2. Статьи базы знаний ═══
 META = json.load(open("tools/articles/_meta.json", encoding="utf-8"))
+def related(slug, m):
+    g = m.get("cat", "").split("·")[0].strip()
+    rel = [(k, x) for k, x in META.items() if k != slug and x.get("cat", "").split("·")[0].strip() == g and os.path.exists(f"tools/articles/{k}.html")][:6]
+    if not rel: return ""
+    return '<div class="box"><h2>Читайте также</h2><ul>' + "".join(f'<li><a href="/baza-znanij/{k}.html">{e(x["title"])}</a></li>' for k, x in rel) + '</ul><p><a href="/biblioteka/">Все статьи библиотеки →</a></p></div>'
 ARTICLES = []
 for slug, m in META.items():
     src = f"tools/articles/{slug}.html"
@@ -175,7 +180,7 @@ for slug, m in META.items():
         continue
     content = open(src, encoding="utf-8").read()
     cat = m.get("cat", "").split("·")[0].strip().capitalize()
-    nav, crumbs_ld = crumbs([("База знаний", "/knowledge.html"), (m["title"], None)])
+    nav, crumbs_ld = crumbs([("Библиотека", "/biblioteka/"), (m["title"], None)])
     art_ld = {"@type": "Article", "headline": m["title"], "description": m.get("lead", ""), "inLanguage": "ru", "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": SITE + f"/baza-znanij/{slug}.html"}
     body = f"""{nav}
 <article class="text">
@@ -183,9 +188,10 @@ for slug, m in META.items():
   <h1>{e(m['title'])}</h1>
   <p class="lead">{e(m.get('lead', ''))}</p>
   {content}
+  {related(slug, m)}
   <p class="note">Статья носит справочный характер. Интервалы и параметры для конкретного двигателя смотрите в руководстве производителя.</p>
 </article>"""
-    page(f"/baza-znanij/{slug}.html", f"{m['title']} — база знаний remont-katerov.ru", (m.get("lead") or m["title"])[:200], body, [crumbs_ld, art_ld], priority="0.6")
+    page(f"/baza-znanij/{slug}.html", f"{m['title']} — библиотека remont-katerov.ru", (m.get("lead") or m["title"])[:200], body, [crumbs_ld, art_ld], priority="0.6")
     ARTICLES.append((slug, m))
 
 
@@ -260,14 +266,14 @@ def build_brand_docs(key, items, name, slug):
                 sub = f"/dokumenty/{slug}-{GSLUG[g]}-{n}.html"
                 rng = f"{part[0]['t'][:28]} … {part[-1]['t'][:28]}"
                 links.append(f'<li><a href="{sub}">{e(g)}, часть {n}</a> <small>{e(rng)}</small></li>')
-                nav, cl = crumbs([("Документация", "/dokumenty/"), (name, base), (f"{g}, часть {n}", None)])
+                nav, cl = crumbs([("Библиотека", "/biblioteka/"), ("Документация", "/dokumenty/"), (name, base), (f"{g}, часть {n}", None)])
                 body = f'{nav}<article class="text wide"><h1>{e(g)} {e(name)} — часть {n}</h1>{doc_intro(name)}<input class="filter" type="search" placeholder="Модель или год, например F150 2015" data-filter>{rows(part)}</article>{ASK_JS}{FILTER_JS}'
                 page(sub, f"{g} {name} — часть {n} | документация", f"{g} {name}: {len(part)} документов. Модели и годы выпуска, ссылки на сайт производителя, запрос документа.", body, [cl], priority="0.4")
             sections.append(f'<h2 id="{GSLUG[g]}">{e(g)} <small>{len(lst)}</small></h2><ul class="parts">{"".join(links)}</ul>')
         else:
             sections.append(f'<h2 id="{GSLUG[g]}">{e(g)} <small>{len(lst)}</small></h2>{rows(lst)}')
         toc.append(f'<a href="#{GSLUG[g]}">{e(g)} · {len(lst)}</a>')
-    nav, cl = crumbs([("Документация", "/dokumenty/"), (name, None)])
+    nav, cl = crumbs([("Библиотека", "/biblioteka/"), ("Документация", "/dokumenty/"), (name, None)])
     bl = next((s for s, b in B.BRANDS.items() if b["doc_brand"] == key), None)
     svc = f'<p>Ремонт и обслуживание: <a href="/marki/{bl}.html">{e(name)} — регламент ТО и запчасти</a>.</p>' if bl else ""
     body = f'{nav}<article class="text wide"><h1>Документация {e(name)}</h1>{doc_intro(name)}{svc}<p class="toc">{"".join(toc)}</p><input class="filter" type="search" placeholder="Модель, например DF140 или F150" data-filter>{"".join(sections)}</article>{ASK_JS}{FILTER_JS}'
@@ -286,13 +292,13 @@ if small:
 index = [[d["t"], bslug(k) if k in big else "prochie", d["g"][:1], d["u"]] for k in by_brand for d in by_brand[k]]
 json.dump(index, open("dokumenty/search.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
-nav, cl = crumbs([("Документация", None)])
+nav, cl = crumbs([("Библиотека", "/biblioteka/"), ("Документация", None)])
 lst = "".join(f'<li><a href="{p}">{e(n if k != "prochie" else "Другие производители")}</a> <small>{c}</small></li>' for k, n, c, p in DOC_PAGES)
 body = f"""{nav}<article class="text wide"><h1>Документация для лодочных моторов и судовых двигателей</h1>
 <p>Библиотека мастерской: {len(docs)} документов — руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Найдите модель — откроем документ на сайте производителя или пришлём его по запросу.</p>
 <input class="filter" type="search" placeholder="Модель, например DF140, F150, D4" id="docq"><p id="docn" class="muted"></p><table class="docs" id="docres"><tbody></tbody></table>
 <h2>Производители</h2><ul class="brands">{lst}</ul>
-<p>Статьи механиков — в <a href="/knowledge.html">базе знаний</a>.</p></article>{ASK_JS}
+<p>Статьи механиков — в <a href="/biblioteka/">библиотеке</a>.</p></article>{ASK_JS}
 <script>(function(){{var q=document.getElementById('docq'),out=document.querySelector('#docres tbody'),n=document.getElementById('docn'),data=null;
 function run(){{var w=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);out.innerHTML='';if(!w.length||!data){{n.textContent='';return;}}
 var r=data.filter(function(d){{var t=d[0].toLowerCase();return w.every(function(x){{return t.indexOf(x)>-1;}});}});n.textContent='Найдено: '+r.length+(r.length>100?' (показаны первые 100)':'');
@@ -330,8 +336,33 @@ for slug, b in B.BRANDS.items():
     page(f"/marki/{slug}.html", b["title"], b["desc"], body, [cl, faq_ld, svc_ld], priority="0.8")
 
 
+# ═══ 4b. Библиотека (хаб) ═══
+GROUPS = [("НЕИСПРАВНОСТИ", "Неисправности моторов"), ("ОБСЛУЖИВАНИЕ", "Обслуживание и сезонные работы"), ("МЕХАНИКА", "Механика и диагностика"), ("ЭЛЕКТРИКА", "Электрика"), ("КОРПУС", "Корпус")]
+secs = []
+for key, name in GROUPS:
+    items = [(s, m) for s, m in ARTICLES if m.get("cat", "").split("·")[0].strip() == key]
+    if not items: continue
+    cards = "".join(f'<a class="lib-card" href="/baza-znanij/{s}.html"><b>{e(m["title"])}</b><span>{e(m.get("lead", ""))}</span></a>' for s, m in items)
+    secs.append(f'<h2>{e(name)}</h2><div class="lib-grid">{cards}</div>')
+brands = "".join(f'<a class="lib-card" href="/marki/{s}.html"><b>{e(b["name"])}</b><span>Ремонт, ТО, оригинальные и неоригинальные запчасти</span></a>' for s, b in B.BRANDS.items())
+nav, cl = crumbs([("Библиотека", None)])
+body = f"""{nav}
+<article class="text wide">
+  <h1>Библиотека <em>механика</em></h1>
+  <p class="lead">Статьи инженеров мастерской о неисправностях и обслуживании лодочных моторов и судовых двигателей, каталог технической документации и материалы по маркам.</p>
+  {''.join(secs)}
+  <h2>Документация</h2>
+  <div class="lib-grid"><a class="lib-card lib-docs" href="/dokumenty/"><b>Каталог документации — {len(docs)} документов</b><span>Руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Поиск по модели.</span></a></div>
+  <h2>Марки</h2>
+  <div class="lib-grid">{brands}</div>
+</article>"""
+coll = {"@type": "CollectionPage", "name": "Библиотека механика", "url": SITE + "/biblioteka/", "hasPart": [{"@type": "Article", "headline": m["title"], "url": SITE + f"/baza-znanij/{s}.html"} for s, m in ARTICLES]}
+page("/biblioteka/index.html", "Библиотека: статьи о ремонте и обслуживании лодочных моторов", "Почему лодочный мотор не заводится, глохнет, перегревается; масло в редуктор, свечи, консервация на зиму. Статьи механиков и каталог документации.", body, [cl, coll], priority="0.8")
+SITEMAP[-1] = ("/biblioteka/", "0.8")
+
+
 # ═══ 5. sitemap.xml ═══
-STATIC = [("/", "1.0"), ("/works.html", "0.8"), ("/knowledge.html", "0.7")] + [(f"/{f}", "0.9") for f in sorted(os.listdir(".")) if f.startswith("service-") and f.endswith(".html")]
+STATIC = [("/", "1.0"), ("/works.html", "0.8"), ("/biblioteka/", "0.8")] + [(f"/{f}", "0.9") for f in sorted(os.listdir(".")) if f.startswith("service-") and f.endswith(".html")]
 seen, urls = set(), []
 for p, pr in STATIC + SITEMAP:
     if p in seen: continue
