@@ -55,7 +55,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
-<link rel="stylesheet" href="/assets/pages.css?v=14">
+<link rel="stylesheet" href="/assets/pages.css?v=15">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -438,9 +438,10 @@ script = r"""<script>
 nav, cl = crumbs([("Магазин", None)])
 body = f"""{nav}
 <article class="text wide">
-  <h1>Магазин: <em>лодочные моторы Suzuki</em></h1>
-  <p class="lead">Новые четырёхтактные подвесные моторы Suzuki от 40 до 325 л.с. и комплекты подключения. Поставка под заказ, предпродажная подготовка, установка и обслуживание — в нашей мастерской.</p>
+  <h1>Магазин: <em>лодочные моторы</em></h1>
+  <p class="lead">В каталоге — новые четырёхтактные подвесные моторы Suzuki от 40 до 325 л.с. и комплекты подключения. Под заказ привозим стационарные и подвесные двигатели Mercury, Yamaha и Weichai. Предпродажная подготовка, установка и обслуживание — в нашей мастерской.</p>
   {PERKS}
+  <div class="order-brands"><div><b>Под заказ: Mercury, Yamaha, Weichai</b><span>Стационарные и подвесные двигатели. Подберём модель под ваше судно, рассчитаем цену и срок поставки.</span></div><a href="tel:{PHONE}">{PHONE_TXT}</a></div>
   <div class="shop-layout">
     {filters}
     <div class="shop-main">
@@ -455,7 +456,7 @@ body = f"""{nav}
 </article>
 {script}"""
 listld = {"@type": "ItemList", "name": "Лодочные моторы Suzuki", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + f"/magazin/{o['slug']}.html"} for i, o in enumerate(SHOP["items"])]}
-page("/magazin/index.html", "Купить лодочный мотор Suzuki в Санкт-Петербурге — цены, гарантия 12 месяцев", "Лодочные моторы Suzuki 40–325 л.с. и комплекты подключения: цены, характеристики, гарантия 12 месяцев. Поставка, установка и обслуживание в Санкт-Петербурге.", body, [cl, listld], priority="0.8")
+page("/magazin/index.html", "Купить лодочный мотор в Санкт-Петербурге: Suzuki, Mercury, Yamaha, Weichai — цены, гарантия 12 месяцев", "Лодочные моторы Suzuki 40–325 л.с. с ценами. Под заказ — стационарные и подвесные двигатели Mercury, Yamaha, Weichai. Гарантия 12 месяцев, установка и обслуживание в Санкт-Петербурге.", body, [cl, listld], priority="0.8")
 SITEMAP[-1] = ("/magazin/", "0.8")
 for o in SHOP["items"]:
     sp = o["sp"]
