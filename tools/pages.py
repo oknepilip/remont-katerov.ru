@@ -95,7 +95,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=1">
-<link rel="stylesheet" href="/assets/pages.css?v=20">
+<link rel="stylesheet" href="/assets/pages.css?v=21">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -356,7 +356,8 @@ function run(){{var w=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean)
 var r=data.filter(function(d){{var t=d[0].toLowerCase();return w.every(function(x){{return t.indexOf(x)>-1;}});}});n.textContent='Найдено: '+r.length+(r.length>100?' (показаны первые 100)':'');
 r.slice(0,100).forEach(function(d){{var tr=document.createElement('tr'),td=document.createElement('td');td.textContent=d[0];tr.appendChild(td);var a=document.createElement('td');
 if(d[3]){{a.innerHTML='<a target="_blank" rel="noopener nofollow">На сайте производителя</a>';a.firstChild.href=d[3];}}else{{a.innerHTML='<button type="button" data-ask>Запросить</button>';}}tr.appendChild(a);out.appendChild(tr);}});}}
-q.addEventListener('focus',function(){{if(!data)fetch('/dokumenty/search.json').then(function(r){{return r.json();}}).then(function(j){{data=j;run();}});}});q.addEventListener('input',run);}})();</script>"""
+q.addEventListener('focus',function(){{if(!data)fetch('/dokumenty/search.json').then(function(r){{return r.json();}}).then(function(j){{data=j;run();}});}});q.addEventListener('input',run);
+var qp=new URLSearchParams(location.search).get('q');if(qp){{q.value=qp;fetch('/dokumenty/search.json').then(function(r){{return r.json();}}).then(function(j){{data=j;run();q.scrollIntoView({{block:'center'}});}});}}}})();</script>"""
 page("/dokumenty/index.html", "Документация для лодочных моторов: руководства и каталоги деталей", f"Библиотека: {len(docs)} руководств по эксплуатации и ремонту, каталогов деталей Yamaha, Mercury, Suzuki, Volvo Penta, Honda, Tohatsu и других.", body, [cl], priority="0.6")
 SITEMAP[-1] = ("/dokumenty/", "0.6")
 
@@ -388,6 +389,48 @@ for slug, b in B.BRANDS.items():
     page(f"/marki/{slug}.html", b["title"], b["desc"], body, [cl, faq_ld, svc_ld], priority="0.8")
 
 
+
+# ── Мотор: марки и модели для фильтра библиотеки ──
+_REG = json.load(open("tools/docs_registry.json", encoding="utf-8"))
+MODEL_RX = {
+ "Yamaha": (r"\b(?:F|FT|FL|LF|VF|VZ|VX|E|T|L)?(\d{1,3}(?:\.\d)?)(?=\s?HP\b|[A-Z]{1,6}\b)", "{} л.с.", "{}"),
+ "Mercury": (r"Mercury\s(?:\d\d\.\s)?(\d{1,3}(?:\.\d)?)\b", "{} л.с.", "{}"),
+ "Suzuki": (r"\b(DF|DT)\s?(\d{1,3}(?:\.\d)?)", "{}{}", "{}{}"),
+ "Honda": (r"\bBF\s?(\d{1,3}(?:\.\d)?)", "BF{}", "BF{}"),
+ "Tohatsu": (r"\b(MFS|MD|M|TLDI)\s?(\d{1,3}(?:\.\d)?)", "{} {}", "{} {}"),
+ "Evinrude": (r"\b(\d{1,3}(?:\.\d)?)\s?(?:HP|H\.O\.|E-TEC)", "{} л.с.", "{}"),
+ "Parsun": (r"\b([FT])(\d{1,3}(?:\.\d)?)", "{}{}", "{}{}"),
+ "Volvo Penta": (r"\b(D\d{1,2}|KAD\s?\d{2,3}|TAMD\s?\d{2,3}|AQ\s?\d{2,3}|MD\s?\d{2,4}|\d\.\d\s?G[A-Za-z]*)", "{}", "{}"),
+}
+MODEL_SKIP = {"Yamaha": {"0 л.с."}, "Tohatsu": {"M 1", "M 2", "M 3", "M 7"}, "Volvo Penta": {"D34", "D49", "D65", "D30", "D25"}}
+CAT_KEY = {"Подвесные моторы": "outboard", "Стационарные двигатели": "inboard", "Гидроциклы": "pwc"}
+def _num(lbl):
+    m = re.search(r"(\d+(?:\.\d+)?)", lbl); return float(m.group(1)) if m else 0
+MOTORS = {}
+for k in big:
+    rows_ = [x for x in _REG if x[0].lower() == k.lower()]
+    if not rows_: continue
+    K = rows_[0][0]
+    cat = collections.Counter(CAT_KEY.get(x[2], "other") for x in rows_).most_common(1)[0][0]
+    models = []
+    if K in MODEL_RX:
+        rx, lab, qf = MODEL_RX[K]; cnt = collections.Counter(); qmap = {}
+        for x in rows_:
+            for m in set(re.findall(rx, x[5])):
+                g = [t.replace(" ", "") for t in (m if isinstance(m, tuple) else (m,))]
+                L = lab.format(*g) if lab.count("{}") == len(g) else lab.format(g[-1])
+                if K == "Tohatsu": L = f"{g[0]} {g[1]}"
+                cnt[L] += 1; qmap[L] = (K + " " + (qf.format(*g) if qf.count("{}") == len(g) else g[-1])).replace("Tohatsu M ", "Tohatsu M")
+        for L, c in cnt.items():
+            if c < 3 or L in MODEL_SKIP.get(K, set()): continue
+            if "л.с." in L and not (1 <= _num(L) <= 450): continue
+            models.append([L, qmap[L], c])
+        models.sort(key=lambda m: (re.sub(r"[\d. ]", "", m[0]), _num(m[0])))
+    mk = next((s_ for s_, b_ in B.BRANDS.items() if b_["doc_brand"] == k.lower()), None)
+    if K in ("Standard Horizon", "Furuno"): continue
+    if K in ("Volvo Penta", "Vetus"): cat = "inboard"
+    MOTORS[K] = {"cat": cat, "docs": len(rows_), "page": f"/dokumenty/{bslug(k)}.html" if k in big else "/dokumenty/prochie.html", "marki": f"/marki/{mk}.html" if mk else "", "models": models}
+
 # ═══ 4b. Библиотека (хаб) ═══
 SECS = [("НЕИСПРАВНОСТИ", "Неисправности"), ("ОБСЛУЖИВАНИЕ", "Обслуживание"), ("МЕХАНИКА", "Механика"), ("ДИАГНОСТИКА", "Диагностика"), ("ЭЛЕКТРИКА", "Электрика"), ("КОРПУС", "Корпус"), ("ДОКУМЕНТАЦИЯ", "Документация"), ("МАРКИ", "Марки")]
 SEC_ORDER = {k: i for i, (k, _) in enumerate(SECS)}
@@ -403,43 +446,65 @@ TOPIC_MAP = {
     "electric": ["parallel-generators", "thermal-imaging-electrics"],
 }
 def topics_of(slug): return " ".join(t for t, lst in TOPIC_MAP.items() if slug in lst)
+ART_BRANDS = {"maslo-v-reduktor": ["Yamaha", "Tohatsu", "Honda", "Mercury", "Suzuki"], "volvo-penta-vodia-codes": ["Volvo Penta"], "shaft-alignment": ["Volvo Penta", "MAN"]}
+MARKI_BRAND = {s_: next((M for M in MOTORS if M.lower() == b_["doc_brand"]), b_["name"]) for s_, b_ in B.BRANDS.items()}
 SEC_NAME = dict(SECS)
-def lib_card(href, sec, title, lead, topics="", extra=""):
+def lib_card(href, sec, title, lead, topics="", extra="", brands=""):
     q = e((title + " " + lead).lower())
-    return (f'<a class="lc{extra}" href="{href}" data-sec="{sec}" data-topics="{topics}" data-q="{q}" data-order="{SEC_ORDER.get(sec, 99)}" data-title="{e(title.lower())}">'
+    return (f'<a class="lc{extra}" href="{href}" data-sec="{sec}" data-topics="{topics}" data-brands="{e(brands)}" data-q="{q}" data-order="{SEC_ORDER.get(sec, 99)}" data-title="{e(title.lower())}">'
             f'<span class="lc-sec">{e(SEC_NAME.get(sec, sec))}</span><b>{e(title)}</b><span class="lc-lead">{e(lead)}</span><span class="lc-go">Читать →</span></a>')
 cards = []
 for s, m in sorted(ARTICLES, key=lambda x: SEC_ORDER.get(x[1].get("cat", "").split("·")[0].strip(), 99)):
     sec = m.get("cat", "").split("·")[0].strip()
-    cards.append(lib_card(f"/baza-znanij/{s}.html", sec, m["title"], m.get("lead", ""), topics_of(s)))
-cards.append(lib_card("/dokumenty/", "ДОКУМЕНТАЦИЯ", f"Каталог документации — {len(docs)} документов", "Руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Поиск по модели.", "outboard inboard", " lc-dark").replace("Читать →", "Открыть каталог →"))
+    cards.append(lib_card(f"/baza-znanij/{s}.html", sec, m["title"], m.get("lead", ""), topics_of(s), brands="|".join(ART_BRANDS.get(s, []))))
+cards.append(lib_card("/dokumenty/", "ДОКУМЕНТАЦИЯ", f"Каталог документации — {len(docs)} документов", "Руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Поиск по модели.", "outboard inboard", " lc-dark lc-catalog").replace("Читать →", "Открыть каталог →"))
 for s, b in B.BRANDS.items():
-    cards.append(lib_card(f"/marki/{s}.html", "МАРКИ", f'{b["name"]}: ремонт и ТО', "Что делаем с моторами марки, регламент обслуживания, оригинальные и неоригинальные запчасти.", "outboard inboard" if s == "volvo-penta" else "outboard"))
+    cards.append(lib_card(f"/marki/{s}.html", "МАРКИ", f'{b["name"]}: ремонт и ТО', "Что делаем с моторами марки, регламент обслуживания, оригинальные и неоригинальные запчасти.", "outboard inboard" if s == "volvo-penta" else "outboard", brands=MARKI_BRAND[s]))
 present = {c.split('data-sec="')[1].split('"')[0] for c in cards}
 def chk(name, val, label): return f'<label class="fc"><input type="checkbox" name="{name}" value="{val}"><span>{label}</span></label>'
 filters = f"""<aside class="filters" id="filters">
   <div class="f-head"><b>Фильтры</b><button type="button" class="f-reset" id="fReset">Сбросить</button></div>
   <input class="f-search" id="fQ" type="search" placeholder="Поиск, например «редуктор»">
+  <fieldset><legend>Мотор</legend>
+    <select class="f-select" id="fBrand"><option value="">Все марки</option>{"".join(f'<option value="{e(k)}">{e(k)}</option>' for k in MOTORS)}</select>
+    <select class="f-select" id="fModel" disabled><option value="">Сначала выберите марку</option></select>
+  </fieldset>
   <fieldset><legend>Раздел</legend>{"".join(chk("sec", k, n) for k, n in SECS if k in present)}</fieldset>
   <fieldset><legend>Тема</legend>{"".join(chk("topic", k, n) for k, n in TOPICS)}</fieldset>
 </aside>"""
 script = r"""<script>
 (function(){
+  var M=__MOTORS__,fb=document.getElementById('fBrand'),fm=document.getElementById('fModel'),dyn=null;
   var f=document.getElementById('filters'),grid=document.getElementById('grid'),cards=[].slice.call(grid.children),cnt=document.getElementById('cnt'),q=document.getElementById('fQ'),sort=document.getElementById('sort'),empty=document.getElementById('empty');
   function vals(n){return [].slice.call(f.querySelectorAll('input[name='+n+']:checked')).map(function(i){return i.value})}
   function apply(){
-    var sc=vals('sec'),tp=vals('topic'),s=q.value.trim().toLowerCase(),n=0;
-    cards.forEach(function(el){var d=el.dataset,t=d.topics.split(' '),ok=(!sc.length||sc.indexOf(d.sec)>=0)&&(!tp.length||tp.some(function(x){return t.indexOf(x)>=0}))&&(!s||d.q.indexOf(s)>=0);el.hidden=!ok;if(ok)n++});
+    var sc=vals('sec'),tp=vals('topic'),s=q.value.trim().toLowerCase(),n=0,b=fb.value,mb=b?M[b]:null;
+    cards.forEach(function(el){var d=el.dataset,t=d.topics.split(' '),br=d.brands?d.brands.split('|'):[];
+      var okb=!b||(br.length?br.indexOf(b)>=0:(el.classList.contains('lc-catalog')?false:(mb&&t.indexOf(mb.cat)>=0&&d.sec!=='МАРКИ')));
+      var ok=okb&&(!sc.length||sc.indexOf(d.sec)>=0)&&(!tp.length||tp.some(function(x){return t.indexOf(x)>=0}))&&(!s||d.q.indexOf(s)>=0);el.hidden=!ok;if(ok)n++});
+    if(dyn){dyn.remove();dyn=null}
+    if(mb){var mv=fm.value,mm=null;mb.models.forEach(function(x){if(x[0]===mv)mm=x});
+      dyn=document.createElement('a');dyn.className='lc lc-dark lc-dyn';dyn.dataset.order='-1';dyn.dataset.title='';
+      dyn.href=mm?'/dokumenty/?q='+encodeURIComponent(mm[1]):mb.page;
+      var t1=mm?('Документация '+b+' '+mm[0]):('Документация '+b),t2=mm?('Руководства, каталоги деталей и бюллетени по модели — около '+mm[2]+' док.'):('В библиотеке мастерской — '+mb.docs+' документов: руководства по эксплуатации и ремонту, каталоги деталей.');
+      dyn.innerHTML='<span class="lc-sec">Документация</span><b></b><span class="lc-lead"></span><span class="lc-go">Открыть →</span>';dyn.querySelector('b').textContent=t1;dyn.querySelector('.lc-lead').textContent=t2;
+      grid.insertBefore(dyn,grid.firstChild);n++}
     var m=sort.value;cards.slice().sort(function(a,b){return m==='az'?a.dataset.title.localeCompare(b.dataset.title,'ru'):(a.dataset.order-b.dataset.order)}).forEach(function(el){grid.appendChild(el)});
     cnt.textContent=n;empty.hidden=n>0;
   }
+  function fillModels(){var mb=M[fb.value];fm.innerHTML='';if(!mb){fm.disabled=true;fm.innerHTML='<option value="">Сначала выберите марку</option>';return}
+    if(!mb.models.length){fm.disabled=true;fm.innerHTML='<option value="">Все модели</option>';return}
+    fm.disabled=false;fm.innerHTML='<option value="">Все модели</option>'+mb.models.map(function(x){return '<option></option>'}).join('');
+    [].forEach.call(fm.options,function(o,i){if(i){o.value=mb.models[i-1][0];o.textContent=mb.models[i-1][0]}})}
+  fb.addEventListener('change',function(){fillModels();});
   f.addEventListener('change',apply);q.addEventListener('input',apply);sort.addEventListener('change',apply);
-  document.getElementById('fReset').onclick=function(){[].forEach.call(f.querySelectorAll('input[type=checkbox]'),function(i){i.checked=false});q.value='';apply()};
+  document.getElementById('fReset').onclick=function(){[].forEach.call(f.querySelectorAll('input[type=checkbox]'),function(i){i.checked=false});q.value='';fb.value='';fillModels();apply()};
   document.getElementById('fToggle').onclick=function(){document.body.classList.toggle('f-open')};
   var h=location.hash.slice(1);if(h){var i=f.querySelector('input[value="'+h+'"]');if(i)i.checked=true;}
   apply();
 })();
 </script>"""
+script = script.replace("__MOTORS__", json.dumps(MOTORS, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 nav, cl = crumbs([("Библиотека", None)])
 body = f"""{nav}
 <article class="text wide">

@@ -207,3 +207,6 @@ body.gen .text ul.perks{padding:0}
 .lc:hover .lc-go{color:var(--orange)}
 .lc-dark{background:var(--navy);color:#fff}.lc-dark .lc-lead{color:#c4cdd8}.lc-dark .lc-go{color:#fff}
 @media(max-width:560px){.lc-grid{grid-template-columns:1fr;gap:12px}.lc{padding:16px}.lc b{font-size:17px}}
+.f-select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:#fff;margin:4px 0 6px;color:var(--ink)}
+.f-select:disabled{color:#9aa4b2;background:#f6f5f2}
+.lc-dyn{border-top-color:var(--orange)}
