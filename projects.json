@@ -1,6 +1,441 @@
 [
   {
     "tag": "МЕХАНИКА",
+    "title": "Капремонт поворотно-откидной колонки",
+    "sub": "Разборка, замена подшипников и уплотнений, регулировка зацепления шестерён по индикатору",
+    "cover": "images/raboty/kolonka-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/kolonka-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/kolonka-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/kolonka-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/kolonka-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/kolonka-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/kolonka-6.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/kolonka-7.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/kolonka-8.webp"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/kolonka-v1.mp4"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/kolonka-v2.mp4"
+      }
+    ],
+    "slug": "kapremont-povorotno-otkidnoj-kolonki",
+    "thumb": "images/thumbs/kolonka-1.webp"
+  },
+  {
+    "tag": "ТО",
+    "title": "ТО судового дизеля",
+    "sub": "Замена ремня ГРМ и роликов, термостата, крыльчатки насоса забортной воды, чистка теплообменника, проверка форсунок, запуск на стенде",
+    "cover": "images/raboty/dizel-to-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-to-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-to-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-to-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-to-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-to-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-to-6.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-to-7.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-to-8.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-to-9.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-to-10.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dizel-to-11.webp"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/dizel-to-v1.mp4"
+      }
+    ],
+    "slug": "to-sudovogo-dizelya",
+    "thumb": "images/thumbs/dizel-to-1.webp"
+  },
+  {
+    "tag": "ТО",
+    "title": "Mercury Verado: ремни и генератор",
+    "sub": "ТО двух подвесных моторов Mercury Verado: замена приводных ремней и роликов, генератора, топливных фильтров-водоотделителей",
+    "cover": "images/raboty/verado-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-6.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-7.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-8.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-9.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-10.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-11.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/verado-12.webp"
+      }
+    ],
+    "slug": "mercury-verado-remni-i-generator",
+    "thumb": "images/thumbs/verado-1.webp"
+  },
+  {
+    "tag": "ТО",
+    "title": "Консервация подвесных моторов",
+    "sub": "Замена масла в редукторе, обработка цилиндров консервационным маслом перед зимним хранением",
+    "cover": "images/raboty/konservaciya-plm-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/konservaciya-plm-1.webp"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/konservaciya-plm-v1.mp4"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/konservaciya-plm-v2.mp4"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/konservaciya-plm-v3.mp4"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/konservaciya-plm-v4.mp4"
+      }
+    ],
+    "slug": "konservaciya-podvesnyh-motorov",
+    "thumb": "images/thumbs/konservaciya-plm-1.webp"
+  },
+  {
+    "tag": "КОРПУС",
+    "title": "Покраска бортов катера",
+    "sub": "Маскирование, грунт и эмаль в покрасочной зоне мастерской",
+    "cover": "images/raboty/pokraska-bortov-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/pokraska-bortov-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/pokraska-bortov-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/pokraska-bortov-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/pokraska-bortov-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/pokraska-bortov-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/pokraska-bortov-6.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/pokraska-bortov-7.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/pokraska-bortov-8.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/pokraska-bortov-9.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/pokraska-bortov-10.webp"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/pokraska-bortov-v1.mp4"
+      }
+    ],
+    "slug": "pokraska-bortov-katera",
+    "thumb": "images/thumbs/pokraska-bortov-1.webp"
+  },
+  {
+    "tag": "МЕХАНИКА",
+    "title": "ТНВД дизель-генератора 20 кВт",
+    "sub": "Снятие, дефектация и ремонт рядного топливного насоса высокого давления дизель-генератора АД20",
+    "cover": "images/raboty/tnvd-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/tnvd-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/tnvd-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/tnvd-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/tnvd-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/tnvd-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/tnvd-6.webp"
+      }
+    ],
+    "slug": "tnvd-dizel-generatora",
+    "thumb": "images/thumbs/tnvd-1.webp"
+  },
+  {
+    "tag": "ЗАПЧАСТИ",
+    "title": "Электронное управление Mercury DTS",
+    "sub": "Поставка жгутов, ключей и электронной рукоятки управления Mercury для переоборудования катера",
+    "cover": "images/raboty/mercury-dts-2.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mercury-dts-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mercury-dts-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mercury-dts-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mercury-dts-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mercury-dts-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mercury-dts-6.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mercury-dts-7.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/mercury-dts-8.webp"
+      }
+    ],
+    "slug": "elektronnoe-upravlenie-mercury-dts"
+  },
+  {
+    "tag": "ЭЛЕКТРИКА",
+    "title": "Ремонт стартера",
+    "sub": "Разборка, чистка якоря и коллектора, замена щёток и сборка",
+    "cover": "images/raboty/starter-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/starter-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/starter-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/starter-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/starter-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/starter-5.webp"
+      }
+    ],
+    "slug": "remont-startera",
+    "thumb": "images/thumbs/starter-1.webp"
+  },
+  {
+    "tag": "СИСТЕМЫ",
+    "title": "Смесители на камбузе и в санузле",
+    "sub": "Замена смесителей и проверка системы пресной воды",
+    "cover": "images/raboty/smesiteli-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/smesiteli-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/smesiteli-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/smesiteli-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/smesiteli-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/smesiteli-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/smesiteli-6.webp"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/smesiteli-v1.mp4"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/smesiteli-v2.mp4"
+      }
+    ],
+    "slug": "smesiteli-kambuz-sanuzel",
+    "thumb": "images/thumbs/smesiteli-1.webp"
+  },
+  {
+    "tag": "КОРПУС",
+    "title": "Осмотр и зачистка цистерны",
+    "sub": "Вскрытие, осмотр и зачистка судовой цистерны",
+    "cover": "images/raboty/cisterna-1.webp",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/cisterna-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/cisterna-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/cisterna-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/cisterna-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/cisterna-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/cisterna-6.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/cisterna-7.webp"
+      }
+    ],
+    "slug": "osmotr-i-zachistka-cisterny",
+    "thumb": "images/thumbs/cisterna-1.webp"
+  },
+  {
+    "tag": "МЕХАНИКА",
     "title": "Yamaha 300 (V6): головки блока",
     "sub": "Разборка и дефектация головок блока, притирка клапанов, замена поршневых колец и сальников коленвала",
     "cover": "images/raboty/v6-golovki-1.webp",
@@ -458,6 +893,34 @@
       {
         "type": "img",
         "dataUrl": "images/photo_19.jpg"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/yamz-add-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/yamz-add-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/yamz-add-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/yamz-add-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/yamz-add-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/yamz-add-6.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/yamz-add-7.webp"
       }
     ],
     "thumb": "images/thumbs/photo_18.webp",
