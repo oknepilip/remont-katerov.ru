@@ -1,5 +1,97 @@
 [
   {
+    "tag": "КОРПУС",
+    "title": "Стеклопластик: трещины у опор рулевого привода",
+    "sub": "Вскрытие трещин в стеклопластиковых опорах кронштейнов рулевого гидроцилиндра, формовка стеклотканью и восстановление крепления",
+    "slug": "stekloplastik-opory-rulevogo-privoda",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/steklo-opory-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/steklo-opory-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/steklo-opory-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/steklo-opory-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/steklo-opory-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/steklo-opory-6.webp"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/steklo-opory-v1.mp4"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/steklo-opory-v2.mp4"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/steklo-opory-v3.mp4"
+      }
+    ],
+    "cover": "images/raboty/steklo-opory-1.webp",
+    "thumb": "images/thumbs/steklo-opory-1.webp"
+  },
+  {
+    "tag": "КОРПУС",
+    "title": "Повреждения днища стеклопластикового корпуса",
+    "sub": "Осмотр и дефектация подводной части: задиры гелькоута по днищу и у тоннелей подруливающего устройства",
+    "slug": "povrezhdeniya-dnishcha-stekloplastik",
+    "media": [
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dnishe-1.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dnishe-2.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dnishe-3.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dnishe-4.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dnishe-5.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dnishe-6.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dnishe-7.webp"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/dnishe-8.webp"
+      },
+      {
+        "type": "video",
+        "dataUrl": "images/raboty/dnishe-v1.mp4"
+      }
+    ],
+    "cover": "images/raboty/dnishe-1.webp",
+    "thumb": "images/thumbs/dnishe-1.webp"
+  },
+  {
     "tag": "МЕХАНИКА",
     "title": "Капремонт поворотно-откидной колонки",
     "sub": "Разборка, замена подшипников и уплотнений, регулировка зацепления шестерён по индикатору",
