@@ -242,60 +242,6 @@
     "thumb": "images/thumbs/konservaciya-plm-1.webp"
   },
   {
-    "tag": "КОРПУС",
-    "title": "Покраска бортов катера",
-    "sub": "Маскирование, грунт и эмаль в покрасочной зоне мастерской",
-    "cover": "images/raboty/pokraska-bortov-1.webp",
-    "media": [
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/pokraska-bortov-1.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/pokraska-bortov-2.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/pokraska-bortov-3.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/pokraska-bortov-4.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/pokraska-bortov-5.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/pokraska-bortov-6.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/pokraska-bortov-7.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/pokraska-bortov-8.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/pokraska-bortov-9.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/pokraska-bortov-10.webp"
-      },
-      {
-        "type": "video",
-        "dataUrl": "images/raboty/pokraska-bortov-v1.mp4"
-      }
-    ],
-    "slug": "pokraska-bortov-katera",
-    "thumb": "images/thumbs/pokraska-bortov-1.webp"
-  },
-  {
     "tag": "МЕХАНИКА",
     "title": "ТНВД дизель-генератора 20 кВт",
     "sub": "Снятие, дефектация и ремонт рядного топливного насоса высокого давления дизель-генератора АД20",
