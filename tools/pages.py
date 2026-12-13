@@ -44,7 +44,7 @@ def crumbs(items):
 SITE_NAV = open("tools/site_nav.html", encoding="utf-8").read()
 SITE_MODALS = open("tools/site_modals.html", encoding="utf-8").read()
 SECTIONS = [("/raboty/", "Наши работы", "/works.html"), ("/biblioteka/", "Библиотека", "/biblioteka/"), ("/baza-znanij/", "Библиотека", "/biblioteka/"),
-            ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None), ("/remont-lodochnyh-motorov/", "Услуги", None), ("/obsluzhivanie-lodochnyh-motorov/", "Услуги", None)]
+            ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None), ("/remont-lodochnyh-motorov/", "Услуги", None), ("/obsluzhivanie-lodochnyh-motorov/", "Услуги", None), ("/svarka-alyuminievyh-katerov/", "Услуги", None), ("/pokraska-alyuminievyh-katerov/", "Услуги", None), ("/peskostruj-korpusa/", "Услуги", None)]
 def hero_split(body):
     m = re.search(r"<h1>(.*?)</h1>", body, re.S)
     if not m: return None, None, None, body
@@ -64,11 +64,11 @@ def h1_size(h):
     n = len(re.sub(r"<[^>]+>", "", h))
     return "clamp(44px,6vw,92px)" if n <= 24 else ("clamp(34px,4.4vw,66px)" if n <= 50 else "clamp(28px,3.5vw,52px)")
 
-CTA_LABELS = [("/magazin/index.html", "Смотреть предложения"), ("/magazin/usloviya", "Смотреть условия"), ("/magazin/", "Смотреть характеристики"),
+CTA_LABELS = [("/magazin/index.html", "Смотреть предложения"), ("/magazin/usloviya", "Смотреть условия"), ("/magazin/pod-zakaz", "Смотреть условия"), ("/magazin/komplekty", "Смотреть комплекты"), ("/magazin/", "Смотреть характеристики"),
               ("/biblioteka/", "Смотреть материалы"), ("/baza-znanij/", "Читать статью"), ("/raboty/", "Смотреть работу"),
               ("/dokumenty/", "Смотреть документы"), ("/marki/", "Смотреть регламенты"), ("/ceny/", "Смотреть цены"),
               ("/hranenie/", "Смотреть условия"), ("/organizaciyam/", "Смотреть условия"), ("/politika/", "Читать документ"),
-              ("/soglasie/", "Читать документ"), ("/remont-lodochnyh-motorov/", "Смотреть услуги"), ("/obsluzhivanie-lodochnyh-motorov/", "Смотреть услуги")]
+              ("/soglasie/", "Читать документ"), ("/remont-lodochnyh-motorov/", "Смотреть услуги"), ("/obsluzhivanie-lodochnyh-motorov/", "Смотреть услуги"), ("/svarka-", "Смотреть услуги"), ("/pokraska-", "Смотреть услуги"), ("/peskostruj-", "Смотреть услуги")]
 def cta_label(path):
     return next((l for pre, l in CTA_LABELS if path.startswith(pre)), "Смотреть подробнее")
 def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority="0.6"):
@@ -103,7 +103,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=2">
-<link rel="stylesheet" href="/assets/pages.css?v=32">
+<link rel="stylesheet" href="/assets/pages.css?v=39">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -117,7 +117,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
   <p>Позвоните или напишите в Telegram или MAX на этот номер — инженер ответит и проконсультирует.</p>
   <a class="call-phone" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
   <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
-  <p class="call-clients">Работаем с 9:00 до 18:00 — мы часто на выездах, пожалуйста, звоните заранее. По договорённости работаем в других регионах и за рубежом. Мастерская: пассажирский порт «Морской фасад» (<a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">на карте</a>). <a href="/ceny/">Цены</a> · <a href="https://yandex.ru/maps/2/saint-petersburg/search/remont-katerov.ru/" target="_blank" rel="noopener">отзывы на Яндекс Картах</a> · <a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>
+  <p class="call-clients">Работаем с 9:00 до 18:00 — мы часто на выездах, пожалуйста, звоните заранее. По договорённости работаем в других регионах и за рубежом. Мастерская: пассажирский порт «Морской фасад» (<a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">на карте</a>). <a href="/ceny/">Цены</a> · <a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">отзывы на Яндекс Картах</a> · <a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>
   <p class="call-clients">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
 </section>
 <footer style="position:relative;z-index:2;background:rgba(4,8,16,0.85);padding:20px 60px;">
@@ -133,12 +133,12 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
       <button onclick="openModal('requisites')" class="footer-modal-btn">Реквизиты</button>
     </div>
   </div>
-  <div class="gen-foot-links">Ремонт и ТО: <a href="/marki/mercury.html">Mercury</a> · <a href="/marki/volvo-penta.html">Volvo Penta</a> · <a href="/marki/yamaha.html">Yamaha</a> · <a href="/marki/suzuki.html">Suzuki</a> · <a href="/en/" hreflang="en">English</a> · <a href="/zh/" hreflang="zh-CN">中文</a></div>
+  <div class="gen-foot-links">Ремонт и ТО: <a href="/marki/mercury.html">Mercury</a> · <a href="/marki/volvo-penta.html">Volvo Penta</a> · <a href="/marki/yamaha.html">Yamaha</a> · <a href="/marki/suzuki.html">Suzuki</a> · <a href="/marki/tohatsu.html">Tohatsu</a> · <a href="/marki/honda.html">Honda</a> · <a href="/marki/parsun.html">Parsun</a> · <a href="/marki/yanmar.html">Yanmar</a> · <a href="/marki/nanni.html">Nanni</a> · <a href="/marki/man.html">MAN</a> · <a href="/en/" hreflang="en">English</a> · <a href="/zh/" hreflang="zh-CN">中文</a></div>
   <div class="gen-foot-legal">ООО «Маньяна Менеджмент» · ИНН 7814833438 · ОГРН 1247800002890 · Санкт-Петербург · <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
 </footer>
-<a class="m-call" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
 {SITE_MODALS}
 <script src="/assets/site.js?v=1"></script>
+<script src="/assets/lead.js?v=1" defer></script>
 </body>
 </html>
 """
@@ -154,6 +154,8 @@ def render_blocks(blocks):
     for kind, val in blocks:
         if kind == "ul":
             out.append("<ul>" + "".join(f"<li>{e(x)}</li>" for x in val) + "</ul>")
+        elif kind == "praw":
+            out.append(f"<p>{val}</p>")
         else:
             out.append(f"<{kind}>{e(val)}</{kind}>")
     return "\n".join(out)
@@ -167,7 +169,20 @@ def slugify(s):
     return re.sub(r"-{2,}", "-", s)[:70].strip("-")
 
 
+PR = json.load(open("tools/prices.json", encoding="utf-8"))
+PR_UPD = datetime.date.fromisoformat(PR["updated"]).strftime("%d.%m.%Y")
+def money(n): return f"{n:,}".replace(",", " ") + " ₽"
+def class_table():
+    rows = "".join(f"<tr><td>{c['ru']}</td><td>от {money(c['to'])}</td><td>от {money(c['kons'])}</td><td>от {money(c['raskons'])}</td></tr>" for c in PR["classes"])
+    return ('<div class="tbl"><table class="price-tbl price-cls"><tr><th>Мотор</th><th>ТО</th><th>Консервация</th><th>Расконсервация</th></tr>'
+            + rows + f'</table></div><p class="muted">Цены за работу по одному мотору, на {PR_UPD}. Масла, фильтры, крыльчатки и другие запчасти — отдельно, по факту. Для двух моторов работа считается по каждому.</p>')
+
+REVIEWS = open("tools/reviews_block.html", encoding="utf-8").read().replace('class="rv"', 'class="rv rv-inl"')
 # ═══ 1. Работы ═══
+def facts(p):
+    if not p.get("term"): return ""
+    return (f'<div class="work-facts"><div><span>Срок</span><b>{e(p["term"])}</b></div><div><span>Стоимость работ</span><b>{e(p["price"])}</b></div>'
+            '<div><span>Запчасти</span><b>по факту, отдельно</b></div></div><p class="muted">Срок и цена — ориентир для похожей задачи. Точную смету даём после диагностики.</p>')
 LB_JS = """<div class="lb" id="lb" hidden><button class="lb-x" aria-label="Закрыть">✕</button><button class="lb-p" aria-label="Назад">‹</button><div class="lb-stage"></div><button class="lb-n" aria-label="Вперёд">›</button><div class="lb-c"></div></div>
 <script>
 (function(){
@@ -220,7 +235,7 @@ for p in projects:
     svc_url, svc_name = TAG_SERVICE.get(p["tag"], ("/#services", "Услуги"))
     title_txt = p["title"][0].upper() + p["title"][1:]
     full_title = f"{title_txt} — {p['tag'].lower()}, фото работы | ремонт катеров в СПб"
-    desc = f"{p['sub'].rstrip('.')}. Выполненная работа remontkaterov.ru, Санкт-Петербург. Фото до и после, +7 (921) 772-71-77."
+    desc = f"{p['sub'].rstrip('.')}. Выполненная работа remontkaterov.ru, Санкт-Петербург. Фото работы, +7 (921) 772-71-77."
     gallery = []
     for i, m in enumerate(p["media"], 1):
         u = m["dataUrl"]
@@ -239,7 +254,9 @@ for p in projects:
   <span class="tag">{e(p['tag'])}</span>
   <h1>{e(title_txt)}</h1>
   <p class="lead">{e(p['sub'])}</p>
+  {facts(p)}
   <div class="gallery">{''.join(gallery)}</div>
+  <div class="lead-form" data-type="work" data-topic="Похожая работа: {e(title_txt)}" data-title="Нужна похожая работа?"></div>
   <p>Работу выполнили инженеры remontkaterov.ru в Санкт-Петербурге. Похожие задачи решаем в мастерской и с выездом на борт: <a href="{svc_url}">{svc_name.lower()}</a>.</p>
   {brand_link}
 </article>
@@ -340,6 +357,7 @@ for slug, m in META.items():
   <p class="lead">{e(m.get('lead', ''))}</p>
   {content}
   {ART_CTA}
+  <div class="lead-form" data-type="article" data-topic="Статья: {e(m['title'])}" data-title="Нужна помощь с этой неисправностью?"></div>
   {related(slug, m)}
   <p class="note">Статья носит справочный характер. Интервалы и параметры для конкретного двигателя смотрите в руководстве производителя.</p>
 </article>{MN_JS if has_notes else ''}"""
@@ -447,10 +465,11 @@ json.dump(index, open("dokumenty/search.json", "w", encoding="utf-8"), ensure_as
 nav, cl = crumbs([("Библиотека", "/biblioteka/"), ("Документация", None)])
 lst = "".join(f'<li><a href="{p}">{e(n if k != "prochie" else "Другие производители")}</a> <small>{c}</small></li>' for k, n, c, p in DOC_PAGES)
 body = f"""{nav}<article class="text wide"><h1>Документация для лодочных моторов и судовых двигателей</h1>
-<p>Библиотека мастерской: {len(docs)} документов — руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Найдите модель — откроем документ на сайте производителя или пришлём его по запросу.</p>
+<p>Библиотека мастерской: {len(docs)} документов — руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Найдите модель — откроем документ на сайте производителя. Не нашли нужный документ — <a href="#doc-request">запросите подбор</a>.</p>
 <input class="filter" type="search" placeholder="Модель, например DF140, F150, D4" id="docq"><p id="docn" class="muted"></p><table class="docs" id="docres"><tbody></tbody></table>
 <h2>Производители</h2><ul class="brands">{lst}</ul>
-<p>Статьи механиков — в <a href="/biblioteka/">библиотеке</a>.</p></article>{ASK_JS}
+<p>Статьи механиков — в <a href="/biblioteka/">библиотеке</a>.</p>
+<div id="doc-request" class="lead-form" data-type="docs" data-topic="Документация" data-title="Не нашли документ? Запросите подбор" data-no-vessel="1" data-motor-label="Марка, модель, серийный номер" data-placeholder="Какой документ нужен: руководство, каталог деталей, схема"></div></article>{ASK_JS}
 <script>(function(){{var q=document.getElementById('docq'),out=document.querySelector('#docres tbody'),n=document.getElementById('docn'),data=null;
 function run(){{var w=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);out.innerHTML='';if(!w.length||!data){{n.textContent='';return;}}
 var r=data.filter(function(d){{var t=d[0].toLowerCase();return w.every(function(x){{return t.indexOf(x)>-1;}});}});n.textContent='Найдено: '+r.length+(r.length>100?' (показаны первые 100)':'');
@@ -463,6 +482,15 @@ SITEMAP[-1] = ("/dokumenty/", "0.6")
 
 
 # ═══ 4. Страницы марок ═══
+def brand_body(body):
+    out, skip = [], False
+    for kind, val in body:
+        if kind == "h2" and val.startswith("Оригинальные и неоригинальные"): skip = True; continue
+        if skip and kind == "h3" and val.startswith("Запчасти для"): skip = False
+        if skip and kind == "h2": skip = False
+        if not skip: out.append((kind, val))
+    return out
+INBOARD_BRANDS = {"volvo-penta", "yanmar", "nanni", "man"}
 for slug, b in B.BRANDS.items():
     works = [p for p in projects if brand_of(p["title"] + " " + p["sub"]) == slug]
     wk = "".join(f'<a class="card" href="/raboty/{q["slug"]}.html"><img src="/{q.get("thumb") or q["cover"]}" alt="" loading="lazy"><span>{e(q["tag"])}</span><b>{e(q["title"])}</b></a>' for q in works if not VIDEO.search(q.get("thumb") or q["cover"]))
@@ -478,8 +506,12 @@ for slug, b in B.BRANDS.items():
   <span class="tag">Ремонт и ТО</span>
   <h1>{b['h1']}</h1>
   <p class="lead">{e(b['lead'])}</p>
-  {render_blocks(b['body'])}
+  {render_blocks(brand_body(b['body']))}
+  <p>Как выбираем между оригиналом и аналогом и какие масла заливаем — в статье <a href="/baza-znanij/originalnye-i-neoriginalnye-zapchasti.html">оригинальные и неоригинальные запчасти</a>.</p>
+  <h2>Цены на ТО</h2>
+  {class_table()}
   {docs_html}
+  <div class="lead-form" data-type="brand" data-topic="{b['name']}" data-title="Заявка на ремонт или ТО {b['name']}" data-motor="{b['name']} "></div>
   <h2>Вопросы и ответы</h2><div class="faq">{faq}</div>
   <p class="muted">Другие марки: {other}</p>
 </article>
@@ -559,7 +591,7 @@ for s, m in sorted(ARTICLES, key=lambda x: SEC_ORDER.get(x[1].get("cat", "").spl
     cards.append(lib_card(f"/baza-znanij/{s}.html", sec, m["title"], m.get("lead", ""), topics_of(s), brands="|".join(ART_BRANDS.get(s, []))))
 cards.append(lib_card("/dokumenty/", "ДОКУМЕНТАЦИЯ", f"Каталог документации — {len(docs)} документов", "Руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Поиск по модели.", "outboard inboard", " lc-dark lc-catalog").replace("Читать →", "Открыть каталог →"))
 for s, b in B.BRANDS.items():
-    cards.append(lib_card(f"/marki/{s}.html", "МАРКИ", f'{b["name"]}: ремонт и ТО', "Что делаем с моторами марки, регламент обслуживания, оригинальные и неоригинальные запчасти.", "outboard inboard" if s == "volvo-penta" else "outboard", brands=MARKI_BRAND[s]))
+    cards.append(lib_card(f"/marki/{s}.html", "МАРКИ", f'{b["name"]}: ремонт и ТО', "Что делаем с моторами марки, регламент обслуживания, оригинальные и неоригинальные запчасти.", ("inboard" if s in ("yanmar", "nanni", "man") else "outboard inboard" if s == "volvo-penta" else "outboard"), brands=MARKI_BRAND[s]))
 present = {c.split('data-sec="')[1].split('"')[0] for c in cards}
 def chk(name, val, label): return f'<label class="fc"><input type="checkbox" name="{name}" value="{val}"><span>{label}</span></label>'
 filters = f"""<aside class="filters" id="filters">
@@ -704,7 +736,7 @@ body = f"""{nav}
   <h1>Магазин: <em>лодочные моторы</em></h1>
   <p class="lead">В каталоге — новые четырёхтактные подвесные моторы Suzuki от 40 до 325 л.с. и комплекты подключения. Под заказ привозим стационарные и подвесные двигатели Volvo Penta, Mercury, Yamaha и Weichai, а также редукторы Mercury и Volvo Penta. Предпродажная подготовка, установка и обслуживание — в нашей мастерской.</p>
   {PERKS}
-  <div class="order-brands"><div><b>Под заказ: Volvo Penta, Mercury, Yamaha, Weichai</b><span>Стационарные и подвесные двигатели, редукторы Mercury и Volvo Penta. Подберём под ваше судно, рассчитаем цену и срок поставки.</span></div><a href="tel:{PHONE}">{PHONE_TXT}</a></div>
+  <div class="order-brands"><div><b>Под заказ: Volvo Penta, Mercury, Yamaha, Weichai</b><span>Стационарные и подвесные двигатели, редукторы Mercury и Volvo Penta. Подберём под ваше судно, рассчитаем цену и срок поставки.</span><span class="ob-links"><a href="/magazin/pod-zakaz-volvo-penta.html">Volvo Penta</a> · <a href="/magazin/pod-zakaz-mercury.html">Mercury</a> · <a href="/magazin/pod-zakaz-yamaha.html">Yamaha</a> · <a href="/magazin/pod-zakaz-weichai.html">Weichai</a> · <a href="/magazin/pod-zakaz-reduktory.html">Редукторы</a> · <a href="/magazin/komplekty-to.html">Комплекты для ТО</a></span></div><a href="tel:{PHONE}">{PHONE_TXT}</a></div>
   <div class="shop-layout">
     {filters}
     <div class="shop-main">
@@ -744,13 +776,16 @@ for o in SHOP["items"]:
       <p class="tag">Артикул {e(o["code"])}</p>
       <h1>{e(o["title"])}</h1>
       <p class="shop-big-price">{rub(o["price"])}</p>
-      <p class="shop-note">Цена на {UPD}. Наличие и срок поставки уточняйте.</p>
+      <p class="shop-stock">{e(o.get("status") or SHOP.get("status_default", "Под заказ, от 3 дней"))}</p>
+      <p class="shop-note">Цена на {UPD}.</p>
       <p class="warranty">Гарантия 12 месяцев</p>
       <p>{intro}</p>
+      <a class="shop-order-btn" href="#order">Узнать наличие и заказать</a>
       {ORDER}
     </div>
   </div>
   {spec}
+  <div id="order" class="lead-form" data-type="shop" data-topic="Магазин: {e(o['title'])}" data-title="Узнать наличие и заказать" data-motor="{e(o['title'])}, арт. {e(o['code'])}, цена {rub(o['price'])} на {UPD}" data-motor-label="Модель" data-placeholder="Транец, вращение винта, тип управления, нужна ли установка"></div>
   <h2>Установка и обслуживание</h2>
   <p>Выполняем предпродажную подготовку, установку на лодку, подключение управления и приборов, настройку и плановое обслуживание моторов Suzuki. Подробнее — на странице <a href="/marki/suzuki.html">ремонт и ТО Suzuki</a>.</p>
   {relh}
@@ -760,8 +795,25 @@ for o in SHOP["items"]:
     page(f"/magazin/{o['slug']}.html", f"{o['title']} — купить в Санкт-Петербурге, цена", desc, body, [cl, prod], priority="0.6")
 
 
+CALC = ('<div class="calc" id="calc"><h2>Калькулятор хранения и сезона</h2>'
+        '<div class="calc-grid"><label>Длина судна на прицепе, м<input type="number" id="cL" min="1" step="0.1" value="7"></label>'
+        '<label>Ширина судна на прицепе, м<input type="number" id="cW" min="0.5" step="0.1" value="2.5"></label>'
+        '<label>Месяцев хранения<input type="number" id="cM" min="1" max="12" step="1" value="6"></label>'
+        '<label>Мотор<select id="cC">' + "".join(f'<option value="{c["id"]}">{c["ru"]}</option>' for c in PR["classes"]) + '</select></label></div>'
+        '<label class="calc-pk"><input type="checkbox" id="cP" checked> Пакет «Сезон под ключ»: консервация, хранение, расконсервация и ТО одним заказом</label>'
+        '<div class="calc-out" id="cOut"></div>'
+        '<p class="muted">Площадь считается по габаритам судна вместе с прицепом. Расчёт ориентировочный: цены работ указаны «от», запчасти и масла — отдельно.</p></div>'
+        '<script>(function(){var P=' + json.dumps({"m2": PR["storage_m2"], "c": {c["id"]: c for c in PR["classes"]}}, ensure_ascii=False) + ';'
+        'function f(n){return Math.round(n).toLocaleString("ru-RU")+" ₽"}'
+        'function g(id){return document.getElementById(id)}'
+        'function run(){var L=+g("cL").value||0,W=+g("cW").value||0,M=Math.max(1,Math.round(+g("cM").value||1)),a=Math.round(L*W*100)/100,st=a*P.m2,c=P.c[g("cC").value];'
+        'var h="<div><span>Площадь</span><b>"+a.toLocaleString("ru-RU")+" м²</b></div><div><span>Хранение в месяц</span><b>"+f(st)+"</b></div><div><span>Хранение за "+M+" мес.</span><b>"+f(st*M)+"</b></div>";'
+        'if(g("cP").checked){var tot=c.kons+st*M+c.raskons+c.to;h+="<div><span>Консервация</span><b>от "+f(c.kons)+"</b></div><div><span>Расконсервация</span><b>от "+f(c.raskons)+"</b></div><div><span>ТО перед сезоном</span><b>от "+f(c.to)+"</b></div><div class=\\"tot\\"><span>Сезон под ключ</span><b>от "+f(tot)+"</b></div>";}'
+        'g("cOut").innerHTML=h;}["cL","cW","cM","cC","cP"].forEach(function(i){g(i).addEventListener("input",run);g(i).addEventListener("change",run);});run();'
+        'var once=false;g("calc").addEventListener("input",function(){if(!once&&window.leadGoal){once=true;leadGoal("calc_used");}});})();</script>')
+
 # ═══ 4d. Информационные страницы: цены, хранение, организациям, документы ═══
-REV = ('<p class="reviews-links">Отзывы о нас: <a href="https://yandex.ru/maps/2/saint-petersburg/search/remont-katerov.ru/" target="_blank" rel="noopener">Яндекс Карты</a> · '
+REV = ('<p class="reviews-links">Отзывы о нас: <a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Яндекс Карты</a> · '
        '<a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>')
 HOURS = 'Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее.'
 ADDR = 'Санкт-Петербург, Васильевский остров, пассажирский порт «Морской фасад»'
@@ -769,7 +821,7 @@ MAP_URL = 'https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map'
 MAP_FRAME = '<div class="map-wrap"><iframe src="https://yandex.ru/map-widget/v1/?ll=30.178689%2C59.944534&z=16&pt=30.178689%2C59.944534%2Cpm2rdm" loading="lazy" title="Мастерская и хранение на карте" allowfullscreen></iframe></div>'
 PRICES = [("Нормо-час работы механика", "от 3 000 ₽"), ("Диагностика двигателя и систем судна", "от 10 000 ₽"),
           ("Техническое обслуживание мотора или двигателя", "от 15 000 ₽"), ("Консервация на зиму (подготовка к хранению)", "от 15 000 ₽"),
-          ("Хранение на берегу, на охраняемой территории", "600 ₽ за м² в месяц"), ("Выезд мастера к судну по Санкт-Петербургу и Ленинградской области", "по договорённости"), ("Работа в других регионах и за рубежом", "по договорённости")]
+          ("Хранение на берегу, на охраняемой территории (площадь с прицепом)", "600 ₽ за м² в месяц"), ("Выезд мастера к судну по Санкт-Петербургу и Ленинградской области", "по договорённости"), ("Работа в других регионах и за рубежом", "по договорённости")]
 def price_table(rows):
     return '<div class="tbl"><table class="price-tbl"><tr><th>Услуга</th><th>Цена</th></tr>' + "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in rows) + "</table></div>"
 CONTACT_BOX = f'<div class="box"><h2>Как с нами связаться</h2><p>Телефон, Telegram и MAX: <a href="tel:{PHONE}">{PHONE_TXT}</a>. Почта для заявок: <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>.</p><p>Мастерская и хранение: {ADDR} — <a href="{MAP_URL}" target="_blank" rel="noopener">как добраться</a>. {HOURS}</p>{MAP_FRAME}{REV}</div>'
@@ -780,7 +832,10 @@ body = f"""{nav}
   <h1>Цены на <em>ремонт и обслуживание</em></h1>
   <p class="lead">Базовые цены на работы мастерской. Точную стоимость называем после осмотра или диагностики и фиксируем в смете до начала работ.</p>
   {price_table(PRICES)}
-  <p>Стоимость запчастей, масел и материалов не входит в цену работ и рассчитывается отдельно. Объём работ и итоговую сумму согласуем с вами до начала ремонта.</p>
+  <p>Стоимость запчастей, масел и материалов не входит в цену работ и рассчитывается отдельно. Объём работ и итоговую сумму согласуем с вами до начала ремонта. Цены на {PR_UPD}.</p>
+  <h2>ТО и сезонные работы по мощности мотора</h2>
+  {class_table()}
+  {CALC}
   <h2>Что входит</h2>
   <ul>
     <li><b>Диагностика</b> — осмотр, чтение кодов неисправностей блока управления, замеры (компрессия, давление топлива, электрика), письменный перечень неисправностей и рекомендаций. Подробнее — <a href="/service-diagnostika.html">диагностика</a>.</li>
@@ -791,6 +846,8 @@ body = f"""{nav}
   <p>Даём письменную гарантию. Её срок зависит от вида работ и использованных материалов и указывается в договоре или акте выполненных работ. На новые моторы из <a href="/magazin/">магазина</a> — гарантия 12 месяцев.</p>
   <h2>Для организаций</h2>
   <p>Работаем по договору и безналичному расчёту, участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ. Подробнее — на странице <a href="/organizaciyam/">для организаций</a>.</p>
+  {REVIEWS}
+  <div class="lead-form" data-type="prices" data-topic="Цены" data-title="Узнать точную стоимость"></div>
   {CONTACT_BOX}
 </article>"""
 offers = {"@type": "OfferCatalog", "name": "Цены на услуги", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": a}, "description": b} for a, b in PRICES]}
@@ -803,15 +860,18 @@ body = f"""{nav}
   <h1>Хранение <em>катеров и лодок</em></h1>
   <p class="lead">Хранение на берегу, на охраняемой территории рядом с нашей мастерской в Санкт-Петербурге. Консервация, обслуживание и подготовка к сезону — на месте.</p>
   {price_table([("Хранение на берегу", "600 ₽ за м² в месяц"), ("Консервация на зиму", "от 15 000 ₽"), ("Техническое обслуживание", "от 15 000 ₽"), ("Нормо-час работы механика", "от 3 000 ₽")])}
+  {CALC}
   <h2>Условия</h2>
   <ul>
     <li>Судно хранится на берегу, на охраняемой территории рядом с мастерской.</li>
     <li>Доставка на хранение — только на прицепе.</li>
-    <li>Стоимость считается по площади, которую занимает судно, за каждый месяц хранения.</li>
+    <li>Стоимость считается по площади, которую занимает судно вместе с прицепом, за каждый месяц хранения. Пример: судно с прицепом 7 × 2,5 м = 17,5 м² — 10 500 ₽ в месяц.</li>
+    <li><b>Сезон под ключ:</b> консервация осенью, хранение, расконсервация и ТО весной одним заказом — сумма по прайсу, считается в калькуляторе выше.</li>
     <li>Пока судно стоит у нас, можно сделать консервацию, ремонт и обслуживание — без перевозок между стоянкой и мастерской.</li>
   </ul>
   <h2>Что сделать перед хранением</h2>
   <p>Мотор и системы судна нужно законсервировать: заменить масла, обработать цилиндры, слить воду из систем охлаждения и пресной воды, обслужить аккумуляторы. Подробно — в статье <a href="/baza-znanij/konservaciya-lodochnogo-motora.html">консервация лодочного мотора</a>. Мы можем сделать это сами, см. <a href="/ceny/">цены</a>.</p>
+  <div class="lead-form" data-type="storage" data-topic="Хранение" data-title="Забронировать место на хранение" data-placeholder="Длина и ширина судна на прицепе, с какого месяца и на сколько"></div>
   {CONTACT_BOX}
 </article>"""
 page("/hranenie/index.html", "Хранение катеров и лодок на берегу в Санкт-Петербурге — 600 ₽/м² в месяц", "Хранение катеров и лодок на охраняемой территории рядом с мастерской: 600 ₽ за м² в месяц, доставка на прицепе. Консервация и обслуживание на месте.", body, [cl], priority="0.8")
@@ -840,6 +900,7 @@ body = f"""{nav}
   <p>Выезжаем к судну по Санкт-Петербургу и Ленинградской области. По договорённости работаем в других регионах и за рубежом.</p>
   <h2>Реквизиты</h2>
   <p>ООО «Маньяна Менеджмент» (ООО «ММ») · ИНН 7814833438 · ОГРН 1247800002890. Полные реквизиты — по кнопке «Реквизиты» внизу страницы. Коммерческое предложение и договор пришлём на почту — напишите на <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>.</p>
+  <div class="lead-form" data-type="b2b" data-topic="Организации" data-title="Запросить КП" data-motor-label="Организация, ИНН" data-placeholder="Что нужно сделать или поставить, сроки, нужна ли закупка по 44-ФЗ / 223-ФЗ"></div>
   {CONTACT_BOX}
 </article>"""
 page("/organizaciyam/index.html", "Ремонт и обслуживание судов для организаций: договор, 44-ФЗ, 223-ФЗ, АСТ ГОЗ — Санкт-Петербург", "Ремонт, обслуживание и поставка двигателей для организаций: договор, безналичный расчёт, закупки по 44-ФЗ и 223-ФЗ, АСТ ГОЗ. Санкт-Петербург и Ленинградская область.", body, [cl], priority="0.8")
@@ -865,7 +926,7 @@ body = f"""{nav}
   <p>Согласие пользователя на обработку персональных данных; заключение и исполнение договора, стороной которого является пользователь; требования законодательства Российской Федерации.</p>
   <h2>5. Порядок и условия обработки</h2>
   <p>5.1. Обработка включает сбор, запись, систематизацию, накопление, хранение, уточнение, использование, удаление и уничтожение персональных данных, с использованием средств автоматизации и без них.</p>
-  <p>5.2. Заявки с Сайта передаются Оператору через сервис доставки сообщений и мессенджер Telegram. Для работы Сайта используются услуги хостинга. Веб-аналитика осуществляется сервисом Яндекс Метрика.</p>
+  <p>5.2. Заявки с Сайта передаются Оператору через сервис доставки сообщений и мессенджер Telegram, а также дублируются на электронную почту Оператора через сервис отправки веб-форм FormSubmit. Для работы Сайта используются услуги хостинга. Веб-аналитика осуществляется сервисом Яндекс Метрика.</p>
   <p>5.3. Оператор не продаёт и не передаёт персональные данные третьим лицам, кроме случаев, указанных в п. 5.2, и случаев, предусмотренных законодательством.</p>
   <p>5.4. Персональные данные хранятся не дольше, чем этого требуют цели обработки, если иной срок не установлен законом или договором. Данные, полученные по заявке, которая не привела к заключению договора, удаляются по истечении 3 лет или раньше — по требованию пользователя.</p>
   <h2>6. Права пользователя</h2>
@@ -916,6 +977,7 @@ body = f"""{nav}
   <p>На новые моторы и комплекты подключения — гарантия 12 месяцев. На работы по установке и ремонту — письменная гарантия, срок которой зависит от вида работ и использованных материалов и указывается в договоре или акте.</p>
   <h2>Возврат и обмен</h2>
   <p>Права покупателей-граждан, в том числе на возврат и обмен, соблюдаются в соответствии с Законом РФ «О защите прав потребителей». Для юридических лиц условия определяются договором поставки.</p>
+  <div class="lead-form" data-type="shop" data-topic="Магазин" data-title="Узнать наличие и заказать" data-no-vessel="1" data-motor-label="Модель мотора"></div>
   {CONTACT_BOX}
 </article>"""
 page("/magazin/usloviya.html", "Условия продажи и гарантия — магазин remontkaterov.ru", "Как купить лодочный мотор: счёт, рассрочка, получение в мастерской, установка, гарантия 12 месяцев.", body, [cl], priority="0.4")
@@ -970,6 +1032,8 @@ body = f"""{nav}
   <h2>Если мотор не работает</h2>
   <p>Статьи о частых неисправностях: <a href="/baza-znanij/motor-ne-zavoditsya.html">мотор не заводится</a>, <a href="/baza-znanij/motor-glohnet.html">мотор глохнет</a>, <a href="/baza-znanij/motor-ne-nabiraet-oboroty.html">не набирает обороты</a>, <a href="/baza-znanij/svechi-lodochnogo-motora.html">свечи</a>.</p>
   {fq_html}
+  {REVIEWS}
+  <div class="lead-form" data-type="motor_repair" data-topic="Ремонт лодочного мотора" data-title="Заявка на ремонт"></div>
   {CONTACT_BOX}
 </article>"""
 page("/remont-lodochnyh-motorov/index.html", "Ремонт лодочных моторов в СПб — Yamaha, Mercury, Suzuki, Tohatsu, Honda | цены", "Ремонт подвесных лодочных моторов в Санкт-Петербурге: двигатель, редуктор, охлаждение, топливная система, электрика. Диагностика от 10 000 ₽, нормо-час от 3 000 ₽. Выезд по СПб и ЛО, гарантия.", body, [cl, svc_ld("Ремонт лодочных моторов", "/remont-lodochnyh-motorov/"), fq_ld], priority="0.9")
@@ -987,6 +1051,8 @@ body = f"""{nav}
   <h1>Обслуживание <em>лодочных моторов</em></h1>
   <p class="lead">Плановое техническое обслуживание подвесных моторов по регламенту производителя, консервация на зиму и подготовка к сезону. Yamaha, Mercury, Suzuki, Tohatsu, Honda и другие марки. Санкт-Петербург и Ленинградская область.</p>
   {price_table([("Техническое обслуживание", "от 15 000 ₽"), ("Консервация на зиму", "от 15 000 ₽"), ("Нормо-час работы механика", "от 3 000 ₽"), ("Хранение на берегу", "600 ₽ за м² в месяц")])}
+  <h2>Цены по мощности мотора</h2>
+  {class_table()}
   <h2>Что входит в ТО</h2>
   <ul>
     <li>Замена масла и масляного фильтра в двигателе (четырёхтактные моторы).</li>
@@ -1009,10 +1075,137 @@ body = f"""{nav}
   <h2>Примеры работ</h2>
   {work_links(["sezonnoe-to-podvesnyh-motorov", "konservaciya-podvesnyh-motorov", "mercury-verado-remni-i-generator", "volvo-penta-d4", "to-volvo-penta-d6"])}
   {fq_html}
+  {REVIEWS}
+  <div class="lead-form" data-type="motor_service" data-topic="Обслуживание лодочного мотора" data-title="Записаться на ТО"></div>
   {CONTACT_BOX}
 </article>"""
 page("/obsluzhivanie-lodochnyh-motorov/index.html", "Обслуживание лодочных моторов в СПб — ТО, консервация, подготовка к сезону | цены", "Техническое обслуживание лодочных моторов в Санкт-Петербурге: масла, фильтры, крыльчатка, свечи, аноды, коды ошибок. ТО от 15 000 ₽, консервация от 15 000 ₽. Yamaha, Mercury, Suzuki, Tohatsu.", body, [cl, svc_ld("Обслуживание лодочных моторов", "/obsluzhivanie-lodochnyh-motorov/"), fq_ld], priority="0.9")
 SITEMAP[-1] = ("/obsluzhivanie-lodochnyh-motorov/", "0.9")
+
+# ═══ 4f. Посадочные по алюминию ═══
+def landing(slug, crumb, h1, lead, prices, sections, works, arts, faq, title, desc, topic):
+    nav, cl = crumbs([("Услуги", "/service-korpus.html"), (crumb, None)])
+    fq_html, fq_ld = faq_block(faq)
+    arts_html = " · ".join(f'<a href="/baza-znanij/{a}.html">{e(META[a]["title"])}</a>' for a in arts if a in META)
+    body = f"""{nav}
+<article class="text">
+  <h1>{h1}</h1>
+  <p class="lead">{lead}</p>
+  {price_table(prices)}
+  <p class="muted">Цены на {PR_UPD}, указаны «от». Точную стоимость считаем после осмотра корпуса; материалы — отдельно.</p>
+  {sections}
+  <h2>Наши работы</h2>
+  {work_links(works)}
+  <p>Подробнее в библиотеке: {arts_html}.</p>
+  {fq_html}
+  <div class="lead-form" data-type="hull" data-topic="{topic}" data-title="Оценить работы по корпусу" data-motor-label="Модель и длина катера" data-placeholder="Что нужно сделать; фото пришлите в Telegram или MAX"></div>
+  {CONTACT_BOX}
+</article>"""
+    page(f"/{slug}/index.html", title, desc, body, [cl, svc_ld(crumb, f"/{slug}/"), fq_ld], priority="0.8")
+    SITEMAP[-1] = (f"/{slug}/", "0.8")
+
+landing("svarka-alyuminievyh-katerov", "Сварка алюминиевых катеров", "Сварка <em>алюминиевых катеров</em>",
+  "Аргонодуговая сварка алюминиевых корпусов: трещины, пробоины, реданы, замена листов обшивки и элементов набора. Варим в мастерской, в доке и по месту нахождения судна в Санкт-Петербурге и Ленинградской области.",
+  [("Сварочные работы, нормо-час", "от 3 000 ₽"), ("Заварка трещины с подготовкой", "от 8 000 ₽"), ("Замена участка обшивки", "от 40 000 ₽"), ("Изготовление и установка редана", "от 25 000 ₽")],
+  """<h2>Что делаем</h2>
+  <ul><li>Заварка трещин по корпусу, транцу, реданам и килю — с засверловкой концов трещины и разделкой кромок.</li>
+  <li>Заплаты и вварка новых листов вместо повреждённых и истончённых коррозией.</li>
+  <li>Изготовление и замена реданов, проварка и усиление набора.</li>
+  <li>Кронштейны, рымы, площадки и другие доработки корпуса.</li>
+  <li>Проверка герметичности швов после сварки.</li></ul>
+  <h2>Как работаем</h2>
+  <ol><li>Осматриваем корпус, при необходимости снимаем старое покрытие в зоне ремонта.</li>
+  <li>Согласуем объём и смету.</li>
+  <li>Готовим кромки, варим аргоном присадкой под марку сплава корпуса.</li>
+  <li>Зачищаем швы, проверяем герметичность, восстанавливаем покрытие — см. <a href="/pokraska-alyuminievyh-katerov/">покраска алюминия</a>.</li></ol>""",
+  ["remont-alyuminievogo-korpusa-i-redanov", "zamena-uchastkov-obshivki"], ["svarka-alyuminievogo-katera", "zamena-listov-obshivki"],
+  [("Можно ли варить алюминиевый катер на воде?", "Мелкий ремонт надводной части — иногда да. Подводную часть варим на берегу или в доке: шов должен быть сухим и чистым."),
+   ("Нужно ли красить после сварки?", "Да, зону сварки зачищаем и восстанавливаем систему покрытия, иначе начнётся коррозия.")],
+  "Сварка алюминиевых катеров в СПб — трещины, пробоины, реданы | цены", "Аргонодуговая сварка алюминиевых катеров в Санкт-Петербурге: трещины, пробоины, реданы, замена листов обшивки. В мастерской, в доке и по месту нахождения судна. От 3 000 ₽/ч.", "Сварка алюминия")
+
+landing("pokraska-alyuminievyh-katerov", "Покраска алюминиевых катеров", "Покраска <em>алюминиевых катеров</em>",
+  "Покраска алюминиевых катеров по системе покрытия: подготовка поверхности, грунт, эпоксидные слои, финишная краска и необрастающее покрытие без меди, безопасное для алюминия.",
+  [("Покраска днища с необрастающим покрытием", "от 10 000 ₽ за метр длины"), ("Покраска бортов", "от 8 000 ₽ за метр длины"), ("Локальная покраска после ремонта", "от 15 000 ₽")],
+  """<h2>Система покрытия</h2>
+  <ul><li>Подготовка: удаление старого покрытия, пескоструй, обезжиривание.</li>
+  <li>Адгезионный грунт для алюминия.</li>
+  <li>Эпоксидные барьерные слои — защита от воды и коррозии.</li>
+  <li>Финишная краска для бортов или необрастающее покрытие для днища.</li></ul>
+  <p>Для алюминия не используем необрастающие краски на основе оксида меди: медь вызывает гальваническую коррозию корпуса. Подробно — в статье <a href="/baza-znanij/antifouling-dlya-alyuminiya.html">необрастающая краска для алюминия</a>.</p>
+  <h2>Условия покраски</h2>
+  <p>Красим в мастерской с контролем температуры и влажности: важно, чтобы температура поверхности была выше точки росы. Подробнее — <a href="/baza-znanij/kogda-mozhno-krasit.html">когда можно красить судно</a>. Подготовку поверхности делаем пескоструем — см. <a href="/peskostruj-korpusa/">пескоструйная обработка</a>.</p>""",
+  ["gruntovka-i-pokraska-alyuminiya", "north-silver-1440", "udalenie-starogo-lkp"], ["pokraska-alyuminievogo-katera", "antifouling-dlya-alyuminiya", "kogda-mozhno-krasit"],
+  [("Сколько держится покрытие?", "Зависит от подготовки и системы покрытия. Правильно нанесённая система служит несколько сезонов; необрастающий слой обновляют по рекомендации производителя краски."),
+   ("Можно ли покрасить поверх старой краски?", "Если старое покрытие держится и совместимо с новым — да, после подготовки. Если отслаивается — снимаем до металла.")],
+  "Покраска алюминиевого катера в СПб — грунт, эпоксид, необрастающее покрытие | цены", "Покраска алюминиевых катеров в Санкт-Петербурге по системе покрытия: подготовка, грунт, эпоксид, необрастающее покрытие без меди. От 10 000 ₽ за метр длины.", "Покраска алюминия")
+
+landing("peskostruj-korpusa", "Пескоструйная обработка корпуса", "Пескоструйная <em>обработка корпуса</em>",
+  "Пескоструйная очистка алюминиевых и стальных корпусов от старой краски, коррозии и обрастания перед покраской или ремонтом. Подбираем абразив и давление под металл, чтобы не повредить тонкий алюминий.",
+  [("Пескоструй корпуса", "от 6 000 ₽ за метр длины"), ("Локальная очистка зоны ремонта", "от 8 000 ₽")],
+  """<h2>Что делаем</h2>
+  <ul><li>Удаляем старое лакокрасочное покрытие, коррозию и обрастание.</li>
+  <li>Создаём шероховатость поверхности под грунт — от неё зависит, как будет держаться покрытие.</li>
+  <li>Для алюминия используем неметаллический абразив и щадящий режим: металлический абразив и высокое давление повреждают тонкий лист.</li>
+  <li>После очистки сразу грунтуем — алюминий быстро окисляется.</li></ul>
+  <p>Подробно о тонкостях — в статье <a href="/baza-znanij/aluminium-sandblasting.html">пескоструйная очистка алюминия</a>. Дальше — <a href="/pokraska-alyuminievyh-katerov/">покраска</a> или <a href="/svarka-alyuminievyh-katerov/">сварка</a>.</p>""",
+  ["udalenie-starogo-lkp", "gruntovka-i-pokraska-alyuminiya"], ["aluminium-sandblasting", "pokraska-alyuminievogo-katera"],
+  [("Не повредит ли пескоструй алюминий?", "При правильном абразиве и давлении — нет. Режим подбираем под толщину листа."),
+   ("Сколько времени занимает?", "Корпус катера — обычно 1–2 дня вместе с грунтованием.")],
+  "Пескоструйная обработка корпуса катера в СПб — алюминий и сталь | цены", "Пескоструйная очистка корпусов катеров в Санкт-Петербурге: удаление краски, коррозии и обрастания, подготовка под покраску. От 6 000 ₽ за метр длины.", "Пескоструй корпуса")
+
+# ═══ 4g. Магазин: под заказ и комплекты ТО ═══
+UNDER = [
+  ("volvo-penta", "Volvo Penta", "Стационарные дизельные и бензиновые двигатели, поворотно-откидные колонки Aquamatic, системы IPS и запчасти.", ["Дизели серий D1–D2 для парусных яхт", "Дизели D3, D4, D6, D8, D11, D13 для катеров и рабочих судов", "Бензиновые V6 и V8 с колонками", "Колонки DPS, DPH, SX и их узлы"]),
+  ("mercury", "Mercury", "Подвесные моторы FourStroke и Verado, стационарные MerCruiser, дизели Mercury Diesel, электронное управление DTS.", ["Подвесные моторы 2,5–600 л.с.", "Стационарные MerCruiser с колонками Alpha и Bravo", "Дизели Mercury Diesel", "Электронное управление и приборы SmartCraft"]),
+  ("yamaha", "Yamaha", "Четырёхтактные подвесные моторы Yamaha малой и большой мощности, электронное управление и приборы.", ["Подвесные моторы 2,5–450 л.с.", "Моторы с румпельным и дистанционным управлением", "Электронное управление и приборы"]),
+  ("weichai", "Weichai", "Судовые дизельные двигатели и дизель-генераторы Weichai для катеров, рабочих и коммерческих судов.", ["Судовые дизели разной мощности", "Дизель-генераторы", "Поставка с документами для регистрации"]),
+  ("reduktory", "Редукторы Mercury и Volvo Penta", "Редукторы подвесных моторов Mercury и редукторы колонок Volvo Penta — в сборе и по узлам.", ["Редукторы в сборе", "Шестерни, валы, подшипники и уплотнения", "Подбор по серийному номеру мотора или колонки"]),
+]
+for slug, name, lead, items in UNDER:
+    nav, cl = crumbs([("Магазин", "/magazin/"), (f"{name} под заказ", None)])
+    body = f"""{nav}
+<article class="text">
+  <h1>{e(name)} <em>под заказ</em></h1>
+  <p class="lead">{e(lead)} Подбираем под ваше судно, поставляем, устанавливаем и обслуживаем.</p>
+  <h2>Что привозим</h2>
+  <ul>{"".join(f"<li>{e(x)}</li>" for x in items)}</ul>
+  <h2>Как заказать</h2>
+  <ol><li>Расскажите о судне: тип, длина и водоизмещение, нужная мощность, тип управления; для редукторов — модель и серийный номер.</li>
+  <li>Подбираем модель и комплектацию, называем цену и срок поставки — от 3 дней для позиций со склада дистрибьютора.</li>
+  <li>Выставляем счёт; возможна рассрочка. Работаем с физическими и юридическими лицами, в том числе по 44&#8209;ФЗ и 223&#8209;ФЗ.</li>
+  <li>Устанавливаем в мастерской и выполняем первое ТО.</li></ol>
+  <p>Гарантия на новые моторы — 12 месяцев. <a href="/magazin/usloviya.html">Условия продажи</a>.</p>
+  <div class="lead-form" data-type="shop_order" data-topic="Под заказ: {e(name)}" data-title="Запросить цену и срок" data-motor="{e(name)} " data-motor-label="Марка, мощность или модель" data-placeholder="Судно, нужная мощность, тип управления, сроки"></div>
+  {CONTACT_BOX}
+</article>"""
+    page(f"/magazin/pod-zakaz-{slug}.html", f"{name} под заказ — купить в Санкт-Петербурге", f"{name}: поставка под заказ, подбор под судно, установка и обслуживание в Санкт-Петербурге. Цена и срок — по запросу. Гарантия 12 месяцев.", body, [cl, svc_ld(f"Поставка {name}", f"/magazin/pod-zakaz-{slug}.html")], priority="0.6")
+
+KITS = [
+  ("Suzuki DF9.9–DF20", "масло 4T FC-W, масляный фильтр, масло в редуктор, крыльчатка помпы, свеча, топливный фильтр, аноды"),
+  ("Suzuki DF40–DF60", "масло 4T FC-W, масляный фильтр, масло в редуктор, крыльчатка помпы с ремкомплектом, свечи, топливные фильтры, аноды"),
+  ("Suzuki DF90–DF140", "масло 4T FC-W, масляный фильтр, масло в редуктор, ремкомплект помпы, свечи, фильтр-водоотделитель, термостат, аноды"),
+  ("Suzuki DF150–DF300", "масло 4T FC-W, масляный фильтр, масло в редуктор, ремкомплект помпы, свечи, фильтры топливные, термостаты, аноды"),
+  ("Yamaha F9.9–F20", "масло 4T FC-W, масляный фильтр, масло в редуктор, крыльчатка помпы, свеча, топливный фильтр, аноды"),
+  ("Yamaha F40–F70", "масло 4T FC-W, масляный фильтр, масло в редуктор, ремкомплект помпы, свечи, топливные фильтры, аноды"),
+  ("Yamaha F150–F300", "масло 4T FC-W, масляный фильтр, масло в редуктор, ремкомплект помпы, свечи, фильтр-водоотделитель, термостаты, аноды"),
+  ("Mercury FourStroke 40–115", "масло 4T FC-W, масляный фильтр, масло в редуктор, ремкомплект помпы, свечи, топливные фильтры, аноды"),
+  ("Mercury Verado", "масло, масляный фильтр, масло в редуктор, ремкомплект помпы, свечи, топливный фильтр-водоотделитель, приводной ремень, аноды"),
+  ("Volvo Penta D4 / D6", "масло, масляный и топливные фильтры, воздушный фильтр, крыльчатка насоса забортной воды, приводные ремни, аноды"),
+  ("Tohatsu MFS 9.8–30", "масло 4T FC-W, масляный фильтр, масло в редуктор, крыльчатка помпы, свечи, топливный фильтр, аноды"),
+  ("Honda BF40–BF100", "масло 4T FC-W, масляный фильтр, масло в редуктор, ремкомплект помпы, свечи, топливный фильтр, аноды"),
+]
+nav, cl = crumbs([("Магазин", "/magazin/"), ("Комплекты для ТО", None)])
+kit_rows = "".join(f"<tr><td><b>{e(m)}</b></td><td>{e(c)}</td></tr>" for m, c in KITS)
+body = f"""{nav}
+<article class="text">
+  <h1>Комплекты <em>для ТО</em></h1>
+  <p class="lead">Всё для планового обслуживания на 100 часов или сезон одним заказом. Состав уточняем по серийному номеру мотора — у одной модели разных лет детали могут отличаться.</p>
+  <div class="tbl"><table class="price-tbl"><tr><th>Мотор</th><th>Состав комплекта</th></tr>{kit_rows}</table></div>
+  <p>Стоимость комплекта называем после подбора по серийному номеру. Можно заказать <b>ТО под ключ</b> — комплект и работу: <a href="/obsluzhivanie-lodochnyh-motorov/">обслуживание лодочных моторов</a>, цены работ — на странице <a href="/ceny/">цены</a>.</p>
+  <div class="lead-form" data-type="kit" data-topic="Комплект ТО" data-title="Заказать комплект для ТО" data-no-vessel="1" data-motor-label="Марка, модель и серийный номер мотора" data-placeholder="Только комплект или ТО под ключ"></div>
+  {CONTACT_BOX}
+</article>"""
+page("/magazin/komplekty-to.html", "Комплекты для ТО лодочных моторов Suzuki, Yamaha, Mercury, Volvo Penta — СПб", "Комплекты для ТО лодочных моторов на 100 часов: масло, фильтры, крыльчатка, свечи, аноды. Подбор по серийному номеру, ТО под ключ в Санкт-Петербурге.", body, [cl], priority="0.6")
 
 # ═══ 5. sitemap.xml ═══
 STATIC = [("/", "1.0"), ("/works.html", "0.8"), ("/biblioteka/", "0.8"), ("/en/", "0.5"), ("/zh/", "0.5")] + [(f"/{f}", "0.9") for f in sorted(os.listdir(".")) if f.startswith("service-") and f.endswith(".html")]

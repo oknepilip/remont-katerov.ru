@@ -1,5 +1,7 @@
 # Английская и китайская посадочные страницы: python3 tools/intl.py
-import os
+import os, json
+PR = json.load(open("tools/prices.json", encoding="utf-8"))
+COLS = {"en": ("Engine", "Maintenance", "Winterization", "Spring recommissioning", "from ", " RUB"), "zh": ("发动机", "定期保养", "越冬保养", "开春启封", "", " 卢布起")}
 SITE = "https://remontkaterov.ru"
 T = {
  "en": dict(
@@ -14,7 +16,7 @@ T = {
        ("Electrical","Boat electrical systems, batteries, switches, chargers, CAN/J1939 and NMEA 2000 networks."),
        ("Hull work","Aluminium, steel and fibreglass hull repair, sandblasting, priming and antifouling."),
        ("Storage","On-shore storage in a guarded area next to the workshop. Trailer delivery only.")],
-  price_h="Prices", prices=[("Labour, per hour","from 3,000 RUB"),("Diagnostics","from 10,000 RUB"),("Maintenance","from 15,000 RUB"),("Winterization","from 15,000 RUB"),("On-shore storage","600 RUB per m² per month"),("Call-out in St Petersburg and Leningrad Region","by agreement")],
+  price_h="Prices", prices=[("Labour, per hour","from 3,000 RUB"),("Diagnostics","from 10,000 RUB"),("Maintenance","from 15,000 RUB"),("Winterization","from 15,000 RUB"),("On-shore storage (area incl. trailer)","600 RUB per m² per month"),("Call-out in St Petersburg and Leningrad Region","by agreement")],
   price_note="Parts and materials are charged separately. The final price is agreed before work starts. We give a written warranty; its term depends on the type of work and materials and is stated in the contract.",
   where_h="Where we work", where="Workshop: Marine Facade passenger port, Vasilyevsky Island, St Petersburg. We also lift and service boats at the Smolenka yacht port and work with boats of the St Petersburg Yacht Club. Work in other regions and abroad is possible by agreement.",
   hours="Open 9:00–18:00 (Moscow time). We are often out on jobs, so please call ahead.",
@@ -32,7 +34,7 @@ T = {
        ("电气系统","船舶电气、蓄电池、开关、充电器，CAN/J1939 及 NMEA 2000 网络。"),
        ("船体维修","铝、钢及玻璃钢船体维修，喷砂、底漆及防污涂层。"),
        ("船只存放","维修车间旁的有人看守岸上场地存放，仅接受拖车运送。")],
-  price_h="价格", prices=[("工时费（每小时）","3,000 卢布起"),("故障诊断","10,000 卢布起"),("定期保养","15,000 卢布起"),("越冬保养","15,000 卢布起"),("岸上存放","每平方米每月 600 卢布"),("圣彼得堡及列宁格勒州上门服务","面议")],
+  price_h="价格", prices=[("工时费（每小时）","3,000 卢布起"),("故障诊断","10,000 卢布起"),("定期保养","15,000 卢布起"),("越冬保养","15,000 卢布起"),("岸上存放（含拖车面积）","每平方米每月 600 卢布"),("圣彼得堡及列宁格勒州上门服务","面议")],
   price_note="零件和材料费用另计。最终价格在开工前确认。我们提供书面保修，保修期视工作类型和所用材料而定，并在合同中注明。",
   where_h="服务地点", where="维修车间：圣彼得堡瓦西里岛“海洋立面”客运港。我们还在“斯摩棱卡”游艇港吊装和保养船只，并为圣彼得堡游艇俱乐部的船只提供服务。经协商，也可在其他地区及国外作业。",
   hours="营业时间 9:00–18:00（莫斯科时间）。我们经常外出作业，请提前致电。",
@@ -44,6 +46,8 @@ def build(k):
     t = T[k]
     svc = "".join(f"<div class='i-card'><h3>{a}</h3><p>{b}</p></div>" for a, b in t["svc"])
     pr = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in t["prices"])
+    c = COLS[k]; fm = lambda n: c[4] + f"{n:,}" + c[5]
+    pr2 = f"<tr><th style='text-align:left'>{c[0]}</th><th>{c[1]}</th><th>{c[2]}</th><th>{c[3]}</th></tr>" + "".join(f"<tr><td>{x[k]}</td><td>{fm(x['to'])}</td><td>{fm(x['kons'])}</td><td>{fm(x['raskons'])}</td></tr>" for x in PR["classes"])
     alt = "".join(f'<link rel="alternate" hreflang="{T[x]["lang"]}" href="{SITE}/{x}/">' for x in T) + f'<link rel="alternate" hreflang="ru" href="{SITE}/">'
     other = [x for x in T if x != k][0]
     return f"""<!DOCTYPE html>
@@ -73,7 +77,7 @@ main{{max-width:1100px;margin:0 auto;padding:40px 5vw}}h2{{font-size:28px;margin
 table{{border-collapse:collapse;width:100%;background:#fff}}td{{border:1px solid #dde3ea;padding:10px 12px}}td:last-child{{text-align:right;white-space:nowrap}}
 .i-call{{background:var(--navy);color:#fff;text-align:center;padding:48px 16px}}.i-call p{{color:#c4cdd8}}
 footer{{text-align:center;font-size:13px;color:var(--muted);padding:20px}}
-@media(max-width:600px){{td:last-child{{white-space:normal}}}}
+@media(max-width:600px){{td,th{{white-space:normal!important;font-size:13px}}}}
 </style>
 </head>
 <body>
@@ -83,7 +87,7 @@ footer{{text-align:center;font-size:13px;color:var(--muted);padding:20px}}
 <main>
 <h2>{t['svc_h']}</h2><div class="i-grid">{svc}</div>
 <p>{t['shop']}</p>
-<h2>{t['price_h']}</h2><table>{pr}</table><p>{t['price_note']}</p>
+<h2>{t['price_h']}</h2><table>{pr}</table><div style='overflow-x:auto;margin-top:14px'><table>{pr2}</table></div><p>{t['price_note']}</p>
 <h2>{t['where_h']}</h2><p>{t['where']} <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Map</a></p><div style="height:360px"><iframe src="https://yandex.ru/map-widget/v1/?ll=30.178689%2C59.944534&z=16&pt=30.178689%2C59.944534%2Cpm2rdm" loading="lazy" style="width:100%;height:100%;border:0" allowfullscreen></iframe></div><p>{t['hours']}</p>
 </main>
 <section class="i-call"><p>{t['call']}</p><a class="i-btn" href="tel:+79217727177">{PH}</a><p><a href="mailto:info@mmgmt.ru" style="color:#fff">info@mmgmt.ru</a></p></section>

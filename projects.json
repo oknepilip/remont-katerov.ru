@@ -43,7 +43,9 @@
       }
     ],
     "cover": "images/raboty/steklo-opory-1.webp",
-    "thumb": "images/thumbs/steklo-opory-1.webp"
+    "thumb": "images/thumbs/steklo-opory-1.webp",
+    "term": "2–3 дня",
+    "price": "от 25 000 ₽"
   },
   {
     "tag": "МЕХАНИКА",
@@ -93,7 +95,9 @@
       }
     ],
     "slug": "kapremont-povorotno-otkidnoj-kolonki",
-    "thumb": "images/thumbs/kolonka-1.webp"
+    "thumb": "images/thumbs/kolonka-1.webp",
+    "term": "5–10 дней",
+    "price": "от 60 000 ₽"
   },
   {
     "tag": "ТО",
@@ -151,7 +155,9 @@
       }
     ],
     "slug": "to-sudovogo-dizelya",
-    "thumb": "images/thumbs/dizel-to-1.webp"
+    "thumb": "images/thumbs/dizel-to-1.webp",
+    "term": "1–2 дня",
+    "price": "от 30 000 ₽"
   },
   {
     "tag": "ТО",
@@ -209,7 +215,9 @@
       }
     ],
     "slug": "mercury-verado-remni-i-generator",
-    "thumb": "images/thumbs/verado-1.webp"
+    "thumb": "images/thumbs/verado-1.webp",
+    "term": "1–2 дня",
+    "price": "от 50 000 ₽ за два мотора"
   },
   {
     "tag": "ТО",
@@ -239,7 +247,9 @@
       }
     ],
     "slug": "konservaciya-podvesnyh-motorov",
-    "thumb": "images/thumbs/konservaciya-plm-1.webp"
+    "thumb": "images/thumbs/konservaciya-plm-1.webp",
+    "term": "1 день",
+    "price": "от 17 000 ₽ за мотор"
   },
   {
     "tag": "МЕХАНИКА",
@@ -273,7 +283,9 @@
       }
     ],
     "slug": "tnvd-dizel-generatora",
-    "thumb": "images/thumbs/tnvd-1.webp"
+    "thumb": "images/thumbs/tnvd-1.webp",
+    "term": "3–7 дней",
+    "price": "от 35 000 ₽"
   },
   {
     "tag": "ЗАПЧАСТИ",
@@ -314,7 +326,9 @@
         "dataUrl": "images/raboty/mercury-dts-8.webp"
       }
     ],
-    "slug": "elektronnoe-upravlenie-mercury-dts"
+    "slug": "elektronnoe-upravlenie-mercury-dts",
+    "term": "по сроку поставки",
+    "price": "по смете"
   },
   {
     "tag": "ЭЛЕКТРИКА",
@@ -344,7 +358,9 @@
       }
     ],
     "slug": "remont-startera",
-    "thumb": "images/thumbs/starter-1.webp"
+    "thumb": "images/thumbs/starter-1.webp",
+    "term": "1–2 дня",
+    "price": "от 8 000 ₽"
   },
   {
     "tag": "СИСТЕМЫ",
@@ -386,7 +402,9 @@
       }
     ],
     "slug": "smesiteli-kambuz-sanuzel",
-    "thumb": "images/thumbs/smesiteli-1.webp"
+    "thumb": "images/thumbs/smesiteli-1.webp",
+    "term": "1 день",
+    "price": "от 6 000 ₽"
   },
   {
     "tag": "КОРПУС",
@@ -424,7 +442,9 @@
       }
     ],
     "slug": "osmotr-i-zachistka-cisterny",
-    "thumb": "images/thumbs/cisterna-1.webp"
+    "thumb": "images/thumbs/cisterna-1.webp",
+    "term": "1–3 дня",
+    "price": "от 25 000 ₽"
   },
   {
     "tag": "МЕХАНИКА",
@@ -458,7 +478,9 @@
       }
     ],
     "thumb": "images/thumbs/v6-golovki-1.webp",
-    "slug": "yamaha-300-v6-golovki-bloka"
+    "slug": "yamaha-300-v6-golovki-bloka",
+    "term": "5–10 дней",
+    "price": "от 90 000 ₽"
   },
   {
     "tag": "ТО",
@@ -488,7 +510,9 @@
       }
     ],
     "thumb": "images/thumbs/whisper-power-1.webp",
-    "slug": "generator-whisper-power"
+    "slug": "generator-whisper-power",
+    "term": "1 день",
+    "price": "от 12 000 ₽"
   },
   {
     "tag": "ТО",
@@ -518,7 +542,9 @@
       }
     ],
     "thumb": "images/thumbs/volvo-penta-d4-1.webp",
-    "slug": "volvo-penta-d4"
+    "slug": "volvo-penta-d4",
+    "term": "1 день",
+    "price": "от 30 000 ₽"
   },
   {
     "tag": "МЕХАНИКА",
@@ -552,12 +578,14 @@
       }
     ],
     "thumb": "images/thumbs/chervyachnyj-reduktor-1.webp",
-    "slug": "chervyachnyj-reduktor"
+    "slug": "chervyachnyj-reduktor",
+    "term": "2–4 дня",
+    "price": "от 20 000 ₽"
   },
   {
     "tag": "ЭЛЕКТРИКА",
     "title": "Выключатели массы",
-    "sub": "Установка и подписывание выключателей аккумуляторных батарей Blue Sea Systems",
+    "sub": "Установка и маркировка выключателей аккумуляторных батарей Blue Sea Systems",
     "cover": "images/raboty/vyklyuchateli-massy-1.webp",
     "media": [
       {
@@ -574,7 +602,9 @@
       }
     ],
     "thumb": "images/thumbs/vyklyuchateli-massy-1.webp",
-    "slug": "vyklyuchateli-massy"
+    "slug": "vyklyuchateli-massy",
+    "term": "1 день",
+    "price": "от 9 000 ₽"
   },
   {
     "tag": "ТО",
@@ -608,7 +638,9 @@
       }
     ],
     "thumb": "images/thumbs/sezonnoe-to-plm-1.webp",
-    "slug": "sezonnoe-to-podvesnyh-motorov"
+    "slug": "sezonnoe-to-podvesnyh-motorov",
+    "term": "1 день",
+    "price": "от 15 000 ₽ за мотор"
   },
   {
     "tag": "СИСТЕМЫ",
@@ -634,7 +666,9 @@
       }
     ],
     "thumb": "images/thumbs/nasos-i-krany-1.webp",
-    "slug": "nasos-vodosnabzheniya-i-krany"
+    "slug": "nasos-vodosnabzheniya-i-krany",
+    "term": "1 день",
+    "price": "от 9 000 ₽"
   },
   {
     "tag": "КОРПУС",
@@ -668,7 +702,9 @@
       }
     ],
     "thumb": "images/thumbs/zamena-obshivki-1.webp",
-    "slug": "zamena-uchastkov-obshivki"
+    "slug": "zamena-uchastkov-obshivki",
+    "term": "5–14 дней",
+    "price": "от 60 000 ₽"
   },
   {
     "tag": "ДИАГНОСТИКА",
@@ -690,7 +726,9 @@
       }
     ],
     "thumb": "images/thumbs/zamer-kompressii-1.webp",
-    "slug": "zamer-kompressii"
+    "slug": "zamer-kompressii",
+    "term": "1–2 часа",
+    "price": "от 10 000 ₽ (диагностика)"
   },
   {
     "tag": "МЕХАНИКА",
@@ -716,7 +754,9 @@
       }
     ],
     "thumb": "images/thumbs/dizel-generator-10kvt-1.webp",
-    "slug": "dizel-generator-10-kvt"
+    "slug": "dizel-generator-10-kvt",
+    "term": "5–10 дней",
+    "price": "от 45 000 ₽"
   },
   {
     "tag": "КОРПУС",
@@ -746,7 +786,9 @@
       }
     ],
     "thumb": "images/thumbs/100.webp",
-    "slug": "remont-alyuminievogo-korpusa-i-redanov"
+    "slug": "remont-alyuminievogo-korpusa-i-redanov",
+    "term": "7–14 дней",
+    "price": "от 80 000 ₽"
   },
   {
     "tag": "МЕХАНИКА",
@@ -776,7 +818,9 @@
       }
     ],
     "thumb": "images/thumbs/photo_02.webp",
-    "slug": "generator-podvesnogo-lodochnogo-motora"
+    "slug": "generator-podvesnogo-lodochnogo-motora",
+    "term": "2–3 дня",
+    "price": "от 12 000 ₽"
   },
   {
     "tag": "ТО",
@@ -798,7 +842,9 @@
       }
     ],
     "thumb": "images/thumbs/photo_07.webp",
-    "slug": "volvo-penta-dph-c"
+    "slug": "volvo-penta-dph-c",
+    "term": "3–7 дней",
+    "price": "от 45 000 ₽"
   },
   {
     "tag": "МЕХАНИКА",
@@ -820,7 +866,9 @@
       }
     ],
     "thumb": "images/thumbs/photo_10.webp",
-    "slug": "ks110-rulevoe-ustrojstvo"
+    "slug": "ks110-rulevoe-ustrojstvo",
+    "term": "1–2 дня",
+    "price": "от 15 000 ₽"
   },
   {
     "tag": "ЗАПЧАСТИ",
@@ -834,7 +882,9 @@
       }
     ],
     "thumb": "images/thumbs/photo_13.webp",
-    "slug": "mercury-qsd-4-2"
+    "slug": "mercury-qsd-4-2",
+    "term": "по сроку поставки",
+    "price": "по смете"
   },
   {
     "tag": "КОРПУС",
@@ -852,7 +902,9 @@
       }
     ],
     "thumb": "images/thumbs/photo_14.webp",
-    "slug": "north-silver-1440"
+    "slug": "north-silver-1440",
+    "term": "5–10 дней",
+    "price": "от 120 000 ₽"
   },
   {
     "tag": "МЕХАНИКА",
@@ -870,7 +922,9 @@
       }
     ],
     "thumb": "images/thumbs/photo_16.webp",
-    "slug": "mercury-verado-i-tohatsu"
+    "slug": "mercury-verado-i-tohatsu",
+    "term": "2–5 дней",
+    "price": "от 30 000 ₽"
   },
   {
     "tag": "МЕХАНИКА",
@@ -916,7 +970,9 @@
       }
     ],
     "thumb": "images/thumbs/photo_18.webp",
-    "slug": "yamz-238-nd4-4"
+    "slug": "yamz-238-nd4-4",
+    "term": "2–4 дня",
+    "price": "от 35 000 ₽"
   },
   {
     "tag": "КОРПУС",
@@ -950,7 +1006,9 @@
       }
     ],
     "thumb": "images/thumbs/photo_20.webp",
-    "slug": "gruntovka-i-pokraska-alyuminiya"
+    "slug": "gruntovka-i-pokraska-alyuminiya",
+    "term": "5–10 дней",
+    "price": "от 90 000 ₽"
   },
   {
     "tag": "ЗАПЧАСТИ",
@@ -976,7 +1034,9 @@
       }
     ],
     "thumb": "images/thumbs/photo_26.webp",
-    "slug": "nanni-z6-300"
+    "slug": "nanni-z6-300",
+    "term": "2–3 дня",
+    "price": "от 45 000 ₽"
   },
   {
     "tag": "ЗАПЧАСТИ",
@@ -998,7 +1058,9 @@
       }
     ],
     "thumb": "images/thumbs/photo_30.webp",
-    "slug": "volvo-penta-dph-c-2"
+    "slug": "volvo-penta-dph-c-2",
+    "term": "3–5 дней",
+    "price": "от 35 000 ₽"
   },
   {
     "tag": "ТО",
@@ -1012,7 +1074,9 @@
       }
     ],
     "thumb": "images/thumbs/photo_33.webp",
-    "slug": "to-volvo-penta-d6"
+    "slug": "to-volvo-penta-d6",
+    "term": "1–2 дня",
+    "price": "от 30 000 ₽"
   },
   {
     "tag": "КОРПУС",
@@ -1025,6 +1089,8 @@
         "dataUrl": "images/16815060683394.mp4"
       }
     ],
-    "slug": "udalenie-starogo-lkp"
+    "slug": "udalenie-starogo-lkp",
+    "term": "2–5 дней",
+    "price": "от 40 000 ₽"
   }
 ]
