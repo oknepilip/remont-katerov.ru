@@ -3,6 +3,7 @@
 (function () {
   var WORKER = 'https://soft-cherry-0d1a.pilipenko470.workers.dev/';
   var MAIL = 'https://formsubmit.co/ajax/info@mmgmt.ru';
+  var MAXURL = 'https://max.ru/u/f9LHodD0cOI1N1qFl1Eb7KUrCI3uWOSfiHIY3FNTqloJN3x5KZoaxPAHCyY';
   var YM = 109135905, TG = 'Remont_katerov', PHONE = '+79217727177', PHONE_TXT = '+7 921 772-71-77';
 
   function goal(name, params) { try { if (window.ym) ym(YM, 'reachGoal', name, params || {}); } catch (e) {} }
@@ -51,7 +52,7 @@
       '<label class="lf-consent"><input type="checkbox" name="consent"> <span>Согласен(а) на <a href="/soglasie/" target="_blank">обработку персональных данных</a></span></label>' +
       '<button type="button" class="lf-btn">' + esc(t.button || 'Отправить заявку') + ' →</button>' +
       '<div class="lf-msg" role="status"></div>' +
-      '<div class="lf-note">Фото и видео удобно прислать в Telegram <a href="https://t.me/' + TG + '" target="_blank" rel="noopener">@' + TG + '</a> или в MAX на номер ' + PHONE_TXT + '. Отвечаем в рабочее время, 9:00–18:00.</div>';
+      '<div class="lf-note">Фото и видео удобно прислать в Telegram <a href="https://t.me/' + TG + '" target="_blank" rel="noopener">@' + TG + '</a> или в <a href="' + MAXURL + '" target="_blank" rel="noopener">MAX</a>. Отвечаем в рабочее время, 9:00–18:00.</div>';
     var btn = box.querySelector('.lf-btn'), msg = box.querySelector('.lf-msg');
     btn.addEventListener('click', function () {
       var v = function (n) { var el = box.querySelector('[name=' + n + ']'); return el ? el.value.trim() : ''; };
@@ -69,20 +70,8 @@
     var b = document.createElement('div'); b.className = 'cbar';
     b.innerHTML = '<a href="tel:' + PHONE + '" class="cb-call"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Позвонить</a>' +
       '<a href="https://t.me/' + TG + '" target="_blank" rel="noopener" class="cb-tg"><svg viewBox="0 0 24 24"><path d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4zM8.4 13.4l10-6.3c.5-.3.9-.1.5.2l-8.6 7.8-.3 3.6z"/></svg>Telegram</a>' +
-      '<button type="button" class="cb-max"><b>MAX</b>MAX</button>';
+      '<a href="' + MAXURL + '" target="_blank" rel="noopener" class="cb-max"><b>MAX</b>MAX</a>';
     document.body.appendChild(b); document.body.classList.add('has-cbar');
-    b.querySelector('.cb-max').addEventListener('click', function () {
-      goal('click_max');
-      var pop = document.querySelector('.cb-pop');
-      if (pop) { pop.remove(); return; }
-      pop = document.createElement('div'); pop.className = 'cb-pop';
-      pop.innerHTML = 'В MAX напишите нам на номер<br><b>' + PHONE_TXT + '</b><div><button type="button" class="cb-copy">Скопировать номер</button> <a href="tel:' + PHONE + '">Позвонить</a></div>';
-      document.body.appendChild(pop);
-      pop.querySelector('.cb-copy').addEventListener('click', function () {
-        var done = function () { pop.querySelector('.cb-copy').textContent = 'Скопировано ✓'; };
-        if (navigator.clipboard) navigator.clipboard.writeText(PHONE).then(done, done); else done();
-      });
-    });
   }
 
   var CSS = '.lead-form{margin:28px 0;padding:24px;background:#fff;border:1px solid #e3e7ec;border-left:4px solid #d45a00;font-family:inherit}' +
@@ -115,6 +104,7 @@
       var h = a.getAttribute('href') || '';
       if (h.indexOf('tel:') === 0) goal('click_phone');
       else if (h.indexOf('t.me/') > -1) goal('click_tg');
+      else if (h.indexOf('max.ru/') > -1) goal('click_max');
       else if (h.indexOf('mailto:') === 0) goal('click_email');
     }, true);
     if (location.pathname.indexOf('/ceny/') === 0) goal('view_prices');

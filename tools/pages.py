@@ -138,7 +138,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 </footer>
 {SITE_MODALS}
 <script src="/assets/site.js?v=1"></script>
-<script src="/assets/lead.js?v=2" defer></script>
+<script src="/assets/lead.js?v=3" defer></script>
 </body>
 </html>
 """
