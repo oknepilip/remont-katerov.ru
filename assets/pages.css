@@ -210,3 +210,11 @@ body.gen .text ul.perks{padding:0}
 .f-select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:#fff;margin:4px 0 6px;color:var(--ink)}
 .f-select:disabled{color:#9aa4b2;background:#f6f5f2}
 .lc-dyn{border-top-color:var(--orange)}
+.toc-box{background:#f6f4f0;border-left:3px solid var(--orange);border-radius:8px;padding:18px 22px;margin:0 0 30px}
+.toc-box b{display:block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+body.gen .text .toc-box ol{margin:0;padding-left:22px;columns:2;column-gap:32px}
+body.gen .text .toc-box li{margin:0 0 6px;font-size:15px;break-inside:avoid}
+.text pre{background:#1a2535;color:#e8edf3;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+.text code{font-family:Menlo,Consolas,monospace;font-size:.9em}
+.text h4{font-size:18px;margin:22px 0 8px}
+@media(max-width:700px){body.gen .text .toc-box ol{columns:1}}

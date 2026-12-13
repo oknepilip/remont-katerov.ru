@@ -95,7 +95,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=1">
-<link rel="stylesheet" href="/assets/pages.css?v=21">
+<link rel="stylesheet" href="/assets/pages.css?v=22">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -437,13 +437,13 @@ SEC_ORDER = {k: i for i, (k, _) in enumerate(SECS)}
 TOPICS = [("outboard", "Подвесные моторы"), ("inboard", "Стационарные двигатели"), ("season", "Сезонные работы"), ("welding", "Сварка"),
           ("painting", "Покраска и покрытия"), ("inspect", "Осмотр и контроль"), ("electric", "Электрика и генераторы")]
 TOPIC_MAP = {
-    "outboard": ["motor-ne-zavoditsya", "motor-glohnet", "motor-ne-nabiraet-oboroty", "peregrev-lodochnogo-motora", "voda-v-reduktore", "maslo-v-reduktor", "svechi-lodochnogo-motora", "konservaciya-lodochnogo-motora", "raskonservaciya-lodochnogo-motora", "impeller-replacement"],
-    "inboard": ["impeller-replacement", "oil-analysis", "shaft-alignment", "volvo-penta-vodia-codes"],
+    "outboard": ["mozgi-morskih-dvigatelej", "motor-ne-zavoditsya", "motor-glohnet", "motor-ne-nabiraet-oboroty", "peregrev-lodochnogo-motora", "voda-v-reduktore", "maslo-v-reduktor", "svechi-lodochnogo-motora", "konservaciya-lodochnogo-motora", "raskonservaciya-lodochnogo-motora", "impeller-replacement"],
+    "inboard": ["mozgi-morskih-dvigatelej", "impeller-replacement", "oil-analysis", "shaft-alignment", "volvo-penta-vodia-codes"],
     "season": ["winterization-checklist", "konservaciya-lodochnogo-motora", "raskonservaciya-lodochnogo-motora", "maslo-v-reduktor"],
     "welding": ["svarka-alyuminievogo-katera", "zamena-listov-obshivki"],
     "painting": ["pokraska-alyuminievogo-katera", "antifouling-dlya-alyuminiya", "kogda-mozhno-krasit", "aluminium-sandblasting"],
-    "inspect": ["uzk-hull-survey", "oil-analysis", "thermal-imaging-electrics", "volvo-penta-vodia-codes", "zamena-listov-obshivki"],
-    "electric": ["parallel-generators", "thermal-imaging-electrics"],
+    "inspect": ["mozgi-morskih-dvigatelej", "uzk-hull-survey", "oil-analysis", "thermal-imaging-electrics", "volvo-penta-vodia-codes", "zamena-listov-obshivki"],
+    "electric": ["mozgi-morskih-dvigatelej", "parallel-generators", "thermal-imaging-electrics"],
 }
 def topics_of(slug): return " ".join(t for t, lst in TOPIC_MAP.items() if slug in lst)
 ART_BRANDS = {"maslo-v-reduktor": ["Yamaha", "Tohatsu", "Honda", "Mercury", "Suzuki"], "volvo-penta-vodia-codes": ["Volvo Penta"], "shaft-alignment": ["Volvo Penta", "MAN"]}

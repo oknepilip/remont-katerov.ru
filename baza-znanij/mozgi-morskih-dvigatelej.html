@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мозги морских двигателей: системы управления и протоколы — библиотека remont-katerov.ru</title>
+<meta name="description" content="Как устроены блоки управления судовых дизелей и подвесных моторов, поколения систем, протоколы CAN, J1939 и NMEA 2000, интеграция на судне, типовые отказы, диагностика и практикум с USB-CAN адаптером.">
+<link rel="canonical" href="https://remontkaterov.ru/baza-znanij/mozgi-morskih-dvigatelej.html">
+
+<meta property="og:type" content="website"><meta property="og:title" content="Мозги морских двигателей: системы управления и протоколы — библиотека remont-katerov.ru"><meta property="og:description" content="Как устроены блоки управления судовых дизелей и подвесных моторов, поколения систем, протоколы CAN, J1939 и NMEA 2000, интеграция на судне, типовые отказы, диагностика и практикум с USB-CAN адаптером."><meta property="og:url" content="https://remontkaterov.ru/baza-znanij/mozgi-morskih-dvigatelej.html">
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/pages.css?v=22">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://remontkaterov.ru/"}, {"@type": "ListItem", "position": 2, "name": "Библиотека", "item": "https://remontkaterov.ru/biblioteka/"}, {"@type": "ListItem", "position": 3, "name": "Мозги морских двигателей: системы управления и протоколы"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Мозги морских двигателей: системы управления и протоколы", "description": "Как устроены блоки управления судовых дизелей и подвесных моторов, поколения систем, протоколы CAN, J1939 и NMEA 2000, интеграция на судне, типовые отказы, диагностика и практикум с USB-CAN адаптером.", "inLanguage": "ru", "publisher": {"@id": "https://remontkaterov.ru/#org"}, "mainEntityOfPage": "https://remontkaterov.ru/baza-znanij/mozgi-morskih-dvigatelej.html"}</script>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109135905','ym');ym(109135905,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/109135905" style="position:absolute;left:-9999px" alt=""></div></noscript>
+</head>
+<body class="gen">
+<nav id="mainNav">
+  <a href="/" class="logo">
+    <div class="logo-icon"><img src="/logo-128.webp" alt="remont-katerov.ru"></div>
+    <div style="display:flex;flex-direction:column;">
+      <div class="logo-name">REMONT-KATEROV.RU</div>
+      <div class="logo-sub">Профессиональный судоремонт</div>
+    </div>
+  </a>
+  <div class="nav-phone-center"><a class="npc-tel" href="tel:+79217727177" aria-label="Позвонить: +7 921 772-71-77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+7 921 772-71-77</a><a class="npc-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
+
+  <button class="nav-burger" id="burger" aria-label="Меню" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/works.html">Наши работы</a></li>
+    <li><a href="/biblioteka/" class="active">Библиотека</a></li>
+    <li><a href="/magazin/">Магазин</a></li>
+    <li class="nav-services-li" id="navServicesLi">
+      <button class="nav-services-trigger" id="navServicesTrigger" aria-expanded="false" aria-haspopup="true">
+        Услуги
+        <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <ul class="nav-services-drop" id="navServicesDrop" role="menu">
+        <li role="none"><a href="/service-diagnostika.html" role="menuitem">Диагностика</a></li>
+        <li role="none"><a href="/service-mechanika.html" role="menuitem">Механика</a></li>
+        <li role="none"><a href="/service-elektrika.html" role="menuitem">Электрика</a></li>
+        <li role="none"><a href="/service-korpus.html" role="menuitem">Корпусные работы</a></li>
+        <li role="none"><a href="/service-interer.html" role="menuitem">Интерьер</a></li>
+        <li role="none"><a href="/service-proektirovanie.html" role="menuitem">Проектирование</a></li>
+        <li role="none"><a href="/service-upravlenie.html" role="menuitem">Управление проектом</a></li>
+        <li role="none"><a href="/service-zapchasti.html" role="menuitem">Оборудование и поставки</a></li>
+      </ul>
+    </li>
+    <li class="nav-cta-li"><a href="/#contact">Заявка</a></li>
+  </ul>
+</nav>
+<div class="page-hero gen-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="page-hero-left">
+      <div class="page-eyebrow">Библиотека · Диагностика</div>
+      <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:clamp(28px,3.5vw,52px);line-height:0.98;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.6s 0.35s both;">Мозги морских двигателей: системы управления и протоколы</h1>
+      <p class="page-hero-desc">Как устроены блоки управления судовых дизелей и подвесных моторов, поколения систем, протоколы CAN, J1939 и NMEA 2000, интеграция на судне, типовые отказы, диагностика и практикум с USB-CAN адаптером.</p>
+    </div>
+  </div>
+  <div class="page-hero-waterline"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,7 C100,2 200,12 300,7 C400,2 500,12 600,7 C700,2 800,12 900,7 C1000,2 1100,12 1200,7" stroke="rgba(212,90,0,0.45)" stroke-width="1.5" fill="none"/></svg></div>
+</div>
+<main>
+<div class="crumbs" role="navigation" aria-label="Навигация"><a href="/">Главная</a> <span>›</span> <a href="/biblioteka/">Библиотека</a> <span>›</span> <span>Мозги морских двигателей: системы управления и протоколы</span></div>
+<article class="text">
+  
+  
+  
+  <div class="toc-box" aria-label="Оглавление"><b>Содержание</b><ol><li><a href="#s1">Как читать эту статью</a></li><li><a href="#s2">Что такое «мозги» морского двигателя</a></li><li><a href="#s3">Часть 1. Что вообще регулирует электроника</a></li><li><a href="#s4">Часть 2. Анатомия контроллера: что внутри железной коробки</a></li><li><a href="#s5">Часть 3. Датчики и исполнительные механизмы</a></li><li><a href="#s6">Часть 4. Алгоритмы: как «мозги» думают</a></li><li><a href="#s7">Часть 5. Четыре уровня «мозгов» и независимость защиты</a></li><li><a href="#s8">Часть 6. Поколения: чем новее, тем меньше решает железо</a></li><li><a href="#s9">Часть 7. Какая система на каком двигателе</a></li><li><a href="#s10">Часть 8. Протоколы: от физики до кадра</a></li><li><a href="#s11">Часть 9. Интеграция на судне и требования класса</a></li><li><a href="#s12">Часть 10. Тенденции</a></li><li><a href="#s13">Часть 11. Статистика и распространённость: факт или оценка</a></li><li><a href="#s14">Часть 12. Диагностика: типовые отказы и как их ловить</a></li><li><a href="#s15">Часть 13. Подвесные моторы: отдельный мир</a></li><li><a href="#s16">Часть 14. Практикум с USB-CAN адаптером (CANalyst-II)</a></li><li><a href="#s17">Часть 15. Чек-листы и типичные ошибки</a></li><li><a href="#s18">Часть 16. Шпаргалка: цифры, которые стоит помнить</a></li><li><a href="#s19">Часть 17. Глоссарий</a></li><li><a href="#s20">Часть 18. Как проверять факты и что читать</a></li><li><a href="#s21">Приложение Б. Что проверить у производителя перед работой</a></li></ol></div>
+<h2 id="s1">Как читать эту статью</h2>
+<p>Материал разбит на пять ступеней. Новичок идёт подряд (части 1–8). Тем, кто уже подключался к шине, части 9–14 служат справочником. Часть 14 — практикум «руками», части 15–18 — чек-листы, шпаргалка, глоссарий и источники для самопроверки.</p>
+<p><strong>Таблица 1 — Маршрут чтения: пять ступеней</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Ступень</strong></th>
+<th><strong>Части</strong></th>
+<th><strong>Что вы сможете после</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Новичок</td>
+<td>1–3</td>
+<td>Понимать, что физически регулирует электроника и из чего состоит блок</td>
+</tr>
+<tr class="even">
+<td>Практик</td>
+<td>4–7</td>
+<td>Читать схему, отличать поколения и платформы, знать «кто на чём»</td>
+</tr>
+<tr class="odd">
+<td>Инженер</td>
+<td>8–11</td>
+<td>Разбирать кадры CAN/J1939/N2K, понимать интеграцию и требования класса</td>
+</tr>
+<tr class="even">
+<td>Сервисник</td>
+<td>12–15</td>
+<td>Диагностировать отказы, снимать логи, работать адаптером</td>
+</tr>
+<tr class="odd">
+<td>Эксперт</td>
+<td>16–18</td>
+<td>Проектировать, спорить с производителем на его языке, проверять факты</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Дисклеймер о точности. Технические детали приведены по общеизвестной документации производителей, стандартам SAE/IEC/IMO и правилам классификационных обществ, без сверки с актуальными редакциями. Числовые доли рынка и распространённости протоколов в части 11 явно помечены как оценки. Перед проектированием, ремонтом или закупкой сверяйтесь с Service/Workshop Manual конкретной модели и с бюллетенями завода.</em></p>
+<h2 id="s2">Что такое «мозги» морского двигателя</h2>
+<p>Мозги морского двигателя — это не один блок, а четыре уровня электроники: от контроллера впрыска на самом двигателе до судовой системы автоматизации и береговых сервисов. Каждый уровень решает свою задачу и говорит на своём «языке» (протоколе). Разделение уровней — не маркетинг, а требование безопасности: контур управления и контур аварийной защиты должны отказывать независимо. Подробно — часть 5.</p>
+<h2 id="s3">Часть 1. Что вообще регулирует электроника</h2>
+<p>Дизель — это машина, где нужно <strong>в правильный момент впрыснуть правильную порцию топлива в правильный объём воздуха</strong>. Всё остальное обслуживает эти три «правильно»:</p>
+<ul>
+<li><p><strong>Воздух:</strong> наддув (турбина, wastegate/VGT, двухступенчатый наддув), температура наддувочного воздуха, EGR, байпас, фазы газораспределения (Miller).</p></li>
+<li><p><strong>Топливо:</strong> давление (рейл/ТНВД), момент начала впрыска (SOI), длительность и форма (pilot/main/post), число впрысков за цикл.</p></li>
+<li><p><strong>Момент времени:</strong> угол поворота коленвала. Без синхронизации по датчикам коленвала и распредвала электроника слепа.</p></li>
+</ul>
+<p>Отсюда базовая триада любого контроллера: измерить положение → измерить состояние (давления/температуры) → выдать управляющее воздействие с точностью до градуса поворота коленвала. На 1000 об/мин один градус — это ~167 мкс. Именно поэтому контуры впрыска живут в единицах миллисекунд и микросекунд, а не «сотен миллисекунд», как судовая автоматика.</p>
+<h3 id="ключевой-компромисс-nox-сажа-расход">1.1 Ключевой компромисс: NOx ↔︎ сажа ↔︎ расход</h3>
+<p>Ранний впрыск = выше температура = больше NOx, меньше сажи. Поздний — наоборот. Электроника позволяет двигать этот компромисс по нагрузке и оборотам (карты), а SCR/EGR — «дочистить» выхлоп, чтобы снова оптимизировать сам цилиндр. Вся современная калибровка — хождение по этой границе.</p>
+<h3 id="второй-компромисс-воздух-и-топливо-при-разгоне">1.2 Второй компромисс: воздух и топливо при разгоне</h3>
+<p>Дали топлива больше, чем турбина успела подать воздуха → дым, перегрев, закоксовка. Поэтому в любом ЭБУ есть smoke limiter (ограничение топлива по фактическому давлению наддува) и ограничитель темпа набора нагрузки. Это то, что оператор катера ощущает как «мотор не сразу подхватывает».</p>
+<h2 id="s4">Часть 2. Анатомия контроллера: что внутри железной коробки</h2>
+<p><strong>Таблица 2 — Подсистемы ЭБУ и зачем они устроены именно так</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Подсистема</strong></th>
+<th><strong>Что это</strong></th>
+<th><strong>Почему так сделано</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вычислитель</td>
+<td>MCU/DSP, часто двухъядерный с отдельным ядром безопасности; иногда FPGA для угловых событий</td>
+<td>Впрыск считается по углу, а не по таймеру → нужен «угловой» планировщик</td>
+</tr>
+<tr class="even">
+<td>Драйверы форсунок</td>
+<td>Каскады с boost-напряжением 50–100 В, токовое управление peak &amp; hold</td>
+<td>Соленоид надо быстро открыть и удержать малым током; пьезо — сотни вольт</td>
+</tr>
+<tr class="odd">
+<td>Драйверы актуаторов</td>
+<td>H-мосты, ШИМ-каналы, токовая обратная связь</td>
+<td>Пропорциональные клапаны, дроссели, EGR, дозация мочевины</td>
+</tr>
+<tr class="even">
+<td>Аналоговые входы</td>
+<td>0–5 В, 4–20 мА, NTC/PT1000, термопары, тензо (давление в цилиндре)</td>
+<td>Разные эпохи и разные типы датчиков</td>
+</tr>
+<tr class="odd">
+<td>Частотные входы</td>
+<td>Коленвал, распредвал, TDC, обороты турбины</td>
+<td>VR-датчик даёт амплитуду, зависящую от оборотов; Холла — стабильный уровень</td>
+</tr>
+<tr class="even">
+<td>Дискретные входы</td>
+<td>Аварийные, «стоп», нейтраль, чек безопасности (lanyard)</td>
+<td>Часть сигналов обрабатывается аппаратно, минуя логику</td>
+</tr>
+<tr class="odd">
+<td>Питание</td>
+<td>12/24 В DC, широкий допуск, защита от переполюсовки, load dump, провалов при пуске</td>
+<td>Пуск стартером роняет напряжение до 6–8 В — ЭБУ не должен перезагружаться</td>
+</tr>
+<tr class="even">
+<td>Watchdog и супервизор</td>
+<td>Внешний и внутренний сторожевые таймеры, контроль АЦП/ОЗУ</td>
+<td>Отказ ПО должен вести к безопасному состоянию, а не к «полному газу»</td>
+</tr>
+<tr class="odd">
+<td>Память</td>
+<td>Flash (ПО и карты), EEPROM (моточасы, VIN, коды), калибровочные страницы</td>
+<td>Отдельная защищённая область с checksum/подписью</td>
+</tr>
+<tr class="even">
+<td>Связь</td>
+<td>1–3 канала CAN, RS-485, Ethernet, иногда LIN/K-line для сервиса</td>
+<td>Внутренняя шина ≠ внешняя шина ≠ сервисная</td>
+</tr>
+<tr class="odd">
+<td>Конструктив</td>
+<td>Литой корпус, IP65/IP67, конформное покрытие, −40…+85/105 °C</td>
+<td>Машинное отделение: масло, соль, вибрация, +60 °C у турбины</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Практический вывод №1 для сервисника:</strong> ЭБУ — самый надёжный узел этой цепочки. Отказы идут в порядке: разъёмы/окисление → массы и питание → датчики → проводка (потёртости о раму) → актуаторы → и только потом сам блок. Прежде чем «менять мозги», проверяйте питание под нагрузкой и падение напряжения на массах.</p>
+<h2 id="s5">Часть 3. Датчики и исполнительные механизмы</h2>
+<h3 id="датчики">3.1 Датчики</h3>
+<p><strong>Таблица 3 — Датчики двигателя: диапазоны и поведение ЭБУ при отказе</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Параметр</strong></th>
+<th><strong>Типовой датчик</strong></th>
+<th><strong>Порядок величин</strong></th>
+<th><strong>Реакция ЭБУ на отказ</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Положение коленвала</td>
+<td>Индуктивный/Холла, венец или диск</td>
+<td>60−2 зуба, зазор 0,5–1,5 мм</td>
+<td>Нет синхронизации → не запускается/останов</td>
+</tr>
+<tr class="even">
+<td>Фазы (распредвал)</td>
+<td>Холла</td>
+<td>1 импульс на цикл</td>
+<td>Пуск «по коленвалу» с потерей точности или запрет пуска</td>
+</tr>
+<tr class="odd">
+<td>TDC (малооборотные)</td>
+<td>Индуктивные, дублированные</td>
+<td>по одному на цилиндр</td>
+<td>Переход на резервный канал, сигнализация</td>
+</tr>
+<tr class="even">
+<td>Давление в рейле</td>
+<td>Пьезорезистивный, 0,5–4,5 В</td>
+<td>HS CR 1600–2500 бар; малооборотный FO 600–1000 бар</td>
+<td>Ограничение мощности или останов</td>
+</tr>
+<tr class="odd">
+<td>Давление наддува (MAP)</td>
+<td>Абсолютный, 0,5–4,5 В</td>
+<td>1,5–4,5 бар абс.</td>
+<td>Дым-лимитер уходит в консервативную карту</td>
+</tr>
+<tr class="even">
+<td>Температура ОЖ/масла</td>
+<td>NTC</td>
+<td>−40…+150 °C</td>
+<td>Подстановка «безопасного» значения, дерейт</td>
+</tr>
+<tr class="odd">
+<td>Давление масла</td>
+<td>Резистивный / 4–20 мА</td>
+<td>1–6 бар</td>
+<td>Аварийная защита отдельным контуром</td>
+</tr>
+<tr class="even">
+<td>Температура выхлопа по цилиндрам</td>
+<td>Термопара K/N</td>
+<td>250–600 °C</td>
+<td>Сигнализация дисбаланса цилиндра</td>
+</tr>
+<tr class="odd">
+<td>Давление в цилиндре</td>
+<td>Пьезокварц (индикаторный канал)</td>
+<td>до 200+ бар</td>
+<td>Отключение цилиндрового замкнутого контроля</td>
+</tr>
+<tr class="even">
+<td>Детонация/пропуски</td>
+<td>Датчик давления или структурный шум</td>
+<td>окно по углу</td>
+<td>Сдвиг впрыска, коррекция смеси, дерейт цилиндра</td>
+</tr>
+<tr class="odd">
+<td>NOx / λ (SCR)</td>
+<td>Керамический зонд с подогревом</td>
+<td>ppm / λ</td>
+<td>Модельная дозация, дерейт по правилам</td>
+</tr>
+<tr class="even">
+<td>Утечки газа (DF)</td>
+<td>Каталитические/ИК датчики CH4</td>
+<td>% НКПР</td>
+<td>ESD: мастер-клапан, продувка, переход на дизель</td>
+</tr>
+<tr class="odd">
+<td>Туман масла в картере (OMD)</td>
+<td>Оптический</td>
+<td>мг/л</td>
+<td>Независимый shutdown</td>
+</tr>
+<tr class="even">
+<td>Температура подшипников</td>
+<td>PT100/термопары</td>
+<td>60–120 °C</td>
+<td>Slowdown/shutdown по классу</td>
+</tr>
+<tr class="odd">
+<td>Уровень воды в топливе</td>
+<td>Ёмкостный/поплавковый</td>
+<td>—</td>
+<td>Сигнализация, иногда дерейт</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="исполнительные-механизмы">3.2 Исполнительные механизмы</h3>
+<p><strong>Таблица 4 — Актуаторы: что делает и где встречается</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Механизм</strong></th>
+<th><strong>Что делает</strong></th>
+<th><strong>Где встречается</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Форсунка соленоид/пьезо</td>
+<td>Доза и форма впрыска</td>
+<td>Все Common Rail дизели</td>
+</tr>
+<tr class="even">
+<td>Насос-форсунка (unit injector)</td>
+<td>Давление создаётся в цилиндровом узле</td>
+<td>Старые Cat/Detroit, часть MTU</td>
+</tr>
+<tr class="odd">
+<td>FIVA / ELFI</td>
+<td>Гидравлическое управление впрыском</td>
+<td>MAN ME-C / ME-B</td>
+</tr>
+<tr class="even">
+<td>ELGI и газовый блок</td>
+<td>Впрыск газа под высоким давлением</td>
+<td>MAN ME-GI</td>
+</tr>
+<tr class="odd">
+<td>Клапан газа низкого давления</td>
+<td>Газ во впуск/продувку, цикл Otto</td>
+<td>WinGD X-DF, W50DF, W31DF</td>
+</tr>
+<tr class="even">
+<td>Гидропривод выпускного клапана</td>
+<td>Электронные «фазы» вместо кулачка</td>
+<td>RT-flex / X, ME-C</td>
+</tr>
+<tr class="odd">
+<td>Привод рейки ТНВД</td>
+<td>Электронный регулятор оборотов</td>
+<td>Поколение 2</td>
+</tr>
+<tr class="even">
+<td>Wastegate / VGT / байпас</td>
+<td>Управление наддувом</td>
+<td>Четырёхтактные</td>
+</tr>
+<tr class="odd">
+<td>EGR-клапан и блоуэр</td>
+<td>Рециркуляция для Tier III</td>
+<td>MAN ME-C EGR, Wärtsilä, MTU</td>
+</tr>
+<tr class="even">
+<td>Дозатор мочевины</td>
+<td>SCR</td>
+<td>Tier III / EPA на четырёхтактных</td>
+</tr>
+<tr class="odd">
+<td>Alpha Lubricator / лубрикаторы</td>
+<td>Порционная цилиндровая смазка</td>
+<td>Малооборотные</td>
+</tr>
+<tr class="even">
+<td>Электронный актуатор дросселя</td>
+<td>Воздух/реверс, DBW</td>
+<td>Катера, DF-генераторы</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Цифры для памяти:</strong> пилотная порция дизеля на ME-GI — единицы процентов энергии, на X-DF (Otto, низкое давление) — порядка 1 %; давление газа ME-GI ~300 бар, X-DF — низкое (единицы–десятки бар, зависит от модели); цилиндровая смазка типично 0,6–1,2 г/кВт·ч с подбором BN масла под серу топлива; окно SCR ~300–450 °C (на малой нагрузке — проблема).</p>
+<h2 id="s6">Часть 4. Алгоритмы: как «мозги» думают</h2>
+<h3 id="три-слоя-внутри-одного-эбу">4.1 Три слоя внутри одного ЭБУ</h3>
+<ol type="1">
+<li><p><strong>Карты (feedforward).</strong> Обороты + нагрузка → базовые уставки: давление рейла, SOI, длительность, наддув, λ. Результат стендовой калибровки, тысячи точек.</p></li>
+<li><p><strong>Замкнутые контуры (PID и наблюдатели).</strong> Давление рейла, λ, температуры, обороты, наддув. Карты дают «примерно правильно», контур доводит до точного.</p></li>
+<li><p><strong>Ограничители и арбитры.</strong> Дым-лимитер, тепловой дерейт, детонация, защита вала/коробки, дерейт по NOx и мочевине. Побеждает <strong>самое консервативное</strong> требование.</p></li>
+</ol>
+<h3 id="регулятор-оборотов-то-что-отличает-судно-от-автомобиля">4.2 Регулятор оборотов: то, что отличает судно от автомобиля</h3>
+<p><strong>Таблица 5 — Режимы регулирования оборотов и мощности</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Режим</strong></th>
+<th><strong>Суть</strong></th>
+<th><strong>Где нужен</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Isochronous (астатический)</td>
+<td>Обороты и частота держатся независимо от нагрузки</td>
+<td>Один ДГ в сети, изолированный режим</td>
+</tr>
+<tr class="even">
+<td>Droop 3–5 % (статический)</td>
+<td>Обороты слегка падают с нагрузкой</td>
+<td>Параллельная работа ДГ: без droop нагрузка «гуляет»</td>
+</tr>
+<tr class="odd">
+<td>Load sharing / load control</td>
+<td>Распределение активной и реактивной нагрузки</td>
+<td>PMS судовой электростанции</td>
+</tr>
+<tr class="even">
+<td>Load-dependent start/stop</td>
+<td>Автозапуск и останов агрегатов по нагрузке</td>
+<td>PMS, экономия моточасов</td>
+</tr>
+<tr class="odd">
+<td>Load shedding</td>
+<td>Сброс неответственных потребителей при перегрузе</td>
+<td>Предотвращение blackout</td>
+</tr>
+<tr class="even">
+<td>Speed/torque mode гребного вала</td>
+<td>Обороты или тяга по рукоятке</td>
+<td>Главная установка, CPP/FPP</td>
+</tr>
+</tbody>
+</table></div>
+<p>Требования к переходным процессам нормируются <strong>ISO 8528</strong> (классы G2/G3 для ДГ): провал частоты при набросе и время восстановления. Поэтому «дизель-генератор с электронным регулятором» ≠ «любой электронный регулятор»: калибровка под наброс важнее красивой карты.</p>
+<h3 id="продвинутые-контуры-признак-поколения-4">4.3 Продвинутые контуры — признак поколения 4</h3>
+<ul>
+<li><p><strong>Балансировка по давлению в цилиндре:</strong> по индикаторной диаграмме вычисляются CA50 (угол 50 % выгорания) и IMEP; ЭБУ выравнивает цилиндры по работе, а не по одинаковой длительности впрыска.</p></li>
+<li><p><strong>Knock/misfire control на газовых:</strong> сдвиг момента зажигания и впрыска пилота, коррекция λ; при устойчивой детонации — переход на дизель.</p></li>
+<li><p><strong>Lambda control:</strong> для Otto-DF λ порядка 1,7–2,0; выход из окна = детонация или пропуски → мгновенная коррекция.</p></li>
+<li><p><strong>SCR-дозация:</strong> модель NOx + датчик NOx + температура; защита от ammonia slip; при пустом баке мочевины — законный дерейт (inducement), а не отключение.</p></li>
+<li><p><strong>EGR:</strong> доля рециркуляции по нагрузке, блоуэр, обработка и сброс конденсата и промывочной воды.</p></li>
+<li><p><strong>Управление газом (DF/GI):</strong> окно впрыска, контроль давления и утечек, двойные стенки, вентиляция, азотная продувка, автоматический переход на жидкое топливо с журналом причин.</p></li>
+<li><p><strong>Цилиндровая смазка:</strong> дозирование по нагрузке и сере топлива, синхронизация с положением поршня; тренд расхода масла — ранний индикатор износа гильзы.</p></li>
+</ul>
+<h2 id="s7">Часть 5. Четыре уровня «мозгов» и независимость защиты</h2>
+<p><strong>Таблица 6 — Четыре уровня электроники судовой двигательной установки</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Уровень</strong></th>
+<th><strong>Что делает</strong></th>
+<th><strong>Примеры</strong></th>
+<th><strong>Время реакции</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Контроллер двигателя (ECU/ECM/EMS)</td>
+<td>Впрыск, фазы, наддув, EGR/SCR, регулирование оборотов</td>
+<td>MAN ME-ECS, WinGD WECS, Wärtsilä UNIC, Cat ADEM, MTU ADEC</td>
+<td>единицы мс (угловые события — мкс)</td>
+</tr>
+<tr class="even">
+<td>2. Защита (Safety/Shutdown/ESD)</td>
+<td>Независимая аварийная остановка и сброс нагрузки</td>
+<td>Safety-модуль WECS, UNIC, SaCoSone; отдельные реле и ПЛК, OMD</td>
+<td>десятки мс</td>
+</tr>
+<tr class="odd">
+<td>3. Автоматизация судна (AMS, ДАУ, PMS)</td>
+<td>Сигнализация, дистанционное управление, распределение мощности</td>
+<td>Kongsberg K-Chief, ABB System 800xA, Wärtsilä NACOS, Valmet DNA, Nabtesco</td>
+<td>сотни мс</td>
+</tr>
+<tr class="even">
+<td>4. Данные и аналитика</td>
+<td>Мониторинг состояния, предиктив, отчёты по выбросам и топливу</td>
+<td>WinGD WiDE, MAN CEON, Wärtsilä Expert Insight, облачные платформы</td>
+<td>секунды и дольше</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Почему разделение обязательно.</strong> Если один процессор считает и впрыск, и «пора глушить», его отказ убивает обе функции. Поэтому класс требует: остановка по превышению оборотов и по критически низкому давлению масла <strong>не зависит</strong> от основного ЭБУ (отдельный датчик, отдельная логика, часто аппаратная), а команды «стоп» проходят и по шине, и отдельным проводом.</p>
+<h3 id="slowdown-против-shutdown">5.1 Slowdown против Shutdown</h3>
+<p><strong>Таблица 7 — Типовая логика защиты (точные уставки — в Service Manual)</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Реакция</strong></th>
+<th><strong>Типовые причины</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Slowdown (снижение нагрузки)</td>
+<td>Высокая температура ОЖ и масла, высокая температура наддува, отклонение температуры выхлопа цилиндра, отказ лубрикатора, засорение фильтра</td>
+</tr>
+<tr class="even">
+<td>Shutdown (останов)</td>
+<td>Превышение оборотов (обычно ~112–115 % номинала, независимый канал), критически низкое давление масла, туман масла в картере, пожар в продувочном ресивере, аварийный стоп</td>
+</tr>
+<tr class="odd">
+<td>Override</td>
+<td>Для главной установки класс допускает override части shutdown в аварийной ситуации — <strong>кроме превышения оборотов</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="резервирование-и-функциональная-безопасность">5.2 Резервирование и функциональная безопасность</h3>
+<ul>
+<li><p>Двойное питание от разных шин 24 В (или АКБ + UPS), двойная шина CAN A/B.</p></li>
+<li><p>Отказ одного цилиндрового модуля (CCU/FCM) не останавливает двигатель — работа с отключённым цилиндром и дерейтом.</p></li>
+<li><p>Кольца Ethernet (MRP), PRP/HSR по IEC 62439-3 для критичных сетей.</p></li>
+<li><p>Голосование 2oo2/2oo3 для аварийных каналов; de-energize to trip как fail-safe.</p></li>
+<li><p>SIL по IEC 61508 для контура защиты (типично SIL 2 — проектное решение, а не универсальная цифра).</p></li>
+</ul>
+<h2 id="s8">Часть 6. Поколения: чем новее, тем меньше решает железо</h2>
+<p><strong>Таблица 8 — Четыре поколения управления — все четыре до сих пор на флоте</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Поколение</strong></th>
+<th><strong>Что управляется электроникой</strong></th>
+<th><strong>Типичные двигатели</strong></th>
+<th><strong>Примеры решений</strong></th>
+<th><strong>Эпоха</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Механическое</td>
+<td>Ничего: обороты держит механический регулятор, впрыск задаёт кулачковый вал</td>
+<td>Старые средне- и малооборотные дизели, вспомогательные ДГ</td>
+<td>Механико-гидравлические регуляторы Woodward UG/PG</td>
+<td>до 1980-х, на флоте до сих пор</td>
+</tr>
+<tr class="even">
+<td>2. Электронный регулятор</td>
+<td>Только поддержание оборотов (рейка ТНВД) и защита</td>
+<td>Дизель-генераторы, вспомогательные двигатели</td>
+<td>Woodward 2301A/D, Heinzmann, Lyngsø</td>
+<td>1980–2000-е</td>
+</tr>
+<tr class="odd">
+<td>3. Электронный впрыск (Common Rail)</td>
+<td>Давление в рейле, момент и длительность впрыска, наддув, EGR/SCR</td>
+<td>Высоко- и среднеоборотные четырёхтактные дизели</td>
+<td>Cat ADEM A4, MTU ADEC, Cummins CM, Volvo Penta EMS, Scania EMS, Yanmar</td>
+<td>с 1996 по наши дни</td>
+</tr>
+<tr class="even">
+<td>4. Полностью электронный</td>
+<td>Впрыск, выпускные клапаны, смазка цилиндров, подача газа, балансировка</td>
+<td>Малооборотные двухтактные и двухтопливные DF/GI/X-DF</td>
+<td>MAN ME-ECS, WinGD WECS-9520, Wärtsilä UNIC</td>
+<td>с 2000-х по наши дни</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Как отличить в порту за 30 секунд:</strong> есть рейл и датчик давления рейла → поколение 3+. Нет рейла, но есть актуатор на ТНВД и электронный регулятор → 2. Только тяги и «грибок» регулятора → 1. Отдельные модули на каждом цилиндре и гидравлика вместо кулачка → 4.</p>
+<p>Внутри контроллера обычно несколько физических модулей. У MAN ME это ECU (главный), CCU (по цилиндру), ACU (вспомогательные), EICU (интерфейс к судовой автоматике) и панели MOP A/B. У WinGD — WECS-9520 с модулями FCM-20 по цилиндрам. Такое разделение даёт резервирование: отказ одного цилиндрового модуля не останавливает остальные.</p>
+<p><strong>Двухтопливные — отдельный класс.</strong> DF, GI, X-DF, ME-GI, ME-LGIM, ME-LGIA добавляют газовый тракт с двойными стенками, мастер-клапан и блокировку, вентиляцию, датчики CH4, продувку азотом, логику переключения топлива и контроль метанового проскока. Модулей и датчиков заметно больше, а ESD-контур длиннее, чем у дизеля.</p>
+<h2 id="s9">Часть 7. Какая система на каком двигателе</h2>
+<h3 id="большие-и-средние-двигатели">7.1 Большие и средние двигатели</h3>
+<p><strong>Таблица 9 — Платформы управления по производителям</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Производитель</strong></th>
+<th><strong>Двигатели</strong></th>
+<th><strong>Платформа управления</strong></th>
+<th><strong>Интерфейсы наружу</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MAN Energy Solutions (MAN B&amp;W)</td>
+<td>Двухтактные ME-C, ME-B, ME-GI/GA, LGIM/LGIP</td>
+<td>ME-ECS: ECU, CCU, ACU, EICU, панели MOP A/B</td>
+<td>CAN между модулями; Modbus RTU/TCP и Ethernet к ДАУ; жёсткие провода для критичных команд</td>
+</tr>
+<tr class="even">
+<td>WinGD</td>
+<td>RT-flex, X, X-DF, X-DF-A</td>
+<td>WECS-9520, модули FCM-20 по цилиндрам</td>
+<td>CAN внутри; Modbus RTU/TCP к ДАУ и дистанционному управлению</td>
+</tr>
+<tr class="odd">
+<td>MAN ES (четырёхтактные)</td>
+<td>L21/31, L32/44CR, 51/60DF, 32/44CR</td>
+<td>SaCoS / SaCoSone (новые ревизии)</td>
+<td>Ethernet, CAN, Modbus</td>
+</tr>
+<tr class="even">
+<td>Wärtsilä</td>
+<td>W20, W26, W31, W32, W46F, W50DF, W25</td>
+<td>UNIC (C1/C2/C3)</td>
+<td>CAN внутри; Modbus и Ethernet к ДАУ</td>
+</tr>
+<tr class="odd">
+<td>Caterpillar / MaK</td>
+<td>C18, C32, 3500, C175; MaK M20C/M25/M32</td>
+<td>ADEM A4 / ECM; EMCP для ДГ</td>
+<td>J1939, CAT Data Link (проприетарный CAN), Modbus через шлюз</td>
+</tr>
+<tr class="even">
+<td>Cummins</td>
+<td>QSB, QSM, QSK</td>
+<td>Блоки CM (CM2150/2350/850 и др.), PowerCommand для ДГ</td>
+<td>J1939; Modbus и NMEA 2000 через шлюз</td>
+</tr>
+<tr class="odd">
+<td>Volvo Penta</td>
+<td>Серия D, колонки IPS</td>
+<td>EMS 2.x + EVC (судовой уровень)</td>
+<td>CAN (J1939 и собственный профиль); NMEA 2000 через шлюз</td>
+</tr>
+<tr class="even">
+<td>MTU (Rolls-Royce Power Systems)</td>
+<td>2000, 4000, 8000</td>
+<td>ADEC (ECU разных поколений), MCS-5/MCS-6, бренд NautIQ</td>
+<td>CAN, Ethernet, Modbus</td>
+</tr>
+<tr class="odd">
+<td>Yanmar</td>
+<td>4JH, 6LY, 6AYM</td>
+<td>Собственные ЭБУ Yanmar</td>
+<td>J1939; NMEA 2000 на прогулочных</td>
+</tr>
+<tr class="even">
+<td>Scania, John Deere, Baudouin</td>
+<td>Судовые 13-литровые, 4- и 6-цилиндровые</td>
+<td>EMS / ECU производителя</td>
+<td>J1939</td>
+</tr>
+<tr class="odd">
+<td>Hyundai HiMSEN, Daihatsu, Niigata</td>
+<td>Среднеоборотные ДГ</td>
+<td>Собственные контроллеры + ДАУ</td>
+<td>Modbus, CAN, дискретные сигналы</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Важно:</strong> VesselView — бренд <strong>Mercury SmartCraft</strong>, а не Cummins. Историческая путаница возникла из СП Cummins MerCruiser Diesel. Для Cummins корректный инструментарий: Insite / InPower / PowerCommand, а NMEA 2000 — через штатный или сторонний шлюз (Actisense, Yacht Devices, Maretron). Номера ECU у MTU (7/8/9) и версии UNIC/SaCoSone различаются по сериям и годам — сверяйте по каталогу конкретной модели.</p>
+<h3 id="подвесные-моторы-и-малые-суда">7.2 Подвесные моторы и малые суда</h3>
+<p><strong>Таблица 10 — Подвесные моторы: электроника, сеть, сервисный инструмент</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Бренд</strong></th>
+<th><strong>Электроника</strong></th>
+<th><strong>Управление и сеть</strong></th>
+<th><strong>Сервисный инструмент</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mercury / MerCruiser</td>
+<td>SmartCraft ECM (Verado, FourStroke, Optimax)</td>
+<td>Проприетарный CAN SmartCraft; шлюз NMEA 2000; VesselView; JPO, Skyhook, Active Trim</td>
+<td>CDS G3</td>
+</tr>
+<tr class="even">
+<td>Yamaha</td>
+<td>ЭБУ EFI, Command Link / Command Link Plus</td>
+<td>CAN-сеть Command Link; шлюз NMEA 2000; Helm Master / Helm Master EX</td>
+<td>YDIS</td>
+</tr>
+<tr class="odd">
+<td>Suzuki</td>
+<td>ЭБУ EFI + Lean Burn, Precision Control (DBW)</td>
+<td>CAN, штатный или опциональный шлюз NMEA 2000</td>
+<td>SDS</td>
+</tr>
+<tr class="even">
+<td>Honda</td>
+<td>ЭБУ EFI, BLAST, Lean Burn</td>
+<td>CAN и шлюз NMEA 2000 по модели</td>
+<td>HDS Marine / iHDS</td>
+</tr>
+<tr class="odd">
+<td>Tohatsu / Nissan</td>
+<td>ЭБУ на EFI-моделях</td>
+<td>CAN и шлюз в старших моделях</td>
+<td>Заводской сканер</td>
+</tr>
+<tr class="even">
+<td>Johnson / Evinrude E-TEC</td>
+<td>EMM: ЭБУ + впрыск + масло в одном модуле; G2 + iControl/Icon</td>
+<td>CAN, шлюз NMEA 2000</td>
+<td>EV Diagnostic (EVDiag)</td>
+</tr>
+<tr class="odd">
+<td>Parsun / Hidea и др. CN</td>
+<td>Часть EFI на автомобильных ЭБУ (Delphi/Bosch/Continental) или мото-ЭБУ (Ecotrons и аналоги)</td>
+<td>Часто без шлюзов, протокол закрытый или полупроприетарный</td>
+<td>Заводской софт, иногда только blink-коды</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Важно для мастерской:</strong> CDI-коммутатор и power pack старых двухтактников — <strong>не ЭБУ</strong>: там нет ни карт, ни шины, ни кодов. И BRP прекратила выпуск подвесных Evinrude в 2020 году — это влияет на доступность EMM, софта и лицензий при ремонте E-TEC.</p>
+<p>На большом судне поверх двигателя стоит автоматика другого вендора: Kongsberg K-Chief, ABB, Valmet, Nabtesco. Двигатель отдаёт ей десятки аналоговых и сотни цифровых сигналов, а команды (пуск, стоп, заданные обороты) идут через дублированный интерфейс дистанционного управления.</p>
+<h2 id="s10">Часть 8. Протоколы: от физики до кадра</h2>
+<h3 id="can-физика-которую-надо-знать-наизусть">8.1 CAN: физика, которую надо знать наизусть</h3>
+<ul>
+<li><p>Витая пара, дифференциальная передача: рецессивный бит CAN_H ≈ CAN_L ≈ 2,5 В; доминантный CAN_H ≈ 3,5 В, CAN_L ≈ 1,5 В.</p></li>
+<li><p>Терминаторы <strong>120 Ω на двух концах</strong>; при выключенном питании между H и L ≈ <strong>60 Ω</strong>. Один терминатор — шина «звенит»; ноль терминаторов — не работает.</p></li>
+<li><p>Арбитраж по идентификатору: доминантный «0» побеждает → <strong>меньший ID = выше приоритет</strong>. Проигравший узел повторяет позже, кадры не теряются.</p></li>
+<li><p>Надёжность: bit stuffing, CRC-15, ACK-слот, error frame, счётчики TEC/REC → error-passive (128) → <strong>bus-off (256)</strong>. Bus-off — штатная самозащита узла, а не «сгоревший адаптер».</p></li>
+<li><p>Скорость против длины (ориентировочно): 250 кбит/с ≈ до 250 м, 500 кбит/с ≈ до 100 м, 1 Мбит/с ≈ до 40 м.</p></li>
+<li><p>Отводы (stub) короткие; топология — линия, не звезда. Звезда на катере — классическая причина «плавающих» ошибок.</p></li>
+<li><p>CAN FD (до 5–8 Мбит/с в фазе данных) в судовой электронике пока редок; USB-CAN адаптеры класса CANalyst-II его <strong>не поддерживают</strong>.</p></li>
+</ul>
+<h3 id="sae-j1939-как-читать-29-битный-идентификатор">8.2 SAE J1939: как читать 29-битный идентификатор</h3>
+<p>Структура: <strong>Priority (3) | EDP (1) | DP (1) | PF (8) | PS (8) | SA (8)</strong>. Если PF &lt; 240 — <strong>PDU1</strong>, PS = адрес получателя (точка-точка). Если PF ≥ 240 — <strong>PDU2</strong>, PS = group extension, широковещательно. PGN собирается из DP + PF + (PS или 00).</p>
+<blockquote>
+<p>Пример: PGN 61444 = 0xF004 (EEC1)</p>
+<p>Кадр: ID 18F00400, DLC 8</p>
+<p>приоритет 6 | PF = F0 | GE = 04 | SA = 00 (Engine #1)</p>
+</blockquote>
+<p><strong>Таблица 11 — Раскладка EEC1 (PGN 61444) — главный кадр двигателя</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Байты</strong></th>
+<th><strong>Поле</strong></th>
+<th><strong>SPN</strong></th>
+<th><strong>Масштаб</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Режим момента (+ дробная часть момента)</td>
+<td>899 / 4154</td>
+<td>по битам</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Требуемый момент (запрос)</td>
+<td>512</td>
+<td>1 %/бит, offset −125</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Фактический момент</td>
+<td>513</td>
+<td>1 %/бит, offset −125</td>
+</tr>
+<tr class="even">
+<td>4–5</td>
+<td><strong>Обороты двигателя</strong></td>
+<td>190</td>
+<td><strong>0,125 об/мин/бит, little-endian</strong></td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>SA управляющего устройства</td>
+<td>1483</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>Режим стартера</td>
+<td>1675</td>
+<td>по битам</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Требуемый момент двигателя</td>
+<td>2432</td>
+<td>1 %/бит, offset −125</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Рабочий пример:</p>
+<p>18F00400 [8] 00 7D 7D 20 1C 00 FF FF</p>
+<p>байты 4–5 = 20 1C → 0x1C20 = 7200 → 7200 × 0,125 = 900 об/мин</p>
+</blockquote>
+<p>Это 90 % пользы от подключения к шине: обороты, момент и нагрузка без всякого сканера.</p>
+<h3 id="основные-pgn-шпаргалка">8.3 Основные PGN — шпаргалка</h3>
+<p><strong>Таблица 12 — Ключевые PGN J1939 для судового двигателя</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>PGN</strong></th>
+<th><strong>Имя</strong></th>
+<th><strong>Что даёт</strong></th>
+<th><strong>Период</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>61444 / F004</td>
+<td>EEC1</td>
+<td>Обороты, момент</td>
+<td>10–100 мс</td>
+</tr>
+<tr class="even">
+<td>61443 / F003</td>
+<td>EEC2</td>
+<td>Педаль/рукоятка, % нагрузки</td>
+<td>50 мс</td>
+</tr>
+<tr class="odd">
+<td>65262 / FEEE</td>
+<td>ET1</td>
+<td>Температура ОЖ (110), топлива (174), масла (175)</td>
+<td>1 с</td>
+</tr>
+<tr class="even">
+<td>65263 / FEEF</td>
+<td>EFL/P1</td>
+<td>Давление масла (100), топлива (94), уровень ОЖ (111)</td>
+<td>0,5 с</td>
+</tr>
+<tr class="odd">
+<td>65270 / FEF6</td>
+<td>IC1</td>
+<td>Наддув (102), температура впуска (105)</td>
+<td>1 с</td>
+</tr>
+<tr class="even">
+<td>65271 / FEF7</td>
+<td>VEP1</td>
+<td>Напряжение бортсети (168)</td>
+<td>1 с</td>
+</tr>
+<tr class="odd">
+<td>65253 / FEE5</td>
+<td>HOURS</td>
+<td>Моточасы (247), полные обороты (249)</td>
+<td>по запросу</td>
+</tr>
+<tr class="even">
+<td>65257 / FEE9</td>
+<td>LFE</td>
+<td>Расход топлива (183), суммарное топливо (250)</td>
+<td>1 с</td>
+</tr>
+<tr class="odd">
+<td>65266 / FEF2</td>
+<td>LFE1</td>
+<td>Мгновенная и средняя экономичность</td>
+<td>1 с</td>
+</tr>
+<tr class="even">
+<td>65226 / FEDA</td>
+<td><strong>DM1</strong></td>
+<td>Активные неисправности и лампы</td>
+<td>1 с</td>
+</tr>
+<tr class="odd">
+<td>65227 / FEDB</td>
+<td>DM2</td>
+<td>Ранее активные неисправности</td>
+<td>по запросу</td>
+</tr>
+<tr class="even">
+<td>65242 / FEEA</td>
+<td>SOFT</td>
+<td>Идентификация ПО</td>
+<td>по запросу</td>
+</tr>
+<tr class="odd">
+<td>65259 / FEEB</td>
+<td>CI</td>
+<td>Идентификация компонентов</td>
+<td>по запросу</td>
+</tr>
+<tr class="even">
+<td>60928 / EE00</td>
+<td>Address Claim</td>
+<td>NAME и захват адреса</td>
+<td>при старте</td>
+</tr>
+<tr class="odd">
+<td>59904 / EA00</td>
+<td>Request</td>
+<td>Запрос PGN</td>
+<td>по требованию</td>
+</tr>
+<tr class="even">
+<td>59392 / E800</td>
+<td>ACK</td>
+<td>Подтверждение или отказ</td>
+<td>по требованию</td>
+</tr>
+<tr class="odd">
+<td>60416 / EC00 + 60160 / EB00</td>
+<td>TP.CM / TP.DT</td>
+<td>Транспорт длинных сообщений (BAM/CMDT)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Масштабы, которые надо помнить:</strong> SPN 190 — 0,125 об/мин; SPN 110 — 1 °C с offset −40; SPN 100 — 4 кПа; SPN 102 — 2 кПа; SPN 168 — 0,05 В; SPN 183 — 0,05 л/ч; SPN 247 — 0,05 ч; SPN 157 (рейл) — 0,1 МПа. Значения 0xFF (1 байт) и 0xFFFF (2 байта) означают «недоступно», 0xFE для однобайтовых — «ошибка».</p>
+<p><strong>Адреса (J1939-81):</strong> 0 — Engine #1, 1 — Engine #2, 3 — трансмиссия, 11 — тормоза, 23 — щиток приборов, 33 — body controller, <strong>249 (0xF9) — сервисный инструмент</strong>, 254 — null, 255 — global. При конфликте адресов побеждает NAME с меньшим значением — отсюда «пропадающие» дисплеи при двух одинаковых шлюзах.</p>
+<blockquote>
+<p>Запросы «руками» (SA = 249, к двигателю SA = 0):</p>
+<p>18EA00F9 [3] E5 FE 00 → запрос PGN 65253 (моточасы)</p>
+<p>18EA00F9 [3] CA FE 00 → запрос DM1 (65226)</p>
+<p>18EAFFF9 [3] 00 EE 00 → запрос Address Claim у всех узлов</p>
+</blockquote>
+<p><strong>DM1 внутри:</strong> байты состояния ламп (MIL, red stop, amber warning, protect) + по 4 байта на код: SPN (19 бит), FMI (5 бит), OC — счётчик появлений (7 бит), CM (1 бит).</p>
+<p><strong>Частые FMI:</strong> 0/1 — выше/ниже нормы (критично), 2 — недостоверно, 3/4 — КЗ на плюс или обрыв по напряжению, 5/6 — обрыв/КЗ по току, 7 — механика не отвечает, 9 — нет обновлений по сети, 10 — слишком быстрое изменение, 13 — нужна калибровка, 31 — состояние присутствует.</p>
+<p><strong>Семейство DM:</strong> DM3/DM11/DM16/DM22 — стирание кодов разной гранулярности, DM4 — freeze frame, DM14/15 — доступ к памяти, DM19 — калибровки, DM28 — постоянные коды, DM13 — остановка вещания. Знать, какие DM запрещены на работающем двигателе, — часть профессиональной этики.</p>
+<h3 id="nmea-2000-iec-61162-3">8.4 NMEA 2000 (IEC 61162-3)</h3>
+<ul>
+<li><p>CAN 250 кбит/с, <strong>питание по сети 12 В</strong>, до 50 узлов; магистраль до ~200 м (thick), отвод ≤ 6 м, суммарная длина отводов ограничена; нагрузка считается в <strong>LEN (1 LEN = 50 мА)</strong>.</p></li>
+<li><p>По терминатору на каждом конце магистрали, питание через T-коннектор, топология строго линией.</p></li>
+<li><p>Ключевые PGN: <strong>127488</strong> Engine Rapid (обороты 0,25 об/мин/бит, наддув, тилт/трим), <strong>127489</strong> Engine Dynamic (давления, температуры, расход, моточасы, % нагрузки и момента), 127493 Transmission, 127497 Trip, 127498 Static, 127505 Fluid Level, 127508 Battery, 126993 Heartbeat, 126996 Product Info, 126998 Configuration, 60928 Address Claim, 59904 ISO Request, 126208 Group Function.</p></li>
+<li><p>Проприетарные области: <strong>126720</strong> и <strong>130816–130845</strong> — сюда «прячут» SmartCraft, Command Link и прочее.</p></li>
+<li><p><strong>Instance:</strong> 0 — единственный или левый, 1 — правый. Два мотора с одинаковым instance — классическая причина «дисплей показывает один двигатель дважды».</p></li>
+</ul>
+<p><strong>Таблица 13 — Соответствие J1939 → NMEA 2000 (работа шлюза)</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>J1939</strong></th>
+<th><strong>NMEA 2000</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EEC1 SPN 190 (обороты)</td>
+<td>127488 Engine Speed</td>
+</tr>
+<tr class="even">
+<td>IC1 SPN 102 (наддув)</td>
+<td>127488 Boost</td>
+</tr>
+<tr class="odd">
+<td>EFL SPN 100 / ET1 SPN 175</td>
+<td>127489 Oil Pressure / Oil Temp</td>
+</tr>
+<tr class="even">
+<td>ET1 SPN 110</td>
+<td>127489 Temperature (ОЖ)</td>
+</tr>
+<tr class="odd">
+<td>LFE SPN 183 / HOURS SPN 247</td>
+<td>127489 Fuel Rate / Total Hours</td>
+</tr>
+<tr class="even">
+<td>DM1</td>
+<td>Проприетарные и групповые сообщения, часто с потерей деталей</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Важно:</strong> шлюз почти всегда теряет диагностику. Коды SPN/FMI в NMEA 2000 полноценно не живут — для ремонта нужен «родной» J1939 или проприетарный порт.</p>
+<h3 id="полная-таблица-протоколов">8.5 Полная таблица протоколов</h3>
+<p><strong>Таблица 14 — Протоколы морской электроники: физика, применение, особенности</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Протокол</strong></th>
+<th><strong>Физика и скорость</strong></th>
+<th><strong>Применение</strong></th>
+<th><strong>Особенности</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CAN / SAE J1939</td>
+<td>Витая пара, 250 кбит/с (J1939-14 — 500), ≤ 30 узлов на сегмент по J1939-11</td>
+<td>ЭБУ дизелей, коробки, дисплеи</td>
+<td>PGN/SPN/DM; де-факто основа для двигателей малой и средней мощности</td>
+</tr>
+<tr class="even">
+<td>CANopen / DeviceNet</td>
+<td>CAN до 1 Мбит/с</td>
+<td>Подруливающие, рули, приводы</td>
+<td>CiA 301/401/402, профили устройств</td>
+</tr>
+<tr class="odd">
+<td>NMEA 2000 (IEC 61162-3)</td>
+<td>CAN 250 кбит/с, ≤ 50 узлов, питание в сети</td>
+<td>Малые суда, дисплеи, шлюзы с J1939</td>
+<td>LEN, instance, проприетарные PGN</td>
+</tr>
+<tr class="even">
+<td>J1708 / J1587</td>
+<td>RS-485, 9,6 кбит/с</td>
+<td>Старые Cat, Detroit, Volvo</td>
+<td>Вытесняется J1939</td>
+</tr>
+<tr class="odd">
+<td>NMEA 0183 (IEC 61162-1/-2)</td>
+<td>UART 4800 (38400 для скоростных потребителей)</td>
+<td>Навигация</td>
+<td>Текст, один передатчик; для двигателей почти не используется</td>
+</tr>
+<tr class="even">
+<td>Modbus RTU</td>
+<td>RS-485, 9,6–115,2 кбит/с, ≤ 247 ведомых</td>
+<td>Шлюз двигателя в ДАУ, датчики</td>
+<td>Просто; нет меток времени и самодиагностики</td>
+</tr>
+<tr class="odd">
+<td>Modbus TCP</td>
+<td>Ethernet, порт 502</td>
+<td>Двигатель ↔︎ судовая автоматика</td>
+<td>Самый частый «большой» интерфейс (оценка, см. ч. 11)</td>
+</tr>
+<tr class="even">
+<td>PROFIBUS DP</td>
+<td>RS-485, до 12 Мбит/с, 126 адресов</td>
+<td>Распределённый ввод-вывод</td>
+<td>Наследие Siemens/ABB, уступает PROFINET</td>
+</tr>
+<tr class="odd">
+<td>PROFINET / EtherNet/IP</td>
+<td>Промышленный Ethernet ≥ 100 Мбит/с</td>
+<td>ПЛК, автоматизация</td>
+<td>Кольца MRP, жёсткие требования по времени</td>
+</tr>
+<tr class="even">
+<td>IEC 61162-450 / -460</td>
+<td>Ethernet 100 Мбит/с</td>
+<td>Интегрированный мостик</td>
+<td>Multicast; -460 — защищённые шлюзы</td>
+</tr>
+<tr class="odd">
+<td>NMEA OneNet</td>
+<td>Ethernet, IPv6</td>
+<td>Новое поколение малых и средних судов</td>
+<td>Развитие N2K на Ethernet</td>
+</tr>
+<tr class="even">
+<td>OPC UA</td>
+<td>TCP (+ PubSub/UDP/TSN)</td>
+<td>ДАУ → верхний уровень и облако</td>
+<td>Модель данных, шифрование, аутентификация</td>
+</tr>
+<tr class="odd">
+<td>MQTT (+ Sparkplug B)</td>
+<td>TCP, публикация-подписка</td>
+<td>Телеметрия на берег через спутник</td>
+<td>Малый трафик при дорогой связи</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Modbus на практике:</strong> функции 03/04 (чтение holding/input), 06/16 (запись), 01/02/05 (дискретные). Подводные камни: масштабные множители, знаковость, <strong>порядок слов во float</strong> (бывает ABCD и CDAB), heartbeat-регистр для контроля связи, отсутствие меток времени (ДАУ ставит свои). Команды пуск/стоп/обороты по шине обязательно дублируются жёсткими сигналами.</p>
+<h3 id="где-какой-протокол-живёт">8.6 Где какой протокол живёт</h3>
+<p><strong>Таблица 15 — Преобладающие протоколы по участкам</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Участок</strong></th>
+<th><strong>Что соединяет</strong></th>
+<th><strong>Преобладающий протокол</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Внутри двигателя</td>
+<td>Цилиндровые модули, ЭБУ, датчики</td>
+<td>CAN (J1939 или профиль производителя)</td>
+</tr>
+<tr class="even">
+<td>Двигатель — ДАУ</td>
+<td>Интерфейсный блок ↔︎ автоматика</td>
+<td>Modbus TCP/RTU, реже PROFIBUS/PROFINET</td>
+</tr>
+<tr class="odd">
+<td>Двигатель — мостик на малых судах</td>
+<td>ЭБУ, дисплеи, джойстики</td>
+<td>J1939 и NMEA 2000 (+ проприетарный CAN)</td>
+</tr>
+<tr class="even">
+<td>Автоматика — берег</td>
+<td>ДАУ, системы мониторинга</td>
+<td>OPC UA, MQTT, VPN поверх спутника</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s11">Часть 9. Интеграция на судне и требования класса</h2>
+<h3 id="цепочка-и-границы-доверия">9.1 Цепочка и границы доверия</h3>
+<ol type="1">
+<li><p>Датчики и актуаторы → модули двигателя (CAN, аналог, дискретные сигналы).</p></li>
+<li><p>Интерфейсный блок (EICU и аналоги) → ДАУ (Modbus, PROFIBUS, Ethernet) плюс жёсткие провода для критичных сигналов.</p></li>
+<li><p>ДАУ → пульты машинного отделения и мостика, сигнализация, журналы, PMS.</p></li>
+<li><p>Через межсетевой экран и <strong>однонаправленный шлюз (data diode)</strong> → аналитика по OPC UA или MQTT.</p></li>
+</ol>
+<p><strong>Граница между шагами 3 и 4 — главный предмет кибер-аудита: данные наружу можно, команды внутрь — нет.</strong></p>
+<h3 id="требования-и-что-они-означают-для-мозгов">9.2 Требования и что они означают для «мозгов»</h3>
+<p><strong>Таблица 16 — Нормативные требования и их технические следствия</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Требование</strong></th>
+<th><strong>Источник</strong></th>
+<th><strong>Следствие</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Независимая аварийная защита</td>
+<td>SOLAS II-1; правила DNV, LR, ABS, BV, RINA, ClassNK, РМРС</td>
+<td>Превышение оборотов и падение давления масла глушат двигатель без участия основного ЭБУ</td>
+</tr>
+<tr class="even">
+<td>Резервирование</td>
+<td>Правила классификационных обществ</td>
+<td>Двойное питание и шина; отказ модуля не равен останову двигателя</td>
+</tr>
+<tr class="odd">
+<td>Одобрение типа</td>
+<td>IACS UR E10 (среда, ЭМС), UR E22 (программируемые системы)</td>
+<td>Вибрация, температура, влажность, ЭМС, вариации питания</td>
+</tr>
+<tr class="even">
+<td>Киберустойчивость судна и оборудования</td>
+<td>IACS UR E26 и E27</td>
+<td>Для судов, законтрактованных на постройку с 1 июля 2024: сегментация, управление доступом, контроль обновлений ПО, журналы. Редакции уточнялись в 2024–2025 — сверяйте актуальную у своего класса</td>
+</tr>
+<tr class="odd">
+<td>Киберриски в СУБ</td>
+<td>IMO MSC.428(98), MSC-FAL.1/Circ.3</td>
+<td>Киберриски включены в ISM-систему компании (с 2021 г.)</td>
+</tr>
+<tr class="even">
+<td>Контроль выбросов</td>
+<td>MARPOL Annex VI, NOx Technical Code 2008</td>
+<td>Tier II/III, SCR/EGR/газ, журнал параметров, NOx-документация</td>
+</tr>
+<tr class="odd">
+<td>Малые суда и внутренние водные пути</td>
+<td>EU RCD 2013/53/EU; EPA Tier 3/4; EU Stage V (Regulation 2016/1628)</td>
+<td>Своя сертификация и своя диагностика</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Формулы Tier (г/кВт·ч, n — об/мин), которые полезно знать наизусть:</strong></p>
+<ul>
+<li><p><strong>Tier II:</strong> n &lt; 130 → 14,4; 130 ≤ n &lt; 2000 → 44·n^(−0,23); n ≥ 2000 → 7,7.</p></li>
+<li><p><strong>Tier III:</strong> n &lt; 130 → 3,4; 130 ≤ n &lt; 2000 → 9·n^(−0,2); n ≥ 2000 → 2,0.</p></li>
+</ul>
+<p>NECA: Северная Америка и Карибы (с 2016), Балтика и Северное море (для судов с 2021); новые зоны (Канадская Арктика, Норвежское море) — уточняйте даты вступления в силу. Практический смысл: превышение оборотов — единственная защита, которую нельзя обойти кнопкой; всё остальное — предмет проектного решения и записи в журнале.</p>
+<h2 id="s12">Часть 10. Тенденции</h2>
+<p><strong>Таблица 17 — Куда движется судовая электроника</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Тенденция</strong></th>
+<th><strong>Что происходит</strong></th>
+<th><strong>Следствие</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Двухтопливные и безуглеродные</td>
+<td>Газ, метанол (ME-LGIM, W32 methanol), аммиак (X-DF-A, ME-LGIA, W25 Ammonia) — от пилотов к серии в середине 2020-х</td>
+<td>Больше модулей и датчиков, длиннее ESD, новые протоколы безопасности топлива</td>
+</tr>
+<tr class="even">
+<td>Метановый проскок</td>
+<td>iCER и подобные решения для Otto-DF; ужесточение учёта GHG (FuelEU, CII)</td>
+<td>Контроллер становится инструментом отчётности по выбросам</td>
+</tr>
+<tr class="odd">
+<td>Ethernet вместо полевых шин</td>
+<td>Modbus TCP, PROFINET, OPC UA, TSN, NMEA OneNet</td>
+<td>Выше скорость → нужна сегментация и мышление по IEC 62443</td>
+</tr>
+<tr class="even">
+<td>Киберустойчивость</td>
+<td>UR E26/E27 как условие постройки</td>
+<td>Подписанное ПО, secure boot, RBAC, журнал доступа</td>
+</tr>
+<tr class="odd">
+<td>Предиктив и цифровые двойники</td>
+<td>Облака производителей, тренды индицирования и вибрации</td>
+<td>Меньше внеплановых остановок; вопрос владения данными</td>
+</tr>
+<tr class="even">
+<td>Гибрид и PMS</td>
+<td>Батареи, валогенераторы, shaft motor, DC-сети</td>
+<td>ЭБУ двигателя — часть энергоменеджмента, а не изолированный узел</td>
+</tr>
+<tr class="odd">
+<td>CAN FD и автомобильные платформы</td>
+<td>Приходят с новыми поколениями высокоскоростных дизелей</td>
+<td>Старые адаптеры CAN 2.0 перестанут «видеть» часть шин</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s13">Часть 11. Статистика и распространённость: факт или оценка</h2>
+<p>Публичной статистики «сколько процентов двигателей говорят по Modbus» не существует. Поэтому материал разделён на три уровня достоверности — это важнее красивых цифр.</p>
+<h3 id="уровень-a-документируемые-факты">11.1 Уровень A — документируемые факты</h3>
+<ul>
+<li><p>Скорости, лимиты узлов, длины сегментов, номера PGN/SPN — из стандартов SAE J1939, IEC 61162-3, CiA, Modbus Organization.</p></li>
+<li><p>Даты: UR E26/E27 — контракты с 1 июля 2024; MSC.428(98) — в СУБ с 2021; Tier III в NECA — с 2016/2021.</p></li>
+<li><p>Структура рынка двухтактных: конструкции MAN B&amp;W и WinGD лицензируются азиатскими заводами (HHI, Hyundai/Doosan, CSSC, Mitsui и др.) — дуополия по конструкциям, а не по заводам.</p></li>
+<li><p>BRP прекратила выпуск подвесных Evinrude в 2020 году.</p></li>
+<li><p>Практически все новые сертифицированные судовые дизели мощнее 130 кВт имеют электронное управление или как минимум электронный регулятор плюс защиту.</p></li>
+</ul>
+<h3 id="уровень-b-отраслевые-оценки-порядок-величин">11.2 Уровень B — отраслевые оценки (порядок величин)</h3>
+<p><strong>Таблица 18 — Оценки рынка: порядок величин и где проверять</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Показатель</strong></th>
+<th><strong>Оценка</strong></th>
+<th><strong>Где проверять</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Мировой торговый флот ≥ 100 GT</td>
+<td>~100–110 тыс. судов</td>
+<td>UNCTAD Review of Maritime Transport, Clarksons</td>
+</tr>
+<tr class="even">
+<td>Доля конструкций MAN B&amp;W в малооборотном флоте (по мощности)</td>
+<td>~75–85 %</td>
+<td>Clarksons, годовые отчёты MAN ES и WinGD</td>
+</tr>
+<tr class="odd">
+<td>WinGD</td>
+<td>~15–20 %</td>
+<td>те же источники</td>
+</tr>
+<tr class="even">
+<td>Среднеоборотные ДГ</td>
+<td>Wärtsilä обычно лидер; MAN, HiMSEN, Cat/MaK, Yanmar, Daihatsu делят остальное; доли зависят от сегмента</td>
+<td>Отчёты производителей, судостроительная статистика</td>
+</tr>
+<tr class="odd">
+<td>Подвесные моторы, мировые продажи в штуках</td>
+<td>Yamaha ~35–45 %, Mercury ~25–35 %, Suzuki ~10–15 %, Honda ~7–12 %, Tohatsu ~4–8 %; китайские бренды крупны в малых мощностях</td>
+<td>NMMA, отчёты Yamaha/BRP/Brunswick, таможенные данные</td>
+</tr>
+<tr class="even">
+<td>Альтернативные топлива</td>
+<td>Тысячи судов (флот + заказ); LNG — крупнейшая группа, метанол — быстрорастущая</td>
+<td>DNV Alternative Fuels Insight</td>
+</tr>
+<tr class="odd">
+<td>Россия, подвесные</td>
+<td>Японские бренды в среднем и большом классе; Parsun/Hidea и др. — массовый бюджетный сегмент; парк двухтактников 1990-х велик</td>
+<td>Импортная статистика, дилерские данные</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="уровень-c-экспертные-оценки-по-протоколам">11.3 Уровень C — экспертные оценки по протоколам</h3>
+<p><strong>Таблица 19 — Распространённость протоколов: именно оценки, а не измерения</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Сегмент</strong></th>
+<th><strong>Что доминирует</strong></th>
+<th><strong>Оценка доли</strong></th>
+<th><strong>Обоснование</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Новые мало- и среднеоборотные: двигатель ↔︎ ДАУ</td>
+<td>Modbus TCP/RTU</td>
+<td>~50–70 % новых проектов</td>
+<td>Простота, поддержка всеми ДАУ, дешёвый шлюз</td>
+</tr>
+<tr class="even">
+<td>Наследие 2000–2015 (европейская постройка)</td>
+<td>PROFIBUS DP, Modbus RTU, много hardwire</td>
+<td>значительная доля</td>
+<td>Инерция платформ Siemens/ABB</td>
+</tr>
+<tr class="odd">
+<td>Новые проекты</td>
+<td>PROFINET / EtherNet-IP</td>
+<td>~10–25 % и вверх</td>
+<td>Кольцевое резервирование, интеграция с PMS</td>
+</tr>
+<tr class="even">
+<td>Малые суда: двигатель ↔︎ дисплей</td>
+<td>J1939 + NMEA 2000 через шлюз</td>
+<td>близко к 100 % новых EFI-установок</td>
+<td>Требования рынка дисплеев</td>
+</tr>
+<tr class="odd">
+<td>Подвесные брендовые</td>
+<td>Проприетарный CAN (SmartCraft, Command Link и др.)</td>
+<td>почти все</td>
+<td>Вендорлок как бизнес-модель</td>
+</tr>
+<tr class="even">
+<td>Двигатель → берег</td>
+<td>OPC UA, MQTT</td>
+<td>растёт, но меньше половины флота</td>
+<td>Экономика спутника и кибер-требования</td>
+</tr>
+<tr class="odd">
+<td>Наследие</td>
+<td>J1708/J1587, NMEA 0183 для двигателей</td>
+<td>единицы процентов</td>
+<td>Только ремонт старых установок</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Как получить свою статистику вместо чужих оценок:</strong> считать по собственной базе (парк клиентов, модели, годы), по спецификациям новостроек в заказе, по реестру сертифицированных устройств NMEA, по типовым сертификатам класса. Это единственный способ получить цифры, за которые вы отвечаете.</p>
+<h2 id="s14">Часть 12. Диагностика: типовые отказы и как их ловить</h2>
+<h3 id="ранжирование-причин-сервисный-опыт-не-статистика">12.1 Ранжирование причин (сервисный опыт, не статистика)</h3>
+<ol type="1">
+<li><p><strong>Разъёмы:</strong> окисление, вода, расшатанные пины, ремонт скруткой вместо пайки и гильз.</p></li>
+<li><p><strong>Массы и питание:</strong> падение на массе, общий минус с лебёдкой или стартером, просадка при пуске.</p></li>
+<li><p><strong>Датчики:</strong> уход характеристики, обрыв экрана, перепутанная полярность VR-датчика.</p></li>
+<li><p><strong>Проводка:</strong> потёртость о раму, перегрев у турбины, повреждение при монтаже.</p></li>
+<li><p><strong>Актуаторы:</strong> залипание EGR или wastegate, износ дозатора, засорение форсунки.</p></li>
+<li><p><strong>ПО и калибровка:</strong> несовпадение версии прошивки и калибровки, «чужой» ЭБУ с другой картой.</p></li>
+<li><p><strong>Сам ЭБУ:</strong> редко — обычно после воды, переполюсовки, сварки по корпусу без отключения.</p></li>
+</ol>
+<h3 id="симптом-проверка">12.2 Симптом → проверка</h3>
+<p><strong>Таблица 20 — Диагностическая таблица «симптом — причина — проверка»</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Симптом</strong></th>
+<th><strong>Вероятная причина</strong></th>
+<th><strong>Как проверить</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Не запускается, сканер «нет связи»</td>
+<td>Питание и масса ЭБУ, терминаторы, обрыв шины</td>
+<td>Напряжение под нагрузкой; 60 Ω между H и L при выключенном питании; осциллограф</td>
+</tr>
+<tr class="even">
+<td>Обороты «прыгают» в логе</td>
+<td>Ошибки кадров, неверная точка выборки, звезда или длинные отводы</td>
+<td>Счётчики ошибок, eye-diagram, длина отводов</td>
+</tr>
+<tr class="odd">
+<td>Bus-off у одного узла</td>
+<td>КЗ H-L или H-GND, дефект трансивера</td>
+<td>Отключать узлы по одному, смотреть TEC/REC</td>
+</tr>
+<tr class="even">
+<td>Плавающая температура или давление</td>
+<td>Плохая масса датчика, окисленный пин</td>
+<td>Падение на массе под нагрузкой, wiggle-тест</td>
+</tr>
+<tr class="odd">
+<td>Дым при разгоне</td>
+<td>MAP и наддув, дым-лимитер, залипший EGR</td>
+<td>Лог MAP против топлива, актуаторный тест</td>
+</tr>
+<tr class="even">
+<td>Дерейт без явной причины</td>
+<td>NOx и мочевина, тепловой протект, датчик масла</td>
+<td>DM1 плюс freeze frame, журнал дерейта</td>
+</tr>
+<tr class="odd">
+<td>Мотор «не даёт обороты» на воде</td>
+<td>Защитный режим (перегрев, масло, детонация), нейтраль или чек</td>
+<td>Читать коды до сброса; импеллер, термостат</td>
+</tr>
+<tr class="even">
+<td>Один мотор дублируется на дисплее</td>
+<td>Одинаковый address или instance</td>
+<td>Проверить NAME и instance, перенастроить шлюз</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="правила-которые-экономят-деньги">12.3 Правила, которые экономят деньги</h3>
+<ul>
+<li><p><strong>Сначала считать, потом стирать:</strong> DM1 + DM2 + freeze frame → в файл → только потом очистка.</p></li>
+<li><p>Не «менять мозги» без подтверждения питания, масс и шины.</p></li>
+<li><p>Не варить по корпусу с подключённым ЭБУ; не «прикуривать» 24 В на 12 В систему.</p></li>
+<li><p>Записывать версии ПО и калибровок, а также моточасы до и после работ.</p></li>
+<li><p>Помнить: шлюз NMEA 2000 не заменит заводской сканер для кодов и актуаторных тестов.</p></li>
+</ul>
+<h2 id="s15">Часть 13. Подвесные моторы: отдельный мир</h2>
+<h3 id="что-делает-эбу-подвесника-чего-нет-у-большого-дизеля">13.1 Что делает ЭБУ подвесника, чего нет у большого дизеля</h3>
+<ul>
+<li><p>EFI и зажигание в одном блоке; у двухтактников с непосредственным впрыском (E-TEC) — ещё и <strong>дозирование масла</strong> (EMM = ЭБУ + впрыск + масло).</p></li>
+<li><p>Тилт/трим, блокировка пуска в передаче (нейтральный выключатель), чек безопасности (lanyard, kill switch).</p></li>
+<li><p>Ограничитель максимальных оборотов, режим обкатки (break-in), управление холостым ходом и обогащением при холодном пуске.</p></li>
+<li><p>Регулирование зарядного тока, контроль напряжения бортсети, детонационный контроль на части моделей.</p></li>
+<li><p>Lean Burn (Suzuki, Honda) — бедная смесь в крейсерском режиме; управление наддувом у нагнетательных Verado.</p></li>
+<li><p><strong>Drive-by-wire:</strong> Mercury DTS, Suzuki Precision Control, Yamaha Helm Master EX, Evinrude Icon — рукоятка больше не тросик, а сетевой узел.</p></li>
+<li><p>Джойстик, удержание позиции, автотрим, trolling — уровень судовой сети: логика живёт в шлюзах и контроллерах, общаясь с ЭБУ по CAN.</p></li>
+</ul>
+<h3 id="защитные-режимы-то-с-чем-чаще-всего-приезжают-в-мастерскую">13.2 Защитные режимы — то, с чем чаще всего приезжают в мастерскую</h3>
+<p><strong>Таблица 21 — Защитные режимы подвесных моторов по брендам</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Бренд</strong></th>
+<th><strong>Название режима</strong></th>
+<th><strong>Типовые триггеры</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mercury / MerCruiser</td>
+<td>Guardian / Engine Protection</td>
+<td>Перегрев, низкое давление масла (4-такт), превышение оборотов, вода в топливе</td>
+</tr>
+<tr class="even">
+<td>Yamaha</td>
+<td>RPM reduction mode</td>
+<td>Перегрев, низкое давление масла, отказ датчика</td>
+</tr>
+<tr class="odd">
+<td>Suzuki</td>
+<td>RPM LIMIT MODE / Engine caution</td>
+<td>Перегрев, низкое давление масла, превышение оборотов, вода в топливе</td>
+</tr>
+<tr class="even">
+<td>Honda</td>
+<td>Engine protection, логика BLAST</td>
+<td>Перегрев, давление масла, детонация</td>
+</tr>
+<tr class="odd">
+<td>Johnson / Evinrude</td>
+<td>S.L.O.W., SystemCheck, QuickStart (старые); у E-TEC свои режимы</td>
+<td>Перегрев, масло (уровень и подача), превышение оборотов, датчики</td>
+</tr>
+</tbody>
+</table></div>
+<p>Порядок величин: ограничение обычно до ~2000–3000 об/мин с зуммером и индикацией; точные значения и условия входа/выхода — только из Service Manual конкретной модели.</p>
+<p><strong>Главное правило диагностики:</strong> защитный режим — это симптом, а не диагноз. Клиент говорит «не даёт обороты» — вы ищете, какой параметр вышел за границу: импеллер или термостат, маслонасос, датчик, перегрев под нагрузкой из-за шага винта или загрязнения корпуса. Менять ЭБУ в этом сценарии почти всегда ошибка.</p>
+<h3 id="что-даёт-заводской-сканер-а-что-шина">13.3 Что даёт заводской сканер, а что — шина</h3>
+<p><strong>Таблица 22 — Возможности разных источников данных</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Источник данных</strong></th>
+<th><strong>Обороты и температуры</strong></th>
+<th><strong>Коды SPN/FMI или заводские</strong></th>
+<th><strong>Freeze frame</strong></th>
+<th><strong>Актуаторные тесты</strong></th>
+<th><strong>Прошивка</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NMEA 2000 через шлюз</td>
+<td>да</td>
+<td>частично, агрегировано</td>
+<td>нет</td>
+<td>нет</td>
+<td>нет</td>
+</tr>
+<tr class="even">
+<td>Проприетарный CAN, пассивно</td>
+<td>да</td>
+<td>зависит от протокола</td>
+<td>иногда</td>
+<td>нет</td>
+<td>нет</td>
+</tr>
+<tr class="odd">
+<td>Заводской сканер (YDIS, CDS G3, SDS, HDS, EVDiag)</td>
+<td>да</td>
+<td>да</td>
+<td>да</td>
+<td>да</td>
+<td>да</td>
+</tr>
+<tr class="even">
+<td>Мигание лампы, blink-коды</td>
+<td>нет</td>
+<td>грубо</td>
+<td>нет</td>
+<td>нет</td>
+<td>нет</td>
+</tr>
+</tbody>
+</table></div>
+<p>Скорость шины и распиновку сервисного разъёма <strong>не угадывайте</strong>: у разных поколений одного бренда встречаются и 250, и 500 кбит/с и разные коннекторы. Смотрите схему в мануале или измеряйте (осциллограф, адаптер в listen-only).</p>
+<h3 id="что-реально-ломается-по-частоте-сервисный-опыт">13.4 Что реально ломается (по частоте, сервисный опыт)</h3>
+<ol type="1">
+<li><p>Разъёмы и массы под колпаком: соль, окисление, «зелёнка» на пинах ЭБУ/EMM.</p></li>
+<li><p>Система охлаждения: импеллер, термостат, отложения → вход в защитный режим.</p></li>
+<li><p>Топливная система: VST и насос, форсунки после этанольного бензина, фильтр с водой.</p></li>
+<li><p>Зарядная цепь: статор, реле-регулятор → просадки питания → «глюки» ЭБУ, которые лечат не заменой ЭБУ.</p></li>
+<li><p>Датчики: TPS (износ дорожки), MAP (шланг, забитый канал), температура, давление масла.</p></li>
+<li><p>Механика и гидравлика: тросики и датчик нейтрали, тилт-трим, lanyard.</p></li>
+<li><p>Масляная система старых двухтактников: снятая Injection плюс премикс, но оставленный датчик уровня → вечная тревога.</p></li>
+<li><p>Сам ЭБУ/EMM: вода, переполюсовка, «прикуривание» 24 В, сварка на корпусе.</p></li>
+</ol>
+<h3 id="порядок-работ-в-мастерской">13.5 Порядок работ в мастерской</h3>
+<ol type="1">
+<li><p>Опрос: когда, на каких оборотах, под нагрузкой или на нейтрали, что горело и пищало.</p></li>
+<li><p><strong>Считать коды и записать</strong> (включая freeze frame) — до любого сброса.</p></li>
+<li><p>АКБ под нагрузкой, падения напряжения на массах, состояние клемм.</p></li>
+<li><p>Визуальный осмотр: следы воды, потёртости жгута, ремонт скрутками.</p></li>
+<li><p>Охлаждение: импеллер, термостат, поток воды (в бочке или с промывкой, винт снят).</p></li>
+<li><p>Топливо: давление, качество, вода, фильтр.</p></li>
+<li><p>Компрессия и leak-down — чтобы не лечить электронику в механически мёртвом моторе.</p></li>
+<li><p>Зажигание и впрыск по мануалу, зазоры датчиков коленвала.</p></li>
+<li><p>Шина и сканер: коды, live-данные, актуаторные тесты.</p></li>
+<li><p>Ходовой тест с логом (обороты, температура, давление, наддув, напряжение).</p></li>
+</ol>
+<h2 id="s16">Часть 14. Практикум с USB-CAN адаптером (CANalyst-II)</h2>
+<p><em>Техника безопасности. На работающем двигателе — только пассивное чтение. Никаких запросов DM3/DM11/DM16/DM22 (стирание), DM14/15 (доступ к памяти) и тем более управляющих кадров. Активные эксперименты — на стенде или симуляторе. Гальваническая развязка обязательна: на катере разность потенциалов масс легко даёт десятки вольт импульсно.</em></p>
+<h3 id="что-нужно-знать-про-сам-адаптер">14.1 Что нужно знать про сам адаптер</h3>
+<ul>
+<li><p>CAN 2.0A/B, до 1 Мбит/с; <strong>CAN FD не поддерживается</strong> — часть новых шин прочитать не получится.</p></li>
+<li><p>Два канала; API — библиотека производителя (ControlCAN), фильтры acceptance code/mask.</p></li>
+<li><p>Терминатор: у разных ревизий по-разному — <strong>проверьте омметром</strong> (60 Ω = два терминатора на шине, 120 Ω = один, бесконечность = нет).</p></li>
+<li><p><strong>Listen-only:</strong> адаптер не участвует в ACK. Если на шине всего два узла и один в listen-only — второй начнёт сыпать ошибками. Это не поломка.</p></li>
+<li><p>Метки времени: точность зависит от прошивки и библиотеки; проверьте по генератору с известным периодом, прежде чем строить на них диагностику jitter.</p></li>
+</ul>
+<h3 id="лабораторные-работы">14.2 Лабораторные работы</h3>
+<p><strong>Таблица 23 — Девять лабораторных работ: от первого кадра до Modbus</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>№</strong></th>
+<th><strong>Задача</strong></th>
+<th><strong>Как</strong></th>
+<th><strong>Критерий успеха</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Первый кадр</td>
+<td>250 кбит/с, listen-only, лог 60 с</td>
+<td>Видны периодические 18F004xx</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Обороты</td>
+<td>Фильтр по PGN 61444, декод байтов 4–5</td>
+<td>RPM совпадает с тахометром ±1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Запрос по требованию</td>
+<td>18EA00F9 [3] E5 FE 00 (моточасы)</td>
+<td>Пришёл PGN 65253</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Инвентаризация узлов</td>
+<td>18EAFFF9 [3] 00 EE 00</td>
+<td>Список Address Claim и NAME</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Длинное сообщение</td>
+<td>Собрать TP.BAM (60416/60160)</td>
+<td>VIN/SOFT склеен корректно</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Диагностика</td>
+<td>DM1 (65226) + запрос DM2</td>
+<td>Разложены SPN/FMI/OC</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>NMEA 2000</td>
+<td>127488/127489, instance</td>
+<td>Два мотора не путаются</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Modbus TCP</td>
+<td>Опрос шлюза или симулятора, порт 502</td>
+<td>Значения совпадают с CAN-логом</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Дефекты шины</td>
+<td>Снять терминатор, неверный bitrate</td>
+<td>Понятно, как выглядит ошибка и bus-off</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="минимальный-парсер-псевдокод">14.3 Минимальный парсер (псевдокод)</h3>
+<blockquote>
+<p># J1939: ID -&gt; поля</p>
+<p>prio = (id &gt;&gt; 26) &amp; 7</p>
+<p>PF = (id &gt;&gt; 16) &amp; 0xFF</p>
+<p>PS = (id &gt;&gt; 8) &amp; 0xFF</p>
+<p>SA = id &amp; 0xFF</p>
+<p>PGN = (PF &lt;&lt; 8) | (PF &gt;= 240 ? PS : 0)</p>
+<p># EEC1: обороты</p>
+<p>rpm = (d[3] | d[4] &lt;&lt; 8) * 0.125 # 0xFFFF -&gt; not available</p>
+<p># ET1: температура ОЖ</p>
+<p>coolant = d[0] - 40 # 0xFF -&gt; n/a, 0xFE -&gt; error</p>
+<p># EFL: давление масла (позицию байта сверять по раскладке PGN)</p>
+<p>oil_kPa = d[3] * 4</p>
+<p># DM1: коды (после 2 байт ламп)</p>
+<p>for k in range(2, len(d), 4):</p>
+<p>spn = d[k] | (d[k+1] &lt;&lt; 8) | ((d[k+2] &gt;&gt; 5) &lt;&lt; 16)</p>
+<p>fmi = d[k+2] &amp; 0x1F</p>
+<p>oc = d[k+3] &amp; 0x7F</p>
+<p># NMEA 2000, PGN 127488</p>
+<p>rpm_n2k = (d[1] | d[2] &lt;&lt; 8) * 0.25</p>
+</blockquote>
+<p><strong>TP.BAM:</strong> TP.CM (60416), control = 32, далее размер (2 байта), число пакетов, 0xFF, PGN (3 байта); затем TP.DT (60160) — номер последовательности и 7 байт данных. Максимум 1785 байт (255 × 7). Обязательно: таймаут сборки, отбрасывание незавершённых сессий, отдельный буфер на пару (SA, PGN).</p>
+<p><strong>Что заложить в приложение сразу:</strong> сохранение сырых кадров с метками времени (декодировать можно потом), DBC и словарь SPN как внешний файл, детект «пропал узел» по таймауту периода, счётчики ошибок и bus-off, экспорт в CSV или BLF-подобный формат, режим «только чтение» по умолчанию.</p>
+<h2 id="s17">Часть 15. Чек-листы и типичные ошибки</h2>
+<h3 id="проектирование-и-закупка-интерфейса-двигатель-судно">15.1 Проектирование и закупка интерфейса «двигатель — судно»</h3>
+<ul>
+<li><p>Получена официальная карта регистров/PGN и версия ПО интерфейсного блока.</p></li>
+<li><p>Определено, что идёт по шине, а что обязано идти жёстким проводом (стоп, аварийные).</p></li>
+<li><p>Шлюз гальванически развязан; экраны заземлены с одной стороны; топология — линия.</p></li>
+<li><p>Терминация посчитана, а не поставлена где пришлось.</p></li>
+<li><p>Питание интерфейса и ДАУ — от разных источников, с контролем пропадания.</p></li>
+<li><p>Heartbeat/watchdog связи в обе стороны; поведение при потере связи описано.</p></li>
+<li><p>Масштабы, знаковость, порядок слов во float и значения «недоступно» задокументированы.</p></li>
+<li><p>DM1 передаётся в ДАУ без потери SPN/FMI.</p></li>
+<li><p>Кибер: наружу только данные, команды внутрь запрещены, журнал доступа ведётся.</p></li>
+<li><p>Приёмка: сверка показаний шины с независимым прибором (тахометр, манометр, термометр).</p></li>
+</ul>
+<h3 id="десять-типичных-ошибок">15.2 Десять типичных ошибок</h3>
+<ol type="1">
+<li><p>Подключиться к шине работающего двигателя в активном режиме «просто посмотреть».</p></li>
+<li><p>Стереть коды до того, как их прочитали.</p></li>
+<li><p>Считать шлюз NMEA 2000 полноценным диагностическим инструментом.</p></li>
+<li><p>Звезда вместо линии, длинные отводы, терминатор в середине.</p></li>
+<li><p>Общая масса силовой лебёдки и электроники.</p></li>
+<li><p>Приписать бренду чужую платформу (VesselView ≠ Cummins).</p></li>
+<li><p>Угадывать скорость шины вместо измерения или мануала.</p></li>
+<li><p>Считать «Modbus TCP самый частый» статистикой, а не оценкой.</p></li>
+<li><p>Лечить защитный режим заменой ЭБУ.</p></li>
+<li><p>Верить общей таблице вместо Service Manual по серийному диапазону.</p></li>
+</ol>
+<h2 id="s18">Часть 16. Шпаргалка: цифры, которые стоит помнить</h2>
+<p><strong>Таблица 24 — Сводная шпаргалка по цифрам</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Что</strong></th>
+<th><strong>Значение</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CAN рецессив/доминант</td>
+<td>≈ 2,5 В / 3,5 и 1,5 В</td>
+</tr>
+<tr class="even">
+<td>Терминация</td>
+<td>120 Ω × 2 → 60 Ω измеренных</td>
+</tr>
+<tr class="odd">
+<td>J1939</td>
+<td>250 кбит/с (J1939-14 — 500), ≤ 30 узлов на сегмент по J1939-11</td>
+</tr>
+<tr class="even">
+<td>NMEA 2000</td>
+<td>250 кбит/с, ≤ 50 узлов, отвод ≤ 6 м, 1 LEN = 50 мА</td>
+</tr>
+<tr class="odd">
+<td>Modbus</td>
+<td>TCP порт 502; RTU ≤ 247 ведомых</td>
+</tr>
+<tr class="even">
+<td>SPN 190 / 110 / 100 / 102</td>
+<td>0,125 об/мин / 1 °C − 40 / 4 кПа / 2 кПа</td>
+</tr>
+<tr class="odd">
+<td>SPN 168 / 183 / 247</td>
+<td>0,05 В / 0,05 л/ч / 0,05 ч</td>
+</tr>
+<tr class="even">
+<td>N2K 127488, обороты</td>
+<td>0,25 об/мин/бит</td>
+</tr>
+<tr class="odd">
+<td>TP.BAM, максимум</td>
+<td>1785 байт</td>
+</tr>
+<tr class="even">
+<td>Давление рейла</td>
+<td>HS CR 1600–2500 бар; малооборотный FO 600–1000 бар; сервомасло 200–300 бар</td>
+</tr>
+<tr class="odd">
+<td>Газ</td>
+<td>ME-GI ~300 бар; X-DF — низкое давление</td>
+</tr>
+<tr class="even">
+<td>Пилотное топливо</td>
+<td>ME-GI — единицы процентов; X-DF ~1 %</td>
+</tr>
+<tr class="odd">
+<td>Окно SCR</td>
+<td>~300–450 °C</td>
+</tr>
+<tr class="even">
+<td>Shutdown по превышению оборотов</td>
+<td>обычно ~112–115 % номинала</td>
+</tr>
+<tr class="odd">
+<td>Расход масла на цилиндр</td>
+<td>типично 0,6–1,2 г/кВт·ч</td>
+</tr>
+<tr class="even">
+<td>SFOC, ориентир</td>
+<td>малооборотные ~160–175; среднеоборотные ~180–195; высокооборотные ~200–220 г/кВт·ч</td>
+</tr>
+<tr class="odd">
+<td>Tier III NOx</td>
+<td>3,4 / 9·n^(−0,2) / 2,0 г/кВт·ч</td>
+</tr>
+<tr class="even">
+<td>UR E26/E27</td>
+<td>контракты на постройку с 1 июля 2024</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s19">Часть 17. Глоссарий</h2>
+<p>Термины в порядке алфавита. Для каждого — что это и где встречается.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Термин</strong></th>
+<th><strong>Что это</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>ACU</strong></td>
+<td>Auxiliary Control Unit — вспомогательный блок управления (MAN ME)</td>
+</tr>
+<tr class="even">
+<td><strong>ADEM</strong></td>
+<td>Advanced Diesel Engine Management — платформа управления дизелями Caterpillar</td>
+</tr>
+<tr class="odd">
+<td><strong>AMS / ДАУ</strong></td>
+<td>Alarm and Monitoring System / Дистанционное Автоматизированное Управление — судовая автоматика</td>
+</tr>
+<tr class="even">
+<td><strong>BAM</strong></td>
+<td>Broadcast Announce Message — широковещательная передача длинных сообщений в J1939</td>
+</tr>
+<tr class="odd">
+<td><strong>CA50</strong></td>
+<td>Crank Angle 50 — угол поворота коленвала, при котором сгорело 50 % топлива</td>
+</tr>
+<tr class="even">
+<td><strong>CCU</strong></td>
+<td>Cylinder Control Unit — блок управления цилиндром</td>
+</tr>
+<tr class="odd">
+<td><strong>CDL</strong></td>
+<td>CAT Data Link — проприетарная шина Caterpillar</td>
+</tr>
+<tr class="even">
+<td><strong>CR</strong></td>
+<td>Common Rail — система впрыска с общей топливной рампой</td>
+</tr>
+<tr class="odd">
+<td><strong>DF</strong></td>
+<td>Dual Fuel — двухтопливный двигатель (дизель + газ)</td>
+</tr>
+<tr class="even">
+<td><strong>DM</strong></td>
+<td>Diagnostic Message — диагностическое сообщение в J1939 (DM1 активные, DM2 ранее активные и т.д.)</td>
+</tr>
+<tr class="odd">
+<td><strong>DTC</strong></td>
+<td>Diagnostic Trouble Code — код неисправности</td>
+</tr>
+<tr class="even">
+<td><strong>ECU / ECM / EMS</strong></td>
+<td>Electronic Control Unit / Engine Control Module / Engine Management System — контроллер двигателя</td>
+</tr>
+<tr class="odd">
+<td><strong>EGR</strong></td>
+<td>Exhaust Gas Recirculation — рециркуляция выхлопных газов для снижения NOx</td>
+</tr>
+<tr class="even">
+<td><strong>EICU</strong></td>
+<td>Engine Interface Control Unit — интерфейсный блок двигателя для связи с судовой автоматикой</td>
+</tr>
+<tr class="odd">
+<td><strong>ELFI / ELGI</strong></td>
+<td>Electronically Fuel Injection / Gas Injection — электронный впрыск топлива/газа (MAN)</td>
+</tr>
+<tr class="even">
+<td><strong>EMM</strong></td>
+<td>Engine Management Module — единый модуль управления (ЭБУ + впрыск + масло) на подвесных моторах, напр. E-TEC</td>
+</tr>
+<tr class="odd">
+<td><strong>ESD</strong></td>
+<td>Emergency Shutdown — аварийная остановка двигателя</td>
+</tr>
+<tr class="even">
+<td><strong>FCM-20</strong></td>
+<td>Flex Control Module — цилиндровый модуль управления в системе WECS WinGD</td>
+</tr>
+<tr class="odd">
+<td><strong>FIVA</strong></td>
+<td>Fuel Injection Valve Actuation — гидравлический привод клапана впрыска (MAN ME)</td>
+</tr>
+<tr class="even">
+<td><strong>FMI</strong></td>
+<td>Failure Mode Identifier — код типа отказа в диагностике (0–31)</td>
+</tr>
+<tr class="odd">
+<td><strong>GI</strong></td>
+<td>Gas Injection — впрыск газа высокого давления (цикл дизеля, напр. ME-GI)</td>
+</tr>
+<tr class="even">
+<td><strong>HSR / PRP</strong></td>
+<td>High-availability Seamless Redundancy / Parallel Redundancy Protocol — резервирование сетей по IEC 62439-3</td>
+</tr>
+<tr class="odd">
+<td><strong>iCER</strong></td>
+<td>intelligent Control by Exhaust Recycling — система снижения метанового проскока (WinGD)</td>
+</tr>
+<tr class="even">
+<td><strong>IMEP</strong></td>
+<td>Indicated Mean Effective Pressure — индикаторное среднее эффективное давление</td>
+</tr>
+<tr class="odd">
+<td><strong>LEN</strong></td>
+<td>Load Equivalency Number — единица электрической нагрузки в NMEA 2000 (1 LEN = 50 мА)</td>
+</tr>
+<tr class="even">
+<td><strong>LGIM / LGIP / LGIA</strong></td>
+<td>Liquid Gas Injection Methanol / LPG / Ammonia — впрыск метанола, сжиженного газа, аммиака (MAN)</td>
+</tr>
+<tr class="odd">
+<td><strong>ME-ECS</strong></td>
+<td>MAN Electronic Control System — система управления двухтактными двигателями MAN</td>
+</tr>
+<tr class="even">
+<td><strong>MIL</strong></td>
+<td>Malfunction Indicator Lamp — лампа индикации неисправности</td>
+</tr>
+<tr class="odd">
+<td><strong>MOP</strong></td>
+<td>Main Operating Panel — главная панель управления (MAN)</td>
+</tr>
+<tr class="even">
+<td><strong>NECA</strong></td>
+<td>Nitrogen Oxide Emission Control Area — зона контроля выбросов оксидов азота</td>
+</tr>
+<tr class="odd">
+<td><strong>OC</strong></td>
+<td>Occurrence Count — счётчик появлений кода неисправности</td>
+</tr>
+<tr class="even">
+<td><strong>OMD</strong></td>
+<td>Oil Mist Detector — детектор масляного тумана в картере</td>
+</tr>
+<tr class="odd">
+<td><strong>PGN</strong></td>
+<td>Parameter Group Number — номер группы параметров в J1939</td>
+</tr>
+<tr class="even">
+<td><strong>PMS</strong></td>
+<td>Power Management System — система управления распределением мощности</td>
+</tr>
+<tr class="odd">
+<td><strong>SA / DA</strong></td>
+<td>Source Address / Destination Address — адрес источника/получателя в J1939</td>
+</tr>
+<tr class="even">
+<td><strong>SaCoS / SaCoSone</strong></td>
+<td>Safety and Control System — система безопасности и управления четырёхтактных двигателей MAN</td>
+</tr>
+<tr class="odd">
+<td><strong>SCR</strong></td>
+<td>Selective Catalytic Reduction — селективная каталитическая нейтрализация (дизель + мочевина)</td>
+</tr>
+<tr class="even">
+<td><strong>SIL</strong></td>
+<td>Safety Integrity Level — уровень полноты безопасности по IEC 61508</td>
+</tr>
+<tr class="odd">
+<td><strong>SOI</strong></td>
+<td>Start Of Injection — начало впрыска</td>
+</tr>
+<tr class="even">
+<td><strong>SPN</strong></td>
+<td>Suspect Parameter Number — номер подозрительного параметра в диагностике</td>
+</tr>
+<tr class="odd">
+<td><strong>TDC</strong></td>
+<td>Top Dead Center — верхняя мёртвая точка поршня</td>
+</tr>
+<tr class="even">
+<td><strong>TP.CM / TP.DT</strong></td>
+<td>Transport Protocol Connection Management / Data Transfer — транспорт длинных сообщений в J1939</td>
+</tr>
+<tr class="odd">
+<td><strong>UNIC</strong></td>
+<td>UNified Intelligent Control — система управления двигателями Wärtsilä</td>
+</tr>
+<tr class="even">
+<td><strong>VGT</strong></td>
+<td>Variable Geometry Turbocharger — турбокомпрессор с изменяемой геометрией</td>
+</tr>
+<tr class="odd">
+<td><strong>WECS</strong></td>
+<td>WinGD Engine Control System — система управления двигателями WinGD</td>
+</tr>
+<tr class="even">
+<td><strong>X-DF</strong></td>
+<td>двухтопливный двигатель низкого давления с циклом Отто (WinGD)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s20">Часть 18. Как проверять факты и что читать</h2>
+<h3 id="иерархия-достоверности-источников">18.1 Иерархия достоверности источников</h3>
+<ol type="1">
+<li><p><strong>Service / Workshop Manual конкретной модели</strong> + Wiring Diagram, Parts Catalog, Technical Bulletin — это первоисточник для ремонта.</p></li>
+<li><p><strong>Официальная интерфейсная документация:</strong> список поддерживаемых PGN, карта Modbus-регистров, версия ПО.</p></li>
+<li><p><strong>Стандарты:</strong> SAE J1939 (-11/-14/-21/-71/-73/-81), ISO 11898, IEC 61162-1/-2/-3/-450/-460, IEC 62443, IEC 61508, ISO 8528-5.</p></li>
+<li><p><strong>Правила класса и IACS:</strong> UR E10, E22, E26, E27; SOLAS II-1; MARPOL Annex VI и NOx Technical Code 2008; MSC.428(98).</p></li>
+<li><p><strong>Отраслевая статистика:</strong> UNCTAD, Clarksons, DNV AFI, NMMA, отчёты производителей.</p></li>
+<li><p><strong>Форумы и чужие логи</strong> — гипотезы, а не факты.</p></li>
+</ol>
+<h3 id="для-базы-мануалов-что-фиксировать-в-метаданных">18.2 Для базы мануалов: что фиксировать в метаданных</h3>
+<p>Модель и мощность · годы выпуска · <strong>серийный диапазон</strong> (у Mercury — префиксы серий, у Yamaha — код модели, у Honda — диапазоны номеров рамы и двигателя, у Evinrude — схема номера модели) · тип документа (Service / Workshop / Supplement / Wiring / Parts / Bulletin) · номер публикации завода · язык · что покрывает (механика, EFI, сеть, диагностика) · совпадение с ревизией ЭБУ.</p>
+<p><strong>Без серийного диапазона мануал опасен:</strong> одна и та же модель до и после смены ЭБУ имеет разные схемы, разные коды неисправностей и разные уставки защит.</p>
+<h3 id="самопроверка-эксперт-или-ещё-нет-12-вопросов">18.3 Самопроверка: эксперт или ещё нет (12 вопросов)</h3>
+<ol type="1">
+<li><p>Почему защита по превышению оборотов не может жить в основном ЭБУ?</p></li>
+<li><p>Как из кадра 18F00400 получить обороты, не подглядывая в таблицу?</p></li>
+<li><p>Чем PDU1 отличается от PDU2 в J1939?</p></li>
+<li><p>Что произойдёт на шине при одном терминаторе вместо двух?</p></li>
+<li><p>Зачем нужен шлюз J1939 → NMEA 2000 и что он теряет?</p></li>
+<li><p>Почему у параллельных дизель-генераторов нужен droop, а не isochronous?</p></li>
+<li><p>Что такое дым-лимитер и что он спасает?</p></li>
+<li><p>Чем ME-GI отличается от X-DF по давлению газа, пилотному топливу и метановому проскоку?</p></li>
+<li><p>Slowdown против Shutdown: три примера каждого.</p></li>
+<li><p>Где граница кибер-аудита в цепочке «двигатель → берег»?</p></li>
+<li><p>Как собрать сообщение, если оно пришло через BAM?</p></li>
+<li><p>Почему «мотор не даёт обороты» — не повод менять ЭБУ?</p></li>
+</ol>
+<p>Отвечаете на все без подсказки — статья свою задачу выполнила.</p>
+<h2 id="s21">Приложение Б. Что проверить у производителя перед работой</h2>
+<ul>
+<li><p>Версия ПО и калибровки ЭБУ.</p></li>
+<li><p>Официальный список поддерживаемых PGN и карта регистров.</p></li>
+<li><p>Скорость и распиновка сервисной шины.</p></li>
+<li><p>Уставки защит и условия входа/выхода из защитных режимов.</p></li>
+<li><p>Допустимые DM-операции.</p></li>
+<li><p>Требования класса к дублированию команд.</p></li>
+<li><p>Серийный диапазон применимости мануала.</p></li>
+<li><p>Актуальная редакция UR E26/E27 у вашего классификационного общества.</p></li>
+</ul>
+
+  <div class="box"><h2>Читайте также</h2><ul><li><a href="/baza-znanij/volvo-penta-vodia-codes.html">Как читать коды ошибок Volvo Penta VODIA</a></li></ul><p><a href="/biblioteka/">Все статьи библиотеки →</a></p></div>
+  <p class="note">Статья носит справочный характер. Интервалы и параметры для конкретного двигателя смотрите в руководстве производителя.</p>
+</article>
+</main>
+<section class="call">
+  <p>Позвоните или напишите в Telegram или MAX на этот номер — инженер ответит и проконсультирует.</p>
+  <a class="call-phone" href="tel:+79217727177"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+7 921 772-71-77</span></a>
+  <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
+  <p class="call-clients">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
+</section>
+<footer style="position:relative;z-index:2;background:rgba(4,8,16,0.85);padding:20px 60px;">
+  <div class="footer-bottom">
+    <div style="display:flex;flex-direction:column;gap:2px;">
+      <div class="footer-logo-name" style="font-size:20px;"><span class="wavy-text" id="wavyFooter"></span></div>
+      <div class="footer-logo-name" style="font-size:12px;letter-spacing:5px;"><span class="wavy-text" id="wavyFooter2"></span></div>
+    </div>
+    <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;">
+      <button onclick="openModal('about')" class="footer-modal-btn">О нас</button>
+      <button onclick="openModal('career')" class="footer-modal-btn">Вакансии</button>
+      <button onclick="openModal('privacy')" class="footer-modal-btn">Политика конфиденциальности</button>
+      <button onclick="openModal('requisites')" class="footer-modal-btn">Реквизиты</button>
+    </div>
+  </div>
+  <div class="gen-foot-links">Ремонт и ТО: <a href="/marki/mercury.html">Mercury</a> · <a href="/marki/volvo-penta.html">Volvo Penta</a> · <a href="/marki/yamaha.html">Yamaha</a> · <a href="/marki/suzuki.html">Suzuki</a></div>
+  <div class="gen-foot-legal">ООО «Маньяна Менеджмент» · ИНН 7814833438 · ОГРН 1247800002890 · Санкт-Петербург · <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
+</footer>
+<a class="m-call" href="tel:+79217727177"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+7 921 772-71-77</span></a>
+<div class="modal-overlay" id="modal-privacy" onclick="closeModalOutside(event, 'privacy')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">Документ</div>
+        <h3 class="modal-title">Положение о конфиденциальной информации<br>(коммерческой тайне)</h3>
+        <div class="modal-sub">ООО «Маньяна Менеджмент» · Утверждено 26.02.2024</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('privacy')" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+
+      <div class="modal-section-title">1. Общие положения</div>
+      <p>Настоящее Положение устанавливает нормы о сведениях, составляющих коммерческую тайну, режиме коммерческой тайны и условиях её защиты, а также меры ответственности за нарушение установленных требований.</p>
+      <p>Положение разработано в соответствии с ГК РФ, Федеральным законом от 29.07.2004 № 98-ФЗ «О коммерческой тайне», ТК РФ и иными нормативными актами РФ.</p>
+      <p><strong>Коммерческая тайна</strong> — режим конфиденциальности информации, позволяющий её обладателю увеличить доходы, избежать неоправданных расходов, сохранить положение на рынке или получить иную коммерческую выгоду.</p>
+
+      <div class="modal-section-title">2. Права Общества</div>
+      <p>Общество как обладатель коммерческой тайны вправе: устанавливать, изменять и отменять режим коммерческой тайны; разрешать или запрещать доступ к конфиденциальной информации; требовать от контрагентов соблюдения обязанностей по охране конфиденциальности; защищать свои права в случае разглашения или незаконного использования информации.</p>
+
+      <div class="modal-section-title">3. Охрана конфиденциальности</div>
+      <p>Меры по охране конфиденциальности включают: ведение перечня информации, составляющей коммерческую тайну; ограничение доступа и контроль за его соблюдением; нанесение на носители грифа «Коммерческая тайна», «Конфиденциально» или «Для служебного пользования».</p>
+      <p>Работник обязан: соблюдать режим коммерческой тайны; не разглашать конфиденциальные сведения в течение 3 лет после прекращения трудового договора (если иное не предусмотрено соглашением); возместить Обществу ущерб при виновном разглашении.</p>
+
+      <div class="modal-section-title">4. Перечень сведений, составляющих коммерческую тайну</div>
+      <p>К коммерческой тайне Общества относятся: данные бухгалтерского учёта и отчётности; условия заключённых сделок и договоров; сведения о банковских счетах; секреты производства (ноу-хау); сведения о поставщиках, клиентах и партнёрах; размеры заработной платы; планы инвестиций, закупок и продаж; маркетинговые стратегии и результаты исследований; иные сведения по решению генерального директора.</p>
+
+      <div class="modal-section-title">5. Сведения, не составляющие коммерческую тайну</div>
+      <p>Режим коммерческой тайны не может быть установлен в отношении: сведений из учредительных документов и государственных реестров; данных о численности работников и системе оплаты труда; информации о нарушениях законодательства; перечня лиц, имеющих право действовать без доверенности; иных сведений, раскрытие которых предписано законодательством РФ.</p>
+
+      <div class="modal-section-title">6. Ответственность</div>
+      <p>Нарушение Положения влечёт дисциплинарную, гражданско-правовую, административную или уголовную ответственность в соответствии с законодательством Российской Федерации.</p>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-about" onclick="closeModalOutside(event, 'about')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">О компании</div>
+        <h3 class="modal-title">ООО «Маньяна Менеджмент»</h3>
+        <div class="modal-sub">Сервис и ремонт катеров и яхт · Санкт-Петербург</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('about')" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">remont-katerov.ru — профессиональный сервисный центр по обслуживанию и ремонту маломерных судов: катеров, яхт, лодок и гидроциклов.</p>
+
+      <div class="modal-section-title">Чем мы занимаемся</div>
+      <p>Компания выполняет полный спектр работ по техническому обслуживанию и ремонту маломерного флота: от диагностики и планового ТО до капитального ремонта корпуса, двигателя и всех судовых систем. Мы работаем как со стационарными, так и с подвесными двигателями ведущих мировых производителей.</p>
+
+      <div class="modal-section-title">Наши преимущества</div>
+      <p><strong>Опытная команда.</strong> В штате — сертифицированные механики, электрики, маляры и сварщики с многолетним практическим опытом в судовом сервисе.</p>
+      <p><strong>Современное оборудование.</strong> Профессиональный инструмент и диагностическое оборудование позволяют точно выявить неисправность и устранить её в сжатые сроки.</p>
+      <p><strong>Прозрачность.</strong> Перед началом работ вы получаете подробную смету. Никаких скрытых доплат — только согласованная стоимость.</p>
+      <p><strong>Гарантия.</strong> На все выполненные работы и установленные запчасти предоставляется гарантия.</p>
+
+      <div class="modal-section-title">Контакты</div>
+      <p>Санкт-Петербург, п. Лисий Нос · <a href="tel:+79217727177" style="color:var(--accent2);text-decoration:none;">+7 (921) 772-71-77</a></p>
+      <a href="mailto:pilipenko@mmgmt.ru" class="modal-email-btn">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>
+        pilipenko@mmgmt.ru
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-career" onclick="closeModalOutside(event, 'career')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">Карьера</div>
+        <h3 class="modal-title">Работа в remont-katerov.ru</h3>
+        <div class="modal-sub">Открытые вакансии · Санкт-Петербург</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('career')" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">Мы строим команду профессионалов, которым важна своя работа. Если вы любите технику и море — вам у нас понравится.</p>
+
+      <div class="modal-section-title">⚙️ Механик судовой</div>
+      <p>Обслуживание и ремонт стационарных и подвесных двигателей (Volvo Penta, Yamaha, Mercury, Honda и др.). Диагностика неисправностей, замена расходников и узлов, монтаж и демонтаж навесного оборудования. Работа с системами охлаждения, топливными и масляными системами. Опыт в судовом или автомобильном сервисе приветствуется.</p>
+
+      <div class="modal-section-title">⚡ Электрик судовой</div>
+      <p>Монтаж, диагностика и ремонт бортовой электрики катеров и яхт: навигационное оборудование, автоматика, осветительные системы, зарядные устройства, инверторы. Прокладка кабельных трасс, работа со схемами. Опыт в 12/24В системах обязателен, знание морской электрики — плюс.</p>
+
+      <div class="modal-section-title">🎨 Маляр по лодкам и катерам</div>
+      <p>Подготовка поверхностей (шлифовка, грунтовка, шпаклёвка), нанесение двухкомпонентных покрытий и антиобрастающих красок. Полировка гелькоута, устранение повреждений корпуса. Опыт покраски в судоремонте или в автомобильной покраске будет преимуществом.</p>
+
+      <div class="modal-section-title">🔥 Сварщик</div>
+      <p>Сварочные работы с алюминием, нержавеющей сталью и чёрным металлом: ремонт и изготовление корпусных элементов, дуг, рам, кронштейнов. Аргонодуговая и полуавтоматическая сварка. Опыт работы с алюминиевыми сплавами — обязателен.</p>
+
+      <div class="modal-section-title">Как откликнуться</div>
+      <p>Отправьте резюме с указанием желаемой должности. Мы свяжемся с вами в течение двух рабочих дней.</p>
+      <a href="mailto:pilipenko@mmgmt.ru" class="modal-email-btn">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>
+        pilipenko@mmgmt.ru
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-requisites" onclick="closeModalOutside(event, 'requisites')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">Документ</div>
+        <h3 class="modal-title">Реквизиты компании</h3>
+        <div class="modal-sub">ООО «Маньяна Менеджмент»</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('requisites')" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" style="font-size:13px;line-height:2;">
+      <div class="modal-section-title">Общие сведения</div>
+      <p><strong>Полное наименование:</strong> Общество с ограниченной ответственностью «Маньяна Менеджмент»</p>
+      <p><strong>Краткое наименование:</strong> ООО «ММ»</p>
+      <p><strong>Юридический адрес:</strong> 197755, г. Санкт-Петербург, п. Лисий Нос, ул. Ивановская, д. 10, стр. 1, кв. 26</p>
+      <p><strong>Фактический адрес:</strong> г. Санкт-Петербург, проспект Крузенштерна, 18</p>
+      <p><strong>ИНН:</strong> 7814833438</p>
+      <p><strong>ОГРН:</strong> 1247800002890</p>
+      <p><strong>КПП:</strong> 781401001</p>
+      <p><strong>Генеральный директор:</strong> Пилипенко Денис Олегович, действует на основании устава</p>
+
+      <div class="modal-section-title">Банковские реквизиты</div>
+      <p><strong>Банк:</strong> АО «ТБанк»</p>
+      <p><strong>БИК:</strong> 044525974</p>
+      <p><strong>Расчётный счёт:</strong> 40702810010001550082</p>
+      <p><strong>Корреспондентский счёт:</strong> 30101810145250000974</p>
+      <p><strong>Адрес банка:</strong> 127287, г. Москва, ул. Хуторская 2-я, д. 38А, стр. 26</p>
+      <p><strong>ИНН банка:</strong> 7710140679</p>
+
+      <div class="modal-section-title">Контакты</div>
+      <p><strong>Телефон:</strong> <a href="tel:+79217727177" style="color:var(--accent2);text-decoration:none;">+7 (921) 772-71-77</a></p>
+      <p><strong>Почта:</strong> <a href="mailto:pilipenko@mmgmt.ru" style="color:var(--accent2);text-decoration:none;">pilipenko@mmgmt.ru</a></p>
+    </div>
+  </div>
+</div>
+<script src="/assets/site.js?v=1"></script>
+</body>
+</html>
