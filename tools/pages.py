@@ -64,6 +64,13 @@ def h1_size(h):
     n = len(re.sub(r"<[^>]+>", "", h))
     return "clamp(44px,6vw,92px)" if n <= 24 else ("clamp(34px,4.4vw,66px)" if n <= 50 else "clamp(28px,3.5vw,52px)")
 
+CTA_LABELS = [("/magazin/index.html", "Смотреть предложения"), ("/magazin/usloviya", "Смотреть условия"), ("/magazin/", "Смотреть характеристики"),
+              ("/biblioteka/", "Смотреть материалы"), ("/baza-znanij/", "Читать статью"), ("/raboty/", "Смотреть работу"),
+              ("/dokumenty/", "Смотреть документы"), ("/marki/", "Смотреть регламенты"), ("/ceny/", "Смотреть цены"),
+              ("/hranenie/", "Смотреть условия"), ("/organizaciyam/", "Смотреть условия"), ("/politika/", "Читать документ"),
+              ("/soglasie/", "Читать документ"), ("/remont-lodochnyh-motorov/", "Смотреть услуги"), ("/obsluzhivanie-lodochnyh-motorov/", "Смотреть услуги")]
+def cta_label(path):
+    return next((l for pre, l in CTA_LABELS if path.startswith(pre)), "Смотреть подробнее")
 def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority="0.6"):
     canon = SITE + path
     og = f'<meta property="og:image" content="{SITE}/{image}">' if image else ''
@@ -79,9 +86,9 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
       <div class="page-eyebrow">{e(sec[1])}{(" · " + tag) if tag else ""}</div>
       <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:{h1_size(h1 or '')};line-height:0.98;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.3s 0.175s both;">{(h1 or e(title)).replace('<em>', '<em style="font-style:normal;color:var(--accent2);">')}</h1>
       {f'<p class="page-hero-desc">{lead}</p>' if lead else ''}
+      <a href="#main" class="hero-scroll-cta"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>{cta_label(path)}</a>
     </div>
   </div>
-  <a class="scroll-down" href="#main" aria-label="Листайте вниз"><span>Листайте вниз</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
   <div class="page-hero-waterline"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,7 C100,2 200,12 300,7 C400,2 500,12 600,7 C700,2 800,12 900,7 C1000,2 1100,12 1200,7" stroke="rgba(212,90,0,0.45)" stroke-width="1.5" fill="none"/></svg></div>
 </div>"""
     doc = f"""<!DOCTYPE html>
@@ -96,7 +103,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=2">
-<link rel="stylesheet" href="/assets/pages.css?v=28">
+<link rel="stylesheet" href="/assets/pages.css?v=29">
 {ld(*jsonld)}
 {METRIKA}
 </head>
