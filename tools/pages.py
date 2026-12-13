@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Сборка поисковых страниц remont-katerov.ru:
+"""Сборка поисковых страниц remontkaterov.ru:
   raboty/<slug>.html       — страница каждой работы из projects.json
   marki/<slug>.html        — ремонт и ТО по маркам (тексты в brands_content.py)
   baza-znanij/<slug>.html  — статьи (HTML из tools/articles/)
@@ -22,7 +22,7 @@ METRIKA = """<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i]
 
 PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
 
-ORG = {"@type": "LocalBusiness", "@id": SITE + "/#org", "name": "Ремонт катеров — remont-katerov.ru",
+ORG = {"@type": "LocalBusiness", "@id": SITE + "/#org", "name": "Ремонт катеров — remontkaterov.ru",
        "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "telephone": PHONE_TXT, "email": "info@mmgmt.ru",
        "address": {"@type": "PostalAddress", "streetAddress": "пр. Крузенштерна, 18", "addressLocality": "Санкт-Петербург", "postalCode": "199155", "addressCountry": "RU"}}
 
@@ -44,7 +44,7 @@ def crumbs(items):
 SITE_NAV = open("tools/site_nav.html", encoding="utf-8").read()
 SITE_MODALS = open("tools/site_modals.html", encoding="utf-8").read()
 SECTIONS = [("/raboty/", "Наши работы", "/works.html"), ("/biblioteka/", "Библиотека", "/biblioteka/"), ("/baza-znanij/", "Библиотека", "/biblioteka/"),
-            ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None)]
+            ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None)]
 def hero_split(body):
     m = re.search(r"<h1>(.*?)</h1>", body, re.S)
     if not m: return None, None, None, body
@@ -67,7 +67,7 @@ def h1_size(h):
 def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority="0.6"):
     canon = SITE + path
     og = f'<meta property="og:image" content="{SITE}/{image}">' if image else ''
-    sec = next((x for x in SECTIONS if path.startswith(x[0])), ("", "remont-katerov.ru", None))
+    sec = next((x for x in SECTIONS if path.startswith(x[0])), ("", "remontkaterov.ru", None))
     navh = SITE_NAV
     if sec[2]: navh = navh.replace(f'<a href="{sec[2]}">', f'<a href="{sec[2]}" class="active">', 1)
     h1, lead, tag, body = hero_split(body)
@@ -95,7 +95,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=1">
-<link rel="stylesheet" href="/assets/pages.css?v=23">
+<link rel="stylesheet" href="/assets/pages.css?v=24">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -109,6 +109,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
   <p>Позвоните или напишите в Telegram или MAX на этот номер — инженер ответит и проконсультирует.</p>
   <a class="call-phone" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
   <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
+  <p class="call-clients">Работаем с 9:00 до 18:00 — мы часто на выездах, пожалуйста, звоните заранее. Мастерская: пассажирский порт «Морской фасад». <a href="/ceny/">Цены</a> · <a href="https://yandex.ru/maps/2/saint-petersburg/search/remont-katerov.ru/" target="_blank" rel="noopener">отзывы на Яндекс Картах</a> · <a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>
   <p class="call-clients">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
 </section>
 <footer style="position:relative;z-index:2;background:rgba(4,8,16,0.85);padding:20px 60px;">
@@ -120,11 +121,11 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
     <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;">
       <button onclick="openModal('about')" class="footer-modal-btn">О нас</button>
       <button onclick="openModal('career')" class="footer-modal-btn">Вакансии</button>
-      <button onclick="openModal('privacy')" class="footer-modal-btn">Политика конфиденциальности</button>
+      <a href="/politika/" class="footer-modal-btn">Политика обработки персональных данных</a>
       <button onclick="openModal('requisites')" class="footer-modal-btn">Реквизиты</button>
     </div>
   </div>
-  <div class="gen-foot-links">Ремонт и ТО: <a href="/marki/mercury.html">Mercury</a> · <a href="/marki/volvo-penta.html">Volvo Penta</a> · <a href="/marki/yamaha.html">Yamaha</a> · <a href="/marki/suzuki.html">Suzuki</a></div>
+  <div class="gen-foot-links">Ремонт и ТО: <a href="/marki/mercury.html">Mercury</a> · <a href="/marki/volvo-penta.html">Volvo Penta</a> · <a href="/marki/yamaha.html">Yamaha</a> · <a href="/marki/suzuki.html">Suzuki</a> · <a href="/en/" hreflang="en">English</a> · <a href="/zh/" hreflang="zh-CN">中文</a></div>
   <div class="gen-foot-legal">ООО «Маньяна Менеджмент» · ИНН 7814833438 · ОГРН 1247800002890 · Санкт-Петербург · <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
 </footer>
 <a class="m-call" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
@@ -190,7 +191,7 @@ for p in projects:
     svc_url, svc_name = TAG_SERVICE.get(p["tag"], ("/#services", "Услуги"))
     title_txt = p["title"][0].upper() + p["title"][1:]
     full_title = f"{title_txt} — {p['tag'].lower()}, фото работы | ремонт катеров в СПб"
-    desc = f"{p['sub'].rstrip('.')}. Выполненная работа remont-katerov.ru, Санкт-Петербург. Фото до и после, +7 (921) 772-71-77."
+    desc = f"{p['sub'].rstrip('.')}. Выполненная работа remontkaterov.ru, Санкт-Петербург. Фото до и после, +7 (921) 772-71-77."
     gallery = []
     for i, m in enumerate(p["media"], 1):
         u = m["dataUrl"]
@@ -210,7 +211,7 @@ for p in projects:
   <h1>{e(title_txt)}</h1>
   <p class="lead">{e(p['sub'])}</p>
   <div class="gallery">{''.join(gallery)}</div>
-  <p>Работу выполнили инженеры remont-katerov.ru в Санкт-Петербурге. Похожие задачи решаем в мастерской и с выездом на борт: <a href="{svc_url}">{svc_name.lower()}</a>.</p>
+  <p>Работу выполнили инженеры remontkaterov.ru в Санкт-Петербурге. Похожие задачи решаем в мастерской и с выездом на борт: <a href="{svc_url}">{svc_name.lower()}</a>.</p>
   {brand_link}
 </article>
 <section class="related"><h2>Другие работы</h2><div class="cards">{rel}</div><p><a href="/works.html">Все выполненные работы →</a></p></section>"""
@@ -287,6 +288,9 @@ def margin_notes(html, gloss):
         out.append(pat.sub(rep, part))
     return "".join(out)
 
+ART_CTA = ('<div class="svc-cta"><h2>Сделаем за вас</h2><p>Диагностика — от 10&nbsp;000&nbsp;₽, техническое обслуживание — от 15&nbsp;000&nbsp;₽, нормо-час — от 3&nbsp;000&nbsp;₽. '
+           'Мастерская в Санкт-Петербурге, выезд к судну по городу и Ленинградской области.</p>'
+           f'<p><a class="svc-btn" href="tel:{PHONE}">{PHONE_TXT}</a> <a class="svc-link" href="/ceny/">Все цены →</a></p></div>')
 ARTICLES = []
 for slug, m in META.items():
     src = f"tools/articles/{slug}.html"
@@ -306,10 +310,11 @@ for slug, m in META.items():
   <h1>{e(m['title'])}</h1>
   <p class="lead">{e(m.get('lead', ''))}</p>
   {content}
+  {ART_CTA}
   {related(slug, m)}
   <p class="note">Статья носит справочный характер. Интервалы и параметры для конкретного двигателя смотрите в руководстве производителя.</p>
 </article>{MN_JS if has_notes else ''}"""
-    page(f"/baza-znanij/{slug}.html", f"{m['title']} — библиотека remont-katerov.ru", (m.get("lead") or m["title"])[:200], body, [crumbs_ld, art_ld], priority="0.6")
+    page(f"/baza-znanij/{slug}.html", f"{m['title']} — библиотека remontkaterov.ru", (m.get("lead") or m["title"])[:200], body, [crumbs_ld, art_ld], priority="0.6")
     ARTICLES.append((slug, m))
 
 
@@ -604,7 +609,7 @@ def rub(n): return f"{n:,}".replace(",", " ") + " ₽"
 UPD = datetime.date.fromisoformat(SHOP["updated"]).strftime("%d.%m.%Y")
 ORDER = (f'<div class="shop-order"><a class="call-phone" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>'
          '<p>Позвоните или напишите в Telegram или MAX на этот номер, либо на <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>. '
-         'Подтвердим наличие, срок поставки и выставим счёт. Гарантия 12 месяцев. Работаем с физическими и юридическими лицами, в том числе по 44&#8209;ФЗ и 223&#8209;ФЗ.</p></div>')
+         'Подтвердим наличие, срок поставки и выставим счёт — оплата по счёту, возможна рассрочка. Гарантия 12 месяцев. <a href="/magazin/usloviya.html">Условия продажи</a>. Работаем с физическими и юридическими лицами, в том числе по 44&#8209;ФЗ и 223&#8209;ФЗ.</p></div>')
 def hpnum(o):
     m = re.match(r"(\d+)", o["sp"].get("hp", "0")); return int(m.group(1)) if m else 0
 def tr_letter(o):
@@ -634,7 +639,7 @@ def card(o):
 motors = [o for o in SHOP["items"] if o["kind"] == "motor"]
 kits = [o for o in SHOP["items"] if o["kind"] == "kit"]
 PERKS = ('<ul class="perks"><li><b>Гарантия 12 месяцев</b>на новые моторы и комплекты</li><li><b>Установка и настройка</b>в мастерской в Санкт-Петербурге</li>'
-         '<li><b>Юрлица и госзакупки</b>счёт, 44&#8209;ФЗ, 223&#8209;ФЗ, АСТ&nbsp;ГОЗ</li></ul>')
+         '<li><b>Оплата по счёту</b>возможна рассрочка</li><li><b>Юрлица и госзакупки</b>44&#8209;ФЗ, 223&#8209;ФЗ, АСТ&nbsp;ГОЗ</li></ul>')
 def chk(name, val, label): return f'<label class="fc"><input type="checkbox" name="{name}" value="{val}"><span>{label}</span></label>'
 filters = f"""<aside class="filters" id="filters">
   <div class="f-head"><b>Фильтры</b><button type="button" class="f-reset" id="fReset">Сбросить</button></div>
@@ -678,7 +683,7 @@ body = f"""{nav}
         <label class="sort">Сортировка <select id="sort"><option value="hp">по мощности</option><option value="asc">сначала дешевле</option><option value="desc">сначала дороже</option></select></label></div>
       <div class="sc-grid" id="grid">{"".join(card(o) for o in motors + kits)}</div>
       <p class="shop-empty" id="empty" hidden>Ничего не найдено. Измените условия фильтра.</p>
-      <p class="shop-note">Цены указаны на {UPD}. Наличие и срок поставки уточняйте по телефону.</p>
+      <p class="shop-note">Цены указаны на {UPD}. Наличие и срок поставки уточняйте по телефону. Оплата по счёту, возможна рассрочка — <a href="/magazin/usloviya.html">условия продажи</a>.</p>
     </div>
   </div>
   {ORDER}
@@ -726,12 +731,181 @@ for o in SHOP["items"]:
     page(f"/magazin/{o['slug']}.html", f"{o['title']} — купить в Санкт-Петербурге, цена", desc, body, [cl, prod], priority="0.6")
 
 
+# ═══ 4d. Информационные страницы: цены, хранение, организациям, документы ═══
+REV = ('<p class="reviews-links">Отзывы о нас: <a href="https://yandex.ru/maps/2/saint-petersburg/search/remont-katerov.ru/" target="_blank" rel="noopener">Яндекс Карты</a> · '
+       '<a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>')
+HOURS = 'Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее.'
+ADDR = 'Санкт-Петербург, Васильевский остров, пассажирский порт «Морской фасад»'
+PRICES = [("Нормо-час работы механика", "от 3 000 ₽"), ("Диагностика двигателя и систем судна", "от 10 000 ₽"),
+          ("Техническое обслуживание мотора или двигателя", "от 15 000 ₽"), ("Консервация на зиму (подготовка к хранению)", "от 15 000 ₽"),
+          ("Хранение на берегу, на охраняемой территории", "600 ₽ за м² в месяц"), ("Выезд мастера к судну по Санкт-Петербургу и Ленинградской области", "по договорённости")]
+def price_table(rows):
+    return '<div class="tbl"><table class="price-tbl"><tr><th>Услуга</th><th>Цена</th></tr>' + "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in rows) + "</table></div>"
+CONTACT_BOX = f'<div class="box"><h2>Как с нами связаться</h2><p>Телефон, Telegram и MAX: <a href="tel:{PHONE}">{PHONE_TXT}</a>. Почта для заявок: <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>.</p><p>Мастерская: {ADDR}. {HOURS}</p>{REV}</div>'
+
+nav, cl = crumbs([("Цены", None)])
+body = f"""{nav}
+<article class="text">
+  <h1>Цены на <em>ремонт и обслуживание</em></h1>
+  <p class="lead">Базовые цены на работы мастерской. Точную стоимость называем после осмотра или диагностики и фиксируем в смете до начала работ.</p>
+  {price_table(PRICES)}
+  <p>Стоимость запчастей, масел и материалов не входит в цену работ и рассчитывается отдельно. Объём работ и итоговую сумму согласуем с вами до начала ремонта.</p>
+  <h2>Что входит</h2>
+  <ul>
+    <li><b>Диагностика</b> — осмотр, чтение кодов неисправностей блока управления, замеры (компрессия, давление топлива, электрика), письменный перечень неисправностей и рекомендаций. Подробнее — <a href="/service-diagnostika.html">диагностика</a>.</li>
+    <li><b>Техническое обслуживание</b> — работы по регламенту производителя: масла, фильтры, крыльчатка помпы, свечи, аноды, проверка систем. Регламенты по маркам: <a href="/marki/mercury.html">Mercury</a>, <a href="/marki/yamaha.html">Yamaha</a>, <a href="/marki/suzuki.html">Suzuki</a>, <a href="/marki/volvo-penta.html">Volvo Penta</a>.</li>
+    <li><b>Консервация</b> — подготовка мотора и систем к зимнему хранению. Подробнее — <a href="/baza-znanij/konservaciya-lodochnogo-motora.html">как мы консервируем мотор</a> и <a href="/hranenie/">хранение</a>.</li>
+  </ul>
+  <h2>Гарантия</h2>
+  <p>Даём письменную гарантию. Её срок зависит от вида работ и использованных материалов и указывается в договоре или акте выполненных работ. На новые моторы из <a href="/magazin/">магазина</a> — гарантия 12 месяцев.</p>
+  <h2>Для организаций</h2>
+  <p>Работаем по договору и безналичному расчёту, участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ. Подробнее — на странице <a href="/organizaciyam/">для организаций</a>.</p>
+  {CONTACT_BOX}
+</article>"""
+offers = {"@type": "OfferCatalog", "name": "Цены на услуги", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": a}, "description": b} for a, b in PRICES]}
+page("/ceny/index.html", "Цены на ремонт и обслуживание катеров и лодочных моторов в Санкт-Петербурге", "Нормо-час от 3 000 ₽, диагностика от 10 000 ₽, ТО от 15 000 ₽, консервация от 15 000 ₽, хранение на берегу 600 ₽/м² в месяц. Санкт-Петербург и Ленинградская область.", body, [cl, offers], priority="0.9")
+SITEMAP[-1] = ("/ceny/", "0.9")
+
+nav, cl = crumbs([("Хранение", None)])
+body = f"""{nav}
+<article class="text">
+  <h1>Хранение <em>катеров и лодок</em></h1>
+  <p class="lead">Хранение на берегу, на охраняемой территории рядом с нашей мастерской в Санкт-Петербурге. Консервация, обслуживание и подготовка к сезону — на месте.</p>
+  {price_table([("Хранение на берегу", "600 ₽ за м² в месяц"), ("Консервация на зиму", "от 15 000 ₽"), ("Техническое обслуживание", "от 15 000 ₽"), ("Нормо-час работы механика", "от 3 000 ₽")])}
+  <h2>Условия</h2>
+  <ul>
+    <li>Судно хранится на берегу, на охраняемой территории рядом с мастерской.</li>
+    <li>Доставка на хранение — только на прицепе.</li>
+    <li>Стоимость считается по площади, которую занимает судно, за каждый месяц хранения.</li>
+    <li>Пока судно стоит у нас, можно сделать консервацию, ремонт и обслуживание — без перевозок между стоянкой и мастерской.</li>
+  </ul>
+  <h2>Что сделать перед хранением</h2>
+  <p>Мотор и системы судна нужно законсервировать: заменить масла, обработать цилиндры, слить воду из систем охлаждения и пресной воды, обслужить аккумуляторы. Подробно — в статье <a href="/baza-znanij/konservaciya-lodochnogo-motora.html">консервация лодочного мотора</a>. Мы можем сделать это сами, см. <a href="/ceny/">цены</a>.</p>
+  {CONTACT_BOX}
+</article>"""
+page("/hranenie/index.html", "Хранение катеров и лодок на берегу в Санкт-Петербурге — 600 ₽/м² в месяц", "Хранение катеров и лодок на охраняемой территории рядом с мастерской: 600 ₽ за м² в месяц, доставка на прицепе. Консервация и обслуживание на месте.", body, [cl], priority="0.8")
+SITEMAP[-1] = ("/hranenie/", "0.8")
+
+nav, cl = crumbs([("Организациям", None)])
+body = f"""{nav}
+<article class="text">
+  <h1>Для <em>организаций</em></h1>
+  <p class="lead">Ремонт, обслуживание и поставка двигателей для судовладельцев, яхт-клубов, прокатов, баз отдыха и государственных заказчиков. Работаем по договору и безналичному расчёту.</p>
+  <h2>Как работаем</h2>
+  <ul>
+    <li>Договор, счёт, акт выполненных работ, закрывающие документы.</li>
+    <li>Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</li>
+    <li>Смета до начала работ, письменная гарантия — срок зависит от вида работ и материалов и указывается в договоре.</li>
+    <li>Поставка подвесных и стационарных двигателей Suzuki, Volvo Penta, Mercury, Yamaha, Weichai и редукторов Mercury и Volvo Penta — см. <a href="/magazin/">магазин</a>.</li>
+  </ul>
+  <h2>Что делаем</h2>
+  <p><a href="/service-diagnostika.html">Диагностика</a>, <a href="/service-mechanika.html">ремонт моторов и двигателей</a>, <a href="/service-elektrika.html">электрика</a>, <a href="/service-korpus.html">корпусные работы</a> (алюминий, сталь, стеклопластик), <a href="/service-interer.html">интерьер</a>, <a href="/service-proektirovanie.html">проектирование</a>, <a href="/service-upravlenie.html">управление проектом ремонта</a>, <a href="/hranenie/">хранение</a>. Примеры — в разделе <a href="/works.html">наши работы</a>, цены — на странице <a href="/ceny/">цены</a>.</p>
+  <h2>Где мы работаем</h2>
+  <ul>
+    <li><b>Пассажирский порт «Морской фасад»</b> — здесь базируется наша мастерская.</li>
+    <li><b>Яхтенный порт «Смоленка»</b> — поднимаем и обслуживаем лодки.</li>
+    <li><b>Яхт-клуб Санкт-Петербурга</b> — работаем с судами клуба.</li>
+  </ul>
+  <p>Выезжаем к судну по Санкт-Петербургу и Ленинградской области.</p>
+  <h2>Реквизиты</h2>
+  <p>ООО «Маньяна Менеджмент» (ООО «ММ») · ИНН 7814833438 · ОГРН 1247800002890. Полные реквизиты — по кнопке «Реквизиты» внизу страницы. Коммерческое предложение и договор пришлём на почту — напишите на <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>.</p>
+  {CONTACT_BOX}
+</article>"""
+page("/organizaciyam/index.html", "Ремонт и обслуживание судов для организаций: договор, 44-ФЗ, 223-ФЗ, АСТ ГОЗ — Санкт-Петербург", "Ремонт, обслуживание и поставка двигателей для организаций: договор, безналичный расчёт, закупки по 44-ФЗ и 223-ФЗ, АСТ ГОЗ. Санкт-Петербург и Ленинградская область.", body, [cl], priority="0.8")
+SITEMAP[-1] = ("/organizaciyam/", "0.8")
+
+LEGAL = "Общество с ограниченной ответственностью «Маньяна Менеджмент» (ООО «ММ»), ИНН 7814833438, ОГРН 1247800002890, юридический адрес: 197755, г. Санкт-Петербург, п. Лисий Нос, ул. Ивановская, д. 10, стр. 1, кв. 26"
+nav, cl = crumbs([("Политика обработки персональных данных", None)])
+body = f"""{nav}
+<article class="text">
+  <h1>Политика обработки <em>персональных данных</em></h1>
+  <p class="lead">Редакция от 13.12.2026. Документ составлен в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+  <h2>1. Общие положения</h2>
+  <p>1.1. Настоящая Политика определяет порядок обработки и меры по защите персональных данных пользователей сайта remontkaterov.ru (далее — Сайт).</p>
+  <p>1.2. Оператор персональных данных: {LEGAL}. Контакт для обращений по вопросам персональных данных: <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>, телефон {PHONE_TXT}.</p>
+  <p>1.3. Политика опубликована в свободном доступе на Сайте и действует в отношении всех персональных данных, которые Оператор получает через Сайт.</p>
+  <h2>2. Какие данные обрабатываются</h2>
+  <p>2.1. Данные, которые пользователь сообщает сам через формы заявок, по почте, телефону или в мессенджерах: имя, номер телефона, адрес электронной почты, сведения о судне и двигателе, содержание обращения.</p>
+  <p>2.2. Технические данные, которые собираются автоматически сервисами веб-аналитики (Яндекс Метрика, Google Analytics): файлы cookie, IP-адрес, сведения о браузере и устройстве, адреса просмотренных страниц, дата и время посещения.</p>
+  <p>2.3. Оператор не обрабатывает специальные категории персональных данных и биометрические персональные данные.</p>
+  <h2>3. Цели обработки</h2>
+  <p>Ответ на обращение и заявку; консультация; подготовка сметы, коммерческого предложения и счёта; заключение и исполнение договора; улучшение работы Сайта и анализ посещаемости.</p>
+  <h2>4. Правовые основания</h2>
+  <p>Согласие пользователя на обработку персональных данных; заключение и исполнение договора, стороной которого является пользователь; требования законодательства Российской Федерации.</p>
+  <h2>5. Порядок и условия обработки</h2>
+  <p>5.1. Обработка включает сбор, запись, систематизацию, накопление, хранение, уточнение, использование, удаление и уничтожение персональных данных, с использованием средств автоматизации и без них.</p>
+  <p>5.2. Заявки с Сайта передаются Оператору через сервис доставки сообщений и мессенджер Telegram. Для работы Сайта используются услуги хостинга. Веб-аналитика осуществляется сервисами Яндекс Метрика и Google Analytics.</p>
+  <p>5.3. Оператор не продаёт и не передаёт персональные данные третьим лицам, кроме случаев, указанных в п. 5.2, и случаев, предусмотренных законодательством.</p>
+  <p>5.4. Персональные данные хранятся не дольше, чем этого требуют цели обработки, если иной срок не установлен законом или договором. Данные, полученные по заявке, которая не привела к заключению договора, удаляются по истечении 3 лет или раньше — по требованию пользователя.</p>
+  <h2>6. Права пользователя</h2>
+  <p>Пользователь вправе получить сведения об обработке своих персональных данных, потребовать их уточнения, блокирования или уничтожения, отозвать согласие на обработку, обжаловать действия Оператора в Роскомнадзоре или в суде. Для этого достаточно написать на <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>. Оператор отвечает в течение 10 рабочих дней.</p>
+  <h2>7. Защита данных</h2>
+  <p>Оператор принимает правовые, организационные и технические меры для защиты персональных данных от неправомерного доступа, уничтожения, изменения, блокирования, копирования и распространения: ограничивает круг лиц с доступом к данным, использует защищённые соединения (HTTPS) и пароли.</p>
+  <h2>8. Файлы cookie</h2>
+  <p>Сайт использует файлы cookie для корректной работы и веб-аналитики. Пользователь может отключить cookie в настройках браузера; некоторые функции Сайта при этом могут работать некорректно.</p>
+  <h2>9. Заключительные положения</h2>
+  <p>Оператор вправе изменять Политику. Новая редакция вступает в силу с момента публикации на Сайте. Текст согласия на обработку персональных данных — на странице <a href="/soglasie/">согласие на обработку персональных данных</a>.</p>
+</article>"""
+page("/politika/index.html", "Политика обработки персональных данных — ООО «Маньяна Менеджмент»", "Политика обработки персональных данных пользователей сайта remontkaterov.ru, ООО «Маньяна Менеджмент».", body, [cl], priority="0.3")
+SITEMAP[-1] = ("/politika/", "0.3")
+
+nav, cl = crumbs([("Согласие на обработку персональных данных", None)])
+body = f"""{nav}
+<article class="text">
+  <h1>Согласие на обработку <em>персональных данных</em></h1>
+  <p class="lead">Отправляя заявку на сайте remontkaterov.ru и отмечая согласие, пользователь даёт настоящее согласие.</p>
+  <p>Я, свободно, своей волей и в своём интересе, даю согласие оператору — {LEGAL} — на обработку моих персональных данных на следующих условиях.</p>
+  <p><b>Персональные данные:</b> имя, номер телефона, адрес электронной почты, сведения о судне и двигателе, содержание обращения.</p>
+  <p><b>Цели:</b> ответ на заявку и обращение, консультация, подготовка сметы, коммерческого предложения и счёта, заключение и исполнение договора.</p>
+  <p><b>Действия с данными:</b> сбор, запись, систематизация, накопление, хранение, уточнение, использование, передача (предоставление доступа) лицам, обеспечивающим доставку заявок и работу сайта, удаление, уничтожение — с использованием средств автоматизации и без них.</p>
+  <p><b>Срок:</b> согласие действует до достижения целей обработки, но не дольше 3 лет, либо до его отзыва.</p>
+  <p><b>Отзыв согласия:</b> согласие можно отозвать в любой момент, направив письмо на <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>. После отзыва Оператор прекращает обработку и уничтожает данные в течение 30 дней, если иное не предусмотрено законом.</p>
+  <p>Порядок обработки описан в <a href="/politika/">политике обработки персональных данных</a>.</p>
+</article>"""
+page("/soglasie/index.html", "Согласие на обработку персональных данных — remontkaterov.ru", "Согласие пользователя сайта remontkaterov.ru на обработку персональных данных.", body, [cl], priority="0.3")
+SITEMAP[-1] = ("/soglasie/", "0.3")
+
+nav, cl = crumbs([("Магазин", "/magazin/"), ("Условия продажи", None)])
+body = f"""{nav}
+<article class="text">
+  <h1>Условия продажи <em>и гарантия</em></h1>
+  <p class="lead">Как купить мотор, комплект или запчасти в нашем магазине.</p>
+  <h2>Заказ и оплата</h2>
+  <ul>
+    <li>Позвоните или напишите в Telegram или MAX: <a href="tel:{PHONE}">{PHONE_TXT}</a>, или на <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>. Назовите модель или пришлите ссылку на товар.</li>
+    <li>Подтверждаем наличие, срок поставки и цену и выставляем счёт. Онлайн-оплаты на сайте нет — оплата по счёту.</li>
+    <li>Возможна рассрочка — условия обсуждаем индивидуально.</li>
+    <li>Работаем с физическими и юридическими лицами, в том числе по 44&#8209;ФЗ и 223&#8209;ФЗ.</li>
+  </ul>
+  <h2>Цены</h2>
+  <p>Цены в каталоге указаны на дату обновления, отмеченную на странице магазина. Окончательная цена и срок поставки указываются в счёте.</p>
+  <h2>Получение и установка</h2>
+  <p>Товар можно забрать в мастерской ({ADDR}) или заказать доставку — условия согласуем при заказе. Установку, подключение управления и приборов, настройку и обслуживание выполняем в мастерской.</p>
+  <h2>Гарантия</h2>
+  <p>На новые моторы и комплекты подключения — гарантия 12 месяцев. На работы по установке и ремонту — письменная гарантия, срок которой зависит от вида работ и использованных материалов и указывается в договоре или акте.</p>
+  <h2>Возврат и обмен</h2>
+  <p>Права покупателей-граждан, в том числе на возврат и обмен, соблюдаются в соответствии с Законом РФ «О защите прав потребителей». Для юридических лиц условия определяются договором поставки.</p>
+  {CONTACT_BOX}
+</article>"""
+page("/magazin/usloviya.html", "Условия продажи и гарантия — магазин remontkaterov.ru", "Как купить лодочный мотор: счёт, рассрочка, получение в мастерской, установка, гарантия 12 месяцев.", body, [cl], priority="0.4")
+
+
 # ═══ 5. sitemap.xml ═══
-STATIC = [("/", "1.0"), ("/works.html", "0.8"), ("/biblioteka/", "0.8")] + [(f"/{f}", "0.9") for f in sorted(os.listdir(".")) if f.startswith("service-") and f.endswith(".html")]
+STATIC = [("/", "1.0"), ("/works.html", "0.8"), ("/biblioteka/", "0.8"), ("/en/", "0.5"), ("/zh/", "0.5")] + [(f"/{f}", "0.9") for f in sorted(os.listdir(".")) if f.startswith("service-") and f.endswith(".html")]
+import subprocess
+def lastmod(p):
+    f = p.lstrip("/") or "index.html"
+    if f.endswith("/"): f += "index.html"
+    try:
+        if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", f]).returncode != 0: return TODAY
+        d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", f], capture_output=True, text=True).stdout.strip()
+        return d or TODAY
+    except Exception:
+        return TODAY
 seen, urls = set(), []
 for p, pr in STATIC + SITEMAP:
     if p in seen: continue
     seen.add(p)
-    urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>")
+    urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{pr}</priority></url>")
 open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 print("pages:", len(SITEMAP), "| works:", len(projects), "| articles:", len(ARTICLES), "| doc pages:", len(DOC_PAGES), "| sitemap urls:", len(urls))
