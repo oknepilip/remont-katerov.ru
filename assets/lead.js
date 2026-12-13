@@ -74,7 +74,7 @@
     document.body.appendChild(b); document.body.classList.add('has-cbar');
   }
 
-  var CSS = '.nav-links.open{max-height:calc(100vh - 80px)!important;max-height:calc(100dvh - 80px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}' +
+  var CSS = '.nav-services-li.open .nav-services-drop{max-height:1200px!important}.nav-links.open{max-height:calc(100vh - 80px)!important;max-height:calc(100dvh - 80px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}' +
     '.lead-form{margin:28px 0;padding:24px;background:#fff;border:1px solid #e3e7ec;border-left:4px solid #d45a00;font-family:inherit}' +
     '.lf-title{font-weight:800;font-size:20px;margin-bottom:14px;color:#0d1b2a}' +
     '.lf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}' +
