@@ -77,10 +77,11 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
   <div class="page-hero-inner">
     <div class="page-hero-left">
       <div class="page-eyebrow">{e(sec[1])}{(" · " + tag) if tag else ""}</div>
-      <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:{h1_size(h1 or '')};line-height:0.98;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.6s 0.35s both;">{(h1 or e(title)).replace('<em>', '<em style="font-style:normal;color:var(--accent2);">')}</h1>
+      <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:{h1_size(h1 or '')};line-height:0.98;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.3s 0.175s both;">{(h1 or e(title)).replace('<em>', '<em style="font-style:normal;color:var(--accent2);">')}</h1>
       {f'<p class="page-hero-desc">{lead}</p>' if lead else ''}
     </div>
   </div>
+  <a class="scroll-down" href="#main" aria-label="Листайте вниз"><span>Листайте вниз</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
   <div class="page-hero-waterline"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,7 C100,2 200,12 300,7 C400,2 500,12 600,7 C700,2 800,12 900,7 C1000,2 1100,12 1200,7" stroke="rgba(212,90,0,0.45)" stroke-width="1.5" fill="none"/></svg></div>
 </div>"""
     doc = f"""<!DOCTYPE html>
@@ -94,22 +95,22 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
-<link rel="stylesheet" href="/assets/site.css?v=1">
-<link rel="stylesheet" href="/assets/pages.css?v=25">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/pages.css?v=28">
 {ld(*jsonld)}
 {METRIKA}
 </head>
 <body class="gen">
 {navh}
 {hero}
-<main>
+<main id="main">
 {body}
 </main>
 <section class="call">
   <p>Позвоните или напишите в Telegram или MAX на этот номер — инженер ответит и проконсультирует.</p>
   <a class="call-phone" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
   <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
-  <p class="call-clients">Работаем с 9:00 до 18:00 — мы часто на выездах, пожалуйста, звоните заранее. Мастерская: пассажирский порт «Морской фасад» (<a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">на карте</a>). <a href="/ceny/">Цены</a> · <a href="https://yandex.ru/maps/2/saint-petersburg/search/remont-katerov.ru/" target="_blank" rel="noopener">отзывы на Яндекс Картах</a> · <a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>
+  <p class="call-clients">Работаем с 9:00 до 18:00 — мы часто на выездах, пожалуйста, звоните заранее. По договорённости работаем в других регионах и за рубежом. Мастерская: пассажирский порт «Морской фасад» (<a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">на карте</a>). <a href="/ceny/">Цены</a> · <a href="https://yandex.ru/maps/2/saint-petersburg/search/remont-katerov.ru/" target="_blank" rel="noopener">отзывы на Яндекс Картах</a> · <a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>
   <p class="call-clients">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
 </section>
 <footer style="position:relative;z-index:2;background:rgba(4,8,16,0.85);padding:20px 60px;">
@@ -289,7 +290,7 @@ def margin_notes(html, gloss):
     return "".join(out)
 
 ART_CTA = ('<div class="svc-cta"><h2>Сделаем за вас</h2><p>Диагностика — от 10&nbsp;000&nbsp;₽, техническое обслуживание — от 15&nbsp;000&nbsp;₽, нормо-час — от 3&nbsp;000&nbsp;₽. '
-           'Мастерская в Санкт-Петербурге, выезд к судну по городу и Ленинградской области.</p>'
+           'Мастерская в Санкт-Петербурге, выезд к судну по городу и Ленинградской области, по договорённости — в других регионах и за рубежом.</p>'
            f'<p><a class="svc-btn" href="tel:{PHONE}">{PHONE_TXT}</a> <a class="svc-link" href="/ceny/">Все цены →</a></p></div>')
 ARTICLES = []
 for slug, m in META.items():
@@ -740,7 +741,7 @@ MAP_URL = 'https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map'
 MAP_FRAME = '<div class="map-wrap"><iframe src="https://yandex.ru/map-widget/v1/?ll=30.178689%2C59.944534&z=16&pt=30.178689%2C59.944534%2Cpm2rdm" loading="lazy" title="Мастерская и хранение на карте" allowfullscreen></iframe></div>'
 PRICES = [("Нормо-час работы механика", "от 3 000 ₽"), ("Диагностика двигателя и систем судна", "от 10 000 ₽"),
           ("Техническое обслуживание мотора или двигателя", "от 15 000 ₽"), ("Консервация на зиму (подготовка к хранению)", "от 15 000 ₽"),
-          ("Хранение на берегу, на охраняемой территории", "600 ₽ за м² в месяц"), ("Выезд мастера к судну по Санкт-Петербургу и Ленинградской области", "по договорённости")]
+          ("Хранение на берегу, на охраняемой территории", "600 ₽ за м² в месяц"), ("Выезд мастера к судну по Санкт-Петербургу и Ленинградской области", "по договорённости"), ("Работа в других регионах и за рубежом", "по договорённости")]
 def price_table(rows):
     return '<div class="tbl"><table class="price-tbl"><tr><th>Услуга</th><th>Цена</th></tr>' + "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in rows) + "</table></div>"
 CONTACT_BOX = f'<div class="box"><h2>Как с нами связаться</h2><p>Телефон, Telegram и MAX: <a href="tel:{PHONE}">{PHONE_TXT}</a>. Почта для заявок: <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>.</p><p>Мастерская и хранение: {ADDR} — <a href="{MAP_URL}" target="_blank" rel="noopener">как добраться</a>. {HOURS}</p>{MAP_FRAME}{REV}</div>'
@@ -808,7 +809,7 @@ body = f"""{nav}
     <li><b>Яхтенный порт «Смоленка»</b> — поднимаем и обслуживаем лодки.</li>
     <li><b>Яхт-клуб Санкт-Петербурга</b> — работаем с судами клуба.</li>
   </ul>
-  <p>Выезжаем к судну по Санкт-Петербургу и Ленинградской области.</p>
+  <p>Выезжаем к судну по Санкт-Петербургу и Ленинградской области. По договорённости работаем в других регионах и за рубежом.</p>
   <h2>Реквизиты</h2>
   <p>ООО «Маньяна Менеджмент» (ООО «ММ») · ИНН 7814833438 · ОГРН 1247800002890. Полные реквизиты — по кнопке «Реквизиты» внизу страницы. Коммерческое предложение и договор пришлём на почту — напишите на <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>.</p>
   {CONTACT_BOX}
@@ -828,7 +829,7 @@ body = f"""{nav}
   <p>1.3. Политика опубликована в свободном доступе на Сайте и действует в отношении всех персональных данных, которые Оператор получает через Сайт.</p>
   <h2>2. Какие данные обрабатываются</h2>
   <p>2.1. Данные, которые пользователь сообщает сам через формы заявок, по почте, телефону или в мессенджерах: имя, номер телефона, адрес электронной почты, сведения о судне и двигателе, содержание обращения.</p>
-  <p>2.2. Технические данные, которые собираются автоматически сервисами веб-аналитики (Яндекс Метрика, Google Analytics): файлы cookie, IP-адрес, сведения о браузере и устройстве, адреса просмотренных страниц, дата и время посещения.</p>
+  <p>2.2. Технические данные, которые собираются автоматически сервисом веб-аналитики Яндекс Метрика: файлы cookie, IP-адрес, сведения о браузере и устройстве, адреса просмотренных страниц, дата и время посещения.</p>
   <p>2.3. Оператор не обрабатывает специальные категории персональных данных и биометрические персональные данные.</p>
   <h2>3. Цели обработки</h2>
   <p>Ответ на обращение и заявку; консультация; подготовка сметы, коммерческого предложения и счёта; заключение и исполнение договора; улучшение работы Сайта и анализ посещаемости.</p>
@@ -836,7 +837,7 @@ body = f"""{nav}
   <p>Согласие пользователя на обработку персональных данных; заключение и исполнение договора, стороной которого является пользователь; требования законодательства Российской Федерации.</p>
   <h2>5. Порядок и условия обработки</h2>
   <p>5.1. Обработка включает сбор, запись, систематизацию, накопление, хранение, уточнение, использование, удаление и уничтожение персональных данных, с использованием средств автоматизации и без них.</p>
-  <p>5.2. Заявки с Сайта передаются Оператору через сервис доставки сообщений и мессенджер Telegram. Для работы Сайта используются услуги хостинга. Веб-аналитика осуществляется сервисами Яндекс Метрика и Google Analytics.</p>
+  <p>5.2. Заявки с Сайта передаются Оператору через сервис доставки сообщений и мессенджер Telegram. Для работы Сайта используются услуги хостинга. Веб-аналитика осуществляется сервисом Яндекс Метрика.</p>
   <p>5.3. Оператор не продаёт и не передаёт персональные данные третьим лицам, кроме случаев, указанных в п. 5.2, и случаев, предусмотренных законодательством.</p>
   <p>5.4. Персональные данные хранятся не дольше, чем этого требуют цели обработки, если иной срок не установлен законом или договором. Данные, полученные по заявке, которая не привела к заключению договора, удаляются по истечении 3 лет или раньше — по требованию пользователя.</p>
   <h2>6. Права пользователя</h2>

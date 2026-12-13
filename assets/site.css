@@ -93,7 +93,7 @@
       border: 1px solid rgba(255,255,255,0.08);
       box-shadow: 0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(30,77,140,0.1);
       border-radius: 6px; opacity: 0; pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease; z-index: 200;
+      transition: opacity 0.11s ease, transform 0.11s ease; z-index: 200;
     }
     .nav-services-drop::before {
       content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
@@ -249,7 +249,7 @@
       color: var(--accent2); text-transform: uppercase;
       margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
     }
-    .page-eyebrow { animation: fadeUp 0.6s 0.2s both; }
+    .page-eyebrow { animation: fadeUp 0.3s 0.1s both; }
     .page-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent2); }
     .page-eyebrow { text-shadow: 0 1px 12px rgba(0,0,0,0.8); }
     .page-hero h1 {
@@ -258,8 +258,8 @@
       color: var(--white); margin-bottom: 24px; text-transform: uppercase;
     }
     .page-hero h1 em { font-style: normal; color: var(--accent2); }
-    .page-hero-desc { font-size: 15px; line-height: 1.85; color: rgba(255,255,255,0.82); max-width: 480px; font-weight: 400; margin-bottom: 32px; animation: fadeUp 0.6s 0.5s both; text-shadow: 0 1px 16px rgba(0,0,0,0.9); }
-    .hero-scroll-cta { animation: fadeUp 0.6s 0.8s both;
+    .page-hero-desc { font-size: 15px; line-height: 1.85; color: rgba(255,255,255,0.82); max-width: 480px; font-weight: 400; margin-bottom: 32px; animation: fadeUp 0.3s 0.25s both; text-shadow: 0 1px 16px rgba(0,0,0,0.9); }
+    .hero-scroll-cta { animation: fadeUp 0.3s 0.4s both;
       display: inline-flex; align-items: center; gap: 10px;
       font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
       color: rgba(255,255,255,0.75); text-decoration: none;
@@ -391,7 +391,7 @@
     }
     .btn-primary:hover { background: #163d70; transform: translateY(-1px); }
 
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.35s ease, transform 0.35s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ─── WAVY TEXT ─── */

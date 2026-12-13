@@ -244,3 +244,10 @@ body.gen .text .toc-box li{margin:0 0 6px;font-size:15px;break-inside:avoid}
 .reviews-links{font-size:15px}
 .call-clients a{color:#fff}
 .map-wrap{height:360px;margin:12px 0}.map-wrap iframe{width:100%;height:100%;border:0}
+/* подсказка «листайте вниз» на заставке */
+.page-hero{position:relative}
+.scroll-down{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:34px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.85);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;animation:fadeUp .3s .6s both}
+.scroll-down:hover{color:#fff}
+.scroll-down svg{width:28px;height:28px;stroke:currentColor;stroke-width:2;fill:none;animation:sdBounce 1.4s ease-in-out infinite}
+@keyframes sdBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media(max-width:760px){.scroll-down{bottom:96px}}
