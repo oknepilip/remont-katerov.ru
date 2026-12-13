@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="ТО Volvo Penta D6 — то, фото работы | ремонт катеров в СПб"><meta property="og:description" content="Плановое ТО Volvo Penta D6. Выполненная работа remontkaterov.ru, Санкт-Петербург. Фото до и после, +7 (921) 772-71-77."><meta property="og:url" content="https://remontkaterov.ru/raboty/to-volvo-penta-d6.html"><meta property="og:image" content="https://remontkaterov.ru/images/photo_33.jpg">
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=2">
-<link rel="stylesheet" href="/assets/pages.css?v=29">
+<link rel="stylesheet" href="/assets/pages.css?v=32">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://remontkaterov.ru/"}, {"@type": "ListItem", "position": 2, "name": "Работы", "item": "https://remontkaterov.ru/works.html"}, {"@type": "ListItem", "position": 3, "name": "ТО Volvo Penta D6"}]}</script>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109135905','ym');ym(109135905,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/109135905" style="position:absolute;left:-9999px" alt=""></div></noscript>
 </head>
@@ -78,7 +78,26 @@
   <p>Работу выполнили инженеры remontkaterov.ru в Санкт-Петербурге. Похожие задачи решаем в мастерской и с выездом на борт: <a href="/service-mechanika.html">техническое обслуживание двигателей</a>.</p>
   <p>Подробнее о ремонте и обслуживании: <a href="/marki/volvo-penta.html">Volvo Penta</a>.</p>
 </article>
-<section class="related"><h2>Другие работы</h2><div class="cards"><a class="card" href="/raboty/to-sudovogo-dizelya.html"><img src="/images/thumbs/dizel-to-1.webp" alt="" loading="lazy"><span>ТО</span><b>ТО судового дизеля</b></a><a class="card" href="/raboty/mercury-verado-remni-i-generator.html"><img src="/images/thumbs/verado-1.webp" alt="" loading="lazy"><span>ТО</span><b>Mercury Verado: ремни и генератор</b></a><a class="card" href="/raboty/konservaciya-podvesnyh-motorov.html"><img src="/images/thumbs/konservaciya-plm-1.webp" alt="" loading="lazy"><span>ТО</span><b>Консервация подвесных моторов</b></a></div><p><a href="/works.html">Все выполненные работы →</a></p></section>
+<section class="related"><h2>Другие работы</h2><div class="cards"><a class="card" href="/raboty/to-sudovogo-dizelya.html"><img src="/images/thumbs/dizel-to-1.webp" alt="" loading="lazy"><span>ТО</span><b>ТО судового дизеля</b></a><a class="card" href="/raboty/mercury-verado-remni-i-generator.html"><img src="/images/thumbs/verado-1.webp" alt="" loading="lazy"><span>ТО</span><b>Mercury Verado: ремни и генератор</b></a><a class="card" href="/raboty/konservaciya-podvesnyh-motorov.html"><img src="/images/thumbs/konservaciya-plm-1.webp" alt="" loading="lazy"><span>ТО</span><b>Консервация подвесных моторов</b></a></div><p><a href="/works.html">Все выполненные работы →</a></p></section><div class="lb" id="lb" hidden><button class="lb-x" aria-label="Закрыть">✕</button><button class="lb-p" aria-label="Назад">‹</button><div class="lb-stage"></div><button class="lb-n" aria-label="Вперёд">›</button><div class="lb-c"></div></div>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.gallery figure')); if(!items.length) return;
+  var lb=document.getElementById('lb'), st=lb.querySelector('.lb-stage'), cnt=lb.querySelector('.lb-c'), i=0, x0=null;
+  function show(k){ i=(k+items.length)%items.length; var src=items[i].querySelector('img,video'); st.innerHTML='';
+    var el; if(src.tagName==='VIDEO'){ el=document.createElement('video'); el.src=src.currentSrc||src.src; el.controls=true; el.autoplay=true; el.playsInline=true; }
+    else { el=document.createElement('img'); el.src=src.currentSrc||src.src; el.alt=src.alt; }
+    st.appendChild(el); cnt.textContent=(i+1)+' / '+items.length; }
+  function open(k){ items.forEach(function(f){var v=f.querySelector('video'); if(v) v.pause();}); lb.hidden=false; document.body.style.overflow='hidden'; show(k); }
+  function close(){ lb.hidden=true; st.innerHTML=''; document.body.style.overflow=''; }
+  items.forEach(function(f,k){ f.addEventListener('click',function(ev){ ev.preventDefault(); open(k); }); });
+  lb.querySelector('.lb-x').onclick=close; lb.querySelector('.lb-p').onclick=function(){show(i-1)}; lb.querySelector('.lb-n').onclick=function(){show(i+1)};
+  lb.addEventListener('click',function(ev){ if(ev.target===lb||ev.target===st) close(); });
+  document.addEventListener('keydown',function(ev){ if(lb.hidden) return; if(ev.key==='Escape') close(); if(ev.key==='ArrowLeft') show(i-1); if(ev.key==='ArrowRight') show(i+1); });
+  lb.addEventListener('touchstart',function(ev){x0=ev.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(ev){ if(x0===null) return; var dx=ev.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) show(i+(dx<0?1:-1)); x0=null; });
+  if(items.length<2){ lb.querySelector('.lb-p').style.display='none'; lb.querySelector('.lb-n').style.display='none'; }
+})();
+</script>
 </main>
 <section class="call">
   <p>Позвоните или напишите в Telegram или MAX на этот номер — инженер ответит и проконсультирует.</p>

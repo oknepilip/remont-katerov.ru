@@ -103,7 +103,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=2">
-<link rel="stylesheet" href="/assets/pages.css?v=29">
+<link rel="stylesheet" href="/assets/pages.css?v=32">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -168,6 +168,27 @@ def slugify(s):
 
 
 # ═══ 1. Работы ═══
+LB_JS = """<div class="lb" id="lb" hidden><button class="lb-x" aria-label="Закрыть">✕</button><button class="lb-p" aria-label="Назад">‹</button><div class="lb-stage"></div><button class="lb-n" aria-label="Вперёд">›</button><div class="lb-c"></div></div>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.gallery figure')); if(!items.length) return;
+  var lb=document.getElementById('lb'), st=lb.querySelector('.lb-stage'), cnt=lb.querySelector('.lb-c'), i=0, x0=null;
+  function show(k){ i=(k+items.length)%items.length; var src=items[i].querySelector('img,video'); st.innerHTML='';
+    var el; if(src.tagName==='VIDEO'){ el=document.createElement('video'); el.src=src.currentSrc||src.src; el.controls=true; el.autoplay=true; el.playsInline=true; }
+    else { el=document.createElement('img'); el.src=src.currentSrc||src.src; el.alt=src.alt; }
+    st.appendChild(el); cnt.textContent=(i+1)+' / '+items.length; }
+  function open(k){ items.forEach(function(f){var v=f.querySelector('video'); if(v) v.pause();}); lb.hidden=false; document.body.style.overflow='hidden'; show(k); }
+  function close(){ lb.hidden=true; st.innerHTML=''; document.body.style.overflow=''; }
+  items.forEach(function(f,k){ f.addEventListener('click',function(ev){ ev.preventDefault(); open(k); }); });
+  lb.querySelector('.lb-x').onclick=close; lb.querySelector('.lb-p').onclick=function(){show(i-1)}; lb.querySelector('.lb-n').onclick=function(){show(i+1)};
+  lb.addEventListener('click',function(ev){ if(ev.target===lb||ev.target===st) close(); });
+  document.addEventListener('keydown',function(ev){ if(lb.hidden) return; if(ev.key==='Escape') close(); if(ev.key==='ArrowLeft') show(i-1); if(ev.key==='ArrowRight') show(i+1); });
+  lb.addEventListener('touchstart',function(ev){x0=ev.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(ev){ if(x0===null) return; var dx=ev.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) show(i+(dx<0?1:-1)); x0=null; });
+  if(items.length<2){ lb.querySelector('.lb-p').style.display='none'; lb.querySelector('.lb-n').style.display='none'; }
+})();
+</script>"""
+
 TAG_SERVICE = {"МЕХАНИКА": ("/service-mechanika.html", "Ремонт лодочных моторов и двигателей"), "ТО": ("/service-mechanika.html", "Техническое обслуживание двигателей"),
                "ЭЛЕКТРИКА": ("/service-elektrika.html", "Ремонт судовой электрики"), "КОРПУС": ("/service-korpus.html", "Ремонт корпуса катеров и яхт"),
                "ДИАГНОСТИКА": ("/service-diagnostika.html", "Диагностика катеров и яхт"), "ЗАПЧАСТИ": ("/service-zapchasti.html", "Запчасти для лодочных моторов"),
@@ -204,7 +225,7 @@ for p in projects:
     for i, m in enumerate(p["media"], 1):
         u = m["dataUrl"]
         if VIDEO.search(u):
-            gallery.append(f'<figure><video src="/{u}" controls muted playsinline preload="metadata"></video></figure>')
+            gallery.append(f'<figure class="is-video"><video src="/{u}#t=0.1" muted playsinline preload="metadata"></video></figure>')
         else:
             gallery.append(f'<figure><img src="/{u}" alt="{e(title_txt)} — фото {i}" loading="{"eager" if i == 1 else "lazy"}"></figure>')
     same = [q for q in projects if q is not p and q["tag"] == p["tag"]][:3]
@@ -222,7 +243,7 @@ for p in projects:
   <p>Работу выполнили инженеры remontkaterov.ru в Санкт-Петербурге. Похожие задачи решаем в мастерской и с выездом на борт: <a href="{svc_url}">{svc_name.lower()}</a>.</p>
   {brand_link}
 </article>
-<section class="related"><h2>Другие работы</h2><div class="cards">{rel}</div><p><a href="/works.html">Все выполненные работы →</a></p></section>"""
+<section class="related"><h2>Другие работы</h2><div class="cards">{rel}</div><p><a href="/works.html">Все выполненные работы →</a></p></section>{LB_JS}"""
     img = None if VIDEO.search(p["cover"]) else p["cover"]
     page(path, full_title, desc, body, [crumbs_ld], image=img, priority="0.6")
 
