@@ -95,7 +95,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=1">
-<link rel="stylesheet" href="/assets/pages.css?v=24">
+<link rel="stylesheet" href="/assets/pages.css?v=25">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -109,7 +109,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
   <p>Позвоните или напишите в Telegram или MAX на этот номер — инженер ответит и проконсультирует.</p>
   <a class="call-phone" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
   <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
-  <p class="call-clients">Работаем с 9:00 до 18:00 — мы часто на выездах, пожалуйста, звоните заранее. Мастерская: пассажирский порт «Морской фасад». <a href="/ceny/">Цены</a> · <a href="https://yandex.ru/maps/2/saint-petersburg/search/remont-katerov.ru/" target="_blank" rel="noopener">отзывы на Яндекс Картах</a> · <a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>
+  <p class="call-clients">Работаем с 9:00 до 18:00 — мы часто на выездах, пожалуйста, звоните заранее. Мастерская: пассажирский порт «Морской фасад» (<a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">на карте</a>). <a href="/ceny/">Цены</a> · <a href="https://yandex.ru/maps/2/saint-petersburg/search/remont-katerov.ru/" target="_blank" rel="noopener">отзывы на Яндекс Картах</a> · <a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>
   <p class="call-clients">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
 </section>
 <footer style="position:relative;z-index:2;background:rgba(4,8,16,0.85);padding:20px 60px;">
@@ -736,12 +736,14 @@ REV = ('<p class="reviews-links">Отзывы о нас: <a href="https://yandex
        '<a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>')
 HOURS = 'Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее.'
 ADDR = 'Санкт-Петербург, Васильевский остров, пассажирский порт «Морской фасад»'
+MAP_URL = 'https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map'
+MAP_FRAME = '<div class="map-wrap"><iframe src="https://yandex.ru/map-widget/v1/?ll=30.178689%2C59.944534&z=16&pt=30.178689%2C59.944534%2Cpm2rdm" loading="lazy" title="Мастерская и хранение на карте" allowfullscreen></iframe></div>'
 PRICES = [("Нормо-час работы механика", "от 3 000 ₽"), ("Диагностика двигателя и систем судна", "от 10 000 ₽"),
           ("Техническое обслуживание мотора или двигателя", "от 15 000 ₽"), ("Консервация на зиму (подготовка к хранению)", "от 15 000 ₽"),
           ("Хранение на берегу, на охраняемой территории", "600 ₽ за м² в месяц"), ("Выезд мастера к судну по Санкт-Петербургу и Ленинградской области", "по договорённости")]
 def price_table(rows):
     return '<div class="tbl"><table class="price-tbl"><tr><th>Услуга</th><th>Цена</th></tr>' + "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in rows) + "</table></div>"
-CONTACT_BOX = f'<div class="box"><h2>Как с нами связаться</h2><p>Телефон, Telegram и MAX: <a href="tel:{PHONE}">{PHONE_TXT}</a>. Почта для заявок: <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>.</p><p>Мастерская: {ADDR}. {HOURS}</p>{REV}</div>'
+CONTACT_BOX = f'<div class="box"><h2>Как с нами связаться</h2><p>Телефон, Telegram и MAX: <a href="tel:{PHONE}">{PHONE_TXT}</a>. Почта для заявок: <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>.</p><p>Мастерская и хранение: {ADDR} — <a href="{MAP_URL}" target="_blank" rel="noopener">как добраться</a>. {HOURS}</p>{MAP_FRAME}{REV}</div>'
 
 nav, cl = crumbs([("Цены", None)])
 body = f"""{nav}

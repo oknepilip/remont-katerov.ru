@@ -84,7 +84,7 @@ footer{{text-align:center;font-size:13px;color:var(--muted);padding:20px}}
 <h2>{t['svc_h']}</h2><div class="i-grid">{svc}</div>
 <p>{t['shop']}</p>
 <h2>{t['price_h']}</h2><table>{pr}</table><p>{t['price_note']}</p>
-<h2>{t['where_h']}</h2><p>{t['where']}</p><p>{t['hours']}</p>
+<h2>{t['where_h']}</h2><p>{t['where']} <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Map</a></p><div style="height:360px"><iframe src="https://yandex.ru/map-widget/v1/?ll=30.178689%2C59.944534&z=16&pt=30.178689%2C59.944534%2Cpm2rdm" loading="lazy" style="width:100%;height:100%;border:0" allowfullscreen></iframe></div><p>{t['hours']}</p>
 </main>
 <section class="i-call"><p>{t['call']}</p><a class="i-btn" href="tel:+79217727177">{PH}</a><p><a href="mailto:info@mmgmt.ru" style="color:#fff">info@mmgmt.ru</a></p></section>
 <footer>{t['legal']}</footer>
