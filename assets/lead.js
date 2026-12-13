@@ -17,14 +17,22 @@
     if (d.message) lines.push('💬 ' + d.message);
     lines.push('🌐 ' + location.href);
     var text = lines.join('\n');
-    var mail = fetch(MAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ _subject: 'Заявка с сайта: ' + (d.topic || 'общая'), _template: 'table', _captcha: 'false',
+    function post(url, body, headers) {
+      var c = window.AbortController ? new AbortController() : null;
+      var t = setTimeout(function () { if (c) c.abort(); }, 10000);
+      return fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(body), signal: c ? c.signal : undefined })
+        .then(function (r) { clearTimeout(t); return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j && (j.ok === true || j.success === true || j.success === 'true'); }); })
+        .catch(function () { clearTimeout(t); return false; });
+    }
+    var tg = post(WORKER, { text: text }, { 'Content-Type': 'application/json' });
+    var mail = post(MAIL, { _subject: 'Заявка с сайта: ' + (d.topic || 'общая'), _template: 'table', _captcha: 'false',
         'Тема': d.topic || '', 'Имя': d.name || '', 'Контакт': d.contact, 'Судно': d.vessel || '', 'Мотор': d.motor || '',
-        'Сообщение': d.message || '', 'Страница': location.href }) }).catch(function () {});
-    var tg = fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text }) })
-      .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw 0; return true; });
-    return tg.catch(function () { return mail.then(function (r) { if (!r || !r.ok) throw 0; return true; }); })
-      .then(function () { goal('lead', { type: d.type || 'other' }); goal('lead_' + (d.type || 'other')); return true; });
+        'Сообщение': d.message || '', 'Страница': location.href }, { 'Content-Type': 'application/json', 'Accept': 'application/json' });
+    return new Promise(function (res, rej) {
+      var left = 2, done = false;
+      function fin(ok) { if (done) return; if (ok) { done = true; goal('lead', { type: d.type || 'other' }); goal('lead_' + (d.type || 'other')); res(true); } else if (--left === 0) { done = true; goal('lead_failed'); rej(); } }
+      tg.then(fin); mail.then(fin);
+    });
   };
 
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -52,7 +60,7 @@
       btn.disabled = true; btn.textContent = 'Отправляем…';
       sendLead({ type: t.type, topic: t.topic, name: v('name'), contact: v('contact'), vessel: v('vessel'), motor: v('motor'), message: v('message') })
         .then(function () { box.classList.add('sent'); msg.textContent = '✓ Заявка отправлена. Ответим в рабочее время, 9:00–18:00.'; msg.className = 'lf-msg ok'; btn.style.display = 'none'; })
-        .catch(function () { btn.disabled = false; btn.textContent = 'Отправить ещё раз →'; msg.innerHTML = 'Не удалось отправить. Позвоните: <a href="tel:' + PHONE + '">' + PHONE_TXT + '</a>'; msg.className = 'lf-msg err'; });
+        .catch(function () { btn.disabled = false; btn.textContent = 'Отправить ещё раз →'; msg.innerHTML = 'Не удалось отправить заявку. Пожалуйста, позвоните <a href="tel:' + PHONE + '">' + PHONE_TXT + '</a> или напишите в Telegram <a href="https://t.me/' + TG + '" target="_blank" rel="noopener">@' + TG + '</a>.'; msg.className = 'lf-msg err'; });
     });
   }
 
