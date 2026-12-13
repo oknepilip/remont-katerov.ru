@@ -95,7 +95,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=1">
-<link rel="stylesheet" href="/assets/pages.css?v=22">
+<link rel="stylesheet" href="/assets/pages.css?v=23">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -225,24 +225,90 @@ def related(slug, m):
     rel = [(k, x) for k, x in META.items() if k != slug and x.get("cat", "").split("·")[0].strip() == g and os.path.exists(f"tools/articles/{k}.html")][:6]
     if not rel: return ""
     return '<div class="box"><h2>Читайте также</h2><ul>' + "".join(f'<li><a href="/baza-znanij/{k}.html">{e(x["title"])}</a></li>' for k, x in rel) + '</ul><p><a href="/biblioteka/">Все статьи библиотеки →</a></p></div>'
+
+MN_JS = """<script>
+(function(){
+  var art=document.querySelector('.text.has-notes'); if(!art) return;
+  var notes=[].slice.call(art.querySelectorAll('.mn-note'));
+  function layout(){
+    var wide=window.matchMedia('(min-width:1280px)').matches;
+    var base=art.getBoundingClientRect().top, prev=-1e9;
+    notes.forEach(function(n){ n.style.top=''; });
+    if(!wide) return;
+    notes.forEach(function(n){
+      var mk=n.parentNode.getBoundingClientRect().top-base;
+      var top=Math.max(mk, prev+10); n.style.top=top+'px'; prev=top+n.offsetHeight;
+    });
+  }
+  art.addEventListener('click',function(ev){
+    if(window.matchMedia('(min-width:1280px)').matches) return;
+    var m=ev.target.closest('.mn'); if(!m) return;
+    var open=m.classList.contains('open');
+    [].forEach.call(art.querySelectorAll('.mn.open'),function(x){x.classList.remove('open')});
+    if(!open) m.classList.add('open');
+  });
+  [].forEach.call(art.querySelectorAll('.mn'),function(m){
+    m.addEventListener('mouseenter',function(){m.querySelector('.mn-note').classList.add('hl')});
+    m.addEventListener('mouseleave',function(){m.querySelector('.mn-note').classList.remove('hl')});
+  });
+  window.addEventListener('load',layout); window.addEventListener('resize',layout); layout();
+})();
+</script>"""
+
+def margin_notes(html, gloss):
+    """Оборачивает первое вхождение каждого термина в заметку на полях (вне заголовков, ссылок, кода и оглавления)."""
+    parts = re.split(r"(<[^>]+>)", html)
+    skip = 0; skip_tags = ("h2", "h3", "h4", "a", "pre", "code", "b")
+    done = set(); n = 0
+    # регулярка по всем терминам, длинные раньше коротких
+    terms = sorted(gloss, key=lambda x: -len(x[0]))
+    pat = re.compile("|".join(r"(?<![A-Za-zА-Яа-яЁё0-9\-])" + re.escape(t) + r"(?![A-Za-zА-Яа-яЁё0-9])" for t, _ in terms))
+    expl = dict(gloss)
+    in_toc = False
+    out = []
+    for part in parts:
+        if part.startswith("<"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
+            if m:
+                tag = m.group(2).lower()
+                if 'class="toc-box"' in part: in_toc = True
+                if in_toc and tag == "div" and m.group(1): in_toc = False
+                if tag in skip_tags and tag != "b":
+                    skip += -1 if m.group(1) else 1
+            out.append(part); continue
+        if skip > 0 or in_toc or not part.strip():
+            out.append(part); continue
+        def rep(mo):
+            nonlocal n
+            t = mo.group(0)
+            if t in done: return t
+            done.add(t); n += 1
+            return f'<span class="mn" tabindex="0">{t}<span class="mn-note"><b>{t}</b> — {e(expl[t])}</span></span>'
+        out.append(pat.sub(rep, part))
+    return "".join(out)
+
 ARTICLES = []
 for slug, m in META.items():
     src = f"tools/articles/{slug}.html"
     if not os.path.exists(src):
         continue
     content = open(src, encoding="utf-8").read()
+    gp = f"tools/articles/{slug}.gloss.json"
+    has_notes = os.path.exists(gp)
+    if has_notes:
+        content = margin_notes(content, json.load(open(gp, encoding="utf-8")))
     cat = m.get("cat", "").split("·")[0].strip().capitalize()
     nav, crumbs_ld = crumbs([("Библиотека", "/biblioteka/"), (m["title"], None)])
     art_ld = {"@type": "Article", "headline": m["title"], "description": m.get("lead", ""), "inLanguage": "ru", "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": SITE + f"/baza-znanij/{slug}.html"}
     body = f"""{nav}
-<article class="text">
+<article class="text{' has-notes' if has_notes else ''}">
   <span class="tag">{e(cat)}</span>
   <h1>{e(m['title'])}</h1>
   <p class="lead">{e(m.get('lead', ''))}</p>
   {content}
   {related(slug, m)}
   <p class="note">Статья носит справочный характер. Интервалы и параметры для конкретного двигателя смотрите в руководстве производителя.</p>
-</article>"""
+</article>{MN_JS if has_notes else ''}"""
     page(f"/baza-znanij/{slug}.html", f"{m['title']} — библиотека remont-katerov.ru", (m.get("lead") or m["title"])[:200], body, [crumbs_ld, art_ld], priority="0.6")
     ARTICLES.append((slug, m))
 

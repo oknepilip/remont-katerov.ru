@@ -218,3 +218,19 @@ body.gen .text .toc-box li{margin:0 0 6px;font-size:15px;break-inside:avoid}
 .text code{font-family:Menlo,Consolas,monospace;font-size:.9em}
 .text h4{font-size:18px;margin:22px 0 8px}
 @media(max-width:700px){body.gen .text .toc-box ol{columns:1}}
+/* заметки на полях */
+.text.has-notes{position:relative}
+.mn{border-bottom:1px dotted var(--orange);cursor:help}
+.mn-note{display:none;font-size:13px;line-height:1.45;color:#5a6a7e;font-weight:400;text-transform:none;letter-spacing:0;text-align:left}
+.mn-note b{color:var(--navy);font-weight:700}
+@media(min-width:1280px){
+  body.gen main:has(.has-notes){max-width:1240px}
+  .text.has-notes{max-width:760px;margin-left:max(0px,calc((100% - 760px - 300px)/2))}
+  .text.has-notes .mn-note{display:block;position:absolute;left:calc(100% + 32px);width:260px;padding-left:12px;border-left:2px solid #f0d9c6;transition:border-color .2s,color .2s}
+  .text.has-notes .mn-note.hl{border-left-color:var(--orange);color:var(--ink)}
+  .text.has-notes .tbl .mn-note{white-space:normal}
+}
+@media(max-width:1279px){
+  .mn.open{background:#fdf0e6}
+  .mn.open .mn-note{display:block;position:absolute;left:0;right:0;margin-top:6px;z-index:20;background:#fff;border:1px solid #f0d9c6;border-left:3px solid var(--orange);border-radius:8px;padding:10px 12px;box-shadow:0 8px 24px rgba(26,37,53,.12);font-size:14px}
+}
