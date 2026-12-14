@@ -64,7 +64,7 @@ def h1_size(h):
     n = len(re.sub(r"<[^>]+>", "", h))
     return "clamp(44px,6vw,92px)" if n <= 24 else ("clamp(34px,4.4vw,66px)" if n <= 50 else "clamp(28px,3.5vw,52px)")
 
-CTA_LABELS = [("/magazin/index.html", "Смотреть предложения"), ("/magazin/usloviya", "Смотреть условия"), ("/magazin/pod-zakaz", "Смотреть условия"), ("/magazin/komplekty", "Смотреть комплекты"), ("/magazin/", "Смотреть характеристики"),
+CTA_LABELS = [("/magazin/index.html", "Смотреть предложения"), ("/magazin/usloviya", "Смотреть условия"), ("/magazin/pod-zakaz", "Смотреть условия"), ("/magazin/komplekty", "Смотреть комплекты"), ("/magazin/podbor", "Подобрать расходники"), ("/magazin/", "Смотреть характеристики"),
               ("/biblioteka/", "Смотреть материалы"), ("/baza-znanij/", "Читать статью"), ("/raboty/", "Смотреть работу"),
               ("/dokumenty/", "Смотреть документы"), ("/marki/", "Смотреть регламенты"), ("/ceny/", "Смотреть цены"),
               ("/hranenie/", "Смотреть условия"), ("/organizaciyam/", "Смотреть условия"), ("/politika/", "Читать документ"),
@@ -736,7 +736,7 @@ body = f"""{nav}
   <h1>Магазин: <em>лодочные моторы</em></h1>
   <p class="lead">В каталоге — новые четырёхтактные подвесные моторы Suzuki от 40 до 325 л.с. и комплекты подключения. Под заказ привозим стационарные и подвесные двигатели Volvo Penta, Mercury, Yamaha и Weichai, а также редукторы Mercury и Volvo Penta. Предпродажная подготовка, установка и обслуживание — в нашей мастерской.</p>
   {PERKS}
-  <div class="order-brands"><div><b>Под заказ: Volvo Penta, Mercury, Yamaha, Weichai</b><span>Стационарные и подвесные двигатели, редукторы Mercury и Volvo Penta. Подберём под ваше судно, рассчитаем цену и срок поставки.</span><span class="ob-links"><a href="/magazin/pod-zakaz-volvo-penta.html">Volvo Penta</a> · <a href="/magazin/pod-zakaz-mercury.html">Mercury</a> · <a href="/magazin/pod-zakaz-yamaha.html">Yamaha</a> · <a href="/magazin/pod-zakaz-weichai.html">Weichai</a> · <a href="/magazin/pod-zakaz-reduktory.html">Редукторы</a> · <a href="/magazin/komplekty-to.html">Комплекты для ТО</a></span></div><a href="tel:{PHONE}">{PHONE_TXT}</a></div>
+  <div class="order-brands"><div><b>Под заказ: Volvo Penta, Mercury, Yamaha, Weichai</b><span>Стационарные и подвесные двигатели, редукторы Mercury и Volvo Penta. Подберём под ваше судно, рассчитаем цену и срок поставки.</span><span class="ob-links"><a href="/magazin/pod-zakaz-volvo-penta.html">Volvo Penta</a> · <a href="/magazin/pod-zakaz-mercury.html">Mercury</a> · <a href="/magazin/pod-zakaz-yamaha.html">Yamaha</a> · <a href="/magazin/pod-zakaz-weichai.html">Weichai</a> · <a href="/magazin/pod-zakaz-reduktory.html">Редукторы</a> · <a href="/magazin/komplekty-to.html">Комплекты для ТО</a> · <a href="/magazin/podbor-rashodnikov.html">Подбор расходников</a></span></div><a href="tel:{PHONE}">{PHONE_TXT}</a></div>
   <div class="shop-layout">
     {filters}
     <div class="shop-main">
@@ -1201,11 +1201,42 @@ body = f"""{nav}
   <h1>Комплекты <em>для ТО</em></h1>
   <p class="lead">Всё для планового обслуживания на 100 часов или сезон одним заказом. Состав уточняем по серийному номеру мотора — у одной модели разных лет детали могут отличаться.</p>
   <div class="tbl"><table class="price-tbl"><tr><th>Мотор</th><th>Состав комплекта</th></tr>{kit_rows}</table></div>
+  <p>Номера фильтров, свечей, крыльчаток и анодов для своей модели можно найти в <a href="/magazin/podbor-rashodnikov.html">подборе расходников</a>.</p>
   <p>Стоимость комплекта называем после подбора по серийному номеру. Можно заказать <b>ТО под ключ</b> — комплект и работу: <a href="/obsluzhivanie-lodochnyh-motorov/">обслуживание лодочных моторов</a>, цены работ — на странице <a href="/ceny/">цены</a>.</p>
   <div class="lead-form" data-type="kit" data-topic="Комплект ТО" data-title="Заказать комплект для ТО" data-no-vessel="1" data-motor-label="Марка, модель и серийный номер мотора" data-placeholder="Только комплект или ТО под ключ"></div>
   {CONTACT_BOX}
 </article>"""
 page("/magazin/komplekty-to.html", "Комплекты для ТО лодочных моторов Suzuki, Yamaha, Mercury, Volvo Penta — СПб", "Комплекты для ТО лодочных моторов на 100 часов: масло, фильтры, крыльчатка, свечи, аноды. Подбор по серийному номеру, ТО под ключ в Санкт-Петербурге.", body, [cl], priority="0.6")
+
+# ═══ 4b. Подбор расходников (данные: tools/rashodniki/export.py → assets/rashodniki/data.json) ═══
+RM = json.load(open("tools/rashodniki/meta.json", encoding="utf-8"))
+def ru_n(n, a, b, c):
+    m, h = n % 10, n % 100
+    return f"{n} " + (a if m == 1 and h != 11 else b if 2 <= m <= 4 and not 12 <= h <= 14 else c)
+nav, cl = crumbs([("Магазин", "/magazin/"), ("Подбор расходников", None)])
+rm_brands = ", ".join(b["name"] for b in RM["brands"])
+rm_rows = (f'<tr><th>Всего</th><th>{RM["models"]}</th><th>{RM["fits"]}</th></tr>' +
+           "".join(f'<tr><td>{e(b["name"])}</td><td>{b["models"]}</td><td>{b["fits"]}</td></tr>' for b in RM["brands"]))
+rm_cats = ", ".join(f'{e(c["name"]).lower()}' for c in RM["cats"][:12])
+body = f"""{nav}
+<article class="text wide">
+  <h1>Подбор <em>расходников</em></h1>
+  <p class="lead">Номера фильтров, свечей, крыльчаток, ремкомплектов помпы и анодов для {ru_n(RM["models"], "модели", "моделей", "моделей")} подвесных и стационарных моторов — по каталогам производителей и дилеров, со ссылкой на источник и страницу.</p>
+  <link rel="stylesheet" href="/assets/rashodniki/podbor.css?v={e(RM["snapshot"])}-{RM["fits"]}">
+  <ul class="pr-facts"><li><b>{RM["models"]}</b>моделей моторов</li><li><b>{RM["parts"]}</b>номеров деталей</li><li><b>{len(RM["brands"])}</b>марок: {e(rm_brands)}</li><li><b>{e(RM["snapshot"])}</b>дата базы</li></ul>
+  <div id="podbor" data-src="/assets/rashodniki/data.json?v={e(RM["snapshot"])}-{RM["fits"]}"><noscript>Для подбора включите JavaScript или позвоните: {PHONE_TXT}.</noscript></div>
+  <p>Выберите марку и найдите модель по названию, серии или серийному номеру — либо найдите деталь по номеру: оригинальному, прежнему или обозначению свечи. Отметьте нужные позиции «В запрос» — список попадёт в заявку, мы ответим с ценой и сроком поставки.</p>
+  <p><b>Перед заказом сверяйте применимость.</b> У одной модели разных лет и исполнений детали могут отличаться: смотрите строку «Применимость», серийные номера и модельные годы. Если сомневаетесь — пришлите серийный номер мотора, подберём сами. Расходники и работу можно заказать вместе: <a href="/magazin/komplekty-to.html">комплекты для ТО</a> и <a href="/obsluzhivanie-lodochnyh-motorov/">обслуживание под ключ</a>.</p>
+  <div class="lead-form" data-type="parts" data-topic="Подбор расходников" data-title="Запросить цену и наличие" data-no-vessel="1" data-motor-label="Мотор и серийный номер" data-placeholder="Номера деталей и количество"></div>
+  <h2>Что есть в базе</h2>
+  <p>Разделы: {rm_cats}. Номера взяты из каталогов запчастей и сервисной документации; у каждой позиции указан источник.</p>
+  <div class="tbl"><table class="price-tbl"><tr><th>Марка</th><th>Моделей</th><th>Позиций</th></tr>{rm_rows}</table></div>
+  {CONTACT_BOX}
+</article>
+<script src="/assets/rashodniki/podbor.js?v={e(RM["snapshot"])}-{RM["fits"]}" defer></script>"""
+page("/magazin/podbor-rashodnikov.html", "Подбор расходников для лодочных моторов по модели и номеру — фильтры, свечи, крыльчатки, аноды",
+     f"Подбор расходников для {rm_brands}: номера масляных и топливных фильтров, свечей, крыльчаток, ремкомплектов помпы и анодов по модели, серийному номеру или номеру детали. Заказ и ТО в Санкт-Петербурге.",
+     body, [cl], priority="0.7")
 
 # ═══ 5. sitemap.xml ═══
 STATIC = [("/", "1.0"), ("/works.html", "0.8"), ("/biblioteka/", "0.8"), ("/en/", "0.5"), ("/zh/", "0.5")] + [(f"/{f}", "0.9") for f in sorted(os.listdir(".")) if f.startswith("service-") and f.endswith(".html")]

@@ -1,0 +1,168 @@
+{
+ "snapshot": "13.12.2026",
+ "models": 576,
+ "parts": 460,
+ "fits": 3927,
+ "models_total": 2365,
+ "brands": [
+  {
+   "name": "Mercury",
+   "models": 338,
+   "fits": 3386,
+   "scope": [
+    0
+   ]
+  },
+  {
+   "name": "Yamaha",
+   "models": 104,
+   "fits": 241,
+   "scope": [
+    0
+   ]
+  },
+  {
+   "name": "Tohatsu",
+   "models": 7,
+   "fits": 90,
+   "scope": [
+    0
+   ]
+  },
+  {
+   "name": "Suzuki",
+   "models": 45,
+   "fits": 88,
+   "scope": [
+    0
+   ]
+  },
+  {
+   "name": "Honda",
+   "models": 37,
+   "fits": 48,
+   "scope": [
+    0
+   ]
+  },
+  {
+   "name": "Volvo Penta",
+   "models": 27,
+   "fits": 48,
+   "scope": [
+    1
+   ]
+  },
+  {
+   "name": "MerCruiser",
+   "models": 8,
+   "fits": 10,
+   "scope": [
+    1
+   ]
+  },
+  {
+   "name": "Yanmar",
+   "models": 6,
+   "fits": 10,
+   "scope": [
+    1
+   ]
+  },
+  {
+   "name": "Indmar",
+   "models": 3,
+   "fits": 3,
+   "scope": [
+    1
+   ]
+  },
+  {
+   "name": "PCM",
+   "models": 1,
+   "fits": 3,
+   "scope": [
+    1
+   ]
+  }
+ ],
+ "cats": [
+  {
+   "name": "Комплект ТО",
+   "fits": 209
+  },
+  {
+   "name": "Деталь комплекта ТО",
+   "fits": 56
+  },
+  {
+   "name": "Комплект замены масла",
+   "fits": 106
+  },
+  {
+   "name": "Масляный фильтр",
+   "fits": 50
+  },
+  {
+   "name": "Прокладка сливной пробки моторного масла",
+   "fits": 13
+  },
+  {
+   "name": "Прокладка сливной пробки",
+   "fits": 85
+  },
+  {
+   "name": "Топливный фильтр",
+   "fits": 805
+  },
+  {
+   "name": "Воздушный фильтр",
+   "fits": 5
+  },
+  {
+   "name": "Фильтр вентиляции картера",
+   "fits": 1
+  },
+  {
+   "name": "Свеча зажигания",
+   "fits": 566
+  },
+  {
+   "name": "Противозадирный состав для резьбы свечей",
+   "fits": 1
+  },
+  {
+   "name": "Крыльчатка",
+   "fits": 491
+  },
+  {
+   "name": "Комплект крыльчатки",
+   "fits": 8
+  },
+  {
+   "name": "Комплект помпы",
+   "fits": 549
+  },
+  {
+   "name": "Ремень",
+   "fits": 36
+  },
+  {
+   "name": "Анод",
+   "fits": 931
+  },
+  {
+   "name": "Уплотнение анода",
+   "fits": 13
+  },
+  {
+   "name": "Антифриз Extended Life",
+   "fits": 1
+  },
+  {
+   "name": "ГУР и Power Trim",
+   "fits": 1
+  }
+ ],
+ "problems": []
+}
