@@ -1210,7 +1210,7 @@ page("/magazin/komplekty-to.html", "Комплекты для ТО лодочн�
 
 # ═══ 4b. Боты: подбор расходников (данные: tools/rashodniki/export.py → assets/rashodniki/data.json) ═══
 RM = json.load(open("tools/rashodniki/meta.json", encoding="utf-8"))
-RV = f'{RM["snapshot"]}-{RM["fits"]}-ui2'
+RV = f'{RM["snapshot"]}-{RM["fits"]}-ui3'
 nav, cl = crumbs([("Боты", None)])
 rm_brands = ", ".join(b["name"] for b in RM["brands"])
 body = f"""{nav}
@@ -1220,10 +1220,10 @@ body = f"""{nav}
   <link rel="stylesheet" href="/assets/rashodniki/boty.css?v={RV}">
   <section class="bot-card" id="podbor-rashodnikov">
     <h2>Подбор расходников</h2>
-    <p class="bot-lead">Фильтры, свечи, крыльчатки, ремкомплекты помпы, аноды и комплекты ТО — {RM["models"]} моделей {e(rm_brands)}. База от {e(RM["snapshot"])}.</p>
+    <p class="bot-lead">Фильтры, свечи, крыльчатки, ремкомплекты помпы, аноды и комплекты ТО — {RM["models"]} моделей {e(rm_brands)}.</p>
     <div id="podbor" data-src="/assets/rashodniki/data.json?v={RV}"><noscript>Для подбора включите JavaScript или позвоните: {PHONE_TXT}.</noscript></div>
   </section>
-  <p>У одной модели разных лет и исполнений детали могут отличаться — сверяйте применимость и серийный номер мотора.</p>
+  <p class="bot-disclaimer"><b>Сервис носит справочный характер.</b> Номера собраны из каталогов производителей и дилеров и могут содержать неточности или устареть; у одной модели разных лет и исполнений детали могут отличаться. Перед покупкой и установкой сверяйте детали по серийному номеру мотора с механиком, который выполняет работы. ООО «Маньяна Менеджмент» не несёт ответственности за последствия использования этих данных.</p>
 </article>
 <script src="/assets/rashodniki/boty.js?v={RV}" defer></script>"""
 page("/boty/index.html", "Боты мастерской: подбор расходников для лодочных моторов по марке и модели",

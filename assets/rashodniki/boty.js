@@ -33,12 +33,11 @@
         var n = ENG.filter(function (e) { return e.brand === i; }).length;
         return '<option value="' + i + '">' + esc(b) + " (" + n + ")</option>";
       }).join("") + "</select></label>" +
-      '<label class="bt-f bt-grow"><span>Модель</span><input id="btFind" type="search" placeholder="Фильтр: мощность, серия, серийный номер" autocomplete="off" disabled>' +
+      '<label class="bt-f bt-grow"><span>Модель</span>' +
       '<select id="btModel" disabled><option value="">Сначала выберите марку</option></select></label>' +
       '</div><div id="btOut"></div>';
-    var sb = document.getElementById("btBrand"), sm = document.getElementById("btModel"), fi = document.getElementById("btFind");
-    sb.addEventListener("change", function () { fi.value = ""; fillModels(); show(-1); save(); });
-    fi.addEventListener("input", function () { fillModels(); });
+    var sb = document.getElementById("btBrand"), sm = document.getElementById("btModel");
+    sb.addEventListener("change", function () { fillModels(); show(-1); save(); });
     sm.addEventListener("change", function () { show(sm.value === "" ? -1 : +sm.value); save(); });
     // состояние из адреса: #Марка|Модель
     var h = decodeURIComponent(location.hash.slice(1)).split("|");
@@ -50,27 +49,13 @@
     }
   }
 
-  function serialHit(e, q) {
-    if (!e.sf || !/[0-9]{4}/.test(q) || q.length !== key(e.sf).length) return false;
-    var sf = key(e.sf), sl = key(e.sl);
-    if (e.rule === "range") return q >= sf && q <= sl;
-    if (e.rule === "from") return q.slice(0, 2) === sf.slice(0, 2) && q >= sf;
-    if (e.rule === "through") { var t = sl || sf; return q.slice(0, 2) === t.slice(0, 2) && q <= t; }
-    return false;
-  }
-
   function fillModels() {
-    var sb = document.getElementById("btBrand"), sm = document.getElementById("btModel"), fi = document.getElementById("btFind");
+    var sb = document.getElementById("btBrand"), sm = document.getElementById("btModel");
     if (sb.value === "") {
-      sm.innerHTML = '<option value="">Сначала выберите марку</option>'; sm.disabled = true; fi.disabled = true; fi.hidden = true; return;
+      sm.innerHTML = '<option value="">Сначала выберите марку</option>'; sm.disabled = true; return;
     }
-    var bi = +sb.value, toks = fi.value.split(/[\s,;/]+/).map(key).filter(Boolean);
+    var bi = +sb.value;
     var list = ENG.filter(function (e) { return e.brand === bi; });
-    fi.hidden = list.length < 25; fi.disabled = false;
-    if (toks.length) list = list.filter(function (e) {
-      var k = key(e.model) + " " + e.aliases.map(key).join(" ");
-      return toks.every(function (t) { return k.indexOf(t) >= 0 || serialHit(e, t); });
-    });
     list.sort(function (a, b) { return shortModel(a).localeCompare(shortModel(b), "ru", { numeric: true }); });
     var cur = sm.value;
     sm.innerHTML = '<option value="">' + (list.length ? "Выберите модель (" + list.length + ")" : "Ничего не найдено") + "</option>" +
