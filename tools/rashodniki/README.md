@@ -1,6 +1,6 @@
 # Подбор расходников
 
-Страница: https://remontkaterov.ru/magazin/podbor-rashodnikov.html
+Страница: https://remontkaterov.ru/boty/ (раздел «Боты» в главном меню; старый адрес /magazin/podbor-rashodnikov.html перенаправляет туда)
 
 Обновление базы:
 1. `python3 tools/rashodniki/export.py путь/к/Расходники_лодочных_моторов.sqlite`
@@ -8,4 +8,4 @@
 2. `python3 tools/pages.py` — пересобирает страницу (счётчики, дата базы, версия файлов).
 
 Сам файл .sqlite в репозиторий не кладём: на сайт попадает только выгрузка.
-Интерфейс: `assets/rashodniki/podbor.js`, стили: `assets/rashodniki/podbor.css`.
+Интерфейс: `assets/rashodniki/boty.js`, стили: `assets/rashodniki/boty.css`.
