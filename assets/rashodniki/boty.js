@@ -134,21 +134,7 @@
       '<div class="bt-head"><div><b>' + esc(fullName(e)) + "</b><span>" + [e.scope ? "стационарный" : "подвесной", serialText(e), e.aliases.length ? "также: " + esc(e.aliases.join(", ")) : ""].filter(Boolean).join(" · ") + "</span></div>" +
       '<div class="bt-total">' + plural(total, "позиция", "позиции", "позиций") + "</div></div>" +
       '<div class="bt-tbl"><table><thead><tr><th>Номер</th><th>Деталь и применимость</th><th>Источник</th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
-      '<div class="bt-actions"><button type="button" class="bt-ask" id="btAsk">Запросить цену и наличие</button>' +
-      '<span>Перед заказом сверьте применимость и серийный номер мотора. Нажмите на номер, чтобы скопировать.</span></div>';
-    document.getElementById("btAsk").addEventListener("click", function () { ask(e, cids, cats); });
-  }
-
-  function ask(e, cids, cats) {
-    var form = document.querySelector(".lead-form");
-    if (!form) return;
-    var lines = [];
-    cids.forEach(function (c) { cats[c].order.forEach(function (pk) { lines.push("• " + D.parts[pk][1] + " — " + D.cats[c]); }); });
-    var m = form.querySelector('[name="motor"]'), t = form.querySelector('[name="message"]');
-    if (m) m.value = fullName(e);
-    if (t) t.value = "Прошу цену и наличие (оставьте нужное):\n" + lines.join("\n");
-    form.scrollIntoView({ behavior: "smooth", block: "start" });
-    var c = form.querySelector('[name="contact"]'); if (c) setTimeout(function () { c.focus(); }, 600);
+      '<div class="bt-actions"><span>Сверяйте применимость и серийный номер мотора. Нажмите на номер, чтобы скопировать.</span></div>';
   }
 
   root.addEventListener("click", function (ev) {

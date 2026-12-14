@@ -1210,7 +1210,7 @@ page("/magazin/komplekty-to.html", "Комплекты для ТО лодочн�
 
 # ═══ 4b. Боты: подбор расходников (данные: tools/rashodniki/export.py → assets/rashodniki/data.json) ═══
 RM = json.load(open("tools/rashodniki/meta.json", encoding="utf-8"))
-RV = f'{RM["snapshot"]}-{RM["fits"]}'
+RV = f'{RM["snapshot"]}-{RM["fits"]}-ui2'
 nav, cl = crumbs([("Боты", None)])
 rm_brands = ", ".join(b["name"] for b in RM["brands"])
 body = f"""{nav}
@@ -1223,13 +1223,11 @@ body = f"""{nav}
     <p class="bot-lead">Фильтры, свечи, крыльчатки, ремкомплекты помпы, аноды и комплекты ТО — {RM["models"]} моделей {e(rm_brands)}. База от {e(RM["snapshot"])}.</p>
     <div id="podbor" data-src="/assets/rashodniki/data.json?v={RV}"><noscript>Для подбора включите JavaScript или позвоните: {PHONE_TXT}.</noscript></div>
   </section>
-  <p>У одной модели разных лет и исполнений детали могут отличаться — сверяйте применимость и серийный номер. Не нашли свой мотор или сомневаетесь — пришлите серийный номер, подберём сами. Расходники и работу можно заказать вместе: <a href="/magazin/komplekty-to.html">комплекты для ТО</a> и <a href="/obsluzhivanie-lodochnyh-motorov/">обслуживание под ключ</a>.</p>
-  <div class="lead-form" data-type="parts" data-topic="Подбор расходников" data-title="Запросить цену и наличие" data-no-vessel="1" data-motor-label="Мотор и серийный номер" data-placeholder="Номера деталей и количество"></div>
-  {CONTACT_BOX}
+  <p>У одной модели разных лет и исполнений детали могут отличаться — сверяйте применимость и серийный номер мотора.</p>
 </article>
 <script src="/assets/rashodniki/boty.js?v={RV}" defer></script>"""
 page("/boty/index.html", "Боты мастерской: подбор расходников для лодочных моторов по марке и модели",
-     f"Подбор расходников для лодочных моторов {rm_brands}: номера масляных и топливных фильтров, свечей, крыльчаток, ремкомплектов помпы и анодов по марке и модели. Заказ и ТО в Санкт-Петербурге.",
+     f"Подбор расходников для лодочных моторов {rm_brands}: номера масляных и топливных фильтров, свечей, крыльчаток, ремкомплектов помпы и анодов по марке и модели.",
      body, [cl], priority="0.7")
 SITEMAP[-1] = ("/boty/", "0.7")
 # старый адрес подбора — перенаправление на /boty/
