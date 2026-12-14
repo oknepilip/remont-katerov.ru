@@ -556,3 +556,15 @@
   .nav-phone-center a{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}.nav-phone-center .npc-mail{font-size:11px;letter-spacing:1px;opacity:.8;text-transform:none}.nav-phone-center a:hover{color:#fff}.nav-phone-center svg{width:13px;height:13px;fill:currentColor;flex-shrink:0}
   .nav-phone-center:hover{color:#fff}
   @media(max-width:1320px){.nav-phone-center{display:none}}
+
+/* подвал: место под «волну» логотипа и ровные строки ссылок */
+.footer-bottom>div:first-child{gap:12px!important;padding-top:8px}
+.gen-foot-links{line-height:1.9}
+@media(max-width:860px){
+  footer{padding:30px 20px 26px!important}
+  .footer-bottom{display:flex!important;flex-direction:column;align-items:center;gap:26px!important}
+  .footer-bottom>div:last-child{flex-direction:column;gap:14px!important}
+  .footer-modal-btn{font-size:13px;line-height:1.4}
+  .gen-foot-links{margin-top:26px}
+  .gen-foot-legal{margin-top:12px;line-height:1.7}
+}
