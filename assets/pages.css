@@ -288,3 +288,15 @@ body.gen .text .toc-box li{margin:0 0 6px;font-size:15px;break-inside:avoid}
 .order-brands .ob-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .order-brands .ob-links a{flex-shrink:0;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff!important;font-weight:600;font-size:14px;padding:6px 13px;border-radius:18px;white-space:nowrap;line-height:1.3}
 .order-brands .ob-links a:hover{border-color:var(--accent2);color:var(--accent2)!important}
+/* подбор расходников */
+.rash-ctl{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin:18px 0}
+.rash-ctl label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5a6a7e}
+.rash-ctl select,.rash-ctl input{border:1px solid #cfd6de;background:#f7f9fb;padding:11px 12px;font:inherit;font-size:16px;color:#1a2535;min-width:0}
+.rash-list{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.rash-list button{border:1px solid #cfd6de;background:#fff;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer;color:#1a2535;text-align:left}
+.rash-list button small{color:#5a6a7e}.rash-list button span{color:var(--orange);font-weight:700;margin-left:4px}
+.rash-list button.on,.rash-list button:hover{border-color:var(--orange);background:#fdf0e6}
+.rash-tbl{width:100%}.rash-tbl td{vertical-align:top;font-size:14px}
+.rash-cat td{background:#0d1b2a;color:#fff;font-weight:700;letter-spacing:.3px}
+.rash-num{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;white-space:nowrap}.rash-num small{display:block;font-family:inherit;font-weight:400;color:#5a6a7e}
+@media(max-width:760px){.rash-ctl{grid-template-columns:1fr}.rash-num{white-space:normal}}
