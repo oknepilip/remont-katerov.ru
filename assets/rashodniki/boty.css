@@ -31,6 +31,10 @@
 .bt-src a{color:var(--mid)}
 .bt-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
 .bt-actions span{font-size:13px;color:var(--mid);flex:1;min-width:220px}
+.bt-h3{font-size:16px;letter-spacing:.3px;color:var(--navy);margin:26px 0 8px}
+.bt-head+.bt-h3{margin-top:6px}
+.bt-ed{max-width:320px;margin:4px 0 12px}
+.bt-per{white-space:nowrap;font-weight:600;color:var(--navy)}
 @media(max-width:760px){
   .bot-card{padding:16px 14px}
   .bt-f,.bt-f.bt-grow{min-width:100%}
@@ -42,5 +46,7 @@
   .bt-tbl td{display:block;border:0!important;padding:2px 4px;background:none}
   .bt-tbl{border:0}
   .bt-src{min-width:0}
+  .bt-per{white-space:normal}
+  .bt-ed{max-width:none}
 }
 .bot-disclaimer{font-size:14px;color:var(--text2);background:var(--bg2);border-left:3px solid var(--accent2);border-radius:8px;padding:12px 14px}

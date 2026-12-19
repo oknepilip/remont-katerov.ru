@@ -10,8 +10,9 @@
     tools/rashodniki/meta.json    — сводка для текста страницы (марки, число моделей и позиций, дата)
     assets/rashodniki/index.json + <марка>.json — данные подбора в магазине (/magazin/rashodniki/)
 
-Скрипт ничего не придумывает: выгружает только привязки «мотор → номер» из таблицы
-fitments вместе с источником и страницей. Модели без привязок на страницу не попадают.
+Скрипт ничего не придумывает: выгружает привязки «мотор → номер» из таблицы fitments
+и правила регламента ТО из maintenance_schedule вместе с источником и страницей.
+Модели без привязок и без регламента на страницу не попадают.
 """
 import json
 import os
@@ -35,11 +36,24 @@ CAT_ORDER = ["Комплект ТО", "Деталь комплекта ТО", "�
              "Прокладка", "Уплотнение", "Сопутствующая деталь или инструмент"]
 SLUG = {"ЯМЗ": "yamz"}
 SCOPE = {"outboard": 0, "inboard": 1}
+CJK = re.compile(r"[\u3000-\u9fff\uff00-\uffef]")
+
+
+def clean_qualifier(q):
+    """Пояснение к правилу регламента: убираем японский текст таблиц и служебные значки (○, *)."""
+    out = []
+    for seg in (q or "").split(" · "):
+        seg = re.sub(r"^[ŻZ]\s*\*\s*", "", seg.strip())
+        if not seg or CJK.search(seg) or re.fullmatch(r"[○●◎*()\d\s]+", seg) or seg == "Таблица технического обслуживания":
+            continue
+        out.append(seg)
+    return " · ".join(dict.fromkeys(out))
 
 
 def clean_source_title(t):
     t = re.sub(r"\.pdf$", "", t or "", flags=re.I)
     t = re.sub(r"\s*\[(EN|RU|DE|FR|EN-FR)\]\s*", " ", t).strip()
+    t = re.sub(r"_web\b", "", t)
     return t
 
 
@@ -69,9 +83,13 @@ def main(db_path):
                 JOIN parts p ON p.id=f.part_id
                 JOIN sources s ON s.id=f.source_id
                 ORDER BY f.id""")
-    engine_ids = sorted({r["engine_id"] for r in fits})
+    sched = q("""SELECT m.* FROM maintenance_schedule m
+                 JOIN engine_applications e ON e.id=m.engine_id JOIN sources s ON s.id=m.source_id
+                 JOIN maintenance_types t ON t.code=m.service_type
+                 ORDER BY m.engine_id, m.service_type, m.edition, m.phase, m.hours_to, m.months, m.id""")
+    engine_ids = sorted({r["engine_id"] for r in fits} | {r["engine_id"] for r in sched})
     part_ids = sorted({r["part_id"] for r in fits})
-    source_ids = sorted({r["source_id"] for r in fits})
+    source_ids = sorted({r["source_id"] for r in fits} | {r["source_id"] for r in sched})
 
     aliases = {}
     for r in q("SELECT engine_id, alias FROM engine_aliases"):
@@ -122,6 +140,26 @@ def main(db_path):
             prev, rf["designation"],
         ])
 
+    # Регламент ТО: справочники + правила
+    mtypes = [(r["code"], r["label"]) for r in q("SELECT code, label FROM maintenance_types")]
+    t_idx = {c: i for i, (c, _) in enumerate(mtypes)}
+    OPS = ["replace", "inspect_condition", "inspect", "inspect_adjust", "clean", "drain"]
+    PH = ["initial", "milestone", "repeat"]
+    eds, quals, ed_idx, q_idx, rules = [], [], {}, {}, []
+    seen = set()
+    for r in sched:
+        ed = re.sub(r"_web$", "", r["edition"] or "")
+        qu = clean_qualifier(r["qualifier"])
+        if ed not in ed_idx: ed_idx[ed] = len(eds); eds.append(ed)
+        if qu not in q_idx: q_idx[qu] = len(quals); quals.append(qu)
+        row = [e_pos[r["engine_id"]], t_idx[r["service_type"]],
+               OPS.index(r["operation"]) if r["operation"] in OPS else 0, PH.index(r["phase"]) if r["phase"] in PH else 2,
+               r["hours_from"] or 0, r["hours_to"] or 0, r["months"] or 0, r["days"] or 0,
+               q_idx[qu], ed_idx[ed], s_pos[r["source_id"]], r["source_page"] or 0]
+        k = tuple(row)
+        if k in seen: continue
+        seen.add(k); rules.append(row)
+
     data = {
         "v": meta_rows.get("source_snapshot", ""),
         "note": meta_rows.get("number_references", ""),
@@ -132,6 +170,12 @@ def main(db_path):
         "sources": sources,     # [название, ссылка, тип]
         "fits": fit_out,        # [мотор, деталь, раздел, описание, ограничения, номер как в источнике, год от, год до,
                                 #  заменяет (как напечатано), источник, страница, прежние номера, обозначения]
+        "rtypes": [l for _, l in mtypes],
+        "rops": ["Замена", "Осмотр, замена по состоянию", "Осмотр", "Проверка и регулировка", "Очистка", "Слив воды"],
+        "reds": eds,            # редакции регламента
+        "rquals": quals,        # пояснения как в источнике (без японского текста)
+        "rules": rules,         # [мотор, узел, операция, 0 первое ТО/1 на отметке/2 периодически, мч от, мч до, мес., дн.,
+                                #  пояснение, редакция, источник, страница]
     }
     os.makedirs(os.path.dirname(OUT_DATA), exist_ok=True)
     with open(OUT_DATA, "w", encoding="utf-8") as f:
@@ -147,7 +191,8 @@ def main(db_path):
         per_brand[brands[engines[f_[0]][0]]]["fits"] += 1
     meta = {
         "snapshot": data["v"],
-        "models": len(engines), "parts": len(parts), "fits": len(fit_out),
+        "models": len(engines), "parts": len(parts), "fits": len(fit_out), "rules": len(rules),
+        "models_rules": len({r_[0] for r_ in rules}),
         "models_total": con.execute("SELECT COUNT(*) FROM engine_applications").fetchone()[0],
         "brands": [{"name": b, "models": v["models"], "fits": v["fits"],
                     "scope": sorted(v["scope"])} for b, v in sorted(per_brand.items(), key=lambda x: -x[1]["fits"])],
@@ -160,7 +205,7 @@ def main(db_path):
     write_shop(data, meta_rows.get("source_snapshot", ""))
     size = os.path.getsize(OUT_DATA)
     print(f"База от {data['v']}: моделей с расходниками {len(engines)} из {meta['models_total']}, "
-          f"номеров {len(parts)}, привязок {len(fit_out)}, источников {len(sources)}. "
+          f"номеров {len(parts)}, привязок {len(fit_out)}, правил ТО {len(rules)}, источников {len(sources)}. "
           f"data.json {size / 1024:.0f} КБ")
     for p in problems:
         print("  ВНИМАНИЕ:", p)
@@ -188,6 +233,9 @@ def write_shop(data, snapshot):
         engs = by_brand[b]
         for e_ in engs:
             e_["p"] = rows.get(e_.pop("_i"), [])
+        engs = [e_ for e_ in engs if e_["p"]]   # в магазине — только модели с номерами
+        if not engs:
+            continue
         slug = SLUG.get(b) or re.sub(r"[^a-z0-9]+", "-", b.lower()).strip("-")
         keep.add(slug + ".json")
         with open(os.path.join(out_dir, slug + ".json"), "w", encoding="utf-8") as fh:

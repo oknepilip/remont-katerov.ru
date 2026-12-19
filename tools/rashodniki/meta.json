@@ -1,13 +1,15 @@
 {
  "snapshot": "19.12.2026",
- "models": 1116,
+ "models": 1188,
  "parts": 798,
  "fits": 7091,
+ "rules": 16380,
+ "models_rules": 431,
  "models_total": 2854,
  "brands": [
   {
    "name": "Mercury",
-   "models": 338,
+   "models": 343,
    "fits": 3925,
    "scope": [
     0
@@ -15,7 +17,7 @@
   },
   {
    "name": "Yamaha",
-   "models": 376,
+   "models": 406,
    "fits": 1166,
    "scope": [
     0
@@ -63,7 +65,7 @@
   },
   {
    "name": "Tohatsu",
-   "models": 7,
+   "models": 10,
    "fits": 90,
    "scope": [
     0
@@ -79,7 +81,7 @@
   },
   {
    "name": "Honda",
-   "models": 37,
+   "models": 65,
    "fits": 48,
    "scope": [
     0
@@ -87,7 +89,7 @@
   },
   {
    "name": "Parsun",
-   "models": 7,
+   "models": 9,
    "fits": 27,
    "scope": [
     0
@@ -127,7 +129,7 @@
   },
   {
    "name": "Yanmar",
-   "models": 10,
+   "models": 12,
    "fits": 14,
    "scope": [
     1
@@ -135,7 +137,7 @@
   },
   {
    "name": "MAN",
-   "models": 1,
+   "models": 3,
    "fits": 2,
    "scope": [
     1
