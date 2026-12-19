@@ -1,24 +1,64 @@
 {
- "snapshot": "13.12.2026",
- "models": 576,
- "parts": 460,
- "fits": 3927,
- "models_total": 2365,
+ "snapshot": "19.12.2026",
+ "models": 1116,
+ "parts": 798,
+ "fits": 7091,
+ "models_total": 2854,
  "brands": [
   {
    "name": "Mercury",
    "models": 338,
-   "fits": 3386,
+   "fits": 3925,
    "scope": [
     0
    ]
   },
   {
    "name": "Yamaha",
-   "models": 104,
-   "fits": 241,
+   "models": 376,
+   "fits": 1166,
    "scope": [
     0
+   ]
+  },
+  {
+   "name": "Volvo Penta",
+   "models": 156,
+   "fits": 676,
+   "scope": [
+    1
+   ]
+  },
+  {
+   "name": "Lombardini Marine",
+   "models": 20,
+   "fits": 308,
+   "scope": [
+    1
+   ]
+  },
+  {
+   "name": "Indmar",
+   "models": 15,
+   "fits": 302,
+   "scope": [
+    1
+   ]
+  },
+  {
+   "name": "Suzuki",
+   "models": 82,
+   "fits": 282,
+   "scope": [
+    0
+   ]
+  },
+  {
+   "name": "Hyundai SeasAll",
+   "models": 21,
+   "fits": 110,
+   "scope": [
+    1
    ]
   },
   {
@@ -30,11 +70,11 @@
    ]
   },
   {
-   "name": "Suzuki",
-   "models": 45,
-   "fits": 88,
+   "name": "ЯМЗ",
+   "models": 18,
+   "fits": 54,
    "scope": [
-    0
+    1
    ]
   },
   {
@@ -46,41 +86,57 @@
    ]
   },
   {
-   "name": "Volvo Penta",
-   "models": 27,
-   "fits": 48,
+   "name": "Parsun",
+   "models": 7,
+   "fits": 27,
+   "scope": [
+    0
+   ]
+  },
+  {
+   "name": "Marine Power",
+   "models": 3,
+   "fits": 26,
+   "scope": [
+    1
+   ]
+  },
+  {
+   "name": "FNM Marine",
+   "models": 4,
+   "fits": 22,
    "scope": [
     1
    ]
   },
   {
    "name": "MerCruiser",
-   "models": 8,
-   "fits": 10,
-   "scope": [
-    1
-   ]
-  },
-  {
-   "name": "Yanmar",
-   "models": 6,
-   "fits": 10,
-   "scope": [
-    1
-   ]
-  },
-  {
-   "name": "Indmar",
-   "models": 3,
-   "fits": 3,
+   "models": 18,
+   "fits": 20,
    "scope": [
     1
    ]
   },
   {
    "name": "PCM",
+   "models": 3,
+   "fits": 19,
+   "scope": [
+    1
+   ]
+  },
+  {
+   "name": "Yanmar",
+   "models": 10,
+   "fits": 14,
+   "scope": [
+    1
+   ]
+  },
+  {
+   "name": "MAN",
    "models": 1,
-   "fits": 3,
+   "fits": 2,
    "scope": [
     1
    ]
@@ -89,7 +145,7 @@
  "cats": [
   {
    "name": "Комплект ТО",
-   "fits": 209
+   "fits": 223
   },
   {
    "name": "Деталь комплекта ТО",
@@ -100,8 +156,12 @@
    "fits": 106
   },
   {
+   "name": "Моторное масло",
+   "fits": 29
+  },
+  {
    "name": "Масляный фильтр",
-   "fits": 50
+   "fits": 237
   },
   {
    "name": "Прокладка сливной пробки моторного масла",
@@ -113,19 +173,51 @@
   },
   {
    "name": "Топливный фильтр",
-   "fits": 805
+   "fits": 707
+  },
+  {
+   "name": "Вставка топливного фильтра",
+   "fits": 25
+  },
+  {
+   "name": "Фильтр-сепаратор",
+   "fits": 69
+  },
+  {
+   "name": "Вставка сепаратора",
+   "fits": 27
   },
   {
    "name": "Воздушный фильтр",
-   "fits": 5
+   "fits": 77
+  },
+  {
+   "name": "Пламегаситель",
+   "fits": 19
   },
   {
    "name": "Фильтр вентиляции картера",
-   "fits": 1
+   "fits": 19
   },
   {
    "name": "Свеча зажигания",
-   "fits": 566
+   "fits": 1687
+  },
+  {
+   "name": "Свеча накаливания",
+   "fits": 18
+  },
+  {
+   "name": "Провода зажигания",
+   "fits": 13
+  },
+  {
+   "name": "Крышка распределителя зажигания",
+   "fits": 12
+  },
+  {
+   "name": "Бегунок распределителя зажигания",
+   "fits": 12
   },
   {
    "name": "Противозадирный состав для резьбы свечей",
@@ -133,35 +225,63 @@
   },
   {
    "name": "Крыльчатка",
-   "fits": 491
+   "fits": 560
   },
   {
    "name": "Комплект крыльчатки",
-   "fits": 8
+   "fits": 153
   },
   {
    "name": "Комплект помпы",
    "fits": 549
   },
   {
+   "name": "Ремкомплект насоса",
+   "fits": 52
+  },
+  {
    "name": "Ремень",
-   "fits": 36
+   "fits": 244
   },
   {
-   "name": "Анод",
-   "fits": 931
+   "name": "Термостат",
+   "fits": 560
   },
   {
-   "name": "Уплотнение анода",
-   "fits": 13
+   "name": "Охлаждающая жидкость",
+   "fits": 29
   },
   {
    "name": "Антифриз Extended Life",
    "fits": 1
   },
   {
+   "name": "Трансмиссионное масло",
+   "fits": 32
+  },
+  {
    "name": "ГУР и Power Trim",
    "fits": 1
+  },
+  {
+   "name": "Анод",
+   "fits": 974
+  },
+  {
+   "name": "Уплотнение анода",
+   "fits": 13
+  },
+  {
+   "name": "Прокладка",
+   "fits": 66
+  },
+  {
+   "name": "Уплотнение",
+   "fits": 33
+  },
+  {
+   "name": "Сопутствующая деталь или инструмент",
+   "fits": 389
   }
  ],
  "problems": []

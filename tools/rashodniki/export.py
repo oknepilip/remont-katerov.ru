@@ -8,6 +8,7 @@
 Пишет:
     assets/rashodniki/data.json   — данные для интерфейса подбора (грузятся в браузере)
     tools/rashodniki/meta.json    — сводка для текста страницы (марки, число моделей и позиций, дата)
+    assets/rashodniki/index.json + <марка>.json — данные подбора в магазине (/magazin/rashodniki/)
 
 Скрипт ничего не придумывает: выгружает только привязки «мотор → номер» из таблицы
 fitments вместе с источником и страницей. Модели без привязок на страницу не попадают.
@@ -23,11 +24,16 @@ OUT_DATA = os.path.join(ROOT, "assets", "rashodniki", "data.json")
 OUT_META = os.path.join(ROOT, "tools", "rashodniki", "meta.json")
 
 # Порядок разделов в карточке мотора: сначала то, что меняют на каждом ТО.
-CAT_ORDER = ["Комплект ТО", "Деталь комплекта ТО", "Комплект замены масла", "Масляный фильтр",
+CAT_ORDER = ["Комплект ТО", "Деталь комплекта ТО", "Комплект замены масла", "Моторное масло", "Масляный фильтр",
              "Прокладка сливной пробки моторного масла", "Прокладка сливной пробки", "Топливный фильтр",
-             "Воздушный фильтр", "Фильтр вентиляции картера", "Свеча зажигания",
+             "Вставка топливного фильтра", "Фильтр-сепаратор", "Вставка сепаратора",
+             "Воздушный фильтр", "Пламегаситель", "Фильтр вентиляции картера", "Свеча зажигания", "Свеча накаливания",
+             "Провода зажигания", "Крышка распределителя зажигания", "Бегунок распределителя зажигания",
              "Противозадирный состав для резьбы свечей", "Крыльчатка", "Комплект крыльчатки",
-             "Комплект помпы", "Ремень", "Анод", "Уплотнение анода"]
+             "Комплект помпы", "Ремкомплект насоса", "Ремень", "Термостат", "Охлаждающая жидкость",
+             "Антифриз Extended Life", "Трансмиссионное масло", "ГУР и Power Trim", "Анод", "Уплотнение анода",
+             "Прокладка", "Уплотнение", "Сопутствующая деталь или инструмент"]
+SLUG = {"ЯМЗ": "yamz"}
 SCOPE = {"outboard": 0, "inboard": 1}
 
 
@@ -151,12 +157,48 @@ def main(db_path):
     with open(OUT_META, "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
 
+    write_shop(data, meta_rows.get("source_snapshot", ""))
     size = os.path.getsize(OUT_DATA)
     print(f"База от {data['v']}: моделей с расходниками {len(engines)} из {meta['models_total']}, "
           f"номеров {len(parts)}, привязок {len(fit_out)}, источников {len(sources)}. "
           f"data.json {size / 1024:.0f} КБ")
     for p in problems:
         print("  ВНИМАНИЕ:", p)
+
+
+def write_shop(data, snapshot):
+    """Файлы подбора в магазине: index.json и по файлу на марку (формат страницы /magazin/rashodniki/)."""
+    out_dir = os.path.dirname(OUT_DATA)
+    by_brand = {}
+    for ei, en in enumerate(data["engines"]):
+        sf, sl, rule = en[4], en[5], en[6]
+        sn = {"range": f"{sf} – {sl}", "from": f"с {sf}", "through": f"до {sl or sf}"}.get(rule, "") if sf or sl else ""
+        by_brand.setdefault(data["brands"][en[0]], []).append(
+            {"m": en[2], "s": "inboard" if en[1] else "outboard", "a": en[7], "sn": sn, "p": [], "_i": ei})
+    rows = {}
+    for f in data["fits"]:
+        yf, yt = f[6], f[7]
+        years = f"{yf}–{yt}" if yf and yt else (f"с {yf}" if yf else (f"до {yt}" if yt else ""))
+        issuer, number = data["parts"][f[1]]
+        rows.setdefault(f[0], []).append([data["cats"][f[2]], number, issuer, f[3], f[4], years,
+                                          ", ".join(f[11]), f[8]])
+    index = []
+    keep = {"index.json", "data.json"}
+    for b in sorted(by_brand, key=str.lower):
+        engs = by_brand[b]
+        for e_ in engs:
+            e_["p"] = rows.get(e_.pop("_i"), [])
+        slug = SLUG.get(b) or re.sub(r"[^a-z0-9]+", "-", b.lower()).strip("-")
+        keep.add(slug + ".json")
+        with open(os.path.join(out_dir, slug + ".json"), "w", encoding="utf-8") as fh:
+            json.dump(engs, fh, ensure_ascii=False, separators=(",", ":"))
+        index.append({"b": b, "f": slug, "n": len(engs), "k": sum(len(e_["p"]) for e_ in engs),
+                      "sc": sorted({e_["s"] for e_ in engs})})
+    with open(os.path.join(out_dir, "index.json"), "w", encoding="utf-8") as fh:
+        json.dump({"upd": snapshot, "brands": index}, fh, ensure_ascii=False, separators=(",", ":"))
+    for fn in os.listdir(out_dir):   # марки, которых больше нет в базе
+        if fn.endswith(".json") and fn not in keep:
+            os.remove(os.path.join(out_dir, fn))
 
 
 if __name__ == "__main__":
