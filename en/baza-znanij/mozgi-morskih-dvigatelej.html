@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The brains of marine engines: control systems and protocols — remontkaterov.ru library</title>
+<!--i18n--><link rel="alternate" hreflang="ru" href="https://remontkaterov.ru/baza-znanij/mozgi-morskih-dvigatelej.html"><link rel="alternate" hreflang="en" href="https://remontkaterov.ru/en/baza-znanij/mozgi-morskih-dvigatelej.html"><link rel="alternate" hreflang="zh-CN" href="https://remontkaterov.ru/zh/baza-znanij/mozgi-morskih-dvigatelej.html"><link rel="alternate" hreflang="x-default" href="https://remontkaterov.ru/baza-znanij/mozgi-morskih-dvigatelej.html"><!--/i18n-->
+<meta name="description" content="How the control units of marine diesels and outboards are built, generations of systems, CAN, J1939 and NMEA 2000 protocols, onboard integration, typical failures, diagnostics and hands-on work with a USB-CAN adapter.">
+<link rel="canonical" href="https://remontkaterov.ru/en/baza-znanij/mozgi-morskih-dvigatelej.html">
+
+<meta property="og:type" content="website"><meta property="og:title" content="The brains of marine engines: control systems and protocols — remontkaterov.ru library"><meta property="og:description" content="How the control units of marine diesels and outboards are built, generations of systems, CAN, J1939 and NMEA 2000 protocols, onboard integration, typical failures, diagnostics and hands-on work with a USB-CAN adapter."><meta property="og:url" content="https://remontkaterov.ru/en/baza-znanij/mozgi-morskih-dvigatelej.html">
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=48">
+<link rel="stylesheet" href="/assets/lang.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://remontkaterov.ru/en/"},{"@type":"ListItem","position":2,"name":"Library","item":"https://remontkaterov.ru/en/biblioteka/"},{"@type":"ListItem","position":3,"name":"The brains of marine engines: control systems and protocols"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The brains of marine engines: control systems and protocols","description":"How the control units of marine diesels and outboards are built, generations of systems, CAN, J1939 and NMEA 2000 protocols, onboard integration, typical failures, diagnostics and hands-on work with a USB-CAN adapter.","inLanguage":"en","author":{"@type":"LocalBusiness","@id":"https://remontkaterov.ru/en/#business","name":"Manyana Management","alternateName":"remontkaterov.ru","legalName":"Manyana Management LLC","url":"https://remontkaterov.ru/en/","logo":"https://remontkaterov.ru/logo.jpg","image":"https://remontkaterov.ru/hero-photo.png","telephone":"+7 921 772-71-77","email":"info@mmgmt.ru","address":{"@type":"PostalAddress","streetAddress":"18 Kruzenshterna Avenue, Marine Facade passenger port","addressLocality":"St Petersburg","addressRegion":"St Petersburg","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":59.944534,"longitude":30.178689},"hasMap":"https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map"},"publisher":{"@type":"LocalBusiness","@id":"https://remontkaterov.ru/en/#business","name":"Manyana Management","alternateName":"remontkaterov.ru","legalName":"Manyana Management LLC","url":"https://remontkaterov.ru/en/","logo":"https://remontkaterov.ru/logo.jpg","image":"https://remontkaterov.ru/hero-photo.png","telephone":"+7 921 772-71-77","email":"info@mmgmt.ru","address":{"@type":"PostalAddress","streetAddress":"18 Kruzenshterna Avenue, Marine Facade passenger port","addressLocality":"St Petersburg","addressRegion":"St Petersburg","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":59.944534,"longitude":30.178689},"hasMap":"https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map"},"mainEntityOfPage":"https://remontkaterov.ru/en/baza-znanij/mozgi-morskih-dvigatelej.html","datePublished":"2026-12-13","dateModified":"2026-12-13"}</script>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109135905','ym');ym(109135905,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/109135905" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<link rel="stylesheet" href="/assets/i18n.css?v=1"></head>
+<body class="gen">
+<nav id="mainNav">
+  <a href="/en/" class="logo">
+    <div class="logo-icon"><img src="/logo-128.webp" alt="remontkaterov.ru"></div>
+    <div style="display:flex;flex-direction:column;">
+      <div class="logo-name">REMONTKATEROV.RU</div>
+      <div class="logo-sub">Professional ship repair</div>
+    </div>
+  </a>
+  <div class="nav-phone-center"><a class="npc-tel" href="tel:+79217727177" aria-label="Call: +7 921 772-71-77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+7 921 772-71-77</a><a class="npc-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
+
+  <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/en/works.html">Our work</a></li>
+    <li><a href="/en/biblioteka/" class="active">Library</a></li>
+    <li><a href="/en/magazin/">Shop</a></li>
+    <li><a href="/en/ceny/">Prices</a></li>
+    <li><a href="/en/boty/">Tools</a></li>
+    <li class="nav-services-li" id="navServicesLi">
+      <button class="nav-services-trigger" id="navServicesTrigger" aria-expanded="false" aria-haspopup="true"> Services <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <ul class="nav-services-drop" id="navServicesDrop" role="menu">
+        <li role="none"><a href="/en/service-diagnostika.html" role="menuitem">Diagnostics</a></li>
+        <li role="none"><a href="/en/service-mechanika.html" role="menuitem">Mechanics</a></li>
+        <li role="none"><a href="/en/remont-lodochnyh-motorov/" role="menuitem">Outboard engine repair</a></li>
+        <li role="none"><a href="/en/obsluzhivanie-lodochnyh-motorov/" role="menuitem">Engine maintenance</a></li>
+        <li role="none"><a href="/en/service-elektrika.html" role="menuitem">Electrics</a></li>
+        <li role="none"><a href="/en/service-korpus.html" role="menuitem">Hull work</a></li>
+        <li role="none"><a href="/en/service-interer.html" role="menuitem">Interior</a></li>
+        <li role="none"><a href="/en/service-proektirovanie.html" role="menuitem">Design</a></li>
+        <li role="none"><a href="/en/service-upravlenie.html" role="menuitem">Project management</a></li>
+        <li role="none"><a href="/en/service-zapchasti.html" role="menuitem">Equipment and supply</a></li>
+        <li role="none"><a href="/en/hranenie/" role="menuitem">Storage</a></li>
+        <li role="none"><a href="/en/termousadochnaya-plenka/" role="menuitem">Shrink wrapping</a></li>
+        <li role="none"><a href="/en/organizaciyam/" role="menuitem">For companies</a></li>
+      </ul>
+    </li>
+    <li class="nav-cta-li"><a href="/en/#zayavka">Request</a></li>
+  </ul>
+  <div class="lang-sw" role="group" aria-label="Site language">
+    <a href="/baza-znanij/mozgi-morskih-dvigatelej.html" lang="ru" hreflang="ru" aria-label="Русский" title="Русский"><img src="/assets/flags/ru.svg" width="24" height="16" alt=""></a>
+    <a href="/en/baza-znanij/mozgi-morskih-dvigatelej.html" class="on" aria-current="true" lang="en" hreflang="en" aria-label="English" title="English"><img src="/assets/flags/en.svg" width="24" height="16" alt=""></a>
+    <a href="/zh/baza-znanij/mozgi-morskih-dvigatelej.html" lang="zh-CN" hreflang="zh-CN" aria-label="中文" title="中文"><img src="/assets/flags/zh.svg" width="24" height="16" alt=""></a>
+  </div>
+</nav>
+<div class="page-hero gen-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="page-hero-left">
+      <div class="page-eyebrow">Library · Diagnostics</div>
+      <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:clamp(28px,3.5vw,52px);line-height:0.98;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.3s 0.175s both;">The brains of marine engines: control systems and protocols</h1>
+      <p class="page-hero-desc">How the control units of marine diesels and outboards are built, generations of systems, CAN, J1939 and NMEA 2000 protocols, onboard integration, typical failures, diagnostics and hands-on work with a USB-CAN adapter.</p>
+      <a href="#main" class="hero-scroll-cta"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Read the article</a>
+    </div>
+  </div>
+  <div class="page-hero-waterline"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,7 C100,2 200,12 300,7 C400,2 500,12 600,7 C700,2 800,12 900,7 C1000,2 1100,12 1200,7" stroke="rgba(212,90,0,0.45)" stroke-width="1.5" fill="none"/></svg></div>
+</div>
+<main id="main">
+<div class="crumbs" role="navigation" aria-label="Navigation"><a href="/en/">Home</a> <span>›</span> <a href="/en/biblioteka/">Library</a> <span>›</span> <span>The brains of marine engines: control systems and protocols</span></div>
+<article class="text has-notes">
+  
+  
+  
+  <p class="updated muted">remontkaterov.ru workshop library · Updated 13.12.2026</p>
+  <div class="toc-box" aria-label="Table of contents"><b>Contents</b><ol><li><a href="#s1">How to read this article</a></li><li><a href="#s2">What the “brains” of a marine engine are</a></li><li><a href="#s3">Part 1. What the electronics actually regulate</a></li><li><a href="#s4">Part 2. Anatomy of a controller: inside the metal box</a></li><li><a href="#s5">Part 3. Sensors and actuators</a></li><li><a href="#s6">Part 4. Algorithms: how the “brains” think</a></li><li><a href="#s7">Part 5. Four levels of “brains” and independent protection</a></li><li><a href="#s8">Part 6. Generations: the newer it is, the less the hardware decides</a></li><li><a href="#s9">Part 7. Which system is on which engine</a></li><li><a href="#s10">Part 8. Protocols: from physics to the frame</a></li><li><a href="#s11">Part 9. Integration on board and class requirements</a></li><li><a href="#s12">Part 10. Trends</a></li><li><a href="#s13">Part 11. Statistics and prevalence: fact or estimate</a></li><li><a href="#s14">Part 12. Diagnostics: typical failures and how to catch them</a></li><li><a href="#s15">Part 13. Outboards: a world of their own</a></li><li><a href="#s16">Part 14. Hands-on with a USB-CAN adapter (CANalyst-II)</a></li><li><a href="#s17">Part 15. Checklists and typical mistakes</a></li><li><a href="#s18">Part 16. Cheat sheet: numbers worth remembering</a></li><li><a href="#s19">Part 17. Glossary</a></li><li><a href="#s20">Part 18. How to check facts and what to read</a></li><li><a href="#s21">Appendix B. What to check with the maker before work</a></li></ol></div>
+<h2 id="s1">How to read this article</h2>
+<p>The material is split into five stages. A beginner reads in order (parts 1–8). For those who have already connected to a bus, parts 9–14 are a reference. Part 14 is hands-on; parts 15–18 are checklists, a cheat sheet, a glossary and sources for self-checking.</p>
+<p><strong>Table 1 — Reading route: five stages</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Stage</strong></th>
+<th><strong>Parts</strong></th>
+<th><strong>What you will be able to do</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Beginner</td>
+<td>1–3</td>
+<td>Understand what the electronics physically regulate and what the unit consists of</td>
+</tr>
+<tr class="even">
+<td>Practitioner</td>
+<td>4–7</td>
+<td>Read a diagram, tell generations and platforms apart, know who uses what</td>
+</tr>
+<tr class="odd">
+<td>Engineer</td>
+<td>8–11</td>
+<td>Decode <span class="mn" tabindex="0">CAN<span class="mn-note"><b>CAN</b> — Controller Area Network — a serial bus over which control units exchange short messages. It came from cars and became the basis of marine networks.</span></span>/<span class="mn" tabindex="0">J1939<span class="mn-note"><b>J1939</b> — An SAE standard for data exchange over CAN in heavy machinery and diesels: it describes unit addresses, parameter numbers and fault codes.</span></span>/<span class="mn" tabindex="0">N2K<span class="mn-note"><b>N2K</b> — Short name for NMEA 2000.</span></span> frames, understand integration and class requirements</td>
+</tr>
+<tr class="even">
+<td>Service technician</td>
+<td>12–15</td>
+<td>Diagnose failures, record logs, work with an adapter</td>
+</tr>
+<tr class="odd">
+<td>Expert</td>
+<td>16–18</td>
+<td>Design, argue with the maker in its own language, check facts</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>A note on accuracy. Technical details follow makers’ commonly known documentation, <span class="mn" tabindex="0">SAE<span class="mn-note"><b>SAE</b> — Society of Automotive Engineers, author of the J1939 standards.</span></span>/<span class="mn" tabindex="0">IEC<span class="mn-note"><b>IEC</b> — International Electrotechnical Commission, author of electrical equipment standards.</span></span>/<span class="mn" tabindex="0">IMO<span class="mn-note"><b>IMO</b> — The UN International Maritime Organization.</span></span> standards and classification society rules, without checking against the current editions. Figures for market share and protocol prevalence in part 11 are clearly marked as estimates. Before design, repair or purchase, check the Service/<span class="mn" tabindex="0">Workshop Manual<span class="mn-note"><b>Workshop Manual</b> — A manual for repairs in a workshop.</span></span> for the model and the factory bulletins.</em></p>
+<h2 id="s2">What the “brains” of a marine engine are</h2>
+<p>The brains of a marine engine are not one box but four levels of electronics: from the injection controller on the engine itself to the ship’s automation system and shore services. Each level solves its own task and speaks its own “language” (protocol). The split is not marketing but a safety requirement: the control loop and the emergency protection loop must fail independently. Details are in part 5.</p>
+<h2 id="s3">Part 1. What the electronics actually regulate</h2>
+<p>A diesel is a machine that must <strong>inject the right amount of fuel into the right volume of air at the right moment</strong>. Everything else serves these three “rights”:</p>
+<ul>
+<li><p><strong>Air:</strong> boost (turbine, <span class="mn" tabindex="0">wastegate<span class="mn-note"><b>wastegate</b> — Turbine bypass valve that limits boost pressure.</span></span>/<span class="mn" tabindex="0">VGT<span class="mn-note"><b>VGT</b> — Variable Geometry Turbocharger — a turbine whose geometry can change.</span></span>, two-stage charging), charge air temperature, <span class="mn" tabindex="0">EGR<span class="mn-note"><b>EGR</b> — Exhaust Gas Recirculation — returning exhaust gas to reduce NOx emissions.</span></span>, bypass, valve timing (<span class="mn" tabindex="0">Miller<span class="mn-note"><b>Miller</b> — The Miller cycle — early or late closing of the intake valve to lower combustion temperature.</span></span>).</p></li>
+<li><p><strong>Fuel:</strong> pressure (rail/<span class="mn" tabindex="0">injection pump<span class="mn-note"><b>injection pump</b> — High-pressure fuel injection pump.</span></span>), start of injection (<span class="mn" tabindex="0">SOI<span class="mn-note"><b>SOI</b> — Start of Injection — the moment injection begins.</span></span>), duration and shape (<span class="mn" tabindex="0">pilot/main/post<span class="mn-note"><b>pilot/main/post</b> — Pilot, main and post injections within one cycle.</span></span>), number of injections per cycle.</p></li>
+<li><p><strong>Timing:</strong> the crankshaft angle. Without synchronisation from the crankshaft and camshaft sensors the electronics are blind.</p></li>
+</ul>
+<p>Hence the basic triad of any controller: measure position → measure state (pressures, temperatures) → issue a control action accurate to a degree of crankshaft rotation. At 1000 rpm one degree is about 167 µs. That is why injection loops live in units of milliseconds and microseconds, not “hundreds of milliseconds” like ship automation.</p>
+<h3 id="ключевой-компромисс-nox-сажа-расход">1.1 The key trade-off: NOx ↔︎ soot ↔︎ consumption</h3>
+<p>Early injection = higher temperature = more <span class="mn" tabindex="0">NOx<span class="mn-note"><b>NOx</b> — Nitrogen oxides — harmful emissions regulated by the IMO.</span></span>, less soot. Late injection is the opposite. Electronics let this trade-off be shifted by load and speed (maps), while <span class="mn" tabindex="0">SCR<span class="mn-note"><b>SCR</b> — Selective Catalytic Reduction — a converter in which urea turns NOx into nitrogen and water.</span></span>/EGR “finish cleaning” the exhaust so that the cylinder itself can be optimised again. All modern calibration is walking along this border.</p>
+<h3 id="второй-компромисс-воздух-и-топливо-при-разгоне">1.2 The second trade-off: air and fuel during acceleration</h3>
+<p>Give more fuel than the turbine has managed to supply air for → smoke, overheating, coking. So every <span class="mn" tabindex="0">ECU<span class="mn-note"><b>ECU</b> — The electronic control unit of the engine.</span></span> has a <span class="mn" tabindex="0">smoke limiter<span class="mn-note"><b>smoke limiter</b> — Smoke limiter: it does not allow more fuel than the air can burn.</span></span> (fuel is limited by actual boost pressure) and a limit on the rate of load increase. The boat operator feels this as “the engine doesn’t pick up straight away”.</p>
+<h2 id="s4">Part 2. Anatomy of a controller: inside the metal box</h2>
+<p><strong>Table 2 — ECU subsystems and why they are built this way</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Subsystem</strong></th>
+<th><strong>What it is</strong></th>
+<th><strong>Why it is done this way</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Processor</td>
+<td><span class="mn" tabindex="0">MCU<span class="mn-note"><b>MCU</b> — Microcontroller — the processor of the control unit.</span></span>/<span class="mn" tabindex="0">DSP<span class="mn-note"><b>DSP</b> — Signal processor for fast processing of sensor signals.</span></span>, often dual-core with a separate safety core; sometimes an <span class="mn" tabindex="0">FPGA<span class="mn-note"><b>FPGA</b> — A programmable logic chip for tasks with precise timing.</span></span> for angular events</td>
+<td>Injection is counted by angle, not by timer → an “angular” scheduler is needed</td>
+</tr>
+<tr class="even">
+<td>Injector drivers</td>
+<td>Stages with a 50–100 V <span class="mn" tabindex="0">boost<span class="mn-note"><b>boost</b> — Boost pressure.</span></span> voltage, peak &amp; hold current control</td>
+<td>A solenoid must be opened fast and held with a small current; piezo needs hundreds of volts</td>
+</tr>
+<tr class="odd">
+<td>Actuator drivers</td>
+<td>H-bridges, <span class="mn" tabindex="0">PWM<span class="mn-note"><b>PWM</b> — Pulse-width modulation — controlling power by fast switching on and off.</span></span> channels, current feedback</td>
+<td>Proportional valves, throttles, EGR, urea dosing</td>
+</tr>
+<tr class="even">
+<td>Analogue inputs</td>
+<td>0–5 V, 4–20 mA, <span class="mn" tabindex="0">NTC<span class="mn-note"><b>NTC</b> — A thermistor whose resistance falls as it heats up — a typical temperature sensor.</span></span>/<span class="mn" tabindex="0">PT1000<span class="mn-note"><b>PT1000</b> — Platinum temperature sensor with a resistance of 1000 ohms at 0 °C.</span></span>, thermocouples, strain gauges (cylinder pressure)</td>
+<td>Different eras and different sensor types</td>
+</tr>
+<tr class="odd">
+<td>Frequency inputs</td>
+<td>Crankshaft, camshaft, <span class="mn" tabindex="0">TDC<span class="mn-note"><b>TDC</b> — Top Dead Center of the piston.</span></span>, turbine speed</td>
+<td>A <span class="mn" tabindex="0">VR<span class="mn-note"><b>VR</b> — Variable Reluctance — an inductive position sensor whose signal grows with speed.</span></span> sensor gives an amplitude that depends on speed; a Hall sensor gives a stable level</td>
+</tr>
+<tr class="even">
+<td>Digital inputs</td>
+<td>Emergency, “stop”, neutral, safety cord (<span class="mn" tabindex="0">lanyard<span class="mn-note"><b>lanyard</b> — The safety cord attached to the driver.</span></span>)</td>
+<td>Some signals are processed in hardware, bypassing the logic</td>
+</tr>
+<tr class="odd">
+<td>Power supply</td>
+<td>12/24 V DC, wide tolerance, protection against reverse polarity, load dump and cranking dips</td>
+<td>Cranking pulls the voltage down to 6–8 V, and the ECU must not reboot</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">Watchdog<span class="mn-note"><b>Watchdog</b> — Watchdog timer: restarts the controller if the program hangs.</span></span> and supervisor</td>
+<td>External and internal watchdog timers, monitoring of the <span class="mn" tabindex="0">ADC<span class="mn-note"><b>ADC</b> — Analogue-to-digital converter: turns a sensor signal into a number.</span></span>/<span class="mn" tabindex="0">RAM<span class="mn-note"><b>RAM</b> — Working memory.</span></span></td>
+<td>A <span class="mn" tabindex="0">software<span class="mn-note"><b>software</b> — Computer programs of the unit.</span></span> failure must lead to a safe state, not to “full throttle”</td>
+</tr>
+<tr class="odd">
+<td>Memory</td>
+<td><span class="mn" tabindex="0">Flash<span class="mn-note"><b>Flash</b> — Non-volatile memory that holds the unit’s program.</span></span> (software and maps), <span class="mn" tabindex="0">EEPROM<span class="mn-note"><b>EEPROM</b> — Non-volatile memory for settings and counters.</span></span> (running hours, <span class="mn" tabindex="0">VIN<span class="mn-note"><b>VIN</b> — Product identification number.</span></span>, codes), calibration pages</td>
+<td>A separate protected area with a <span class="mn" tabindex="0">checksum<span class="mn-note"><b>checksum</b> — A checksum that verifies the integrity of data or firmware.</span></span>/signature</td>
+</tr>
+<tr class="even">
+<td>Communication</td>
+<td>1–3 CAN channels, <span class="mn" tabindex="0">RS-485<span class="mn-note"><b>RS-485</b> — A two-wire link for industrial controllers, often used for Modbus RTU.</span></span>, <span class="mn" tabindex="0">Ethernet<span class="mn-note"><b>Ethernet</b> — A standard wired computer network.</span></span>, sometimes <span class="mn" tabindex="0">LIN<span class="mn-note"><b>LIN</b> — A simple slow bus for secondary devices.</span></span>/<span class="mn" tabindex="0">K-line<span class="mn-note"><b>K-line</b> — A single-wire diagnostic line of old control units.</span></span> for service</td>
+<td>Internal bus ≠ external bus ≠ service bus</td>
+</tr>
+<tr class="odd">
+<td>Construction</td>
+<td>Cast housing, <span class="mn" tabindex="0">IP65/IP67<span class="mn-note"><b>IP65/IP67</b> — Protection against dust and water: IP67 withstands brief submersion.</span></span>, conformal coating, −40…+85/105 °C</td>
+<td>Engine room: oil, salt, vibration, +60 °C near the turbine</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Practical conclusion No. 1 for a technician:</strong> the ECU is the most reliable part of this chain. Failures come in this order: connectors/oxidation → grounds and power supply → sensors → wiring (chafing on the frame) → actuators → and only then the unit itself. Before “changing the brains”, check the supply under load and the voltage drop on the grounds.</p>
+<h2 id="s5">Part 3. Sensors and actuators</h2>
+<h3 id="датчики">3.1 Sensors</h3>
+<p><strong>Table 3 — Engine sensors: ranges and ECU behaviour on failure</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Parameter</strong></th>
+<th><strong>Typical sensor</strong></th>
+<th><strong>Order of magnitude</strong></th>
+<th><strong>ECU reaction to failure</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Crankshaft position</td>
+<td>Inductive/Hall, ring gear or disc</td>
+<td>60−2 teeth, gap 0.5–1.5 mm</td>
+<td>No synchronisation → will not start / stops</td>
+</tr>
+<tr class="even">
+<td>Timing (camshaft)</td>
+<td>Hall</td>
+<td>1 pulse per cycle</td>
+<td>Starting “by the crankshaft” with loss of accuracy, or start inhibited</td>
+</tr>
+<tr class="odd">
+<td>TDC (low-speed engines)</td>
+<td>Inductive, duplicated</td>
+<td>one per cylinder</td>
+<td>Switch to the backup channel, alarm</td>
+</tr>
+<tr class="even">
+<td>Rail pressure</td>
+<td>Piezoresistive, 0.5–4.5 V</td>
+<td>HS CR 1600–2500 bar; low-speed FO 600–1000 bar</td>
+<td>Power limitation or stop</td>
+</tr>
+<tr class="odd">
+<td>Boost pressure (<span class="mn" tabindex="0">MAP<span class="mn-note"><b>MAP</b> — Absolute pressure sensor in the intake manifold.</span></span>)</td>
+<td>Absolute, 0.5–4.5 V</td>
+<td>1.5–4.5 bar abs.</td>
+<td>The smoke limiter falls back to a conservative map</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">Coolant<span class="mn-note"><b>Coolant</b> — Engine coolant.</span></span>/oil temperature</td>
+<td>NTC</td>
+<td>−40…+150 °C</td>
+<td>A “safe” value is substituted, derate</td>
+</tr>
+<tr class="odd">
+<td>Oil pressure</td>
+<td>Resistive / 4–20 mA</td>
+<td>1–6 bar</td>
+<td>Emergency protection by a separate loop</td>
+</tr>
+<tr class="even">
+<td>Exhaust temperature by cylinder</td>
+<td>K/N thermocouple</td>
+<td>250–600 °C</td>
+<td>Cylinder imbalance alarm</td>
+</tr>
+<tr class="odd">
+<td>Cylinder pressure</td>
+<td>Piezo quartz (indicator channel)</td>
+<td>up to 200+ bar</td>
+<td>Closed-loop cylinder control is switched off</td>
+</tr>
+<tr class="even">
+<td>Knock/misfire</td>
+<td>Pressure sensor or structure-borne noise</td>
+<td>angle window</td>
+<td>Injection shift, mixture correction, cylinder derate</td>
+</tr>
+<tr class="odd">
+<td>NOx / λ (SCR)</td>
+<td>Heated ceramic probe</td>
+<td><span class="mn" tabindex="0">ppm<span class="mn-note"><b>ppm</b> — Parts per million.</span></span> / λ</td>
+<td>Model-based dosing, derate as the rules require</td>
+</tr>
+<tr class="even">
+<td>Gas leaks (DF)</td>
+<td>Catalytic/<span class="mn" tabindex="0">IR<span class="mn-note"><b>IR</b> — Infrared.</span></span> CH4 sensors</td>
+<td>% <span class="mn" tabindex="0">LEL<span class="mn-note"><b>LEL</b> — Lower explosive limit — the minimum gas concentration at which an explosion is possible.</span></span></td>
+<td><span class="mn" tabindex="0">ESD<span class="mn-note"><b>ESD</b> — Emergency Shutdown.</span></span>: master valve, purge, changeover to diesel</td>
+</tr>
+<tr class="odd">
+<td>Oil mist in the crankcase (<span class="mn" tabindex="0">OMD<span class="mn-note"><b>OMD</b> — Oil Mist Detector — a sensor of oil mist in the crankcase that warns of overheating bearings.</span></span>)</td>
+<td>Optical</td>
+<td>mg/l</td>
+<td>Independent <span class="mn" tabindex="0">shutdown<span class="mn-note"><b>shutdown</b> — Emergency stop of the engine.</span></span></td>
+</tr>
+<tr class="even">
+<td>Bearing temperature</td>
+<td><span class="mn" tabindex="0">PT100<span class="mn-note"><b>PT100</b> — Platinum temperature sensor with a resistance of 100 ohms at 0 °C.</span></span>/thermocouples</td>
+<td>60–120 °C</td>
+<td><span class="mn" tabindex="0">Slowdown<span class="mn-note"><b>Slowdown</b> — Emergency reduction of engine load without stopping.</span></span>/shutdown as class requires</td>
+</tr>
+<tr class="odd">
+<td>Water level in fuel</td>
+<td>Capacitive/float</td>
+<td>—</td>
+<td>Alarm, sometimes derate</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="исполнительные-механизмы">3.2 Actuators</h3>
+<p><strong>Table 4 — Actuators: what they do and where they are found</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Device</strong></th>
+<th><strong>What it does</strong></th>
+<th><strong>Where it is found</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Solenoid/piezo injector</td>
+<td>Injection dose and shape</td>
+<td>All <span class="mn" tabindex="0">Common Rail<span class="mn-note"><b>Common Rail</b> — An injection system in which high-pressure fuel is kept in a shared pipe and the injectors open on a command from the ECU.</span></span> diesels</td>
+</tr>
+<tr class="even">
+<td>Unit injector</td>
+<td>Pressure is generated in the cylinder unit</td>
+<td>Older <span class="mn" tabindex="0">Cat<span class="mn-note"><b>Cat</b> — Caterpillar — an American diesel maker.</span></span>/Detroit, some <span class="mn" tabindex="0">MTU<span class="mn-note"><b>MTU</b> — German maker of high-speed diesels (Rolls-Royce Power Systems).</span></span></td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">FIVA<span class="mn-note"><b>FIVA</b> — MAN valve that controls fuel injection and the exhaust valve.</span></span> / <span class="mn" tabindex="0">ELFI<span class="mn-note"><b>ELFI</b> — MAN electronic fuel injection.</span></span></td>
+<td>Hydraulic control of injection</td>
+<td><span class="mn" tabindex="0">MAN<span class="mn-note"><b>MAN</b> — MAN Energy Solutions — a German maker of marine engines.</span></span> <span class="mn" tabindex="0">ME-C<span class="mn-note"><b>ME-C</b> — MAN low-speed engine with electronic control.</span></span> / <span class="mn" tabindex="0">ME-B<span class="mn-note"><b>ME-B</b> — A simplified series of MAN low-speed engines.</span></span></td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">ELGI<span class="mn-note"><b>ELGI</b> — MAN electronic gas injection.</span></span> and the gas block</td>
+<td>High-pressure gas injection</td>
+<td>MAN <span class="mn" tabindex="0">ME-GI<span class="mn-note"><b>ME-GI</b> — MAN dual-fuel engine running on high-pressure gas.</span></span></td>
+</tr>
+<tr class="odd">
+<td>Low-pressure gas valve</td>
+<td>Gas into the intake/scavenging, <span class="mn" tabindex="0">Otto<span class="mn-note"><b>Otto</b> — The Otto cycle — the mixture is ignited by a spark or a pilot dose.</span></span> cycle</td>
+<td><span class="mn" tabindex="0">WinGD<span class="mn-note"><b>WinGD</b> — Swiss-Chinese maker of low-speed engines (a former Wärtsilä division).</span></span> <span class="mn" tabindex="0">X-DF<span class="mn-note"><b>X-DF</b> — WinGD dual-fuel low-speed engines.</span></span>, W50DF, W31DF</td>
+</tr>
+<tr class="even">
+<td>Hydraulic drive of the exhaust valve</td>
+<td>Electronic “timing” instead of a cam</td>
+<td><span class="mn" tabindex="0">RT-flex<span class="mn-note"><b>RT-flex</b> — Low-speed engines with Common Rail (Wärtsilä/WinGD).</span></span> / X, ME-C</td>
+</tr>
+<tr class="odd">
+<td>Injection pump rack drive</td>
+<td>Electronic speed governor</td>
+<td>Generation 2</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">Wastegate<span class="mn-note"><b>Wastegate</b> — Turbine bypass valve that limits boost pressure.</span></span> / VGT / bypass</td>
+<td>Boost control</td>
+<td>Four-stroke engines</td>
+</tr>
+<tr class="odd">
+<td>EGR valve and blower</td>
+<td>Recirculation for <span class="mn" tabindex="0">Tier<span class="mn-note"><b>Tier</b> — A stage of the IMO NOx limits (Tier I, II, III).</span></span> III</td>
+<td>MAN ME-C EGR, <span class="mn" tabindex="0">Wärtsilä<span class="mn-note"><b>Wärtsilä</b> — Finnish maker of marine engines and automation.</span></span>, MTU</td>
+</tr>
+<tr class="even">
+<td>Urea doser</td>
+<td>SCR</td>
+<td>Tier III / <span class="mn" tabindex="0">EPA<span class="mn-note"><b>EPA</b> — The US Environmental Protection Agency.</span></span> on four-stroke engines</td>
+</tr>
+<tr class="odd">
+<td>Alpha Lubricator / lubricators</td>
+<td>Metered cylinder lubrication</td>
+<td>Low-speed engines</td>
+</tr>
+<tr class="even">
+<td>Electronic throttle actuator</td>
+<td>Air/shift, <span class="mn" tabindex="0">DBW<span class="mn-note"><b>DBW</b> — Drive-by-wire — electronic control instead of cables.</span></span></td>
+<td>Boats, DF generators</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Figures to remember:</strong> the diesel pilot dose on ME-GI is a few per cent of the energy, on X-DF (Otto, low pressure) about 1%; ME-GI gas pressure ~300 bar, X-DF low (units to tens of bar, depending on the model); cylinder lubrication is typically 0.6–1.2 g/kWh with the oil BN matched to fuel sulphur; the SCR window is ~300–450 °C (a problem at low load).</p>
+<h2 id="s6">Part 4. Algorithms: how the “brains” think</h2>
+<h3 id="три-слоя-внутри-одного-эбу">4.1 Three layers inside one ECU</h3>
+<ol type="1">
+<li><p><strong>Maps (<span class="mn" tabindex="0">feedforward<span class="mn-note"><b>feedforward</b> — Feedforward control: the regulator acts in advance on a known disturbance.</span></span>).</strong> Speed + load → base setpoints: rail pressure, SOI, duration, boost, λ. The result of test-bench calibration, thousands of points.</p></li>
+<li><p><strong>Closed loops (<span class="mn" tabindex="0">PID<span class="mn-note"><b>PID</b> — A regulator that takes account of the deviation, its accumulation and its rate of change.</span></span> and observers).</strong> Rail pressure, λ, temperatures, speed, boost. Maps give “roughly right”, and the loop makes it exact.</p></li>
+<li><p><strong>Limiters and arbiters.</strong> Smoke limiter, thermal derate, knock, shaft/gearbox protection, NOx and urea derate. <strong>The most conservative</strong> demand wins.</p></li>
+</ol>
+<h3 id="регулятор-оборотов-то-что-отличает-судно-от-автомобиля">4.2 The speed governor: what sets a ship apart from a car</h3>
+<p><strong>Table 5 — Speed and power control modes</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Mode</strong></th>
+<th><strong>Essence</strong></th>
+<th><strong>Where it is needed</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Isochronous<span class="mn-note"><b>Isochronous</b> — Isochronous mode — constant speed at any load.</span></span></td>
+<td>Speed and frequency are held regardless of load</td>
+<td>One <span class="mn" tabindex="0">generator set<span class="mn-note"><b>generator set</b> — Diesel generator set.</span></span> on the grid, isolated mode</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">Droop<span class="mn-note"><b>Droop</b> — Droop control: speed falls slightly as load grows, which is how generators share the load.</span></span> 3–5%</td>
+<td>Speed drops slightly with load</td>
+<td>Parallel generator sets: without <span class="mn" tabindex="0">droop<span class="mn-note"><b>droop</b> — Control with droop.</span></span> the load wanders</td>
+</tr>
+<tr class="odd">
+<td>Load sharing / load control</td>
+<td>Active and reactive load sharing</td>
+<td>The ship power plant’s <span class="mn" tabindex="0">PMS<span class="mn-note"><b>PMS</b> — Power Management System — controls the ship’s power plant.</span></span></td>
+</tr>
+<tr class="even">
+<td>Load-dependent start/stop</td>
+<td>Automatic start and stop of sets by load</td>
+<td>PMS, saving running hours</td>
+</tr>
+<tr class="odd">
+<td>Load shedding</td>
+<td>Shedding non-essential consumers on overload</td>
+<td>Preventing a <span class="mn" tabindex="0">blackout<span class="mn-note"><b>blackout</b> — Complete loss of power on board.</span></span></td>
+</tr>
+<tr class="even">
+<td>Speed/torque mode of the propeller shaft</td>
+<td>Speed or thrust by the lever</td>
+<td>Main propulsion, <span class="mn" tabindex="0">CPP/FPP<span class="mn-note"><b>CPP/FPP</b> — Controllable pitch propeller and fixed pitch propeller.</span></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Requirements for transients are set by <strong><span class="mn" tabindex="0">ISO<span class="mn-note"><b>ISO</b> — International Organization for Standardization.</span></span> 8528</strong> (classes G2/G3 for generator sets): frequency dip on load step and recovery time. So “a diesel generator with an electronic governor” ≠ “any electronic governor”: calibration for load steps matters more than a pretty map.</p>
+<h3 id="продвинутые-контуры-признак-поколения-4">4.3 Advanced loops: the mark of generation 4</h3>
+<ul>
+<li><p><strong>Cylinder pressure balancing:</strong> <span class="mn" tabindex="0">CA50<span class="mn-note"><b>CA50</b> — The crank angle at which 50% of the fuel has burnt.</span></span> (the angle of 50% burn) and <span class="mn" tabindex="0">IMEP<span class="mn-note"><b>IMEP</b> — Mean indicated pressure in the cylinder.</span></span> are computed from the indicator diagram; the ECU equalises cylinders by work done, not by equal injection duration.</p></li>
+<li><p><strong>Knock/misfire control on gas engines:</strong> shifting ignition and pilot injection timing, λ correction; with steady knock, changeover to diesel.</p></li>
+<li><p><strong><span class="mn" tabindex="0">Lambda<span class="mn-note"><b>Lambda</b> — The excess air ratio of the mixture.</span></span> control:</strong> for Otto-DF λ is about 1.7–2.0; leaving the window = knock or misfire → instant correction.</p></li>
+<li><p><strong>SCR dosing:</strong> NOx model + NOx sensor + temperature; protection against <span class="mn" tabindex="0">ammonia slip<span class="mn-note"><b>ammonia slip</b> — Ammonia passing through the SCR converter.</span></span>; with an empty urea tank, a lawful derate (<span class="mn" tabindex="0">inducement<span class="mn-note"><b>inducement</b> — Forced power limitation when the exhaust treatment system does not work.</span></span>), not a shutdown.</p></li>
+<li><p><strong>EGR:</strong> recirculation share by load, blower, treatment and discharge of condensate and wash water.</p></li>
+<li><p><strong>Gas control (DF/GI):</strong> injection window, pressure and leak monitoring, double walls, ventilation, nitrogen purging, automatic changeover to liquid fuel with a log of reasons.</p></li>
+<li><p><strong>Cylinder lubrication:</strong> metering by load and fuel sulphur, synchronised with piston position; the oil consumption trend is an early sign of liner wear.</p></li>
+</ul>
+<h2 id="s7">Part 5. Four levels of “brains” and independent protection</h2>
+<p><strong>Table 6 — Four levels of electronics in a marine propulsion plant</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Level</strong></th>
+<th><strong>What it does</strong></th>
+<th><strong>Examples</strong></th>
+<th><strong>Response time</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Engine controller (<span class="mn" tabindex="0">ECU<span class="mn-note"><b>ECU</b> — Engine Control Unit — the electronic control unit of the engine.</span></span>/<span class="mn" tabindex="0">ECM<span class="mn-note"><b>ECM</b> — Engine Control Module — the same as an ECU.</span></span>/<span class="mn" tabindex="0">EMS<span class="mn-note"><b>EMS</b> — Engine Management System; at Volvo Penta and Scania it is the name of their ECU.</span></span>)</td>
+<td>Injection, timing, boost, EGR/SCR, speed control</td>
+<td>MAN <span class="mn" tabindex="0">ME-ECS<span class="mn-note"><b>ME-ECS</b> — Electronic control system of MAN ME low-speed engines.</span></span>, WinGD <span class="mn" tabindex="0">WECS<span class="mn-note"><b>WECS</b> — Wärtsilä Engine Control System — control system of WinGD/Wärtsilä engines.</span></span>, Wärtsilä <span class="mn" tabindex="0">UNIC<span class="mn-note"><b>UNIC</b> — Wärtsilä engine control system.</span></span>, Cat <span class="mn" tabindex="0">ADEM<span class="mn-note"><b>ADEM</b> — Caterpillar engine control system.</span></span>, MTU <span class="mn" tabindex="0">ADEC<span class="mn-note"><b>ADEC</b> — MTU engine control system.</span></span></td>
+<td>a few ms (angular events — µs)</td>
+</tr>
+<tr class="even">
+<td>2. Protection (Safety/<span class="mn" tabindex="0">Shutdown<span class="mn-note"><b>Shutdown</b> — Emergency stop of the engine.</span></span>/ESD)</td>
+<td>Independent emergency stop and load reduction</td>
+<td>WECS safety module, UNIC, <span class="mn" tabindex="0">SaCoSone<span class="mn-note"><b>SaCoSone</b> — Control and protection system of MAN Energy Solutions engines.</span></span>; separate relays and <span class="mn" tabindex="0">PLCs<span class="mn-note"><b>PLCs</b> — Programmable logic controller.</span></span>, OMD</td>
+<td>tens of ms</td>
+</tr>
+<tr class="odd">
+<td>3. Ship automation (<span class="mn" tabindex="0">AMS<span class="mn-note"><b>AMS</b> — Alarm and Monitoring System of a ship.</span></span>, <span class="mn" tabindex="0">remote control<span class="mn-note"><b>remote control</b> — Remote automatic control of the engine and reversing from the bridge.</span></span>, PMS)</td>
+<td>Alarms, remote control, power distribution</td>
+<td><span class="mn" tabindex="0">Kongsberg<span class="mn-note"><b>Kongsberg</b> — Norwegian maker of ship automation.</span></span> <span class="mn" tabindex="0">K-Chief<span class="mn-note"><b>K-Chief</b> — Kongsberg ship automation system.</span></span>, ABB System 800xA, Wärtsilä NACOS, Valmet DNA, Nabtesco</td>
+<td>hundreds of ms</td>
+</tr>
+<tr class="even">
+<td>4. Data and analytics</td>
+<td>Condition monitoring, prediction, emission and fuel reports</td>
+<td>WinGD WiDE, MAN CEON, Wärtsilä Expert Insight, cloud platforms</td>
+<td>seconds and longer</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the split is compulsory.</strong> If one processor computes both injection and “time to shut down”, its failure kills both functions. So class requires that the overspeed stop and the critically low oil pressure stop <strong>do not depend</strong> on the main ECU (separate sensor, separate logic, often hardware), and that “stop” commands go both over the bus and by a separate wire.</p>
+<h3 id="slowdown-против-shutdown">5.1 Slowdown versus shutdown</h3>
+<p><strong>Table 7 — Typical protection logic (exact setpoints are in the <span class="mn" tabindex="0">Service Manual<span class="mn-note"><b>Service Manual</b> — The maker’s service manual for repairs.</span></span>)</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Reaction</strong></th>
+<th><strong>Typical causes</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Slowdown (load reduction)</td>
+<td>High coolant and oil temperature, high charge air temperature, cylinder exhaust temperature deviation, lubricator failure, clogged filter</td>
+</tr>
+<tr class="even">
+<td>Shutdown (stop)</td>
+<td>Overspeed (usually ~112–115% of rated, independent channel), critically low oil pressure, crankcase oil mist, fire in the scavenge receiver, emergency stop</td>
+</tr>
+<tr class="odd">
+<td>Override</td>
+<td>For main propulsion, class allows some shutdowns to be overridden in an emergency — <strong>except overspeed</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="резервирование-и-функциональная-безопасность">5.2 Redundancy and functional safety</h3>
+<ul>
+<li><p>Dual supply from different 24 V buses (or <span class="mn" tabindex="0">battery<span class="mn-note"><b>battery</b> — Storage battery.</span></span> + <span class="mn" tabindex="0">UPS<span class="mn-note"><b>UPS</b> — Uninterruptible power supply.</span></span>), dual CAN bus A/B.</p></li>
+<li><p>Failure of one cylinder module (<span class="mn" tabindex="0">CCU<span class="mn-note"><b>CCU</b> — Cylinder Control Unit — MAN’s cylinder control module.</span></span>/FCM) does not stop the engine: it runs with that cylinder cut out and derated.</p></li>
+<li><p>Ethernet rings (MRP), <span class="mn" tabindex="0">PRP<span class="mn-note"><b>PRP</b> — Parallel Redundancy Protocol — network duplication: every packet travels over two independent networks.</span></span>/<span class="mn" tabindex="0">HSR<span class="mn-note"><b>HSR</b> — High-availability Seamless Redundancy — a ring network with duplication and no packet loss.</span></span> to IEC 62439-3 for critical networks.</p></li>
+<li><p>2oo2/2oo3 voting for emergency channels; <span class="mn" tabindex="0">de-energize to trip<span class="mn-note"><b>de-energize to trip</b> — Protection trips when power is lost, so a broken wire also leads to a stop.</span></span> as the <span class="mn" tabindex="0">fail-safe<span class="mn-note"><b>fail-safe</b> — The principle by which a failure puts the system in a safe state.</span></span>.</p></li>
+<li><p><span class="mn" tabindex="0">SIL<span class="mn-note"><b>SIL</b> — Safety integrity level of a protection system.</span></span> to IEC 61508 for the protection loop (typically SIL 2 — a design decision, not a universal figure).</p></li>
+</ul>
+<h2 id="s8">Part 6. Generations: the newer it is, the less the hardware decides</h2>
+<p><strong>Table 8 — Four generations of control, all four still in service</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Generation</strong></th>
+<th><strong>What the electronics control</strong></th>
+<th><strong>Typical engines</strong></th>
+<th><strong>Examples</strong></th>
+<th><strong>Era</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Mechanical</td>
+<td>Nothing: a mechanical governor holds the speed and a camshaft sets the injection</td>
+<td>Old medium- and low-speed diesels, auxiliary generator sets</td>
+<td><span class="mn" tabindex="0">Woodward<span class="mn-note"><b>Woodward</b> — American maker of speed governors and control systems.</span></span> UG/PG mechanical-hydraulic governors</td>
+<td>until the 1980s, still in service</td>
+</tr>
+<tr class="even">
+<td>2. Electronic governor</td>
+<td>Only speed control (pump rack) and protection</td>
+<td>Generator sets, auxiliary engines</td>
+<td>Woodward 2301A/D, <span class="mn" tabindex="0">Heinzmann<span class="mn-note"><b>Heinzmann</b> — German maker of speed governors.</span></span>, Lyngsø</td>
+<td>1980s–2000s</td>
+</tr>
+<tr class="odd">
+<td>3. Electronic injection (Common Rail)</td>
+<td>Rail pressure, injection timing and duration, boost, EGR/SCR</td>
+<td>High- and medium-speed four-stroke diesels</td>
+<td>Cat ADEM A4, MTU ADEC, <span class="mn" tabindex="0">Cummins<span class="mn-note"><b>Cummins</b> — American diesel engine maker.</span></span> CM, <span class="mn" tabindex="0">Volvo Penta<span class="mn-note"><b>Volvo Penta</b> — Swedish maker of marine engines and drives.</span></span> EMS, <span class="mn" tabindex="0">Scania<span class="mn-note"><b>Scania</b> — Swedish diesel engine maker.</span></span> EMS, <span class="mn" tabindex="0">Yanmar<span class="mn-note"><b>Yanmar</b> — Japanese diesel maker.</span></span></td>
+<td>from 1996 to the present</td>
+</tr>
+<tr class="even">
+<td>4. Fully electronic</td>
+<td>Injection, exhaust valves, cylinder lubrication, gas supply, balancing</td>
+<td>Low-speed two-stroke and dual-fuel DF/GI/X-DF</td>
+<td>MAN ME-ECS, WinGD <span class="mn" tabindex="0">WECS-9520<span class="mn-note"><b>WECS-9520</b> — WinGD engine control system.</span></span>, Wärtsilä UNIC</td>
+<td>from the 2000s to the present</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to tell in port in 30 seconds:</strong> a rail and a rail pressure sensor → generation 3+. No rail, but an actuator on the injection pump and an electronic governor → 2. Only rods and a governor “mushroom” → 1. Separate modules on each cylinder and hydraulics instead of cams → 4.</p>
+<p>A controller usually contains several physical modules. On MAN ME these are the ECU (main), CCU (per cylinder), <span class="mn" tabindex="0">ACU<span class="mn-note"><b>ACU</b> — Auxiliary Control Unit — MAN’s auxiliary control module.</span></span> (auxiliaries), <span class="mn" tabindex="0">EICU<span class="mn-note"><b>EICU</b> — Engine Interface Control Unit — links a MAN engine to the ship’s automation.</span></span> (interface to ship automation) and <span class="mn" tabindex="0">MOP<span class="mn-note"><b>MOP</b> — Main Operating Panel — the main control panel of a MAN engine.</span></span> A/B panels. On WinGD it is WECS-9520 with <span class="mn" tabindex="0">FCM-20<span class="mn-note"><b>FCM-20</b> — Cylinder control module of the WECS system.</span></span> modules per cylinder. This split provides redundancy: the failure of one cylinder module does not stop the others.</p>
+<p><strong>Dual-fuel engines are a class of their own.</strong> DF, GI, X-DF, ME-GI, <span class="mn" tabindex="0">ME-LGIM<span class="mn-note"><b>ME-LGIM</b> — MAN engine running on methanol.</span></span> and <span class="mn" tabindex="0">ME-LGIA<span class="mn-note"><b>ME-LGIA</b> — MAN engine running on ammonia.</span></span> add a double-walled gas line, master valve and interlock, ventilation, CH4 sensors, nitrogen purging, fuel changeover logic and methane slip control. There are noticeably more modules and sensors, and the ESD loop is longer than on a diesel.</p>
+<h2 id="s9">Part 7. Which system is on which engine</h2>
+<h3 id="большие-и-средние-двигатели">7.1 Large and medium engines</h3>
+<p><strong>Table 9 — Control platforms by maker</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Maker</strong></th>
+<th><strong>Engines</strong></th>
+<th><strong>Control platform</strong></th>
+<th><strong>External interfaces</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MAN Energy Solutions (MAN B&amp;W)</td>
+<td>Two-stroke ME-C, ME-B, ME-GI/GA, LGIM/LGIP</td>
+<td>ME-ECS: ECU, CCU, ACU, EICU, MOP A/B panels</td>
+<td>CAN between modules; <span class="mn" tabindex="0">Modbus RTU<span class="mn-note"><b>Modbus RTU</b> — Modbus over an RS-485 serial line.</span></span>/<span class="mn" tabindex="0">TCP<span class="mn-note"><b>TCP</b> — A data transfer protocol for computer networks with guaranteed delivery.</span></span> and Ethernet to remote control; hard wires for critical commands</td>
+</tr>
+<tr class="even">
+<td>WinGD</td>
+<td>RT-flex, X, X-DF, X-DF-A</td>
+<td>WECS-9520, FCM-20 modules per cylinder</td>
+<td>CAN inside; Modbus RTU/TCP to remote control</td>
+</tr>
+<tr class="odd">
+<td>MAN ES (four-stroke)</td>
+<td>L21/31, L32/44CR, 51/60DF, 32/44CR</td>
+<td>SaCoS / SaCoSone (new revisions)</td>
+<td>Ethernet, CAN, <span class="mn" tabindex="0">Modbus<span class="mn-note"><b>Modbus</b> — A simple industrial request–response protocol for reading and writing controller registers.</span></span></td>
+</tr>
+<tr class="even">
+<td>Wärtsilä</td>
+<td>W20, W26, W31, W32, W46F, W50DF, W25</td>
+<td>UNIC (C1/C2/C3)</td>
+<td>CAN inside; Modbus and Ethernet to remote control</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Caterpillar<span class="mn-note"><b>Caterpillar</b> — American maker of diesels and machinery.</span></span> / <span class="mn" tabindex="0">MaK<span class="mn-note"><b>MaK</b> — Caterpillar medium-speed engines.</span></span></td>
+<td>C18, C32, 3500, C175; MaK M20C/M25/M32</td>
+<td>ADEM A4 / ECM; <span class="mn" tabindex="0">EMCP<span class="mn-note"><b>EMCP</b> — Caterpillar generator control panel.</span></span> for generator sets</td>
+<td>J1939, CAT Data Link (proprietary CAN), Modbus through a gateway</td>
+</tr>
+<tr class="even">
+<td>Cummins</td>
+<td>QSB, QSM, QSK</td>
+<td>CM units (CM2150/2350/850 and others), <span class="mn" tabindex="0">PowerCommand<span class="mn-note"><b>PowerCommand</b> — Cummins generator control system.</span></span> for generator sets</td>
+<td>J1939; Modbus and <span class="mn" tabindex="0">NMEA 2000<span class="mn-note"><b>NMEA 2000</b> — A CAN-based boat network standard: engines, instruments, navigation and displays exchange data over one cable. Developed by the US National Marine Electronics Association (NMEA).</span></span> through a gateway</td>
+</tr>
+<tr class="odd">
+<td>Volvo Penta</td>
+<td>D series, <span class="mn" tabindex="0">IPS<span class="mn-note"><b>IPS</b> — Inboard Performance System — Volvo Penta steerable drives with pulling propellers.</span></span> drives</td>
+<td>EMS 2.x + <span class="mn" tabindex="0">EVC<span class="mn-note"><b>EVC</b> — Electronic Vessel Control — Volvo Penta’s electronic boat control system.</span></span> (vessel level)</td>
+<td>CAN (J1939 and own profile); NMEA 2000 through a gateway</td>
+</tr>
+<tr class="even">
+<td>MTU (Rolls-Royce Power Systems)</td>
+<td>2000, 4000, 8000</td>
+<td>ADEC (ECUs of different generations), MCS-5/MCS-6, NautIQ brand</td>
+<td>CAN, Ethernet, Modbus</td>
+</tr>
+<tr class="odd">
+<td>Yanmar</td>
+<td>4JH, 6LY, 6AYM</td>
+<td>Yanmar’s own ECUs</td>
+<td>J1939; NMEA 2000 on leisure engines</td>
+</tr>
+<tr class="even">
+<td>Scania, John Deere, Baudouin</td>
+<td>Marine 13-litre, 4- and 6-cylinder</td>
+<td>Maker’s EMS / ECU</td>
+<td>J1939</td>
+</tr>
+<tr class="odd">
+<td>Hyundai <span class="mn" tabindex="0">HiMSEN<span class="mn-note"><b>HiMSEN</b> — Hyundai medium-speed engines.</span></span>, Daihatsu, Niigata</td>
+<td>Medium-speed generator sets</td>
+<td>Own controllers + remote control</td>
+<td>Modbus, CAN, digital signals</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Important:</strong> <span class="mn" tabindex="0">VesselView<span class="mn-note"><b>VesselView</b> — Mercury multifunction display.</span></span> is a <strong><span class="mn" tabindex="0">Mercury<span class="mn-note"><b>Mercury</b> — American maker of outboards and inboard engines.</span></span> <span class="mn" tabindex="0">SmartCraft<span class="mn-note"><b>SmartCraft</b> — Mercury’s digital network for engines, instruments and controls.</span></span></strong> brand, not Cummins. The confusion goes back to the <span class="mn" tabindex="0">joint venture<span class="mn-note"><b>joint venture</b> — A joint venture.</span></span> Cummins <span class="mn" tabindex="0">MerCruiser<span class="mn-note"><b>MerCruiser</b> — Mercury inboard engines and sterndrives.</span></span> Diesel. The right tools for Cummins are <span class="mn" tabindex="0">Insite<span class="mn-note"><b>Insite</b> — Cummins diagnostic software.</span></span> / InPower / PowerCommand, and NMEA 2000 through the standard or a third-party gateway (<span class="mn" tabindex="0">Actisense<span class="mn-note"><b>Actisense</b> — British maker of NMEA 2000 gateways and cables.</span></span>, <span class="mn" tabindex="0">Yacht Devices<span class="mn-note"><b>Yacht Devices</b> — Maker of inexpensive NMEA 2000 gateways and adapters.</span></span>, <span class="mn" tabindex="0">Maretron<span class="mn-note"><b>Maretron</b> — American maker of NMEA 2000 sensors and gateways.</span></span>). MTU ECU numbers (7/8/9) and UNIC/SaCoSone versions differ by series and year: check the catalogue for your model.</p>
+<h3 id="подвесные-моторы-и-малые-суда">7.2 Outboards and small craft</h3>
+<p><strong>Table 10 — Outboards: electronics, network, service tool</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Brand</strong></th>
+<th><strong>Electronics</strong></th>
+<th><strong>Control and network</strong></th>
+<th><strong>Service tool</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mercury / MerCruiser</td>
+<td>SmartCraft ECM (<span class="mn" tabindex="0">Verado<span class="mn-note"><b>Verado</b> — A series of powerful Mercury four-stroke outboards.</span></span>, <span class="mn" tabindex="0">FourStroke<span class="mn-note"><b>FourStroke</b> — A series of Mercury four-stroke outboards.</span></span>, <span class="mn" tabindex="0">Optimax<span class="mn-note"><b>Optimax</b> — Mercury direct-injection two-strokes.</span></span>)</td>
+<td>Proprietary SmartCraft CAN; NMEA 2000 gateway; VesselView; JPO, <span class="mn" tabindex="0">Skyhook<span class="mn-note"><b>Skyhook</b> — Mercury GPS position-hold mode.</span></span>, Active Trim</td>
+<td>CDS G3</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">Yamaha<span class="mn-note"><b>Yamaha</b> — Japanese outboard maker.</span></span></td>
+<td><span class="mn" tabindex="0">EFI<span class="mn-note"><b>EFI</b> — Electronic Fuel Injection.</span></span> ECU, <span class="mn" tabindex="0">Command Link<span class="mn-note"><b>Command Link</b> — Yamaha’s digital bus for instruments and controls.</span></span> / <span class="mn" tabindex="0">Command Link Plus<span class="mn-note"><b>Command Link Plus</b> — Yamaha digital instruments that receive engine data over the network.</span></span></td>
+<td>Command Link CAN network; NMEA 2000 gateway; <span class="mn" tabindex="0">Helm Master<span class="mn-note"><b>Helm Master</b> — Yamaha electronic control system: joystick, position hold, engine synchronisation.</span></span> / Helm Master EX</td>
+<td><span class="mn" tabindex="0">YDIS<span class="mn-note"><b>YDIS</b> — Yamaha diagnostic software.</span></span></td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Suzuki<span class="mn-note"><b>Suzuki</b> — Japanese outboard maker.</span></span></td>
+<td>EFI ECU + <span class="mn" tabindex="0">Lean Burn<span class="mn-note"><b>Lean Burn</b> — Running on a mixture with excess air to save fuel.</span></span>, Precision Control (DBW)</td>
+<td>CAN, standard or optional NMEA 2000 gateway</td>
+<td><span class="mn" tabindex="0">SDS<span class="mn-note"><b>SDS</b> — Suzuki diagnostic system.</span></span></td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">Honda<span class="mn-note"><b>Honda</b> — Japanese outboard maker.</span></span></td>
+<td>EFI ECU, BLAST, Lean Burn</td>
+<td>CAN and NMEA 2000 gateway, depending on model</td>
+<td><span class="mn" tabindex="0">HDS<span class="mn-note"><b>HDS</b> — Honda diagnostic system.</span></span> Marine / iHDS</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Tohatsu<span class="mn-note"><b>Tohatsu</b> — Japanese outboard maker.</span></span> / Nissan</td>
+<td>ECU on EFI models</td>
+<td>CAN and gateway on larger models</td>
+<td>Factory scanner</td>
+</tr>
+<tr class="even">
+<td>Johnson / <span class="mn" tabindex="0">Evinrude<span class="mn-note"><b>Evinrude</b> — American brand of two-stroke outboards.</span></span> <span class="mn" tabindex="0">E-TEC<span class="mn-note"><b>E-TEC</b> — Evinrude direct-injection two-strokes.</span></span></td>
+<td>EMM: ECU + injection + oil in one module; G2 + iControl/Icon</td>
+<td>CAN, NMEA 2000 gateway</td>
+<td>EV Diagnostic (<span class="mn" tabindex="0">EVDiag<span class="mn-note"><b>EVDiag</b> — Evinrude diagnostic software.</span></span>)</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Parsun<span class="mn-note"><b>Parsun</b> — Chinese outboard maker.</span></span> / <span class="mn" tabindex="0">Hidea<span class="mn-note"><b>Hidea</b> — Chinese outboard maker.</span></span> and other CN makes</td>
+<td>Some EFI engines use car ECUs (Delphi/Bosch/Continental) or motorcycle ECUs (Ecotrons and similar)</td>
+<td>Often no gateways, the protocol is closed or semi-proprietary</td>
+<td>Factory software, sometimes only blink codes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Important for a workshop:</strong> the <span class="mn" tabindex="0">CDI<span class="mn-note"><b>CDI</b> — Capacitor discharge ignition.</span></span> switch box and power pack of old two-strokes are <strong>not an ECU</strong>: they have no maps, no bus and no codes. And <span class="mn" tabindex="0">BRP<span class="mn-note"><b>BRP</b> — Canadian company, owner of the Evinrude brand.</span></span> stopped making Evinrude outboards in 2020, which affects the availability of EMMs, software and licences for E-TEC repairs.</p>
+<p>On a large ship another vendor’s automation sits above the engine: Kongsberg K-Chief, ABB, Valmet, Nabtesco. The engine gives it dozens of analogue and hundreds of digital signals, while commands (start, stop, set speed) go through a duplicated remote control interface.</p>
+<h2 id="s10">Part 8. Protocols: from physics to the frame</h2>
+<h3 id="can-физика-которую-надо-знать-наизусть">8.1 CAN: the physics to know by heart</h3>
+<ul>
+<li><p>Twisted pair, differential signalling: recessive bit CAN_H ≈ CAN_L ≈ 2.5 V; dominant CAN_H ≈ 3.5 V, CAN_L ≈ 1.5 V.</p></li>
+<li><p>Terminators <strong>120 Ω at both ends</strong>; with the power off, ≈ <strong>60 Ω</strong> between H and L. One terminator and the bus “rings”; no terminators and it does not work.</p></li>
+<li><p>Arbitration by identifier: the dominant “0” wins → <strong>lower ID = higher priority</strong>. The node that loses repeats later; frames are not lost.</p></li>
+<li><p>Reliability: <span class="mn" tabindex="0">bit stuffing<span class="mn-note"><b>bit stuffing</b> — Inserting an extra bit after five identical ones in a row so that receivers do not lose synchronisation.</span></span>, <span class="mn" tabindex="0">CRC-15<span class="mn-note"><b>CRC-15</b> — A 15-bit checksum by which the receiver verifies a CAN frame.</span></span>, <span class="mn" tabindex="0">ACK<span class="mn-note"><b>ACK</b> — Acknowledgement of receipt.</span></span> slot, <span class="mn" tabindex="0">error frame<span class="mn-note"><b>error frame</b> — A special CAN frame by which a node tells everyone about a transmission error.</span></span>, <span class="mn" tabindex="0">TEC/REC<span class="mn-note"><b>TEC/REC</b> — Transmit and receive error counters in a CAN controller.</span></span> counters → <span class="mn" tabindex="0">error-passive<span class="mn-note"><b>error-passive</b> — The state of a CAN node after many errors: it still transmits but can no longer actively signal errors.</span></span> (128) → <strong><span class="mn" tabindex="0">bus-off<span class="mn-note"><b>bus-off</b> — The state in which a CAN node disconnects itself from the bus after too many errors, protecting the network from a faulty unit.</span></span> (256)</strong>. <span class="mn" tabindex="0">Bus-off<span class="mn-note"><b>Bus-off</b> — The state in which a CAN node disconnects itself from the bus after too many errors.</span></span> is a node’s normal self-protection, not a “burnt adapter”.</p></li>
+<li><p>Speed versus length (approximate): 250 kbit/s ≈ up to 250 m, 500 kbit/s ≈ up to 100 m, 1 Mbit/s ≈ up to 40 m.</p></li>
+<li><p>Stubs are short; the topology is a line, not a star. A star on a boat is the classic cause of intermittent errors.</p></li>
+<li><p><span class="mn" tabindex="0">CAN FD<span class="mn-note"><b>CAN FD</b> — A new version of CAN with higher speed and more data per frame (up to 64 bytes).</span></span> (up to 5–8 Mbit/s in the data phase) is still rare in marine electronics; <span class="mn" tabindex="0">USB-CAN<span class="mn-note"><b>USB-CAN</b> — An adapter that connects a computer to a CAN bus over USB.</span></span> adapters of the <span class="mn" tabindex="0">CANalyst-II<span class="mn-note"><b>CANalyst-II</b> — An inexpensive two-channel USB adapter for connecting a computer to a CAN bus.</span></span> class <strong>do not support</strong> it.</p></li>
+</ul>
+<h3 id="sae-j1939-как-читать-29-битный-идентификатор">8.2 SAE J1939: how to read a 29-bit identifier</h3>
+<p>Structure: <strong><span class="mn" tabindex="0">Priority<span class="mn-note"><b>Priority</b> — Message priority: the lower the number, the sooner it passes over the bus.</span></span> (3) | <span class="mn" tabindex="0">EDP<span class="mn-note"><b>EDP</b> — Extended Data Page — a service bit in the J1939 identifier.</span></span> (1) | <span class="mn" tabindex="0">DP<span class="mn-note"><b>DP</b> — Data Page — the data page bit in the J1939 identifier.</span></span> (1) | <span class="mn" tabindex="0">PF<span class="mn-note"><b>PF</b> — PDU Format — the J1939 identifier field that sets the message type.</span></span> (8) | <span class="mn" tabindex="0">PS<span class="mn-note"><b>PS</b> — PDU Specific — a J1939 identifier field: destination address or group number extension.</span></span> (8) | <span class="mn" tabindex="0">SA<span class="mn-note"><b>SA</b> — Source Address — the address of the sending unit in a J1939 network.</span></span> (8)</strong>. If PF &lt; 240, it is <strong><span class="mn" tabindex="0">PDU1<span class="mn-note"><b>PDU1</b> — J1939 identifier format for messages to a particular destination.</span></span></strong> and PS = the destination address (point to point). If PF ≥ 240, it is <strong><span class="mn" tabindex="0">PDU2<span class="mn-note"><b>PDU2</b> — J1939 identifier format for broadcast messages.</span></span></strong> and PS = the group extension, broadcast. The <span class="mn" tabindex="0">PGN<span class="mn-note"><b>PGN</b> — Parameter Group Number in J1939 and NMEA 2000: it defines which data the message contains.</span></span> is assembled from DP + PF + (PS or 00).</p>
+<blockquote>
+<p>Example: PGN 61444 = 0xF004 (EEC1)</p>
+<p>Frame: ID 18F00400, <span class="mn" tabindex="0">DLC<span class="mn-note"><b>DLC</b> — Data Length Code — the length of the data field in a CAN frame.</span></span> 8</p>
+<p>priority 6 | PF = F0 | GE = 04 | SA = 00 (Engine #1)</p>
+</blockquote>
+<p><strong>Table 11 — Layout of EEC1 (PGN 61444), the engine’s main frame</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Bytes</strong></th>
+<th><strong>Field</strong></th>
+<th><strong><span class="mn" tabindex="0">SPN<span class="mn-note"><b>SPN</b> — Suspect Parameter Number — a parameter’s number in J1939, e.g. oil pressure or temperature.</span></span></strong></th>
+<th><strong>Scale</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Torque mode (+ fractional part of torque)</td>
+<td>899 / 4154</td>
+<td>by bits</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Demanded torque (request)</td>
+<td>512</td>
+<td>1%/bit, <span class="mn" tabindex="0">offset<span class="mn-note"><b>offset</b> — A number added when raw data are converted to a physical value.</span></span> −125</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Actual torque</td>
+<td>513</td>
+<td>1%/bit, offset −125</td>
+</tr>
+<tr class="even">
+<td>4–5</td>
+<td><strong>Engine speed</strong></td>
+<td>190</td>
+<td><strong>0.125 rpm/bit, <span class="mn" tabindex="0">little-endian<span class="mn-note"><b>little-endian</b> — Byte order in which the least significant byte is sent first.</span></span></strong></td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>SA of the controlling device</td>
+<td>1483</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>Starter mode</td>
+<td>1675</td>
+<td>by bits</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Engine demanded torque</td>
+<td>2432</td>
+<td>1%/bit, offset −125</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Worked example:</p>
+<p>18F00400 [8] 00 7D 7D 20 1C 00 FF FF</p>
+<p>bytes 4–5 = 20 1C → 0x1C20 = 7200 → 7200 × 0.125 = 900 rpm</p>
+</blockquote>
+<p>This is 90% of the benefit of connecting to the bus: speed, torque and load without any scanner.</p>
+<h3 id="основные-pgn-шпаргалка">8.3 Main PGNs: a cheat sheet</h3>
+<p><strong>Table 12 — Key J1939 PGNs for a marine engine</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>PGN</strong></th>
+<th><strong>Name</strong></th>
+<th><strong>What it gives</strong></th>
+<th><strong>Period</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>61444 / F004</td>
+<td>EEC1</td>
+<td>Speed, torque</td>
+<td>10–100 ms</td>
+</tr>
+<tr class="even">
+<td>61443 / F003</td>
+<td>EEC2</td>
+<td>Pedal/lever, % load</td>
+<td>50 ms</td>
+</tr>
+<tr class="odd">
+<td>65262 / FEEE</td>
+<td>ET1</td>
+<td>Temperature of coolant (110), fuel (174), oil (175)</td>
+<td>1 s</td>
+</tr>
+<tr class="even">
+<td>65263 / FEEF</td>
+<td>EFL/P1</td>
+<td>Pressure of oil (100), fuel (94), coolant level (111)</td>
+<td>0.5 s</td>
+</tr>
+<tr class="odd">
+<td>65270 / FEF6</td>
+<td>IC1</td>
+<td>Boost (102), intake temperature (105)</td>
+<td>1 s</td>
+</tr>
+<tr class="even">
+<td>65271 / FEF7</td>
+<td>VEP1</td>
+<td>System voltage (168)</td>
+<td>1 s</td>
+</tr>
+<tr class="odd">
+<td>65253 / FEE5</td>
+<td>HOURS</td>
+<td>Running hours (247), total revolutions (249)</td>
+<td>on request</td>
+</tr>
+<tr class="even">
+<td>65257 / FEE9</td>
+<td>LFE</td>
+<td>Fuel rate (183), total fuel (250)</td>
+<td>1 s</td>
+</tr>
+<tr class="odd">
+<td>65266 / FEF2</td>
+<td>LFE1</td>
+<td>Instantaneous and average economy</td>
+<td>1 s</td>
+</tr>
+<tr class="even">
+<td>65226 / FEDA</td>
+<td><strong><span class="mn" tabindex="0">DM1<span class="mn-note"><b>DM1</b> — J1939 message with active fault codes.</span></span></strong></td>
+<td>Active faults and lamps</td>
+<td>1 s</td>
+</tr>
+<tr class="odd">
+<td>65227 / FEDB</td>
+<td><span class="mn" tabindex="0">DM2<span class="mn-note"><b>DM2</b> — J1939 message with stored (inactive) fault codes.</span></span></td>
+<td>Previously active faults</td>
+<td>on request</td>
+</tr>
+<tr class="even">
+<td>65242 / FEEA</td>
+<td>SOFT</td>
+<td>Software identification</td>
+<td>on request</td>
+</tr>
+<tr class="odd">
+<td>65259 / FEEB</td>
+<td>CI</td>
+<td>Component identification</td>
+<td>on request</td>
+</tr>
+<tr class="even">
+<td>60928 / EE00</td>
+<td><span class="mn" tabindex="0">Address Claim<span class="mn-note"><b>Address Claim</b> — A J1939 procedure in which a unit claims its network address at power-up and resolves conflicts.</span></span></td>
+<td><span class="mn" tabindex="0">NAME<span class="mn-note"><b>NAME</b> — A 64-bit unique identifier of a unit in a J1939 network, used to settle address conflicts.</span></span> and address claim</td>
+<td>at start-up</td>
+</tr>
+<tr class="odd">
+<td>59904 / EA00</td>
+<td>Request</td>
+<td>PGN request</td>
+<td>on request</td>
+</tr>
+<tr class="even">
+<td>59392 / E800</td>
+<td>ACK</td>
+<td>Acknowledgement or refusal</td>
+<td>on request</td>
+</tr>
+<tr class="odd">
+<td>60416 / EC00 + 60160 / EB00</td>
+<td><span class="mn" tabindex="0">TP.CM<span class="mn-note"><b>TP.CM</b> — A J1939 transport protocol message announcing that a long message will be sent in parts.</span></span> / <span class="mn" tabindex="0">TP.DT<span class="mn-note"><b>TP.DT</b> — A J1939 transport protocol data packet — part of a long message.</span></span></td>
+<td>Transport of long messages (<span class="mn" tabindex="0">BAM<span class="mn-note"><b>BAM</b> — Broadcast Announce Message — broadcast of a long J1939 message.</span></span>/<span class="mn" tabindex="0">CMDT<span class="mn-note"><b>CMDT</b> — Transfer of a long J1939 message to a particular destination with acknowledgement.</span></span>)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scales to remember:</strong> SPN 190 — 0.125 rpm; SPN 110 — 1 °C with offset −40; SPN 100 — 4 kPa; SPN 102 — 2 kPa; SPN 168 — 0.05 V; SPN 183 — 0.05 l/h; SPN 247 — 0.05 h; SPN 157 (rail) — 0.1 <span class="mn" tabindex="0">MPa<span class="mn-note"><b>MPa</b> — Megapascal: 1 MPa = 10 bar.</span></span>. The values 0xFF (1 byte) and 0xFFFF (2 bytes) mean “not available”, and 0xFE for single bytes means “error”.</p>
+<p><strong>Addresses (J1939-81):</strong> 0 — Engine #1, 1 — Engine #2, 3 — transmission, 11 — brakes, 23 — instrument cluster, 33 — body controller, <strong>249 (0xF9) — service tool</strong>, 254 — null, 255 — global. In an address conflict the NAME with the lower value wins, hence “disappearing” displays with two identical gateways.</p>
+<blockquote>
+<p>Requests “by hand” (SA = 249, to the engine SA = 0):</p>
+<p>18EA00F9 [3] E5 FE 00 → request for PGN 65253 (running hours)</p>
+<p>18EA00F9 [3] CA FE 00 → request for DM1 (65226)</p>
+<p>18EAFFF9 [3] 00 EE 00 → Address Claim request to all nodes</p>
+</blockquote>
+<p><strong>Inside DM1:</strong> lamp status bytes (<span class="mn" tabindex="0">MIL<span class="mn-note"><b>MIL</b> — Fault indicator lamp.</span></span>, red stop, amber warning, protect) + 4 bytes per code: SPN (19 bits), <span class="mn" tabindex="0">FMI<span class="mn-note"><b>FMI</b> — Failure Mode Identifier — the type of fault: above normal, below normal, open, short, etc.</span></span> (5 bits), <span class="mn" tabindex="0">OC<span class="mn-note"><b>OC</b> — Occurrence Count — how many times the fault has occurred.</span></span> — occurrence count (7 bits), CM (1 bit).</p>
+<p><strong>Common FMIs:</strong> 0/1 — above/below normal (critical), 2 — erratic data, 3/4 — <span class="mn" tabindex="0">short<span class="mn-note"><b>short</b> — Short circuit.</span></span> to positive or open by voltage, 5/6 — open/short by current, 7 — mechanics not responding, 9 — no updates over the network, 10 — changing too fast, 13 — calibration needed, 31 — condition exists.</p>
+<p><strong>The <span class="mn" tabindex="0">DM<span class="mn-note"><b>DM</b> — Diagnostic Message — J1939 diagnostic messages (DM1, DM2, etc.).</span></span> family:</strong> DM3/DM11/DM16/DM22 — clearing codes at different levels, DM4 — <span class="mn" tabindex="0">freeze frame<span class="mn-note"><b>freeze frame</b> — A snapshot of engine parameters at the moment a fault appears.</span></span>, DM14/15 — memory access, DM19 — calibrations, DM28 — permanent codes, DM13 — stop broadcast. Knowing which DMs are forbidden on a running engine is part of professional ethics.</p>
+<h3 id="nmea-2000-iec-61162-3">8.4 NMEA 2000 (IEC 61162-3)</h3>
+<ul>
+<li><p>CAN 250 kbit/s, <strong>12 V power over the network</strong>, up to 50 nodes; backbone up to ~200 m (<span class="mn" tabindex="0">thick<span class="mn-note"><b>thick</b> — The thick backbone cable of an NMEA 2000 network.</span></span>), drop ≤ 6 m, total drop length is limited; load is counted in <strong><span class="mn" tabindex="0">LEN<span class="mn-note"><b>LEN</b> — Load Equivalency Number — the unit of current drawn by a device in an NMEA 2000 network, 1 LEN = 50 mA.</span></span> (1 LEN = 50 mA)</strong>.</p></li>
+<li><p>One terminator at each end of the backbone, power through a T-connector, topology strictly a line.</p></li>
+<li><p>Key PGNs: <strong>127488</strong> Engine Rapid (speed 0.25 rpm/bit, boost, tilt/trim), <strong>127489</strong> Engine Dynamic (pressures, temperatures, fuel rate, running hours, % load and torque), 127493 Transmission, 127497 Trip, 127498 Static, 127505 Fluid Level, 127508 Battery, 126993 <span class="mn" tabindex="0">Heartbeat<span class="mn-note"><b>Heartbeat</b> — A periodic “I am alive” message that tells other units the node is working.</span></span>, 126996 Product Info, 126998 Configuration, 60928 Address Claim, 59904 ISO Request, 126208 Group Function.</p></li>
+<li><p>Proprietary ranges: <strong>126720</strong> and <strong>130816–130845</strong> — this is where SmartCraft, Command Link and others are “hidden”.</p></li>
+<li><p><strong><span class="mn" tabindex="0">Instance<span class="mn-note"><b>Instance</b> — Instance number of a device in NMEA 2000.</span></span>:</strong> 0 — single or port, 1 — starboard. Two engines with the same <span class="mn" tabindex="0">instance<span class="mn-note"><b>instance</b> — Instance number of a device in NMEA 2000: it tells, for example, the port engine from the starboard one.</span></span> are the classic cause of “the display shows one engine twice”.</p></li>
+</ul>
+<p><strong>Table 13 — J1939 → NMEA 2000 mapping (what a gateway does)</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>J1939</strong></th>
+<th><strong>NMEA 2000</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EEC1 SPN 190 (speed)</td>
+<td>127488 Engine Speed</td>
+</tr>
+<tr class="even">
+<td>IC1 SPN 102 (boost)</td>
+<td>127488 Boost</td>
+</tr>
+<tr class="odd">
+<td>EFL SPN 100 / ET1 SPN 175</td>
+<td>127489 Oil Pressure / Oil Temp</td>
+</tr>
+<tr class="even">
+<td>ET1 SPN 110</td>
+<td>127489 Temperature (coolant)</td>
+</tr>
+<tr class="odd">
+<td>LFE SPN 183 / HOURS SPN 247</td>
+<td>127489 Fuel Rate / Total Hours</td>
+</tr>
+<tr class="even">
+<td>DM1</td>
+<td>Proprietary and group messages, often with loss of detail</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Important:</strong> a gateway almost always loses the diagnostics. <span class="mn" tabindex="0">SPN/FMI<span class="mn-note"><b>SPN/FMI</b> — The pair “parameter number + fault type”: this is how J1939 describes a fault code.</span></span> codes do not fully live in NMEA 2000: for repair you need native J1939 or the proprietary port.</p>
+<h3 id="полная-таблица-протоколов">8.5 Full table of protocols</h3>
+<p><strong>Table 14 — Marine electronics protocols: physics, use, features</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Protocol</strong></th>
+<th><strong>Physics and speed</strong></th>
+<th><strong>Use</strong></th>
+<th><strong>Features</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CAN / SAE J1939</td>
+<td>Twisted pair, 250 kbit/s (J1939-14 — 500), ≤ 30 nodes per segment to J1939-11</td>
+<td>Diesel ECUs, gearboxes, displays</td>
+<td>PGN/SPN/DM; the de facto basis for small and medium engines</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">CANopen<span class="mn-note"><b>CANopen</b> — A protocol over CAN for industrial automation, common in ship systems and drives.</span></span> / <span class="mn" tabindex="0">DeviceNet<span class="mn-note"><b>DeviceNet</b> — A CAN-based industrial network, mainly for factory automation.</span></span></td>
+<td>CAN up to 1 Mbit/s</td>
+<td>Thrusters, rudders, drives</td>
+<td>CiA 301/401/402, device profiles</td>
+</tr>
+<tr class="odd">
+<td>NMEA 2000 (IEC 61162-3)</td>
+<td>CAN 250 kbit/s, ≤ 50 nodes, power in the network</td>
+<td>Small craft, displays, gateways from J1939</td>
+<td>LEN, instance, proprietary PGNs</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">J1708<span class="mn-note"><b>J1708</b> — An old heavy-vehicle bus, the predecessor of J1939.</span></span> / <span class="mn" tabindex="0">J1587<span class="mn-note"><b>J1587</b> — A data protocol that ran over J1708.</span></span></td>
+<td>RS-485, 9.6 kbit/s</td>
+<td>Older Cat, Detroit, Volvo</td>
+<td>Being replaced by J1939</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">NMEA<span class="mn-note"><b>NMEA</b> — National Marine Electronics Association (USA), author of the NMEA 0183 and NMEA 2000 boat network standards.</span></span> 0183 (IEC 61162-1/-2)</td>
+<td><span class="mn" tabindex="0">UART<span class="mn-note"><b>UART</b> — A simple serial interface of microcontrollers.</span></span> 4800 (38400 for fast consumers)</td>
+<td>Navigation</td>
+<td>Text, one talker; almost unused for engines</td>
+</tr>
+<tr class="even">
+<td>Modbus RTU</td>
+<td>RS-485, 9.6–115.2 kbit/s, ≤ 247 slaves</td>
+<td>Engine gateway to remote control, sensors</td>
+<td>Simple; no timestamps or self-diagnostics</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Modbus TCP<span class="mn-note"><b>Modbus TCP</b> — Modbus for Ethernet networks.</span></span></td>
+<td>Ethernet, port 502</td>
+<td>Engine ↔︎ ship automation</td>
+<td>The most common “large” interface (estimate, see part 11)</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">PROFIBUS<span class="mn-note"><b>PROFIBUS</b> — Siemens industrial fieldbus.</span></span> DP</td>
+<td>RS-485, up to 12 Mbit/s, 126 addresses</td>
+<td>Distributed I/O</td>
+<td>Siemens/ABB heritage, giving way to <span class="mn" tabindex="0">PROFINET<span class="mn-note"><b>PROFINET</b> — Siemens industrial network based on Ethernet.</span></span></td>
+</tr>
+<tr class="odd">
+<td>PROFINET / <span class="mn" tabindex="0">EtherNet/IP<span class="mn-note"><b>EtherNet/IP</b> — An industrial protocol over Ethernet.</span></span></td>
+<td>Industrial Ethernet ≥ 100 Mbit/s</td>
+<td>PLCs, automation</td>
+<td>MRP rings, strict timing requirements</td>
+</tr>
+<tr class="even">
+<td>IEC 61162-450 / -460</td>
+<td>Ethernet 100 Mbit/s</td>
+<td>Integrated bridge</td>
+<td>Multicast; -460 — secure gateways</td>
+</tr>
+<tr class="odd">
+<td>NMEA OneNet</td>
+<td>Ethernet, IPv6</td>
+<td>New generation of small and medium vessels</td>
+<td>N2K developed onto Ethernet</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">OPC UA<span class="mn-note"><b>OPC UA</b> — An industrial protocol for data exchange between automation systems with a data model and security.</span></span></td>
+<td>TCP (+ PubSub/<span class="mn" tabindex="0">UDP<span class="mn-note"><b>UDP</b> — A network protocol without guaranteed delivery but with low delay.</span></span>/<span class="mn" tabindex="0">TSN<span class="mn-note"><b>TSN</b> — Time-Sensitive Networking — Ethernet with guaranteed delivery time.</span></span>)</td>
+<td>Automation → upper level and cloud</td>
+<td>Data model, encryption, authentication</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">MQTT<span class="mn-note"><b>MQTT</b> — A light protocol for sending data from sensors to a server or cloud.</span></span> (+ Sparkplug B)</td>
+<td>TCP, publish–subscribe</td>
+<td>Telemetry to shore over satellite</td>
+<td>Little traffic where communication is expensive</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Modbus in practice:</strong> functions 03/04 (read holding/input), 06/16 (write), 01/02/05 (discrete). Pitfalls: scale factors, signedness, <strong>word order in floats</strong> (both ABCD and CDAB occur), a <span class="mn" tabindex="0">heartbeat<span class="mn-note"><b>heartbeat</b> — A periodic “I am alive” message.</span></span> register to monitor the link, no timestamps (the automation adds its own). Start/stop/speed commands over the bus must be duplicated by hard-wired signals.</p>
+<h3 id="где-какой-протокол-живёт">8.6 Which protocol lives where</h3>
+<p><strong>Table 15 — Prevailing protocols by section</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Section</strong></th>
+<th><strong>What it connects</strong></th>
+<th><strong>Prevailing protocol</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inside the engine</td>
+<td>Cylinder modules, ECU, sensors</td>
+<td>CAN (J1939 or the maker’s profile)</td>
+</tr>
+<tr class="even">
+<td>Engine — automation</td>
+<td>Interface unit ↔︎ automation</td>
+<td>Modbus TCP/RTU, less often PROFIBUS/PROFINET</td>
+</tr>
+<tr class="odd">
+<td>Engine — helm on small craft</td>
+<td>ECUs, displays, joysticks</td>
+<td>J1939 and NMEA 2000 (+ proprietary CAN)</td>
+</tr>
+<tr class="even">
+<td>Automation — shore</td>
+<td>Automation, monitoring systems</td>
+<td>OPC UA, MQTT, <span class="mn" tabindex="0">VPN<span class="mn-note"><b>VPN</b> — A secure channel over the internet.</span></span> over satellite</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s11">Part 9. Integration on board and class requirements</h2>
+<h3 id="цепочка-и-границы-доверия">9.1 The chain and trust boundaries</h3>
+<ol type="1">
+<li><p>Sensors and actuators → engine modules (CAN, analogue, digital signals).</p></li>
+<li><p>Interface unit (EICU and similar) → automation (Modbus, PROFIBUS, Ethernet) plus hard wires for critical signals.</p></li>
+<li><p>Automation → engine room and bridge consoles, alarms, logs, PMS.</p></li>
+<li><p>Through a firewall and a <strong>one-way gateway (data diode)</strong> → analytics over OPC UA or MQTT.</p></li>
+</ol>
+<p><strong>The boundary between steps 3 and 4 is the main subject of a cyber audit: data may go out, commands may not come in.</strong></p>
+<h3 id="требования-и-что-они-означают-для-мозгов">9.2 Requirements and what they mean for the “brains”</h3>
+<p><strong>Table 16 — Regulatory requirements and their technical consequences</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Requirement</strong></th>
+<th><strong>Source</strong></th>
+<th><strong>Consequence</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Independent emergency protection</td>
+<td><span class="mn" tabindex="0">SOLAS<span class="mn-note"><b>SOLAS</b> — International Convention for the Safety of Life at Sea.</span></span> II-1; rules of <span class="mn" tabindex="0">DNV<span class="mn-note"><b>DNV</b> — Norwegian classification society.</span></span>, <span class="mn" tabindex="0">LR<span class="mn-note"><b>LR</b> — Lloyd’s Register — a British classification society.</span></span>, <span class="mn" tabindex="0">ABS<span class="mn-note"><b>ABS</b> — American Bureau of Shipping — a classification society.</span></span>, <span class="mn" tabindex="0">BV<span class="mn-note"><b>BV</b> — Bureau Veritas — a French classification society.</span></span>, <span class="mn" tabindex="0">RINA<span class="mn-note"><b>RINA</b> — Italian classification society.</span></span>, <span class="mn" tabindex="0">ClassNK<span class="mn-note"><b>ClassNK</b> — Japanese classification society.</span></span>, <span class="mn" tabindex="0">RS<span class="mn-note"><b>RS</b> — Russian Maritime Register of Shipping — a classification society.</span></span></td>
+<td>Overspeed and loss of oil pressure stop the engine without the main ECU</td>
+</tr>
+<tr class="even">
+<td>Redundancy</td>
+<td>Classification society rules</td>
+<td>Dual supply and bus; failure of a module does not mean engine stop</td>
+</tr>
+<tr class="odd">
+<td>Type approval</td>
+<td><span class="mn" tabindex="0">IACS<span class="mn-note"><b>IACS</b> — International Association of Classification Societies.</span></span> <span class="mn" tabindex="0">UR<span class="mn-note"><b>UR</b> — Unified Requirements of IACS.</span></span> <span class="mn" tabindex="0">E10<span class="mn-note"><b>E10</b> — IACS requirement for testing electronic equipment.</span></span> (environment, <span class="mn" tabindex="0">EMC<span class="mn-note"><b>EMC</b> — Electromagnetic compatibility — immunity to interference and absence of own interference.</span></span>), UR <span class="mn" tabindex="0">E22<span class="mn-note"><b>E22</b> — IACS requirement for programmable systems on ships.</span></span> (programmable systems)</td>
+<td>Vibration, temperature, humidity, EMC, supply variations</td>
+</tr>
+<tr class="even">
+<td>Cyber resilience of ship and equipment</td>
+<td>IACS UR E26 and E27</td>
+<td>For ships contracted for construction from 1 July 2024: segmentation, access control, control of software updates, logs. The texts were revised in 2024–2025: check the current one with your class</td>
+</tr>
+<tr class="odd">
+<td>Cyber risks in the <span class="mn" tabindex="0">SMS<span class="mn-note"><b>SMS</b> — Safety management system.</span></span></td>
+<td>IMO MSC.428(98), MSC-FAL.1/Circ.3</td>
+<td>Cyber risks are included in the company’s <span class="mn" tabindex="0">ISM<span class="mn-note"><b>ISM</b> — International Safety Management Code for ships.</span></span> system (since 2021)</td>
+</tr>
+<tr class="even">
+<td>Emission control</td>
+<td><span class="mn" tabindex="0">MARPOL<span class="mn-note"><b>MARPOL</b> — International Convention for the Prevention of Pollution from Ships.</span></span> <span class="mn" tabindex="0">Annex VI<span class="mn-note"><b>Annex VI</b> — MARPOL annex on air pollution, including NOx emissions.</span></span>, NOx Technical Code 2008</td>
+<td>Tier II/III, SCR/EGR/gas, parameter log, NOx documentation</td>
+</tr>
+<tr class="odd">
+<td>Small craft and inland waterways</td>
+<td>EU <span class="mn" tabindex="0">RCD<span class="mn-note"><b>RCD</b> — EU directive on small craft.</span></span> 2013/53/EU; EPA Tier 3/4; EU Stage V (Regulation 2016/1628)</td>
+<td>Own certification and own diagnostics</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tier formulas (g/kWh, n in rpm) worth knowing by heart:</strong></p>
+<ul>
+<li><p><strong>Tier II:</strong> n &lt; 130 → 14.4; 130 ≤ n &lt; 2000 → 44·n^(−0.23); n ≥ 2000 → 7.7.</p></li>
+<li><p><strong>Tier III:</strong> n &lt; 130 → 3.4; 130 ≤ n &lt; 2000 → 9·n^(−0.2); n ≥ 2000 → 2.0.</p></li>
+</ul>
+<p><span class="mn" tabindex="0">NECA<span class="mn-note"><b>NECA</b> — A NOx emission control area where Tier III limits apply.</span></span>: North America and the Caribbean (since 2016), the Baltic and North Sea (for ships from 2021); new areas (Canadian Arctic, Norwegian Sea) — check the dates of entry into force. The practical point: overspeed is the only protection that cannot be bypassed by a button; everything else is a matter of design decision and a log entry.</p>
+<h2 id="s12">Part 10. Trends</h2>
+<p><strong>Table 17 — Where marine electronics are heading</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Trend</strong></th>
+<th><strong>What is happening</strong></th>
+<th><strong>Consequence</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dual-fuel and zero-carbon</td>
+<td>Gas, methanol (ME-LGIM, W32 methanol), ammonia (X-DF-A, ME-LGIA, W25 Ammonia): from pilots to series production in the mid-2020s</td>
+<td>More modules and sensors, longer ESD, new fuel safety protocols</td>
+</tr>
+<tr class="even">
+<td>Methane slip</td>
+<td>iCER and similar solutions for Otto-DF; tighter <span class="mn" tabindex="0">GHG<span class="mn-note"><b>GHG</b> — Greenhouse gases.</span></span> accounting (<span class="mn" tabindex="0">FuelEU<span class="mn-note"><b>FuelEU</b> — EU regulation on the carbon intensity of ship fuel.</span></span>, <span class="mn" tabindex="0">CII<span class="mn-note"><b>CII</b> — IMO carbon intensity indicator of a ship.</span></span>)</td>
+<td>The controller becomes an emission reporting tool</td>
+</tr>
+<tr class="odd">
+<td>Ethernet instead of fieldbuses</td>
+<td>Modbus TCP, PROFINET, OPC UA, TSN, NMEA OneNet</td>
+<td>Higher speed → segmentation and IEC 62443 thinking are needed</td>
+</tr>
+<tr class="even">
+<td>Cyber resilience</td>
+<td>UR <span class="mn" tabindex="0">E26/E27<span class="mn-note"><b>E26/E27</b> — IACS requirements for cyber security of ships and equipment.</span></span> as a condition of construction</td>
+<td>Signed software, <span class="mn" tabindex="0">secure boot<span class="mn-note"><b>secure boot</b> — Secure boot: the unit runs only firmware signed by the maker.</span></span>, <span class="mn" tabindex="0">RBAC<span class="mn-note"><b>RBAC</b> — Access rights by user role.</span></span>, access log</td>
+</tr>
+<tr class="odd">
+<td>Prediction and digital twins</td>
+<td>Makers’ clouds, trends of indication and vibration</td>
+<td>Fewer unplanned stops; the question of who owns the data</td>
+</tr>
+<tr class="even">
+<td>Hybrid and PMS</td>
+<td>Batteries, shaft generators, shaft motor, DC grids</td>
+<td>The engine ECU is part of energy management, not an isolated unit</td>
+</tr>
+<tr class="odd">
+<td>CAN FD and automotive platforms</td>
+<td>Arriving with new generations of high-speed diesels</td>
+<td>Old CAN 2.0 adapters will stop “seeing” some buses</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s13">Part 11. Statistics and prevalence: fact or estimate</h2>
+<p>There are no public statistics on “what percentage of engines speak Modbus”. So the material is split into three levels of confidence, and that matters more than pretty figures.</p>
+<h3 id="уровень-a-документируемые-факты">11.1 Level A: documented facts</h3>
+<ul>
+<li><p>Speeds, node limits, segment lengths, PGN/SPN numbers: from SAE J1939, IEC 61162-3, CiA and Modbus Organization standards.</p></li>
+<li><p>Dates: UR E26/E27 — contracts from 1 July 2024; MSC.428(98) — in the SMS from 2021; Tier III in NECA — from 2016/2021.</p></li>
+<li><p>Structure of the two-stroke market: MAN B&amp;W and WinGD designs are licensed by Asian works (<span class="mn" tabindex="0">HHI<span class="mn-note"><b>HHI</b> — Hyundai Heavy Industries — a Korean shipbuilder and maker of HiMSEN engines.</span></span>, Hyundai/Doosan, <span class="mn" tabindex="0">CSSC<span class="mn-note"><b>CSSC</b> — China State Shipbuilding Corporation.</span></span>, Mitsui and others): a duopoly of designs, not of works.</p></li>
+<li><p>BRP stopped making Evinrude outboards in 2020.</p></li>
+<li><p>Practically all new certified marine diesels over 130 kW have electronic control, or at least an electronic governor plus protection.</p></li>
+</ul>
+<h3 id="уровень-b-отраслевые-оценки-порядок-величин">11.2 Level B: industry estimates (order of magnitude)</h3>
+<p><strong>Table 18 — Market estimates: order of magnitude and where to check</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Indicator</strong></th>
+<th><strong>Estimate</strong></th>
+<th><strong>Where to check</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>World merchant fleet ≥ 100 GT</td>
+<td>~100–110 thousand ships</td>
+<td><span class="mn" tabindex="0">UNCTAD<span class="mn-note"><b>UNCTAD</b> — UN Conference on Trade and Development, publishes reviews of maritime transport.</span></span> Review of Maritime Transport, <span class="mn" tabindex="0">Clarksons<span class="mn-note"><b>Clarksons</b> — British company that keeps statistics on the world fleet.</span></span></td>
+</tr>
+<tr class="even">
+<td>Share of MAN B&amp;W designs in the low-speed fleet (by power)</td>
+<td>~75–85 %</td>
+<td>Clarksons, MAN ES and WinGD annual reports</td>
+</tr>
+<tr class="odd">
+<td>WinGD</td>
+<td>~15–20 %</td>
+<td>the same sources</td>
+</tr>
+<tr class="even">
+<td>Medium-speed generator sets</td>
+<td>Wärtsilä usually leads; MAN, HiMSEN, Cat/MaK, Yanmar and Daihatsu share the rest; shares depend on the segment</td>
+<td>Makers’ reports, shipbuilding statistics</td>
+</tr>
+<tr class="odd">
+<td>Outboards, world sales in units</td>
+<td>Yamaha ~35–45%, Mercury ~25–35%, Suzuki ~10–15%, Honda ~7–12%, Tohatsu ~4–8%; Chinese brands are large in low power</td>
+<td><span class="mn" tabindex="0">NMMA<span class="mn-note"><b>NMMA</b> — US National Marine Manufacturers Association.</span></span>, Yamaha/BRP/Brunswick reports, customs data</td>
+</tr>
+<tr class="even">
+<td>Alternative fuels</td>
+<td>Thousands of ships (fleet + orders); <span class="mn" tabindex="0">LNG<span class="mn-note"><b>LNG</b> — Liquefied natural gas.</span></span> is the largest group, methanol the fastest growing</td>
+<td>DNV Alternative Fuels Insight</td>
+</tr>
+<tr class="odd">
+<td>Russia, outboards</td>
+<td>Japanese brands in the middle and large classes; Parsun/Hidea and others are the mass budget segment; the stock of 1990s two-strokes is large</td>
+<td>Import statistics, dealer data</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="уровень-c-экспертные-оценки-по-протоколам">11.3 Level C: expert estimates for protocols</h3>
+<p><strong>Table 19 — Prevalence of protocols: estimates, not measurements</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Segment</strong></th>
+<th><strong>What dominates</strong></th>
+<th><strong>Estimated share</strong></th>
+<th><strong>Justification</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>New low- and medium-speed: engine ↔︎ automation</td>
+<td>Modbus TCP/RTU</td>
+<td>~50–70% of new projects</td>
+<td>Simplicity, support by all automation systems, a cheap gateway</td>
+</tr>
+<tr class="even">
+<td>Legacy of 2000–2015 (European build)</td>
+<td>PROFIBUS DP, Modbus RTU, a lot of hardwire</td>
+<td>a significant share</td>
+<td>Inertia of Siemens/ABB platforms</td>
+</tr>
+<tr class="odd">
+<td>New projects</td>
+<td>PROFINET / EtherNet-IP</td>
+<td>~10–25% and rising</td>
+<td>Ring redundancy, integration with PMS</td>
+</tr>
+<tr class="even">
+<td>Small craft: engine ↔︎ display</td>
+<td>J1939 + NMEA 2000 through a gateway</td>
+<td>close to 100% of new EFI installations</td>
+<td>Demands of the display market</td>
+</tr>
+<tr class="odd">
+<td>Brand outboards</td>
+<td>Proprietary CAN (SmartCraft, Command Link and others)</td>
+<td>almost all</td>
+<td>Vendor lock-in as a business model</td>
+</tr>
+<tr class="even">
+<td>Engine → shore</td>
+<td>OPC UA, MQTT</td>
+<td>growing, but less than half the fleet</td>
+<td>Satellite economics and cyber requirements</td>
+</tr>
+<tr class="odd">
+<td>Legacy</td>
+<td>J1708/J1587, NMEA 0183 for engines</td>
+<td>a few per cent</td>
+<td>Only repair of old installations</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to get your own statistics instead of others’ estimates:</strong> count from your own database (clients’ fleet, models, years), from specifications of newbuildings on order, from the NMEA register of certified devices, from class type certificates. It is the only way to get figures you answer for.</p>
+<h2 id="s14">Part 12. Diagnostics: typical failures and how to catch them</h2>
+<h3 id="ранжирование-причин-сервисный-опыт-не-статистика">12.1 Ranking the causes (service experience, not statistics)</h3>
+<ol type="1">
+<li><p><strong>Connectors:</strong> oxidation, water, loose pins, repairs by twisting instead of soldering or crimping.</p></li>
+<li><p><strong>Grounds and power supply:</strong> voltage drop on the ground, a negative shared with a winch or starter, sag when cranking.</p></li>
+<li><p><strong>Sensors:</strong> drift, broken screen, reversed polarity of a VR sensor.</p></li>
+<li><p><strong>Wiring:</strong> chafing on the frame, overheating near the turbine, damage during installation.</p></li>
+<li><p><strong>Actuators:</strong> sticking EGR or wastegate, worn doser, clogged injector.</p></li>
+<li><p><strong>Software and calibration:</strong> mismatch of firmware and calibration versions, a “foreign” ECU with a different map.</p></li>
+<li><p><strong>The ECU itself:</strong> rarely; usually after water, reversed polarity, or welding on the hull without disconnecting it.</p></li>
+</ol>
+<h3 id="симптом-проверка">12.2 Symptom → check</h3>
+<p><strong>Table 20 — Diagnostic table: symptom, cause, check</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Symptom</strong></th>
+<th><strong>Likely cause</strong></th>
+<th><strong>How to check</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Will not start, scanner shows “no communication”</td>
+<td>ECU supply and ground, terminators, open bus</td>
+<td>Voltage under load; 60 Ω between H and L with the power off; oscilloscope</td>
+</tr>
+<tr class="even">
+<td>RPM “jumps” in the log</td>
+<td>Frame errors, wrong sample point, star or long stubs</td>
+<td>Error counters, <span class="mn" tabindex="0">eye diagram<span class="mn-note"><b>eye diagram</b> — An oscillogram used to judge the signal quality on a line.</span></span>, stub length</td>
+</tr>
+<tr class="odd">
+<td>Bus-off on one node</td>
+<td>H-L or H-GND short, faulty transceiver</td>
+<td>Disconnect nodes one by one, watch TEC/REC</td>
+</tr>
+<tr class="even">
+<td>Wandering temperature or pressure</td>
+<td>Poor sensor ground, oxidised pin</td>
+<td>Ground voltage drop under load, <span class="mn" tabindex="0">wiggle<span class="mn-note"><b>wiggle</b> — Moving harnesses and connectors while the system runs, to find a bad contact.</span></span> test</td>
+</tr>
+<tr class="odd">
+<td>Smoke on acceleration</td>
+<td>MAP and boost, smoke limiter, stuck EGR</td>
+<td>Log of MAP versus fuel, actuator test</td>
+</tr>
+<tr class="even">
+<td>Derate with no obvious cause</td>
+<td>NOx and urea, thermal protection, oil sensor</td>
+<td>DM1 plus freeze frame, derate log</td>
+</tr>
+<tr class="odd">
+<td>Engine “won’t rev” on the water</td>
+<td>Protection mode (overheating, oil, knock), neutral or safety cord</td>
+<td>Read codes before clearing; impeller, thermostat</td>
+</tr>
+<tr class="even">
+<td>One engine appears twice on the display</td>
+<td>Same address or instance</td>
+<td>Check NAME and instance, reconfigure the gateway</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="правила-которые-экономят-деньги">12.3 Rules that save money</h3>
+<ul>
+<li><p><strong>Read first, clear later:</strong> DM1 + DM2 + freeze frame → to a file → only then clear.</p></li>
+<li><p>Do not “change the brains” without confirming the supply, grounds and bus.</p></li>
+<li><p>Do not weld on the hull with the ECU connected; do not jump-start a 12 V system from 24 V.</p></li>
+<li><p>Record software and calibration versions, and running hours before and after the work.</p></li>
+<li><p>Remember: an NMEA 2000 gateway does not replace a factory scanner for codes and actuator tests.</p></li>
+</ul>
+<h2 id="s15">Part 13. Outboards: a world of their own</h2>
+<h3 id="что-делает-эбу-подвесника-чего-нет-у-большого-дизеля">13.1 What an outboard ECU does that a large diesel’s does not</h3>
+<ul>
+<li><p>EFI and ignition in one unit; on direct-injection two-strokes (E-TEC) also <strong>oil metering</strong> (EMM = ECU + injection + oil).</p></li>
+<li><p>Tilt/trim, start-in-gear lockout (neutral switch), safety cord (lanyard, <span class="mn" tabindex="0">kill switch<span class="mn-note"><b>kill switch</b> — Emergency engine stop switch with a clip on a cord.</span></span>).</p></li>
+<li><p>Maximum rpm limiter, running-in mode (<span class="mn" tabindex="0">break-in<span class="mn-note"><b>break-in</b> — Running-in mode of a new engine.</span></span>), idle control and cold-start enrichment.</p></li>
+<li><p>Charging current regulation, system voltage monitoring, knock control on some models.</p></li>
+<li><p>Lean Burn (Suzuki, Honda): lean mixture at cruise; boost control on supercharged Verado.</p></li>
+<li><p><strong><span class="mn" tabindex="0">Drive-by-wire<span class="mn-note"><b>Drive-by-wire</b> — Control “by wire”: the lever sends an electrical signal instead of pulling a cable.</span></span>:</strong> Mercury <span class="mn" tabindex="0">DTS<span class="mn-note"><b>DTS</b> — Digital Throttle and Shift — Mercury’s electronic throttle and shift.</span></span>, Suzuki Precision Control, Yamaha Helm Master EX, Evinrude Icon — the lever is no longer a cable but a network node.</p></li>
+<li><p>Joystick, position hold, auto-trim, <span class="mn" tabindex="0">trolling<span class="mn-note"><b>trolling</b> — Very slow running mode for trolling.</span></span> belong to the boat network: the logic lives in gateways and controllers that talk to the ECU over CAN.</p></li>
+</ul>
+<h3 id="защитные-режимы-то-с-чем-чаще-всего-приезжают-в-мастерскую">13.2 Protection modes: what most often brings people to the workshop</h3>
+<p><strong>Table 21 — Outboard protection modes by brand</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Brand</strong></th>
+<th><strong>Name of the mode</strong></th>
+<th><strong>Typical triggers</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mercury / MerCruiser</td>
+<td><span class="mn" tabindex="0">Guardian<span class="mn-note"><b>Guardian</b> — Mercury engine protection system: reduces rpm on a fault.</span></span> / Engine Protection</td>
+<td>Overheating, low oil pressure (4-stroke), overspeed, water in fuel</td>
+</tr>
+<tr class="even">
+<td>Yamaha</td>
+<td><span class="mn" tabindex="0">RPM<span class="mn-note"><b>RPM</b> — Revolutions per minute.</span></span> reduction mode</td>
+<td>Overheating, low oil pressure, sensor failure</td>
+</tr>
+<tr class="odd">
+<td>Suzuki</td>
+<td>RPM LIMIT MODE / Engine caution</td>
+<td>Overheating, low oil pressure, overspeed, water in fuel</td>
+</tr>
+<tr class="even">
+<td>Honda</td>
+<td>Engine protection, BLAST logic</td>
+<td>Overheating, oil pressure, knock</td>
+</tr>
+<tr class="odd">
+<td>Johnson / Evinrude</td>
+<td><span class="mn" tabindex="0">S.L.O.W<span class="mn-note"><b>S.L.O.W</b> — Suzuki mode that limits rpm on a fault.</span></span>., SystemCheck, QuickStart (older); E-TEC has its own modes</td>
+<td>Overheating, oil (level and supply), overspeed, sensors</td>
+</tr>
+</tbody>
+</table></div>
+<p>Order of magnitude: the limit is usually ~2000–3000 rpm with a buzzer and lamp; exact values and entry/exit conditions come only from the Service Manual for the model.</p>
+<p><strong>The main rule of diagnostics:</strong> protection mode is a symptom, not a diagnosis. The client says “it won’t rev”, and you look for the parameter that went out of limits: impeller or thermostat, oil pump, sensor, overheating under load because of propeller pitch or a fouled hull. Changing the ECU in this case is almost always a mistake.</p>
+<h3 id="что-даёт-заводской-сканер-а-что-шина">13.3 What a factory scanner gives and what the bus gives</h3>
+<p><strong>Table 22 — Capabilities of different data sources</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Data source</strong></th>
+<th><strong>Speed and temperatures</strong></th>
+<th><strong>SPN/FMI or factory codes</strong></th>
+<th><strong>Freeze frame</strong></th>
+<th><strong>Actuator tests</strong></th>
+<th><strong>Firmware</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NMEA 2000 through a gateway</td>
+<td>yes</td>
+<td>partly, aggregated</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>Proprietary CAN, passive</td>
+<td>yes</td>
+<td>depends on the protocol</td>
+<td>sometimes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td>Factory scanner (YDIS, CDS G3, SDS, HDS, EVDiag)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td>Blinking lamp, blink codes</td>
+<td>no</td>
+<td>roughly</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Do not guess</strong> the bus speed and service connector pinout: different generations of one brand use both 250 and 500 kbit/s and different connectors. Look at the diagram in the manual or measure (oscilloscope, adapter in <span class="mn" tabindex="0">listen-only<span class="mn-note"><b>listen-only</b> — “Listen only” adapter mode: it reads the bus without sending anything or acknowledging frames, which is safe for a running engine.</span></span>).</p>
+<h3 id="что-реально-ломается-по-частоте-сервисный-опыт">13.4 What really breaks (by frequency, service experience)</h3>
+<ol type="1">
+<li><p>Connectors and grounds under the cowl: salt, oxidation, green corrosion on ECU/EMM pins.</p></li>
+<li><p>Cooling system: impeller, thermostat, deposits → protection mode.</p></li>
+<li><p>Fuel system: VST and pump, injectors after ethanol petrol, filter with water.</p></li>
+<li><p>Charging circuit: stator, regulator → supply dips → ECU “glitches” that are not cured by replacing the ECU.</p></li>
+<li><p>Sensors: <span class="mn" tabindex="0">TPS<span class="mn-note"><b>TPS</b> — Throttle position sensor.</span></span> (worn track), MAP (hose, blocked passage), temperature, oil pressure.</p></li>
+<li><p>Mechanics and hydraulics: cables and neutral sensor, tilt-trim, lanyard.</p></li>
+<li><p>Oil system of old two-strokes: oil injection removed and premix used, but the level sensor left in place → constant alarm.</p></li>
+<li><p>The ECU/EMM itself: water, reversed polarity, jump-starting from 24 V, welding on the hull.</p></li>
+</ol>
+<h3 id="порядок-работ-в-мастерской">13.5 Order of work in the workshop</h3>
+<ol type="1">
+<li><p>Questions: when, at what revs, under load or in neutral, what lit up and beeped.</p></li>
+<li><p><strong>Read and record the codes</strong> (including freeze frame) before any reset.</p></li>
+<li><p>Battery under load, voltage drops on the grounds, condition of the terminals.</p></li>
+<li><p>Visual inspection: traces of water, chafed harness, twisted repairs.</p></li>
+<li><p>Cooling: impeller, thermostat, water flow (in a tank or on a flush kit, propeller removed).</p></li>
+<li><p>Fuel: pressure, quality, water, filter.</p></li>
+<li><p>Compression and <span class="mn" tabindex="0">leak-down<span class="mn-note"><b>leak-down</b> — Cylinder air leakage test: assesses the condition of rings and valves.</span></span>, so as not to cure the electronics of a mechanically dead engine.</p></li>
+<li><p>Ignition and injection by the manual, crankshaft sensor gaps.</p></li>
+<li><p>Bus and scanner: codes, live data, actuator tests.</p></li>
+<li><p>Sea trial with a log (rpm, temperature, pressure, boost, voltage).</p></li>
+</ol>
+<h2 id="s16">Part 14. Hands-on with a USB-CAN adapter (CANalyst-II)</h2>
+<p><em>Safety. On a running engine, passive reading only. No DM3/DM11/DM16/DM22 requests (clearing), no DM14/15 (memory access), and certainly no control frames. Active experiments belong on a bench or simulator. Galvanic isolation is compulsory: on a boat the difference in ground potential easily gives pulses of tens of volts.</em></p>
+<h3 id="что-нужно-знать-про-сам-адаптер">14.1 What to know about the adapter itself</h3>
+<ul>
+<li><p>CAN 2.0A/B, up to 1 Mbit/s; <strong>CAN FD is not supported</strong>, so some new buses cannot be read.</p></li>
+<li><p>Two channels; the <span class="mn" tabindex="0">API<span class="mn-note"><b>API</b> — Programming interface — a set of functions for working with a device from your own program.</span></span> is the maker’s library (<span class="mn" tabindex="0">ControlCAN<span class="mn-note"><b>ControlCAN</b> — The CANalyst-II maker’s library for using the adapter from programs.</span></span>), filters by <span class="mn" tabindex="0">acceptance code/mask<span class="mn-note"><b>acceptance code/mask</b> — A filter in a CAN adapter that lets only the needed identifiers through.</span></span>.</p></li>
+<li><p>Terminator: it differs between revisions, so <strong>check with an ohmmeter</strong> (60 Ω = two terminators on the bus, 120 Ω = one, infinity = none).</p></li>
+<li><p><strong><span class="mn" tabindex="0">Listen-only<span class="mn-note"><b>Listen-only</b> — “Listen only” adapter mode, without sending to the bus.</span></span>:</strong> the adapter does not take part in ACK. If the bus has only two nodes and one is in listen-only, the other will start throwing errors. It is not a fault.</p></li>
+<li><p>Timestamps: accuracy depends on the firmware and library; check against a generator with a known period before building <span class="mn" tabindex="0">jitter<span class="mn-note"><b>jitter</b> — Variation in the arrival time of periodic messages.</span></span> diagnostics on them.</p></li>
+</ul>
+<h3 id="лабораторные-работы">14.2 Lab exercises</h3>
+<p><strong>Table 23 — Nine lab exercises: from the first frame to Modbus</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>№</strong></th>
+<th><strong>Task</strong></th>
+<th><strong>How</strong></th>
+<th><strong>Success criterion</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>First frame</td>
+<td>250 kbit/s, listen-only, 60 s log</td>
+<td>Periodic 18F004xx frames are visible</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Engine speed</td>
+<td>Filter by PGN 61444, decode bytes 4–5</td>
+<td>RPM matches the tachometer ±1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Request on demand</td>
+<td>18EA00F9 [3] E5 FE 00 (running hours)</td>
+<td>PGN 65253 has arrived</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Node inventory</td>
+<td>18EAFFF9 [3] 00 EE 00</td>
+<td>List of Address Claims and NAMEs</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Long message</td>
+<td>Assemble <span class="mn" tabindex="0">TP.BAM<span class="mn-note"><b>TP.BAM</b> — Broadcast of a long J1939 message without acknowledgements.</span></span> (60416/60160)</td>
+<td>VIN/SOFT is joined correctly</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Diagnostics</td>
+<td>DM1 (65226) + DM2 request</td>
+<td>SPN/FMI/OC are decoded</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>NMEA 2000</td>
+<td>127488/127489, instance</td>
+<td>Two engines are not confused</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Modbus TCP</td>
+<td>Polling a gateway or simulator, port 502</td>
+<td>Values match the CAN log</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Bus defects</td>
+<td>Remove a terminator, wrong <span class="mn" tabindex="0">bitrate<span class="mn-note"><b>bitrate</b> — Data rate on the bus.</span></span></td>
+<td>It is clear what an error and bus-off look like</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="минимальный-парсер-псевдокод">14.3 A minimal parser (pseudocode)</h3>
+<blockquote>
+<p># J1939: ID -&gt; fields</p>
+<p>prio = (id &gt;&gt; 26) &amp; 7</p>
+<p>PF = (id &gt;&gt; 16) &amp; 0xFF</p>
+<p>PS = (id &gt;&gt; 8) &amp; 0xFF</p>
+<p>SA = id &amp; 0xFF</p>
+<p>PGN = (PF &lt;&lt; 8) | (PF &gt;= 240 ? PS : 0)</p>
+<p># EEC1: engine speed</p>
+<p><span class="mn" tabindex="0">rpm<span class="mn-note"><b>rpm</b> — Revolutions per minute.</span></span> = (d[3] | d[4] &lt;&lt; 8) * 0.125 # 0xFFFF -&gt; not available</p>
+<p># ET1: coolant temperature</p>
+<p>coolant = d[0] - 40 # 0xFF -&gt; n/a, 0xFE -&gt; error</p>
+<p># EFL: oil pressure (check the byte position in the PGN layout)</p>
+<p>oil_<span class="mn" tabindex="0">kPa<span class="mn-note"><b>kPa</b> — Kilopascal.</span></span> = d[3] * 4</p>
+<p># DM1: codes (after 2 lamp bytes)</p>
+<p>for k in range(2, len(d), 4):</p>
+<p>spn = d[k] | (d[k+1] &lt;&lt; 8) | ((d[k+2] &gt;&gt; 5) &lt;&lt; 16)</p>
+<p>fmi = d[k+2] &amp; 0x1F</p>
+<p>oc = d[k+3] &amp; 0x7F</p>
+<p># NMEA 2000, PGN 127488</p>
+<p>rpm_n2k = (d[1] | d[2] &lt;&lt; 8) * 0.25</p>
+</blockquote>
+<p><strong>TP.BAM:</strong> TP.CM (60416), control = 32, then size (2 bytes), number of packets, 0xFF, PGN (3 bytes); then TP.DT (60160) — sequence number and 7 data bytes. Maximum 1785 bytes (255 × 7). Compulsory: an assembly timeout, dropping unfinished sessions, a separate buffer per (SA, PGN) pair.</p>
+<p><strong>What to build into an application from the start:</strong> storage of raw frames with timestamps (decode later), <span class="mn" tabindex="0">DBC<span class="mn-note"><b>DBC</b> — A file format describing the messages and signals of a CAN bus.</span></span> and the SPN dictionary as an external file, detection of a “lost node” by period timeout, error and bus-off counters, export to <span class="mn" tabindex="0">CSV<span class="mn-note"><b>CSV</b> — A tabular text format that opens in Excel.</span></span> or a <span class="mn" tabindex="0">BLF<span class="mn-note"><b>BLF</b> — A CAN bus log file format used by Vector software.</span></span>-like format, “read-only” mode by default.</p>
+<h2 id="s17">Part 15. Checklists and typical mistakes</h2>
+<h3 id="проектирование-и-закупка-интерфейса-двигатель-судно">15.1 Design and purchase of the engine–ship interface</h3>
+<ul>
+<li><p>The official register/PGN map and the interface unit’s software version have been received.</p></li>
+<li><p>It is defined what goes over the bus and what must go by hard wire (stop, emergency).</p></li>
+<li><p>The gateway is galvanically isolated; screens are grounded at one end; the topology is a line.</p></li>
+<li><p>Termination is calculated, not placed wherever it happened to fit.</p></li>
+<li><p>The interface and automation are supplied from different sources, with loss monitoring.</p></li>
+<li><p>Heartbeat/<span class="mn" tabindex="0">watchdog<span class="mn-note"><b>watchdog</b> — Watchdog timer: restarts the controller if the program hangs.</span></span> of the link in both directions; the behaviour on loss of communication is described.</p></li>
+<li><p>Scales, signedness, word order in floats and “not available” values are documented.</p></li>
+<li><p>DM1 is passed to the automation without losing SPN/FMI.</p></li>
+<li><p>Cyber: only data go out, commands in are forbidden, an access log is kept.</p></li>
+<li><p>Acceptance: bus readings are compared with an independent instrument (tachometer, pressure gauge, thermometer).</p></li>
+</ul>
+<h3 id="десять-типичных-ошибок">15.2 Ten typical mistakes</h3>
+<ol type="1">
+<li><p>Connecting to the bus of a running engine in active mode “just to have a look”.</p></li>
+<li><p>Clearing codes before they have been read.</p></li>
+<li><p>Treating an NMEA 2000 gateway as a full diagnostic tool.</p></li>
+<li><p>A star instead of a line, long stubs, a terminator in the middle.</p></li>
+<li><p>A common ground for a power winch and electronics.</p></li>
+<li><p>Attributing another maker’s platform to a brand (VesselView ≠ Cummins).</p></li>
+<li><p>Guessing the bus speed instead of measuring or using the manual.</p></li>
+<li><p>Treating “Modbus TCP is the most common” as statistics rather than an estimate.</p></li>
+<li><p>Curing protection mode by replacing the ECU.</p></li>
+<li><p>Trusting a general table instead of the Service Manual for the serial range.</p></li>
+</ol>
+<h2 id="s18">Part 16. Cheat sheet: numbers worth remembering</h2>
+<p><strong>Table 24 — Summary cheat sheet of numbers</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>What</strong></th>
+<th><strong>Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CAN recessive/dominant</td>
+<td>≈ 2.5 V / 3.5 and 1.5 V</td>
+</tr>
+<tr class="even">
+<td>Termination</td>
+<td>120 Ω × 2 → 60 Ω measured</td>
+</tr>
+<tr class="odd">
+<td>J1939</td>
+<td>250 kbit/s (J1939-14 — 500), ≤ 30 nodes per segment to J1939-11</td>
+</tr>
+<tr class="even">
+<td>NMEA 2000</td>
+<td>250 kbit/s, ≤ 50 nodes, drop ≤ 6 m, 1 LEN = 50 mA</td>
+</tr>
+<tr class="odd">
+<td>Modbus</td>
+<td>TCP port 502; RTU ≤ 247 slaves</td>
+</tr>
+<tr class="even">
+<td>SPN 190 / 110 / 100 / 102</td>
+<td>0.125 rpm / 1 °C − 40 / 4 kPa / 2 kPa</td>
+</tr>
+<tr class="odd">
+<td>SPN 168 / 183 / 247</td>
+<td>0.05 V / 0.05 l/h / 0.05 h</td>
+</tr>
+<tr class="even">
+<td>N2K 127488, engine speed</td>
+<td>0.25 rpm/bit</td>
+</tr>
+<tr class="odd">
+<td>TP.BAM, maximum</td>
+<td>1785 bytes</td>
+</tr>
+<tr class="even">
+<td>Rail pressure</td>
+<td>HS CR 1600–2500 bar; low-speed FO 600–1000 bar; servo oil 200–300 bar</td>
+</tr>
+<tr class="odd">
+<td>Gas</td>
+<td>ME-GI ~300 bar; X-DF — low pressure</td>
+</tr>
+<tr class="even">
+<td>Pilot fuel</td>
+<td>ME-GI — a few per cent; X-DF ~1%</td>
+</tr>
+<tr class="odd">
+<td>SCR window</td>
+<td>~300–450 °C</td>
+</tr>
+<tr class="even">
+<td>Overspeed shutdown</td>
+<td>usually ~112–115% of rated</td>
+</tr>
+<tr class="odd">
+<td>Cylinder oil consumption</td>
+<td>typically 0.6–1.2 g/kWh</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">SFOC<span class="mn-note"><b>SFOC</b> — Specific fuel consumption, g/kWh.</span></span>, guide value</td>
+<td>low-speed ~160–175; medium-speed ~180–195; high-speed ~200–220 g/kWh</td>
+</tr>
+<tr class="odd">
+<td>Tier III NOx</td>
+<td>3.4 / 9·n^(−0.2) / 2.0 g/kWh</td>
+</tr>
+<tr class="even">
+<td>UR E26/E27</td>
+<td>construction contracts from 1 July 2024</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s19">Part 17. Glossary</h2>
+<p>Terms in alphabetical order. For each: what it is and where it is found.</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>Term</strong></th>
+<th><strong>What it is</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>ACU</strong></td>
+<td>Auxiliary Control Unit (MAN ME)</td>
+</tr>
+<tr class="even">
+<td><strong>ADEM</strong></td>
+<td>Advanced Diesel Engine Management — Caterpillar’s diesel control platform</td>
+</tr>
+<tr class="odd">
+<td><strong>AMS / remote control</strong></td>
+<td>Alarm and Monitoring System / remote automatic control — ship automation</td>
+</tr>
+<tr class="even">
+<td><strong>BAM</strong></td>
+<td>Broadcast Announce Message — broadcast transfer of long messages in J1939</td>
+</tr>
+<tr class="odd">
+<td><strong>CA50</strong></td>
+<td>Crank Angle 50 — the crank angle at which 50% of the fuel has burnt</td>
+</tr>
+<tr class="even">
+<td><strong>CCU</strong></td>
+<td>Cylinder Control Unit</td>
+</tr>
+<tr class="odd">
+<td><strong>CDL</strong></td>
+<td>CAT Data Link — Caterpillar’s proprietary bus</td>
+</tr>
+<tr class="even">
+<td><strong>CR</strong></td>
+<td>Common Rail — an injection system with a shared fuel rail</td>
+</tr>
+<tr class="odd">
+<td><strong>DF</strong></td>
+<td>Dual Fuel — an engine that runs on two fuels (diesel + gas)</td>
+</tr>
+<tr class="even">
+<td><strong>DM</strong></td>
+<td>Diagnostic Message in J1939 (DM1 active, DM2 previously active, etc.)</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="mn" tabindex="0">DTC<span class="mn-note"><b>DTC</b> — Diagnostic Trouble Code — a fault code.</span></span></strong></td>
+<td>Diagnostic Trouble Code — a fault code</td>
+</tr>
+<tr class="even">
+<td><strong>ECU / ECM / EMS</strong></td>
+<td>Electronic Control Unit / Engine Control Module / Engine Management System — the engine controller</td>
+</tr>
+<tr class="odd">
+<td><strong>EGR</strong></td>
+<td>Exhaust Gas Recirculation — returning exhaust gas to reduce NOx</td>
+</tr>
+<tr class="even">
+<td><strong>EICU</strong></td>
+<td>Engine Interface Control Unit — the engine’s interface to ship automation</td>
+</tr>
+<tr class="odd">
+<td><strong>ELFI / ELGI</strong></td>
+<td>Electronically Fuel Injection / Gas Injection — electronic fuel/gas injection (MAN)</td>
+</tr>
+<tr class="even">
+<td><strong>EMM</strong></td>
+<td>Engine Management Module — a single control module (ECU + injection + oil) on outboards, e.g. E-TEC</td>
+</tr>
+<tr class="odd">
+<td><strong>ESD</strong></td>
+<td>Emergency Shutdown — emergency stop of the engine</td>
+</tr>
+<tr class="even">
+<td><strong>FCM-20</strong></td>
+<td>Flex Control Module — cylinder control module in WinGD’s WECS</td>
+</tr>
+<tr class="odd">
+<td><strong>FIVA</strong></td>
+<td>Fuel Injection Valve Actuation — hydraulic drive of the injection valve (MAN ME)</td>
+</tr>
+<tr class="even">
+<td><strong>FMI</strong></td>
+<td>Failure Mode Identifier — the failure type code in diagnostics (0–31)</td>
+</tr>
+<tr class="odd">
+<td><strong>GI</strong></td>
+<td>Gas Injection — high-pressure gas injection (diesel cycle, e.g. ME-GI)</td>
+</tr>
+<tr class="even">
+<td><strong>HSR / PRP</strong></td>
+<td>High-availability Seamless Redundancy / Parallel Redundancy Protocol — network redundancy to IEC 62439-3</td>
+</tr>
+<tr class="odd">
+<td><strong>iCER</strong></td>
+<td>intelligent Control by Exhaust Recycling — a system that reduces methane slip (WinGD)</td>
+</tr>
+<tr class="even">
+<td><strong>IMEP</strong></td>
+<td>Indicated Mean Effective Pressure</td>
+</tr>
+<tr class="odd">
+<td><strong>LEN</strong></td>
+<td>Load Equivalency Number — the unit of electrical load in NMEA 2000 (1 LEN = 50 mA)</td>
+</tr>
+<tr class="even">
+<td><strong>LGIM / LGIP / LGIA</strong></td>
+<td>Liquid Gas Injection Methanol / <span class="mn" tabindex="0">LPG<span class="mn-note"><b>LPG</b> — Liquefied petroleum gas.</span></span> / Ammonia — injection of methanol, liquefied gas, ammonia (MAN)</td>
+</tr>
+<tr class="odd">
+<td><strong>ME-ECS</strong></td>
+<td>MAN Electronic Control System — control system of MAN two-stroke engines</td>
+</tr>
+<tr class="even">
+<td><strong>MIL</strong></td>
+<td>Malfunction Indicator Lamp</td>
+</tr>
+<tr class="odd">
+<td><strong>MOP</strong></td>
+<td>Main Operating Panel (MAN)</td>
+</tr>
+<tr class="even">
+<td><strong>NECA</strong></td>
+<td>Nitrogen Oxide Emission Control Area</td>
+</tr>
+<tr class="odd">
+<td><strong>OC</strong></td>
+<td>Occurrence Count — how many times a fault code has appeared</td>
+</tr>
+<tr class="even">
+<td><strong>OMD</strong></td>
+<td>Oil Mist Detector — detects oil mist in the crankcase</td>
+</tr>
+<tr class="odd">
+<td><strong>PGN</strong></td>
+<td>Parameter Group Number in J1939</td>
+</tr>
+<tr class="even">
+<td><strong>PMS</strong></td>
+<td>Power Management System — controls power distribution</td>
+</tr>
+<tr class="odd">
+<td><strong>SA / <span class="mn" tabindex="0">DA<span class="mn-note"><b>DA</b> — Destination Address — the address of the recipient.</span></span></strong></td>
+<td>Source Address / Destination Address in J1939</td>
+</tr>
+<tr class="even">
+<td><strong>SaCoS / SaCoSone</strong></td>
+<td>Safety and Control System — safety and control system of MAN four-stroke engines</td>
+</tr>
+<tr class="odd">
+<td><strong>SCR</strong></td>
+<td>Selective Catalytic Reduction (diesel + urea)</td>
+</tr>
+<tr class="even">
+<td><strong>SIL</strong></td>
+<td>Safety Integrity Level to IEC 61508</td>
+</tr>
+<tr class="odd">
+<td><strong>SOI</strong></td>
+<td>Start Of Injection</td>
+</tr>
+<tr class="even">
+<td><strong>SPN</strong></td>
+<td>Suspect Parameter Number — the number of the suspect parameter in diagnostics</td>
+</tr>
+<tr class="odd">
+<td><strong>TDC</strong></td>
+<td>Top Dead Center of the piston</td>
+</tr>
+<tr class="even">
+<td><strong>TP.CM / TP.DT</strong></td>
+<td>Transport Protocol Connection Management / Data Transfer — transport of long messages in J1939</td>
+</tr>
+<tr class="odd">
+<td><strong>UNIC</strong></td>
+<td>UNified Intelligent Control — Wärtsilä’s engine control system</td>
+</tr>
+<tr class="even">
+<td><strong>VGT</strong></td>
+<td>Variable Geometry Turbocharger</td>
+</tr>
+<tr class="odd">
+<td><strong>WECS</strong></td>
+<td>WinGD Engine Control System</td>
+</tr>
+<tr class="even">
+<td><strong>X-DF</strong></td>
+<td>low-pressure dual-fuel engine with the Otto cycle (WinGD)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s20">Part 18. How to check facts and what to read</h2>
+<h3 id="иерархия-достоверности-источников">18.1 Hierarchy of source reliability</h3>
+<ol type="1">
+<li><p><strong>The Service / Workshop Manual for the model</strong> + <span class="mn" tabindex="0">Wiring Diagram<span class="mn-note"><b>Wiring Diagram</b> — Wiring diagram.</span></span>, <span class="mn" tabindex="0">Parts Catalog<span class="mn-note"><b>Parts Catalog</b> — Spare parts catalogue.</span></span>, Technical Bulletin: the primary source for repair.</p></li>
+<li><p><strong>Official interface documentation:</strong> list of supported PGNs, Modbus register map, software version.</p></li>
+<li><p><strong>Standards:</strong> SAE J1939 (-11/-14/-21/-71/-73/-81), ISO 11898, IEC 61162-1/-2/-3/-450/-460, IEC 62443, IEC 61508, ISO 8528-5.</p></li>
+<li><p><strong>Class and IACS rules:</strong> UR E10, E22, E26, E27; SOLAS II-1; MARPOL Annex VI and NOx Technical Code 2008; MSC.428(98).</p></li>
+<li><p><strong>Industry statistics:</strong> UNCTAD, Clarksons, DNV AFI, NMMA, makers’ reports.</p></li>
+<li><p><strong>Forums and other people’s logs</strong> are hypotheses, not facts.</p></li>
+</ol>
+<h3 id="для-базы-мануалов-что-фиксировать-в-метаданных">18.2 For a manual database: what to record in the metadata</h3>
+<p>Model and power · years of production · <strong>serial range</strong> (Mercury — series prefixes, Yamaha — model code, Honda — frame and engine number ranges, Evinrude — model number scheme) · document type (Service / Workshop / Supplement / Wiring / Parts / Bulletin) · maker’s publication number · language · what it covers (mechanics, EFI, network, diagnostics) · match with the ECU revision.</p>
+<p><strong>Without the serial range a manual is dangerous:</strong> the same model before and after an ECU change has different diagrams, different fault codes and different protection setpoints.</p>
+<h3 id="самопроверка-эксперт-или-ещё-нет-12-вопросов">18.3 Self-check: an expert or not yet (12 questions)</h3>
+<ol type="1">
+<li><p>Why can overspeed protection not live in the main ECU?</p></li>
+<li><p>How do you get the engine speed from frame 18F00400 without looking at the table?</p></li>
+<li><p>How does PDU1 differ from PDU2 in J1939?</p></li>
+<li><p>What happens on the bus with one terminator instead of two?</p></li>
+<li><p>Why is a J1939 → NMEA 2000 gateway needed and what does it lose?</p></li>
+<li><p>Why do parallel diesel generators need droop and not <span class="mn" tabindex="0">isochronous<span class="mn-note"><b>isochronous</b> — Isochronous mode — constant speed at any load.</span></span>?</p></li>
+<li><p>What is a smoke limiter and what does it save?</p></li>
+<li><p>How does ME-GI differ from X-DF in gas pressure, pilot fuel and methane slip?</p></li>
+<li><p>Slowdown versus shutdown: three examples of each.</p></li>
+<li><p>Where is the boundary of a cyber audit in the “engine → shore” chain?</p></li>
+<li><p>How do you assemble a message that came by BAM?</p></li>
+<li><p>Why is “the engine won’t rev” no reason to change the ECU?</p></li>
+</ol>
+<p>If you can answer them all without help, the article has done its job.</p>
+<h2 id="s21">Appendix B. What to check with the maker before work</h2>
+<ul>
+<li><p>Version of the ECU software and calibration.</p></li>
+<li><p>Official list of supported PGNs and the register map.</p></li>
+<li><p>Speed and pinout of the service bus.</p></li>
+<li><p>Protection setpoints and the conditions for entering and leaving protection modes.</p></li>
+<li><p>Permitted DM operations.</p></li>
+<li><p>Class requirements for duplicating commands.</p></li>
+<li><p>The serial range the manual applies to.</p></li>
+<li><p>The current edition of UR E26/E27 at your classification society.</p></li>
+</ul>
+
+  
+  
+  <div class="svc-cta"><h2>We can do it for you</h2><p>Diagnostics from 10 000 ₽, maintenance from 15 000 ₽, labour from 3 000 ₽ per hour. The workshop is in St Petersburg; we come to vessels in the city and the Leningrad Region, and by arrangement in other regions and abroad.</p><p><a class="svc-btn" href="tel:+79217727177">+7 921 772-71-77</a> <a class="svc-link" href="/en/ceny/">All prices →</a></p></div>
+  <div class="lead-form" data-type="article" data-topic="Article: The brains of marine engines: control systems and protocols" data-title="Need help with this fault?"></div>
+  <div class="box"><h2>Read also</h2><ul><li><a href="/en/baza-znanij/volvo-penta-vodia-codes.html">How to read Volvo Penta VODIA fault codes</a></li></ul><p><a href="/en/biblioteka/">All library articles →</a></p></div>
+  <p class="note">This article is for reference. See the manufacturer’s manual for the intervals and settings of your engine.</p>
+</article><script>
+(function(){
+  var art=document.querySelector('.text.has-notes'); if(!art) return;
+  var notes=[].slice.call(art.querySelectorAll('.mn-note'));
+  function layout(){
+    var wide=window.matchMedia('(min-width:1280px)').matches;
+    var base=art.getBoundingClientRect().top, prev=-1e9;
+    notes.forEach(function(n){ n.style.top=''; });
+    if(!wide) return;
+    notes.forEach(function(n){
+      var mk=n.parentNode.getBoundingClientRect().top-base;
+      var top=Math.max(mk, prev+10); n.style.top=top+'px'; prev=top+n.offsetHeight;
+    });
+  }
+  art.addEventListener('click',function(ev){
+    if(window.matchMedia('(min-width:1280px)').matches) return;
+    var m=ev.target.closest('.mn'); if(!m) return;
+    var open=m.classList.contains('open');
+    [].forEach.call(art.querySelectorAll('.mn.open'),function(x){x.classList.remove('open')});
+    if(!open) m.classList.add('open');
+  });
+  [].forEach.call(art.querySelectorAll('.mn'),function(m){
+    m.addEventListener('mouseenter',function(){m.querySelector('.mn-note').classList.add('hl')});
+    m.addEventListener('mouseleave',function(){m.querySelector('.mn-note').classList.remove('hl')});
+  });
+  window.addEventListener('load',layout); window.addEventListener('resize',layout); layout();
+})();
+</script>
+</main>
+<section class="call">
+  <p>Call or message this number on Telegram or MAX — an engineer will answer and advise you.</p>
+  <a class="call-phone" href="tel:+79217727177"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+7 921 772-71-77</span></a>
+  <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
+  <div class="call-info">
+    <div><span>Opening hours</span><b>9:00–18:00</b><small>We are often out on call — phone ahead</small></div>
+    <div><span>Workshop</span><b>Marine Facade port</b><small>18 Kruzenshterna Ave · <a href="https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Point on the map</a></small></div>
+    <div><span>Service area</span><b>St Petersburg and region</b><small>By arrangement — other regions and countries</small></div>
+  </div>
+  <p class="call-links"><a href="/en/ceny/">Prices</a><a href="https://yandex.com/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Reviews on Yandex Maps</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2GIS</a></p>
+  <p class="call-clients">We work with individuals and legal entities. We take part in public procurement under 44-FZ and 223-FZ, including on the AST GOZ platform.</p>
+</section>
+<style>
+footer.sf{position:relative!important;z-index:2;background:#0d1119!important;padding:30px 60px 26px!important;margin:0!important;border:0!important;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif!important;color:#fff;line-height:1.4;letter-spacing:0;text-align:left}
+footer.sf::before,footer.sf::after{display:none!important}
+footer.sf *{box-sizing:border-box;margin:0;letter-spacing:inherit;word-spacing:normal}footer.sf{font-size:16px!important;line-height:1.4!important;font-weight:400!important}footer.sf .sf-top,footer.sf .sf-top *{line-height:1.4!important}footer.sf .sf-brands a,footer.sf .sf-legal a{padding:0!important;font-size:inherit!important;letter-spacing:0!important;font-weight:400!important}footer.sf .sf-brands,footer.sf .sf-legal{line-height:1.8!important;font-size:13px!important}
+footer.sf .sf-brands{margin-top:22px!important}footer.sf .sf-legal{margin-top:8px!important}footer.sf .sf-logo span{margin-top:10px!important}
+.sf-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.sf-logo b{display:block;font-weight:900;font-size:24px;letter-spacing:4px;line-height:1;color:#fff}
+.sf-logo span{display:block;font-weight:700;font-size:12px;letter-spacing:5px;margin-top:10px;color:#fff}
+.sf-links{display:flex;gap:30px;flex-wrap:wrap;align-items:center}
+.sf-links a,.sf-links button{background:none;border:0;padding:0;cursor:pointer;font:400 15px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
+.sf-links a:hover,.sf-links button:hover{color:#f0a060}
+.sf-brands{margin-top:22px;text-align:center;font-size:13px;color:rgba(255,255,255,.6);line-height:1.8}
+.sf-brands a{color:rgba(255,255,255,.8);text-decoration:underline}
+.sf-legal{margin-top:8px;text-align:center;font-size:13px;color:rgba(255,255,255,.3);line-height:1.8}
+.sf-legal a{color:rgba(255,255,255,.6);text-decoration:underline}
+@media(max-width:760px){footer.sf{padding:26px 20px!important}.sf-top{flex-direction:column;align-items:center;text-align:center}.sf-links{justify-content:center;gap:14px 22px}}
+</style>
+<footer class="sf">
+  <div class="sf-top">
+    <div class="sf-logo"><b>SHIP REPAIR</b><span>remontkaterov.ru</span></div>
+    <div class="sf-links" role="group" aria-label="About us">
+      <button type="button" onclick="openModal('about')">About us</button>
+      <button type="button" onclick="openModal('career')">Jobs</button>
+      <a href="/en/politika/">Personal data processing policy</a>
+      <button type="button" onclick="openModal('requisites')">Company details</button>
+    </div>
+  </div>
+  <div class="sf-brands">Repair and maintenance: <a href="/en/marki/mercury.html">Mercury</a> · <a href="/en/marki/volvo-penta.html">Volvo Penta</a> · <a href="/en/marki/yamaha.html">Yamaha</a> · <a href="/en/marki/suzuki.html">Suzuki</a> · <a href="/en/marki/tohatsu.html">Tohatsu</a> · <a href="/en/marki/honda.html">Honda</a> · <a href="/en/marki/parsun.html">Parsun</a> · <a href="/en/marki/yanmar.html">Yanmar</a> · <a href="/en/marki/nanni.html">Nanni</a> · <a href="/en/marki/man.html">MAN</a></div>
+  <div class="sf-legal">Manyana Management LLC · INN 7814833438 · OGRN 1247800002890 · St Petersburg · <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
+</footer>
+<div class="partners-bar">
+  <span class="partners-bar-label">Partners</span>
+  <div class="partners-bar-logos">
+    <a href="https://www.yacht-club-spb.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="St Petersburg Yacht Club — we work with the club’s boats">
+      <img loading="lazy" src="/spbyc.svg" alt="St Petersburg Yacht Club">
+    </a>
+    <a href="https://www.portspb.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="Marine Facade passenger port — our workshop is here">
+      <img loading="lazy" src="/Порт.png" alt="Passenger Port of St Petersburg">
+    </a>
+    <a href="https://portsmolenka.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="Smolenka yacht port — we lift and service boats here">
+      <img loading="lazy" src="/logo_site.png" alt="Smolenka yacht port">
+    </a>
+  </div>
+</div>
+
+
+
+<div class="modal-overlay" id="modal-about" onclick="closeModalOutside(event, 'about')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">About us</div>
+        <h3 class="modal-title">Manyana Management LLC</h3>
+        <div class="modal-sub">Boat and yacht service and repair · St Petersburg</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('about')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">remontkaterov.ru is a professional centre for the service and repair of small craft: motor boats, yachts, dinghies and personal watercraft.</p>
+
+      <div class="modal-section-title">What we do</div>
+      <p>We carry out the full range of maintenance and repair of small craft: from diagnostics and scheduled service to major overhaul of the hull, engine and all onboard systems. We work with both inboard and outboard engines from leading manufacturers.</p>
+
+      <div class="modal-section-title">Why choose us</div>
+      <p><strong>Experienced team.</strong> Our staff includes mechanics, welders, marine electricians and hull workers with many years of practical experience in shipbuilding and repair.</p>
+      <p><strong>Modern equipment.</strong> Professional tools and diagnostic equipment let us find the fault accurately and fix it quickly.</p>
+      <p><strong>Transparency.</strong> You receive a detailed estimate before work starts. No hidden charges — only the agreed cost.</p>
+      <p><strong>Guarantee.</strong> All work performed and parts installed are guaranteed.</p>
+
+      <div class="modal-section-title">Contacts</div>
+      <p>Workshop and storage: 18 Kruzenshterna Avenue, Marine Facade passenger port, St Petersburg — <a href="https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener" style="color:var(--accent2)">on the map</a>.<br>We are open from 9:00 to 18:00. We are often out on call, so please phone ahead.</p>
+      <p><a href="tel:+79217727177" style="color:var(--accent2);text-decoration:none;">+7 (921) 772-71-77</a></p>
+      <a href="mailto:info@mmgmt.ru" class="modal-email-btn">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>
+        info@mmgmt.ru
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-career" onclick="closeModalOutside(event, 'career')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">Careers</div>
+        <h3 class="modal-title">Work at remontkaterov.ru</h3>
+        <div class="modal-sub">Open positions · St Petersburg</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('career')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">We are building a team of professionals who care about their work. If you love machinery and the sea, you will like it here.</p>
+
+      <div class="modal-section-title">⚙️ Marine mechanic</div>
+      <p>Service and repair of inboard and outboard engines (Volvo Penta, Yamaha, Mercury, Honda and others). Fault finding, replacement of consumables and assemblies, fitting and removal of ancillary equipment. Work with cooling, fuel and oil systems. Experience in marine or car service is welcome.</p>
+
+      <div class="modal-section-title">⚡ Marine electrician</div>
+      <p>Installation, diagnostics and repair of onboard electrics: navigation equipment, automation, lighting, chargers, inverters. Cable routing and work with diagrams. Experience with 12/24 V systems is required; knowledge of marine electrics is a plus.</p>
+
+      <div class="modal-section-title">🎨 Boat painter</div>
+      <p>Surface preparation (sanding, priming, filling), application of two-component coatings and antifouling paint. Gelcoat polishing, repair of hull damage. Painting experience in ship or car repair is an advantage.</p>
+
+      <div class="modal-section-title">🔥 Welder</div>
+      <p>Welding of aluminium, stainless and mild steel: repair and fabrication of hull parts, arches, frames and brackets. TIG and MIG/MAG welding. Experience with aluminium alloys is required.</p>
+
+      <div class="modal-section-title">How to apply</div>
+      <p>Send your CV and state the position. We will contact you within two working days.</p>
+      <a href="mailto:info@mmgmt.ru" class="modal-email-btn">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>
+        info@mmgmt.ru
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-requisites" onclick="closeModalOutside(event, 'requisites')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">Document</div>
+        <h3 class="modal-title">Company details</h3>
+        <div class="modal-sub">Manyana Management LLC</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('requisites')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" style="font-size:13px;line-height:2;">
+      <div class="modal-section-title">General information</div>
+      <p><strong>Full name:</strong> Manyana Management Limited Liability Company (ООО «Маньяна Менеджмент»)</p>
+      <p><strong>Short name:</strong> MM LLC (ООО «ММ»)</p>
+      <p><strong>Registered address:</strong> Apt. 26, Bldg 1, 10 Ivanovskaya St, Lisiy Nos, St Petersburg 197755, Russia</p>
+      <p><strong>Actual address:</strong> 18 Kruzenshterna Avenue, St Petersburg (Marine Facade port)</p>
+      <p><strong>INN (tax ID):</strong> 7814833438</p>
+      <p><strong>OGRN (registration no.):</strong> 1247800002890</p>
+      <p><strong>KPP:</strong> 781401001</p>
+      <p><strong>General Director:</strong> Denis Olegovich Pilipenko, acting under the Articles of Association</p>
+
+      <div class="modal-section-title">Bank details</div>
+      <p><strong>Bank:</strong> TBank JSC</p>
+      <p><strong>BIC (Russia):</strong> 044525974</p>
+      <p><strong>Account:</strong> 40702810010001550082</p>
+      <p><strong>Correspondent account:</strong> 30101810145250000974</p>
+      <p><strong>Bank address:</strong> Bldg 26, 38A 2nd Khutorskaya St, Moscow 127287</p>
+      <p><strong>Bank INN:</strong> 7710140679</p>
+
+      <div class="modal-section-title">Contacts</div>
+      <p><strong>Phone:</strong> <a href="tel:+79217727177" style="color:var(--accent2);text-decoration:none;">+7 (921) 772-71-77</a></p>
+      <p><strong>Email:</strong> <a href="mailto:info@mmgmt.ru" style="color:var(--accent2);text-decoration:none;">info@mmgmt.ru</a></p>
+    </div>
+  </div>
+</div>
+<script src="/assets/en/site.js?v=1c47f2"></script>
+<script src="/assets/en/lead.js?v=19ec8e" defer></script>
+</body>
+</html>

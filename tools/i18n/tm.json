@@ -12846,5 +12846,4525 @@
 "Где стоит судно и когда нужна упаковка": [
 "Where the boat is and when wrapping is needed",
 "船舶停放地点和需要包装的时间"
+],
+"Как читать эту статью": [
+"How to read this article",
+"如何阅读本文"
+],
+"Что такое «мозги» морского двигателя": [
+"What the “brains” of a marine engine are",
+"什么是船用发动机的“大脑”"
+],
+"Часть 1. Что вообще регулирует электроника": [
+"Part 1. What the electronics actually regulate",
+"第 1 部分：电子系统究竟调节什么"
+],
+"Часть 2. Анатомия контроллера: что внутри железной коробки": [
+"Part 2. Anatomy of a controller: inside the metal box",
+"第 2 部分：控制器解剖：铁盒子里有什么"
+],
+"Часть 3. Датчики и исполнительные механизмы": [
+"Part 3. Sensors and actuators",
+"第 3 部分：传感器与执行器"
+],
+"Часть 4. Алгоритмы: как «мозги» думают": [
+"Part 4. Algorithms: how the “brains” think",
+"第 4 部分：算法：“大脑”如何思考"
+],
+"Часть 5. Четыре уровня «мозгов» и независимость защиты": [
+"Part 5. Four levels of “brains” and independent protection",
+"第 5 部分：“大脑”的四个层级与保护的独立性"
+],
+"Часть 6. Поколения: чем новее, тем меньше решает железо": [
+"Part 6. Generations: the newer it is, the less the hardware decides",
+"第 6 部分：代次：越新，机械决定的越少"
+],
+"Часть 7. Какая система на каком двигателе": [
+"Part 7. Which system is on which engine",
+"第 7 部分：哪种系统用在哪种发动机上"
+],
+"Часть 8. Протоколы: от физики до кадра": [
+"Part 8. Protocols: from physics to the frame",
+"第 8 部分：协议：从物理层到帧"
+],
+"Часть 9. Интеграция на судне и требования класса": [
+"Part 9. Integration on board and class requirements",
+"第 9 部分：船上集成与船级要求"
+],
+"Часть 10. Тенденции": [
+"Part 10. Trends",
+"第 10 部分：趋势"
+],
+"Часть 11. Статистика и распространённость: факт или оценка": [
+"Part 11. Statistics and prevalence: fact or estimate",
+"第 11 部分：统计与普及度：事实还是估计"
+],
+"Часть 12. Диагностика: типовые отказы и как их ловить": [
+"Part 12. Diagnostics: typical failures and how to catch them",
+"第 12 部分：诊断：典型故障及排查方法"
+],
+"Часть 13. Подвесные моторы: отдельный мир": [
+"Part 13. Outboards: a world of their own",
+"第 13 部分：舷外机：另一个世界"
+],
+"Часть 14. Практикум с USB-CAN адаптером (CANalyst-II)": [
+"Part 14. Hands-on with a USB-CAN adapter (CANalyst-II)",
+"第 14 部分：USB-CAN 适配器实操 (CANalyst-II)"
+],
+"Часть 15. Чек-листы и типичные ошибки": [
+"Part 15. Checklists and typical mistakes",
+"第 15 部分：检查清单与常见错误"
+],
+"Часть 16. Шпаргалка: цифры, которые стоит помнить": [
+"Part 16. Cheat sheet: numbers worth remembering",
+"第 16 部分：速查表：值得记住的数字"
+],
+"Часть 17. Глоссарий": [
+"Part 17. Glossary",
+"第 17 部分：术语表"
+],
+"Часть 18. Как проверять факты и что читать": [
+"Part 18. How to check facts and what to read",
+"第 18 部分：如何核实事实、读什么"
+],
+"Приложение Б. Что проверить у производителя перед работой": [
+"Appendix B. What to check with the maker before work",
+"附录 B：施工前向厂家确认什么"
+],
+"Материал разбит на пять ступеней. Новичок идёт подряд (части 1–8). Тем, кто уже подключался к шине, части 9–14 служат справочником. Часть 14 — практикум «руками», части 15–18 — чек-листы, шпаргалка, глоссарий и источники для самопроверки.": [
+"The material is split into five stages. A beginner reads in order (parts 1–8). For those who have already connected to a bus, parts 9–14 are a reference. Part 14 is hands-on; parts 15–18 are checklists, a cheat sheet, a glossary and sources for self-checking.",
+"内容分为五个阶段。新手按顺序阅读（第 1–8 部分）。已经接触过总线的读者可将第 9–14 部分作为参考。第 14 部分是动手实操，第 15–18 部分是检查清单、速查表、术语表和自查资料。"
+],
+"Таблица 1 — Маршрут чтения: пять ступеней": [
+"Table 1 — Reading route: five stages",
+"表 1——阅读路线：五个阶段"
+],
+"Ступень": [
+"Stage",
+"阶段"
+],
+"Части": [
+"Parts",
+"部分"
+],
+"Что вы сможете после": [
+"What you will be able to do",
+"学完后能做什么"
+],
+"Новичок": [
+"Beginner",
+"新手"
+],
+"Понимать, что физически регулирует электроника и из чего состоит блок": [
+"Understand what the electronics physically regulate and what the unit consists of",
+"理解电子系统在物理上调节什么、控制单元由什么组成"
+],
+"Практик": [
+"Practitioner",
+"实践者"
+],
+"Читать схему, отличать поколения и платформы, знать «кто на чём»": [
+"Read a diagram, tell generations and platforms apart, know who uses what",
+"会看图、区分代次和平台，知道“谁用什么”"
+],
+"Инженер": [
+"Engineer",
+"工程师"
+],
+"Разбирать кадры {0}CAN{1}/{2}J1939{3}/{4}N2K{5}, понимать интеграцию и требования класса": [
+"Decode {0}CAN{1}/{2}J1939{3}/{4}N2K{5} frames, understand integration and class requirements",
+"解析 {0}CAN{1}/{2}J1939{3}/{4}N2K{5} 帧，理解集成与船级要求"
+],
+"Сервисник": [
+"Service technician",
+"维修技师"
+],
+"Диагностировать отказы, снимать логи, работать адаптером": [
+"Diagnose failures, record logs, work with an adapter",
+"诊断故障、记录日志、使用适配器"
+],
+"Эксперт": [
+"Expert",
+"专家"
+],
+"Проектировать, спорить с производителем на его языке, проверять факты": [
+"Design, argue with the maker in its own language, check facts",
+"设计、用厂家的语言与其讨论、核实事实"
+],
+"Дисклеймер о точности. Технические детали приведены по общеизвестной документации производителей, стандартам {0}SAE{1}/{2}IEC{3}/{4}IMO{5} и правилам классификационных обществ, без сверки с актуальными редакциями. Числовые доли рынка и распространённости протоколов в части 11 явно помечены как оценки. Перед проектированием, ремонтом или закупкой сверяйтесь с Service/{6}Workshop Manual{7} конкретной модели и с бюллетенями завода.": [
+"A note on accuracy. Technical details follow makers’ commonly known documentation, {0}SAE{1}/{2}IEC{3}/{4}IMO{5} standards and classification society rules, without checking against the current editions. Figures for market share and protocol prevalence in part 11 are clearly marked as estimates. Before design, repair or purchase, check the Service/{6}Workshop Manual{7} for the model and the factory bulletins.",
+"关于准确性的说明。技术细节依据厂家公开资料、{0}SAE{1}/{2}IEC{3}/{4}IMO{5} 标准和船级社规则，未与最新版本核对。第 11 部分的市场份额和协议普及度数字明确标注为估计值。设计、维修或采购前，请核对具体型号的 Service/{6}Workshop Manual{7} 和厂家通报。"
+],
+"Мозги морского двигателя — это не один блок, а четыре уровня электроники: от контроллера впрыска на самом двигателе до судовой системы автоматизации и береговых сервисов. Каждый уровень решает свою задачу и говорит на своём «языке» (протоколе). Разделение уровней — не маркетинг, а требование безопасности: контур управления и контур аварийной защиты должны отказывать независимо. Подробно — часть 5.": [
+"The brains of a marine engine are not one box but four levels of electronics: from the injection controller on the engine itself to the ship’s automation system and shore services. Each level solves its own task and speaks its own “language” (protocol). The split is not marketing but a safety requirement: the control loop and the emergency protection loop must fail independently. Details are in part 5.",
+"船用发动机的“大脑”不是一个单元，而是四个层级的电子系统：从发动机上的喷射控制器到船舶自动化系统和岸上服务。每个层级解决自己的任务，使用自己的“语言”（协议）。分层不是营销，而是安全要求：控制回路和紧急保护回路必须能独立失效。详见第 5 部分。"
+],
+"Дизель — это машина, где нужно {0}в правильный момент впрыснуть правильную порцию топлива в правильный объём воздуха{1}. Всё остальное обслуживает эти три «правильно»:": [
+"A diesel is a machine that must {0}inject the right amount of fuel into the right volume of air at the right moment{1}. Everything else serves these three “rights”:",
+"柴油机是一台需要{0}在正确时刻将正确量的燃油喷入正确体积空气{1}的机器。其他一切都服务于这三个“正确”："
+],
+"{0}Воздух:{1} наддув (турбина, {2}wastegate{3}/{4}VGT{5}, двухступенчатый наддув), температура наддувочного воздуха, {6}EGR{7}, байпас, фазы газораспределения ({8}Miller{9}).": [
+"{0}Air:{1} boost (turbine, {2}wastegate{3}/{4}VGT{5}, two-stage charging), charge air temperature, {6}EGR{7}, bypass, valve timing ({8}Miller{9}).",
+"{0}空气：{1}增压（涡轮、{2}wastegate{3}/{4}VGT{5}、两级增压）、增压空气温度、{6}EGR{7}、旁通、配气相位（{8}Miller{9}）。"
+],
+"{0}Топливо:{1} давление (рейл/{2}ТНВД{3}), момент начала впрыска ({4}SOI{5}), длительность и форма ({6}pilot/main/post{7}), число впрысков за цикл.": [
+"{0}Fuel:{1} pressure (rail/{2}injection pump{3}), start of injection ({4}SOI{5}), duration and shape ({6}pilot/main/post{7}), number of injections per cycle.",
+"{0}燃油：{1}压力（共轨/{2}高压油泵{3}）、喷射起始时刻（{4}SOI{5}）、持续时间和形式（{6}pilot/main/post{7}）、每循环喷射次数。"
+],
+"{0}Момент времени:{1} угол поворота коленвала. Без синхронизации по датчикам коленвала и распредвала электроника слепа.": [
+"{0}Timing:{1} the crankshaft angle. Without synchronisation from the crankshaft and camshaft sensors the electronics are blind.",
+"{0}时刻：{1}曲轴转角。没有曲轴和凸轮轴传感器的同步，电子系统就是“盲”的。"
+],
+"Отсюда базовая триада любого контроллера: измерить положение → измерить состояние (давления/температуры) → выдать управляющее воздействие с точностью до градуса поворота коленвала. На 1000 об/мин один градус — это ~167 мкс. Именно поэтому контуры впрыска живут в единицах миллисекунд и микросекунд, а не «сотен миллисекунд», как судовая автоматика.": [
+"Hence the basic triad of any controller: measure position → measure state (pressures, temperatures) → issue a control action accurate to a degree of crankshaft rotation. At 1000 rpm one degree is about 167 µs. That is why injection loops live in units of milliseconds and microseconds, not “hundreds of milliseconds” like ship automation.",
+"由此得出任何控制器的基本三步：测量位置 → 测量状态（压力/温度）→ 以曲轴转角一度的精度输出控制。在 1000 转/分时，一度约为 167 微秒。因此喷射回路以毫秒和微秒计，而不是像船舶自动化那样以“数百毫秒”计。"
+],
+"1.1 Ключевой компромисс: NOx ↔︎ сажа ↔︎ расход": [
+"1.1 The key trade-off: NOx ↔︎ soot ↔︎ consumption",
+"1.1 关键权衡：NOx ↔︎ 碳烟 ↔︎ 油耗"
+],
+"Ранний впрыск = выше температура = больше {0}NOx{1}, меньше сажи. Поздний — наоборот. Электроника позволяет двигать этот компромисс по нагрузке и оборотам (карты), а {2}SCR{3}/EGR — «дочистить» выхлоп, чтобы снова оптимизировать сам цилиндр. Вся современная калибровка — хождение по этой границе.": [
+"Early injection = higher temperature = more {0}NOx{1}, less soot. Late injection is the opposite. Electronics let this trade-off be shifted by load and speed (maps), while {2}SCR{3}/EGR “finish cleaning” the exhaust so that the cylinder itself can be optimised again. All modern calibration is walking along this border.",
+"早喷 = 温度更高 = {0}NOx{1} 更多、碳烟更少。晚喷则相反。电子系统可按负荷和转速（脉谱图）移动这一权衡，而 {2}SCR{3}/EGR 负责“再净化”排气，从而可重新优化气缸本身。现代标定就是在这条边界上行走。"
+],
+"1.2 Второй компромисс: воздух и топливо при разгоне": [
+"1.2 The second trade-off: air and fuel during acceleration",
+"1.2 第二个权衡：加速时的空气与燃油"
+],
+"Дали топлива больше, чем турбина успела подать воздуха → дым, перегрев, закоксовка. Поэтому в любом {0}ЭБУ{1} есть {2}smoke limiter{3} (ограничение топлива по фактическому давлению наддува) и ограничитель темпа набора нагрузки. Это то, что оператор катера ощущает как «мотор не сразу подхватывает».": [
+"Give more fuel than the turbine has managed to supply air for → smoke, overheating, coking. So every {0}ECU{1} has a {2}smoke limiter{3} (fuel is limited by actual boost pressure) and a limit on the rate of load increase. The boat operator feels this as “the engine doesn’t pick up straight away”.",
+"供油多于涡轮来得及供给的空气 → 冒烟、过热、积碳。因此每个 {0}ECU{1} 都有 {2}smoke limiter{3}（按实际增压压力限制燃油）和负荷增加速率限制。快艇驾驶者的感受就是“发动机不会马上提速”。"
+],
+"Таблица 2 — Подсистемы ЭБУ и зачем они устроены именно так": [
+"Table 2 — ECU subsystems and why they are built this way",
+"表 2——ECU 子系统及其设计原因"
+],
+"Подсистема": [
+"Subsystem",
+"子系统"
+],
+"Что это": [
+"What it is",
+"是什么"
+],
+"Почему так сделано": [
+"Why it is done this way",
+"为什么这样设计"
+],
+"Вычислитель": [
+"Processor",
+"处理器"
+],
+"{0}MCU{1}/{2}DSP{3}, часто двухъядерный с отдельным ядром безопасности; иногда {4}FPGA{5} для угловых событий": [
+"{0}MCU{1}/{2}DSP{3}, often dual-core with a separate safety core; sometimes an {4}FPGA{5} for angular events",
+"{0}MCU{1}/{2}DSP{3}，常为双核并带独立安全核；有时用 {4}FPGA{5} 处理角度事件"
+],
+"Впрыск считается по углу, а не по таймеру → нужен «угловой» планировщик": [
+"Injection is counted by angle, not by timer → an “angular” scheduler is needed",
+"喷射按转角而非定时器计算 → 需要“角度”调度器"
+],
+"Драйверы форсунок": [
+"Injector drivers",
+"喷油器驱动"
+],
+"Каскады с {0}boost{1}-напряжением 50–100 В, токовое управление peak & hold": [
+"Stages with a 50–100 V {0}boost{1} voltage, peak & hold current control",
+"带 50–100 V {0}boost{1} 电压的驱动级，peak & hold 电流控制"
+],
+"Соленоид надо быстро открыть и удержать малым током; пьезо — сотни вольт": [
+"A solenoid must be opened fast and held with a small current; piezo needs hundreds of volts",
+"电磁阀需快速打开并以小电流保持；压电式需数百伏"
+],
+"Драйверы актуаторов": [
+"Actuator drivers",
+"执行器驱动"
+],
+"H-мосты, {0}ШИМ{1}-каналы, токовая обратная связь": [
+"H-bridges, {0}PWM{1} channels, current feedback",
+"H 桥、{0}PWM{1} 通道、电流反馈"
+],
+"Пропорциональные клапаны, дроссели, EGR, дозация мочевины": [
+"Proportional valves, throttles, EGR, urea dosing",
+"比例阀、节气门、EGR、尿素计量"
+],
+"Аналоговые входы": [
+"Analogue inputs",
+"模拟输入"
+],
+"0–5 В, 4–20 мА, {0}NTC{1}/{2}PT1000{3}, термопары, тензо (давление в цилиндре)": [
+"0–5 V, 4–20 mA, {0}NTC{1}/{2}PT1000{3}, thermocouples, strain gauges (cylinder pressure)",
+"0–5 V、4–20 mA、{0}NTC{1}/{2}PT1000{3}、热电偶、应变（气缸压力）"
+],
+"Разные эпохи и разные типы датчиков": [
+"Different eras and different sensor types",
+"不同年代、不同类型的传感器"
+],
+"Частотные входы": [
+"Frequency inputs",
+"频率输入"
+],
+"Коленвал, распредвал, {0}TDC{1}, обороты турбины": [
+"Crankshaft, camshaft, {0}TDC{1}, turbine speed",
+"曲轴、凸轮轴、{0}TDC{1}、涡轮转速"
+],
+"{0}VR{1}-датчик даёт амплитуду, зависящую от оборотов; Холла — стабильный уровень": [
+"A {0}VR{1} sensor gives an amplitude that depends on speed; a Hall sensor gives a stable level",
+"{0}VR{1} 传感器的幅值随转速变化；霍尔传感器电平稳定"
+],
+"Дискретные входы": [
+"Digital inputs",
+"开关量输入"
+],
+"Аварийные, «стоп», нейтраль, чек безопасности ({0}lanyard{1})": [
+"Emergency, “stop”, neutral, safety cord ({0}lanyard{1})",
+"紧急、“停止”、空挡、安全绳（{0}lanyard{1}）"
+],
+"Часть сигналов обрабатывается аппаратно, минуя логику": [
+"Some signals are processed in hardware, bypassing the logic",
+"部分信号由硬件处理，绕过逻辑"
+],
+"Питание": [
+"Power supply",
+"供电"
+],
+"12/24 В DC, широкий допуск, защита от переполюсовки, load dump, провалов при пуске": [
+"12/24 V DC, wide tolerance, protection against reverse polarity, load dump and cranking dips",
+"12/24 V DC，宽容差，防反接、load dump 和起动电压跌落"
+],
+"Пуск стартером роняет напряжение до 6–8 В — ЭБУ не должен перезагружаться": [
+"Cranking pulls the voltage down to 6–8 V, and the ECU must not reboot",
+"起动机起动时电压降至 6–8 V——ECU 不得重启"
+],
+"{0}Watchdog{1} и супервизор": [
+"{0}Watchdog{1} and supervisor",
+"{0}Watchdog{1} 和监控器"
+],
+"Внешний и внутренний сторожевые таймеры, контроль {0}АЦП{1}/{2}ОЗУ{3}": [
+"External and internal watchdog timers, monitoring of the {0}ADC{1}/{2}RAM{3}",
+"外部和内部看门狗，监控 {0}ADC{1}/{2}RAM{3}"
+],
+"Отказ {0}ПО{1} должен вести к безопасному состоянию, а не к «полному газу»": [
+"A {0}software{1} failure must lead to a safe state, not to “full throttle”",
+"{0}软件{1}失效必须进入安全状态，而不是“全油门”"
+],
+"Память": [
+"Memory",
+"存储器"
+],
+"{0}Flash{1} (ПО и карты), {2}EEPROM{3} (моточасы, {4}VIN{5}, коды), калибровочные страницы": [
+"{0}Flash{1} (software and maps), {2}EEPROM{3} (running hours, {4}VIN{5}, codes), calibration pages",
+"{0}Flash{1}（软件和脉谱图）、{2}EEPROM{3}（运行小时、{4}VIN{5}、故障码）、标定页"
+],
+"Отдельная защищённая область с {0}checksum{1}/подписью": [
+"A separate protected area with a {0}checksum{1}/signature",
+"带 {0}checksum{1}/签名的独立保护区"
+],
+"Связь": [
+"Communication",
+"通信"
+],
+"1–3 канала CAN, {0}RS-485{1}, {2}Ethernet{3}, иногда {4}LIN{5}/{6}K-line{7} для сервиса": [
+"1–3 CAN channels, {0}RS-485{1}, {2}Ethernet{3}, sometimes {4}LIN{5}/{6}K-line{7} for service",
+"1–3 个 CAN 通道、{0}RS-485{1}、{2}Ethernet{3}，有时有 {4}LIN{5}/{6}K-line{7} 供维修使用"
+],
+"Внутренняя шина ≠ внешняя шина ≠ сервисная": [
+"Internal bus ≠ external bus ≠ service bus",
+"内部总线 ≠ 外部总线 ≠ 维修总线"
+],
+"Конструктив": [
+"Construction",
+"结构"
+],
+"Литой корпус, {0}IP65/IP67{1}, конформное покрытие, −40…+85/105 °C": [
+"Cast housing, {0}IP65/IP67{1}, conformal coating, −40…+85/105 °C",
+"铸造壳体、{0}IP65/IP67{1}、三防涂层、−40…+85/105 °C"
+],
+"Машинное отделение: масло, соль, вибрация, +60 °C у турбины": [
+"Engine room: oil, salt, vibration, +60 °C near the turbine",
+"机舱：油、盐、振动，涡轮旁 +60 °C"
+],
+"{0}Практический вывод №1 для сервисника:{1} ЭБУ — самый надёжный узел этой цепочки. Отказы идут в порядке: разъёмы/окисление → массы и питание → датчики → проводка (потёртости о раму) → актуаторы → и только потом сам блок. Прежде чем «менять мозги», проверяйте питание под нагрузкой и падение напряжения на массах.": [
+"{0}Practical conclusion No. 1 for a technician:{1} the ECU is the most reliable part of this chain. Failures come in this order: connectors/oxidation → grounds and power supply → sensors → wiring (chafing on the frame) → actuators → and only then the unit itself. Before “changing the brains”, check the supply under load and the voltage drop on the grounds.",
+"{0}给维修技师的第 1 条实用结论：{1}ECU 是这条链中最可靠的部件。故障顺序为：插头/氧化 → 接地和供电 → 传感器 → 线束（与机架磨损）→ 执行器 → 最后才是控制单元本身。“换大脑”之前，先检查带载供电和接地压降。"
+],
+"3.1 Датчики": [
+"3.1 Sensors",
+"3.1 传感器"
+],
+"Таблица 3 — Датчики двигателя: диапазоны и поведение ЭБУ при отказе": [
+"Table 3 — Engine sensors: ranges and ECU behaviour on failure",
+"表 3——发动机传感器：量程及失效时 ECU 的反应"
+],
+"Типовой датчик": [
+"Typical sensor",
+"典型传感器"
+],
+"Порядок величин": [
+"Order of magnitude",
+"数量级"
+],
+"Реакция ЭБУ на отказ": [
+"ECU reaction to failure",
+"ECU 对失效的反应"
+],
+"Положение коленвала": [
+"Crankshaft position",
+"曲轴位置"
+],
+"Индуктивный/Холла, венец или диск": [
+"Inductive/Hall, ring gear or disc",
+"电感式/霍尔，齿圈或信号盘"
+],
+"60−2 зуба, зазор 0,5–1,5 мм": [
+"60−2 teeth, gap 0.5–1.5 mm",
+"60−2 齿，间隙 0.5–1.5 毫米"
+],
+"Нет синхронизации → не запускается/останов": [
+"No synchronisation → will not start / stops",
+"无同步 → 无法启动/停机"
+],
+"Фазы (распредвал)": [
+"Timing (camshaft)",
+"相位（凸轮轴）"
+],
+"Холла": [
+"Hall",
+"霍尔"
+],
+"1 импульс на цикл": [
+"1 pulse per cycle",
+"每循环 1 个脉冲"
+],
+"Пуск «по коленвалу» с потерей точности или запрет пуска": [
+"Starting “by the crankshaft” with loss of accuracy, or start inhibited",
+"“按曲轴”启动但精度下降，或禁止启动"
+],
+"TDC (малооборотные)": [
+"TDC (low-speed engines)",
+"TDC（低速机）"
+],
+"Индуктивные, дублированные": [
+"Inductive, duplicated",
+"电感式，冗余"
+],
+"по одному на цилиндр": [
+"one per cylinder",
+"每缸一个"
+],
+"Переход на резервный канал, сигнализация": [
+"Switch to the backup channel, alarm",
+"切换至备用通道，报警"
+],
+"Давление в рейле": [
+"Rail pressure",
+"共轨压力"
+],
+"Пьезорезистивный, 0,5–4,5 В": [
+"Piezoresistive, 0.5–4.5 V",
+"压阻式，0.5–4.5 V"
+],
+"HS CR 1600–2500 бар; малооборотный FO 600–1000 бар": [
+"HS CR 1600–2500 bar; low-speed FO 600–1000 bar",
+"高速 CR 1600–2500 bar；低速机 FO 600–1000 bar"
+],
+"Ограничение мощности или останов": [
+"Power limitation or stop",
+"限功率或停机"
+],
+"Давление наддува ({0}MAP{1})": [
+"Boost pressure ({0}MAP{1})",
+"增压压力（{0}MAP{1}）"
+],
+"Абсолютный, 0,5–4,5 В": [
+"Absolute, 0.5–4.5 V",
+"绝压式，0.5–4.5 V"
+],
+"1,5–4,5 бар абс.": [
+"1.5–4.5 bar abs.",
+"1.5–4.5 bar 绝压"
+],
+"Дым-лимитер уходит в консервативную карту": [
+"The smoke limiter falls back to a conservative map",
+"冒烟限制器转入保守脉谱图"
+],
+"Температура {0}ОЖ{1}/масла": [
+"{0}Coolant{1}/oil temperature",
+"{0}冷却液{1}/机油温度"
+],
+"Подстановка «безопасного» значения, дерейт": [
+"A “safe” value is substituted, derate",
+"代入“安全”值，降功率"
+],
+"Давление масла": [
+"Oil pressure",
+"机油压力"
+],
+"Резистивный / 4–20 мА": [
+"Resistive / 4–20 mA",
+"电阻式 / 4–20 mA"
+],
+"1–6 бар": [
+"1–6 bar",
+"1–6 bar"
+],
+"Аварийная защита отдельным контуром": [
+"Emergency protection by a separate loop",
+"由独立回路进行紧急保护"
+],
+"Температура выхлопа по цилиндрам": [
+"Exhaust temperature by cylinder",
+"各缸排气温度"
+],
+"Термопара K/N": [
+"K/N thermocouple",
+"K/N 型热电偶"
+],
+"Сигнализация дисбаланса цилиндра": [
+"Cylinder imbalance alarm",
+"气缸不平衡报警"
+],
+"Давление в цилиндре": [
+"Cylinder pressure",
+"气缸压力"
+],
+"Пьезокварц (индикаторный канал)": [
+"Piezo quartz (indicator channel)",
+"压电石英（示功通道）"
+],
+"до 200+ бар": [
+"up to 200+ bar",
+"可达 200+ bar"
+],
+"Отключение цилиндрового замкнутого контроля": [
+"Closed-loop cylinder control is switched off",
+"关闭气缸闭环控制"
+],
+"Детонация/пропуски": [
+"Knock/misfire",
+"爆震/失火"
+],
+"Датчик давления или структурный шум": [
+"Pressure sensor or structure-borne noise",
+"压力传感器或结构噪声"
+],
+"окно по углу": [
+"angle window",
+"角度窗口"
+],
+"Сдвиг впрыска, коррекция смеси, дерейт цилиндра": [
+"Injection shift, mixture correction, cylinder derate",
+"调整喷射、修正混合气、单缸降功率"
+],
+"Керамический зонд с подогревом": [
+"Heated ceramic probe",
+"加热式陶瓷探头"
+],
+"Модельная дозация, дерейт по правилам": [
+"Model-based dosing, derate as the rules require",
+"基于模型计量，按规则降功率"
+],
+"Утечки газа (DF)": [
+"Gas leaks (DF)",
+"燃气泄漏 (DF)"
+],
+"Каталитические/{0}ИК{1} датчики CH4": [
+"Catalytic/{0}IR{1} CH4 sensors",
+"催化/{0}红外{1} CH4 传感器"
+],
+"% {0}НКПР{1}": [
+"% {0}LEL{1}",
+"% {0}LEL{1}"
+],
+"{0}ESD{1}: мастер-клапан, продувка, переход на дизель": [
+"{0}ESD{1}: master valve, purge, changeover to diesel",
+"{0}ESD{1}：主阀、吹扫、切换至柴油"
+],
+"Туман масла в картере ({0}OMD{1})": [
+"Oil mist in the crankcase ({0}OMD{1})",
+"曲轴箱油雾（{0}OMD{1}）"
+],
+"Оптический": [
+"Optical",
+"光学式"
+],
+"мг/л": [
+"mg/l",
+"毫克/升"
+],
+"Независимый {0}shutdown{1}": [
+"Independent {0}shutdown{1}",
+"独立 {0}shutdown{1}"
+],
+"Температура подшипников": [
+"Bearing temperature",
+"轴承温度"
+],
+"{0}PT100{1}/термопары": [
+"{0}PT100{1}/thermocouples",
+"{0}PT100{1}/热电偶"
+],
+"{0}Slowdown{1}/shutdown по классу": [
+"{0}Slowdown{1}/shutdown as class requires",
+"按船级要求 {0}Slowdown{1}/shutdown"
+],
+"Уровень воды в топливе": [
+"Water level in fuel",
+"燃油含水液位"
+],
+"Ёмкостный/поплавковый": [
+"Capacitive/float",
+"电容式/浮子式"
+],
+"Сигнализация, иногда дерейт": [
+"Alarm, sometimes derate",
+"报警，有时降功率"
+],
+"3.2 Исполнительные механизмы": [
+"3.2 Actuators",
+"3.2 执行器"
+],
+"Таблица 4 — Актуаторы: что делает и где встречается": [
+"Table 4 — Actuators: what they do and where they are found",
+"表 4——执行器：作用与应用"
+],
+"Механизм": [
+"Device",
+"装置"
+],
+"Что делает": [
+"What it does",
+"作用"
+],
+"Где встречается": [
+"Where it is found",
+"应用"
+],
+"Форсунка соленоид/пьезо": [
+"Solenoid/piezo injector",
+"电磁/压电喷油器"
+],
+"Доза и форма впрыска": [
+"Injection dose and shape",
+"喷射量和形式"
+],
+"Все {0}Common Rail{1} дизели": [
+"All {0}Common Rail{1} diesels",
+"所有 {0}Common Rail{1} 柴油机"
+],
+"Насос-форсунка (unit injector)": [
+"Unit injector",
+"泵喷嘴 (unit injector)"
+],
+"Давление создаётся в цилиндровом узле": [
+"Pressure is generated in the cylinder unit",
+"压力在气缸单元内产生"
+],
+"Старые {0}Cat{1}/Detroit, часть {2}MTU{3}": [
+"Older {0}Cat{1}/Detroit, some {2}MTU{3}",
+"老款 {0}Cat{1}/Detroit、部分 {2}MTU{3}"
+],
+"Гидравлическое управление впрыском": [
+"Hydraulic control of injection",
+"液压控制喷射"
+],
+"{0}ELGI{1} и газовый блок": [
+"{0}ELGI{1} and the gas block",
+"{0}ELGI{1} 和气体单元"
+],
+"Впрыск газа под высоким давлением": [
+"High-pressure gas injection",
+"高压气体喷射"
+],
+"Клапан газа низкого давления": [
+"Low-pressure gas valve",
+"低压气体阀"
+],
+"Газ во впуск/продувку, цикл {0}Otto{1}": [
+"Gas into the intake/scavenging, {0}Otto{1} cycle",
+"气体进入进气/扫气，{0}Otto{1} 循环"
+],
+"Гидропривод выпускного клапана": [
+"Hydraulic drive of the exhaust valve",
+"排气阀液压驱动"
+],
+"Электронные «фазы» вместо кулачка": [
+"Electronic “timing” instead of a cam",
+"电子“正时”代替凸轮"
+],
+"Привод рейки ТНВД": [
+"Injection pump rack drive",
+"高压油泵齿条驱动"
+],
+"Электронный регулятор оборотов": [
+"Electronic speed governor",
+"电子调速器"
+],
+"Поколение 2": [
+"Generation 2",
+"第 2 代"
+],
+"{0}Wastegate{1} / VGT / байпас": [
+"{0}Wastegate{1} / VGT / bypass",
+"{0}Wastegate{1} / VGT / 旁通"
+],
+"Управление наддувом": [
+"Boost control",
+"增压控制"
+],
+"Четырёхтактные": [
+"Four-stroke engines",
+"四冲程机"
+],
+"EGR-клапан и блоуэр": [
+"EGR valve and blower",
+"EGR 阀和鼓风机"
+],
+"Рециркуляция для {0}Tier{1} III": [
+"Recirculation for {0}Tier{1} III",
+"为满足 {0}Tier{1} III 的再循环"
+],
+"Дозатор мочевины": [
+"Urea doser",
+"尿素计量器"
+],
+"Tier III / {0}EPA{1} на четырёхтактных": [
+"Tier III / {0}EPA{1} on four-stroke engines",
+"四冲程机满足 Tier III / {0}EPA{1}"
+],
+"Alpha Lubricator / лубрикаторы": [
+"Alpha Lubricator / lubricators",
+"Alpha Lubricator / 注油器"
+],
+"Порционная цилиндровая смазка": [
+"Metered cylinder lubrication",
+"定量气缸润滑"
+],
+"Малооборотные": [
+"Low-speed engines",
+"低速机"
+],
+"Электронный актуатор дросселя": [
+"Electronic throttle actuator",
+"电子节气门执行器"
+],
+"Воздух/реверс, {0}DBW{1}": [
+"Air/shift, {0}DBW{1}",
+"进气/换挡，{0}DBW{1}"
+],
+"Катера, DF-генераторы": [
+"Boats, DF generators",
+"快艇、DF 发电机"
+],
+"{0}Цифры для памяти:{1} пилотная порция дизеля на ME-GI — единицы процентов энергии, на X-DF (Otto, низкое давление) — порядка 1 %; давление газа ME-GI ~300 бар, X-DF — низкое (единицы–десятки бар, зависит от модели); цилиндровая смазка типично 0,6–1,2 г/кВт·ч с подбором BN масла под серу топлива; окно SCR ~300–450 °C (на малой нагрузке — проблема).": [
+"{0}Figures to remember:{1} the diesel pilot dose on ME-GI is a few per cent of the energy, on X-DF (Otto, low pressure) about 1%; ME-GI gas pressure ~300 bar, X-DF low (units to tens of bar, depending on the model); cylinder lubrication is typically 0.6–1.2 g/kWh with the oil BN matched to fuel sulphur; the SCR window is ~300–450 °C (a problem at low load).",
+"{0}值得记住的数字：{1}ME-GI 的柴油引燃量为能量的百分之几，X-DF（Otto，低压）约 1%；ME-GI 气体压力约 300 bar，X-DF 较低（几至几十 bar，视型号而定）；气缸润滑通常 0.6–1.2 克/千瓦时，油的 BN 按燃油含硫量选择；SCR 窗口约 300–450 °C（低负荷时是问题）。"
+],
+"4.1 Три слоя внутри одного ЭБУ": [
+"4.1 Three layers inside one ECU",
+"4.1 一个 ECU 内的三层"
+],
+"{0}Карты ({1}feedforward{2}).{3} Обороты + нагрузка → базовые уставки: давление рейла, SOI, длительность, наддув, λ. Результат стендовой калибровки, тысячи точек.": [
+"{0}Maps ({1}feedforward{2}).{3} Speed + load → base setpoints: rail pressure, SOI, duration, boost, λ. The result of test-bench calibration, thousands of points.",
+"{0}脉谱图（{1}feedforward{2}）。{3}转速 + 负荷 → 基本设定值：共轨压力、SOI、持续时间、增压、λ。由台架标定得出，数千个点。"
+],
+"{0}Замкнутые контуры ({1}PID{2} и наблюдатели).{3} Давление рейла, λ, температуры, обороты, наддув. Карты дают «примерно правильно», контур доводит до точного.": [
+"{0}Closed loops ({1}PID{2} and observers).{3} Rail pressure, λ, temperatures, speed, boost. Maps give “roughly right”, and the loop makes it exact.",
+"{0}闭环（{1}PID{2} 和观测器）。{3}共轨压力、λ、温度、转速、增压。脉谱图给出“大致正确”，闭环使其精确。"
+],
+"{0}Ограничители и арбитры.{1} Дым-лимитер, тепловой дерейт, детонация, защита вала/коробки, дерейт по NOx и мочевине. Побеждает {2}самое консервативное{3} требование.": [
+"{0}Limiters and arbiters.{1} Smoke limiter, thermal derate, knock, shaft/gearbox protection, NOx and urea derate. {2}The most conservative{3} demand wins.",
+"{0}限制器与仲裁器。{1}冒烟限制、热降功率、爆震、轴/齿轮箱保护、NOx 和尿素降功率。{2}最保守的{3}要求优先。"
+],
+"4.2 Регулятор оборотов: то, что отличает судно от автомобиля": [
+"4.2 The speed governor: what sets a ship apart from a car",
+"4.2 调速器：船与汽车的区别"
+],
+"Таблица 5 — Режимы регулирования оборотов и мощности": [
+"Table 5 — Speed and power control modes",
+"表 5——转速与功率调节模式"
+],
+"Режим": [
+"Mode",
+"模式"
+],
+"Суть": [
+"Essence",
+"要点"
+],
+"Где нужен": [
+"Where it is needed",
+"应用场合"
+],
+"{0}Isochronous{1} (астатический)": [
+"{0}Isochronous{1}",
+"{0}Isochronous{1}（无差）"
+],
+"Обороты и частота держатся независимо от нагрузки": [
+"Speed and frequency are held regardless of load",
+"转速和频率不随负荷变化"
+],
+"Один {0}ДГ{1} в сети, изолированный режим": [
+"One {0}generator set{1} on the grid, isolated mode",
+"单台{0}柴油发电机{1}供电，孤网模式"
+],
+"{0}Droop{1} 3–5 % (статический)": [
+"{0}Droop{1} 3–5%",
+"{0}Droop{1} 3–5%（有差）"
+],
+"Обороты слегка падают с нагрузкой": [
+"Speed drops slightly with load",
+"转速随负荷略降"
+],
+"Параллельная работа ДГ: без {0}droop{1} нагрузка «гуляет»": [
+"Parallel generator sets: without {0}droop{1} the load wanders",
+"发电机并联：没有 {0}droop{1} 负荷会“游走”"
+],
+"Распределение активной и реактивной нагрузки": [
+"Active and reactive load sharing",
+"有功和无功负荷分配"
+],
+"{0}PMS{1} судовой электростанции": [
+"The ship power plant’s {0}PMS{1}",
+"船舶电站 {0}PMS{1}"
+],
+"Автозапуск и останов агрегатов по нагрузке": [
+"Automatic start and stop of sets by load",
+"按负荷自动启停机组"
+],
+"PMS, экономия моточасов": [
+"PMS, saving running hours",
+"PMS，节省运行小时"
+],
+"Сброс неответственных потребителей при перегрузе": [
+"Shedding non-essential consumers on overload",
+"过载时卸载非重要负荷"
+],
+"Предотвращение {0}blackout{1}": [
+"Preventing a {0}blackout{1}",
+"防止 {0}blackout{1}"
+],
+"Speed/torque mode гребного вала": [
+"Speed/torque mode of the propeller shaft",
+"螺旋桨轴 Speed/torque 模式"
+],
+"Обороты или тяга по рукоятке": [
+"Speed or thrust by the lever",
+"按手柄控制转速或推力"
+],
+"Главная установка, {0}CPP/FPP{1}": [
+"Main propulsion, {0}CPP/FPP{1}",
+"主推进装置，{0}CPP/FPP{1}"
+],
+"Требования к переходным процессам нормируются {0}{1}ISO{2} 8528{3} (классы G2/G3 для ДГ): провал частоты при набросе и время восстановления. Поэтому «дизель-генератор с электронным регулятором» ≠ «любой электронный регулятор»: калибровка под наброс важнее красивой карты.": [
+"Requirements for transients are set by {0}{1}ISO{2} 8528{3} (classes G2/G3 for generator sets): frequency dip on load step and recovery time. So “a diesel generator with an electronic governor” ≠ “any electronic governor”: calibration for load steps matters more than a pretty map.",
+"瞬态要求由 {0}{1}ISO{2} 8528{3} 规定（发电机组 G2/G3 级）：突加负荷时的频率跌落和恢复时间。因此“带电子调速器的柴油发电机” ≠ “任意电子调速器”：针对突加负荷的标定比漂亮的脉谱图更重要。"
+],
+"4.3 Продвинутые контуры — признак поколения 4": [
+"4.3 Advanced loops: the mark of generation 4",
+"4.3 高级回路——第 4 代的标志"
+],
+"{0}Балансировка по давлению в цилиндре:{1} по индикаторной диаграмме вычисляются {2}CA50{3} (угол 50 % выгорания) и {4}IMEP{5}; ЭБУ выравнивает цилиндры по работе, а не по одинаковой длительности впрыска.": [
+"{0}Cylinder pressure balancing:{1} {2}CA50{3} (the angle of 50% burn) and {4}IMEP{5} are computed from the indicator diagram; the ECU equalises cylinders by work done, not by equal injection duration.",
+"{0}按气缸压力平衡：{1}由示功图计算 {2}CA50{3}（50% 燃烧角）和 {4}IMEP{5}；ECU 按做功而非相同喷射时长平衡各缸。"
+],
+"{0}Knock/misfire control на газовых:{1} сдвиг момента зажигания и впрыска пилота, коррекция λ; при устойчивой детонации — переход на дизель.": [
+"{0}Knock/misfire control on gas engines:{1} shifting ignition and pilot injection timing, λ correction; with steady knock, changeover to diesel.",
+"{0}燃气机 Knock/misfire control：{1}调整点火和引燃喷射时刻、修正 λ；持续爆震时切换至柴油。"
+],
+"{0}{1}Lambda{2} control:{3} для Otto-DF λ порядка 1,7–2,0; выход из окна = детонация или пропуски → мгновенная коррекция.": [
+"{0}{1}Lambda{2} control:{3} for Otto-DF λ is about 1.7–2.0; leaving the window = knock or misfire → instant correction.",
+"{0}{1}Lambda{2} control：{3}Otto-DF 的 λ 约 1.7–2.0；超出窗口 = 爆震或失火 → 立即修正。"
+],
+"{0}SCR-дозация:{1} модель NOx + датчик NOx + температура; защита от {2}ammonia slip{3}; при пустом баке мочевины — законный дерейт ({4}inducement{5}), а не отключение.": [
+"{0}SCR dosing:{1} NOx model + NOx sensor + temperature; protection against {2}ammonia slip{3}; with an empty urea tank, a lawful derate ({4}inducement{5}), not a shutdown.",
+"{0}SCR 计量：{1}NOx 模型 + NOx 传感器 + 温度；防止 {2}ammonia slip{3}；尿素罐空时按规定降功率（{4}inducement{5}），而非停用。"
+],
+"{0}EGR:{1} доля рециркуляции по нагрузке, блоуэр, обработка и сброс конденсата и промывочной воды.": [
+"{0}EGR:{1} recirculation share by load, blower, treatment and discharge of condensate and wash water.",
+"{0}EGR：{1}按负荷确定再循环比例、鼓风机、冷凝水和洗涤水的处理与排放。"
+],
+"{0}Управление газом (DF/GI):{1} окно впрыска, контроль давления и утечек, двойные стенки, вентиляция, азотная продувка, автоматический переход на жидкое топливо с журналом причин.": [
+"{0}Gas control (DF/GI):{1} injection window, pressure and leak monitoring, double walls, ventilation, nitrogen purging, automatic changeover to liquid fuel with a log of reasons.",
+"{0}燃气控制 (DF/GI)：{1}喷射窗口、压力和泄漏监测、双壁管、通风、氮气吹扫、自动切换至液体燃料并记录原因。"
+],
+"{0}Цилиндровая смазка:{1} дозирование по нагрузке и сере топлива, синхронизация с положением поршня; тренд расхода масла — ранний индикатор износа гильзы.": [
+"{0}Cylinder lubrication:{1} metering by load and fuel sulphur, synchronised with piston position; the oil consumption trend is an early sign of liner wear.",
+"{0}气缸润滑：{1}按负荷和燃油含硫量计量，与活塞位置同步；油耗趋势是缸套磨损的早期指标。"
+],
+"Таблица 6 — Четыре уровня электроники судовой двигательной установки": [
+"Table 6 — Four levels of electronics in a marine propulsion plant",
+"表 6——船舶动力装置电子系统的四个层级"
+],
+"Уровень": [
+"Level",
+"层级"
+],
+"Примеры": [
+"Examples",
+"示例"
+],
+"Время реакции": [
+"Response time",
+"响应时间"
+],
+"1. Контроллер двигателя ({0}ECU{1}/{2}ECM{3}/{4}EMS{5})": [
+"1. Engine controller ({0}ECU{1}/{2}ECM{3}/{4}EMS{5})",
+"1. 发动机控制器（{0}ECU{1}/{2}ECM{3}/{4}EMS{5}）"
+],
+"Впрыск, фазы, наддув, EGR/SCR, регулирование оборотов": [
+"Injection, timing, boost, EGR/SCR, speed control",
+"喷射、正时、增压、EGR/SCR、转速调节"
+],
+"единицы мс (угловые события — мкс)": [
+"a few ms (angular events — µs)",
+"几毫秒（角度事件为微秒级）"
+],
+"2. Защита (Safety/{0}Shutdown{1}/ESD)": [
+"2. Protection (Safety/{0}Shutdown{1}/ESD)",
+"2. 保护（Safety/{0}Shutdown{1}/ESD）"
+],
+"Независимая аварийная остановка и сброс нагрузки": [
+"Independent emergency stop and load reduction",
+"独立紧急停机和减负荷"
+],
+"Safety-модуль WECS, UNIC, {0}SaCoSone{1}; отдельные реле и {2}ПЛК{3}, OMD": [
+"WECS safety module, UNIC, {0}SaCoSone{1}; separate relays and {2}PLCs{3}, OMD",
+"WECS 安全模块、UNIC、{0}SaCoSone{1}；独立继电器和 {2}PLC{3}、OMD"
+],
+"десятки мс": [
+"tens of ms",
+"几十毫秒"
+],
+"3. Автоматизация судна ({0}AMS{1}, {2}ДАУ{3}, PMS)": [
+"3. Ship automation ({0}AMS{1}, {2}remote control{3}, PMS)",
+"3. 船舶自动化（{0}AMS{1}、{2}主机遥控{3}、PMS）"
+],
+"Сигнализация, дистанционное управление, распределение мощности": [
+"Alarms, remote control, power distribution",
+"报警、遥控、功率分配"
+],
+"сотни мс": [
+"hundreds of ms",
+"数百毫秒"
+],
+"4. Данные и аналитика": [
+"4. Data and analytics",
+"4. 数据与分析"
+],
+"Мониторинг состояния, предиктив, отчёты по выбросам и топливу": [
+"Condition monitoring, prediction, emission and fuel reports",
+"状态监测、预测、排放和燃油报告"
+],
+"WinGD WiDE, MAN CEON, Wärtsilä Expert Insight, облачные платформы": [
+"WinGD WiDE, MAN CEON, Wärtsilä Expert Insight, cloud platforms",
+"WinGD WiDE、MAN CEON、Wärtsilä Expert Insight、云平台"
+],
+"секунды и дольше": [
+"seconds and longer",
+"数秒及更长"
+],
+"{0}Почему разделение обязательно.{1} Если один процессор считает и впрыск, и «пора глушить», его отказ убивает обе функции. Поэтому класс требует: остановка по превышению оборотов и по критически низкому давлению масла {2}не зависит{3} от основного ЭБУ (отдельный датчик, отдельная логика, часто аппаратная), а команды «стоп» проходят и по шине, и отдельным проводом.": [
+"{0}Why the split is compulsory.{1} If one processor computes both injection and “time to shut down”, its failure kills both functions. So class requires that the overspeed stop and the critically low oil pressure stop {2}do not depend{3} on the main ECU (separate sensor, separate logic, often hardware), and that “stop” commands go both over the bus and by a separate wire.",
+"{0}为什么必须分离。{1}如果同一处理器既计算喷射又判断“该停机了”，它失效会使两种功能同时丧失。因此船级要求：超速停机和机油压力极低停机{2}不依赖{3}主 ECU（独立传感器、独立逻辑，通常为硬件），“停止”指令同时通过总线和独立导线传送。"
+],
+"5.1 Slowdown против Shutdown": [
+"5.1 Slowdown versus shutdown",
+"5.1 Slowdown 与 Shutdown"
+],
+"Таблица 7 — Типовая логика защиты (точные уставки — в {0}Service Manual{1})": [
+"Table 7 — Typical protection logic (exact setpoints are in the {0}Service Manual{1})",
+"表 7——典型保护逻辑（准确设定值见 {0}Service Manual{1}）"
+],
+"Реакция": [
+"Reaction",
+"反应"
+],
+"Типовые причины": [
+"Typical causes",
+"典型原因"
+],
+"Slowdown (снижение нагрузки)": [
+"Slowdown (load reduction)",
+"Slowdown（减负荷）"
+],
+"Высокая температура ОЖ и масла, высокая температура наддува, отклонение температуры выхлопа цилиндра, отказ лубрикатора, засорение фильтра": [
+"High coolant and oil temperature, high charge air temperature, cylinder exhaust temperature deviation, lubricator failure, clogged filter",
+"冷却液和机油高温、增压空气高温、气缸排温偏差、注油器故障、滤清器堵塞"
+],
+"Shutdown (останов)": [
+"Shutdown (stop)",
+"Shutdown（停机）"
+],
+"Превышение оборотов (обычно ~112–115 % номинала, независимый канал), критически низкое давление масла, туман масла в картере, пожар в продувочном ресивере, аварийный стоп": [
+"Overspeed (usually ~112–115% of rated, independent channel), critically low oil pressure, crankcase oil mist, fire in the scavenge receiver, emergency stop",
+"超速（通常为额定值约 112–115%，独立通道）、机油压力极低、曲轴箱油雾、扫气箱着火、紧急停机"
+],
+"Для главной установки класс допускает override части shutdown в аварийной ситуации — {0}кроме превышения оборотов{1}": [
+"For main propulsion, class allows some shutdowns to be overridden in an emergency — {0}except overspeed{1}",
+"对于主推进装置，船级允许在紧急情况下 override 部分 shutdown——{0}超速除外{1}"
+],
+"5.2 Резервирование и функциональная безопасность": [
+"5.2 Redundancy and functional safety",
+"5.2 冗余与功能安全"
+],
+"Двойное питание от разных шин 24 В (или {0}АКБ{1} + {2}UPS{3}), двойная шина CAN A/B.": [
+"Dual supply from different 24 V buses (or {0}battery{1} + {2}UPS{3}), dual CAN bus A/B.",
+"由不同 24 V 母线双路供电（或{0}蓄电池{1} + {2}UPS{3}），双 CAN 总线 A/B。"
+],
+"Отказ одного цилиндрового модуля ({0}CCU{1}/FCM) не останавливает двигатель — работа с отключённым цилиндром и дерейтом.": [
+"Failure of one cylinder module ({0}CCU{1}/FCM) does not stop the engine: it runs with that cylinder cut out and derated.",
+"单个气缸模块（{0}CCU{1}/FCM）失效不会使发动机停机——切除该缸并降功率运行。"
+],
+"Кольца Ethernet (MRP), {0}PRP{1}/{2}HSR{3} по IEC 62439-3 для критичных сетей.": [
+"Ethernet rings (MRP), {0}PRP{1}/{2}HSR{3} to IEC 62439-3 for critical networks.",
+"关键网络采用以太网环网 (MRP)、符合 IEC 62439-3 的 {0}PRP{1}/{2}HSR{3}。"
+],
+"Голосование 2oo2/2oo3 для аварийных каналов; {0}de-energize to trip{1} как {2}fail-safe{3}.": [
+"2oo2/2oo3 voting for emergency channels; {0}de-energize to trip{1} as the {2}fail-safe{3}.",
+"紧急通道采用 2oo2/2oo3 表决；{0}de-energize to trip{1} 作为 {2}fail-safe{3}。"
+],
+"{0}SIL{1} по IEC 61508 для контура защиты (типично SIL 2 — проектное решение, а не универсальная цифра).": [
+"{0}SIL{1} to IEC 61508 for the protection loop (typically SIL 2 — a design decision, not a universal figure).",
+"保护回路按 IEC 61508 的 {0}SIL{1}（通常为 SIL 2——这是设计决定，而非通用数值）。"
+],
+"Таблица 8 — Четыре поколения управления — все четыре до сих пор на флоте": [
+"Table 8 — Four generations of control, all four still in service",
+"表 8——四代控制系统，至今都仍在船上使用"
+],
+"Поколение": [
+"Generation",
+"代次"
+],
+"Что управляется электроникой": [
+"What the electronics control",
+"电子系统控制什么"
+],
+"Типичные двигатели": [
+"Typical engines",
+"典型发动机"
+],
+"Примеры решений": [
+"Examples",
+"方案示例"
+],
+"Эпоха": [
+"Era",
+"年代"
+],
+"1. Механическое": [
+"1. Mechanical",
+"1. 机械式"
+],
+"Ничего: обороты держит механический регулятор, впрыск задаёт кулачковый вал": [
+"Nothing: a mechanical governor holds the speed and a camshaft sets the injection",
+"无：机械调速器维持转速，凸轮轴决定喷射"
+],
+"Старые средне- и малооборотные дизели, вспомогательные ДГ": [
+"Old medium- and low-speed diesels, auxiliary generator sets",
+"老式中低速柴油机、辅助发电机组"
+],
+"Механико-гидравлические регуляторы {0}Woodward{1} UG/PG": [
+"{0}Woodward{1} UG/PG mechanical-hydraulic governors",
+"{0}Woodward{1} UG/PG 机械液压调速器"
+],
+"до 1980-х, на флоте до сих пор": [
+"until the 1980s, still in service",
+"至 1980 年代，船上仍在使用"
+],
+"2. Электронный регулятор": [
+"2. Electronic governor",
+"2. 电子调速器"
+],
+"Только поддержание оборотов (рейка ТНВД) и защита": [
+"Only speed control (pump rack) and protection",
+"仅维持转速（油泵齿条）和保护"
+],
+"Дизель-генераторы, вспомогательные двигатели": [
+"Generator sets, auxiliary engines",
+"柴油发电机组、辅机"
+],
+"1980–2000-е": [
+"1980s–2000s",
+"1980–2000 年代"
+],
+"3. Электронный впрыск (Common Rail)": [
+"3. Electronic injection (Common Rail)",
+"3. 电子喷射 (Common Rail)"
+],
+"Давление в рейле, момент и длительность впрыска, наддув, EGR/SCR": [
+"Rail pressure, injection timing and duration, boost, EGR/SCR",
+"共轨压力、喷射时刻和时长、增压、EGR/SCR"
+],
+"Высоко- и среднеоборотные четырёхтактные дизели": [
+"High- and medium-speed four-stroke diesels",
+"高速和中速四冲程柴油机"
+],
+"с 1996 по наши дни": [
+"from 1996 to the present",
+"1996 年至今"
+],
+"4. Полностью электронный": [
+"4. Fully electronic",
+"4. 全电子式"
+],
+"Впрыск, выпускные клапаны, смазка цилиндров, подача газа, балансировка": [
+"Injection, exhaust valves, cylinder lubrication, gas supply, balancing",
+"喷射、排气阀、气缸润滑、供气、平衡"
+],
+"Малооборотные двухтактные и двухтопливные DF/GI/X-DF": [
+"Low-speed two-stroke and dual-fuel DF/GI/X-DF",
+"低速二冲程及双燃料 DF/GI/X-DF"
+],
+"с 2000-х по наши дни": [
+"from the 2000s to the present",
+"2000 年代至今"
+],
+"{0}Как отличить в порту за 30 секунд:{1} есть рейл и датчик давления рейла → поколение 3+. Нет рейла, но есть актуатор на ТНВД и электронный регулятор → 2. Только тяги и «грибок» регулятора → 1. Отдельные модули на каждом цилиндре и гидравлика вместо кулачка → 4.": [
+"{0}How to tell in port in 30 seconds:{1} a rail and a rail pressure sensor → generation 3+. No rail, but an actuator on the injection pump and an electronic governor → 2. Only rods and a governor “mushroom” → 1. Separate modules on each cylinder and hydraulics instead of cams → 4.",
+"{0}如何在港口 30 秒内辨别：{1}有共轨和共轨压力传感器 → 第 3 代及以上。无共轨，但油泵上有执行器和电子调速器 → 第 2 代。只有拉杆和调速器“蘑菇头” → 第 1 代。每缸独立模块、液压代替凸轮 → 第 4 代。"
+],
+"Внутри контроллера обычно несколько физических модулей. У MAN ME это ECU (главный), CCU (по цилиндру), {0}ACU{1} (вспомогательные), {2}EICU{3} (интерфейс к судовой автоматике) и панели {4}MOP{5} A/B. У WinGD — WECS-9520 с модулями {6}FCM-20{7} по цилиндрам. Такое разделение даёт резервирование: отказ одного цилиндрового модуля не останавливает остальные.": [
+"A controller usually contains several physical modules. On MAN ME these are the ECU (main), CCU (per cylinder), {0}ACU{1} (auxiliaries), {2}EICU{3} (interface to ship automation) and {4}MOP{5} A/B panels. On WinGD it is WECS-9520 with {6}FCM-20{7} modules per cylinder. This split provides redundancy: the failure of one cylinder module does not stop the others.",
+"控制器内通常有多个物理模块。MAN ME 有 ECU（主）、CCU（每缸）、{0}ACU{1}（辅助）、{2}EICU{3}（与船舶自动化接口）和 {4}MOP{5} A/B 面板。WinGD 为 WECS-9520，每缸配 {6}FCM-20{7} 模块。这种划分提供冗余：一个气缸模块失效不会使其他模块停止。"
+],
+"{0}Двухтопливные — отдельный класс.{1} DF, GI, X-DF, ME-GI, {2}ME-LGIM{3}, {4}ME-LGIA{5} добавляют газовый тракт с двойными стенками, мастер-клапан и блокировку, вентиляцию, датчики CH4, продувку азотом, логику переключения топлива и контроль метанового проскока. Модулей и датчиков заметно больше, а ESD-контур длиннее, чем у дизеля.": [
+"{0}Dual-fuel engines are a class of their own.{1} DF, GI, X-DF, ME-GI, {2}ME-LGIM{3} and {4}ME-LGIA{5} add a double-walled gas line, master valve and interlock, ventilation, CH4 sensors, nitrogen purging, fuel changeover logic and methane slip control. There are noticeably more modules and sensors, and the ESD loop is longer than on a diesel.",
+"{0}双燃料是单独的类别。{1}DF、GI、X-DF、ME-GI、{2}ME-LGIM{3}、{4}ME-LGIA{5} 增加了双壁气体管路、主阀和联锁、通风、CH4 传感器、氮气吹扫、燃料切换逻辑和甲烷逃逸控制。模块和传感器明显更多，ESD 回路也比柴油机长。"
+],
+"7.1 Большие и средние двигатели": [
+"7.1 Large and medium engines",
+"7.1 大型和中型发动机"
+],
+"Таблица 9 — Платформы управления по производителям": [
+"Table 9 — Control platforms by maker",
+"表 9——各厂家控制平台"
+],
+"Производитель": [
+"Maker",
+"厂家"
+],
+"Двигатели": [
+"Engines",
+"发动机"
+],
+"Платформа управления": [
+"Control platform",
+"控制平台"
+],
+"Интерфейсы наружу": [
+"External interfaces",
+"外部接口"
+],
+"Двухтактные ME-C, ME-B, ME-GI/GA, LGIM/LGIP": [
+"Two-stroke ME-C, ME-B, ME-GI/GA, LGIM/LGIP",
+"二冲程 ME-C、ME-B、ME-GI/GA、LGIM/LGIP"
+],
+"ME-ECS: ECU, CCU, ACU, EICU, панели MOP A/B": [
+"ME-ECS: ECU, CCU, ACU, EICU, MOP A/B panels",
+"ME-ECS：ECU、CCU、ACU、EICU、MOP A/B 面板"
+],
+"CAN между модулями; {0}Modbus RTU{1}/{2}TCP{3} и Ethernet к ДАУ; жёсткие провода для критичных команд": [
+"CAN between modules; {0}Modbus RTU{1}/{2}TCP{3} and Ethernet to remote control; hard wires for critical commands",
+"模块间用 CAN；{0}Modbus RTU{1}/{2}TCP{3} 和以太网接主机遥控；关键指令用硬线"
+],
+"WECS-9520, модули FCM-20 по цилиндрам": [
+"WECS-9520, FCM-20 modules per cylinder",
+"WECS-9520，每缸 FCM-20 模块"
+],
+"CAN внутри; Modbus RTU/TCP к ДАУ и дистанционному управлению": [
+"CAN inside; Modbus RTU/TCP to remote control",
+"内部 CAN；Modbus RTU/TCP 接主机遥控"
+],
+"MAN ES (четырёхтактные)": [
+"MAN ES (four-stroke)",
+"MAN ES（四冲程）"
+],
+"SaCoS / SaCoSone (новые ревизии)": [
+"SaCoS / SaCoSone (new revisions)",
+"SaCoS / SaCoSone（新版本）"
+],
+"CAN внутри; Modbus и Ethernet к ДАУ": [
+"CAN inside; Modbus and Ethernet to remote control",
+"内部 CAN；Modbus 和以太网接主机遥控"
+],
+"ADEM A4 / ECM; {0}EMCP{1} для ДГ": [
+"ADEM A4 / ECM; {0}EMCP{1} for generator sets",
+"ADEM A4 / ECM；发电机组用 {0}EMCP{1}"
+],
+"J1939, CAT Data Link (проприетарный CAN), Modbus через шлюз": [
+"J1939, CAT Data Link (proprietary CAN), Modbus through a gateway",
+"J1939、CAT Data Link（专有 CAN）、经网关的 Modbus"
+],
+"Блоки CM (CM2150/2350/850 и др.), {0}PowerCommand{1} для ДГ": [
+"CM units (CM2150/2350/850 and others), {0}PowerCommand{1} for generator sets",
+"CM 单元（CM2150/2350/850 等），发电机组用 {0}PowerCommand{1}"
+],
+"J1939; Modbus и {0}NMEA 2000{1} через шлюз": [
+"J1939; Modbus and {0}NMEA 2000{1} through a gateway",
+"J1939；经网关的 Modbus 和 {0}NMEA 2000{1}"
+],
+"Серия D, колонки {0}IPS{1}": [
+"D series, {0}IPS{1} drives",
+"D 系列，{0}IPS{1} 尾机"
+],
+"EMS 2.x + {0}EVC{1} (судовой уровень)": [
+"EMS 2.x + {0}EVC{1} (vessel level)",
+"EMS 2.x + {0}EVC{1}（船级层）"
+],
+"CAN (J1939 и собственный профиль); NMEA 2000 через шлюз": [
+"CAN (J1939 and own profile); NMEA 2000 through a gateway",
+"CAN（J1939 及自有协议）；经网关的 NMEA 2000"
+],
+"ADEC (ECU разных поколений), MCS-5/MCS-6, бренд NautIQ": [
+"ADEC (ECUs of different generations), MCS-5/MCS-6, NautIQ brand",
+"ADEC（不同代次的 ECU）、MCS-5/MCS-6、NautIQ 品牌"
+],
+"Собственные ЭБУ Yanmar": [
+"Yanmar’s own ECUs",
+"Yanmar 自有 ECU"
+],
+"J1939; NMEA 2000 на прогулочных": [
+"J1939; NMEA 2000 on leisure engines",
+"J1939；休闲船用 NMEA 2000"
+],
+"Судовые 13-литровые, 4- и 6-цилиндровые": [
+"Marine 13-litre, 4- and 6-cylinder",
+"船用 13 升，4 缸和 6 缸"
+],
+"EMS / ECU производителя": [
+"Maker’s EMS / ECU",
+"厂家 EMS / ECU"
+],
+"Среднеоборотные ДГ": [
+"Medium-speed generator sets",
+"中速发电机组"
+],
+"Собственные контроллеры + ДАУ": [
+"Own controllers + remote control",
+"自有控制器 + 主机遥控"
+],
+"Modbus, CAN, дискретные сигналы": [
+"Modbus, CAN, digital signals",
+"Modbus、CAN、开关量信号"
+],
+"{0}Важно:{1} {2}VesselView{3} — бренд {4}{5}Mercury{6} {7}SmartCraft{8}{9}, а не Cummins. Историческая путаница возникла из {10}СП{11} Cummins {12}MerCruiser{13} Diesel. Для Cummins корректный инструментарий: {14}Insite{15} / InPower / PowerCommand, а NMEA 2000 — через штатный или сторонний шлюз ({16}Actisense{17}, {18}Yacht Devices{19}, {20}Maretron{21}). Номера ECU у MTU (7/8/9) и версии UNIC/SaCoSone различаются по сериям и годам — сверяйте по каталогу конкретной модели.": [
+"{0}Important:{1} {2}VesselView{3} is a {4}{5}Mercury{6} {7}SmartCraft{8}{9} brand, not Cummins. The confusion goes back to the {10}joint venture{11} Cummins {12}MerCruiser{13} Diesel. The right tools for Cummins are {14}Insite{15} / InPower / PowerCommand, and NMEA 2000 through the standard or a third-party gateway ({16}Actisense{17}, {18}Yacht Devices{19}, {20}Maretron{21}). MTU ECU numbers (7/8/9) and UNIC/SaCoSone versions differ by series and year: check the catalogue for your model.",
+"{0}重要：{1}{2}VesselView{3} 是 {4}{5}Mercury{6} {7}SmartCraft{8}{9} 品牌，而不是 Cummins。历史上的混淆源于{10}合资企业{11} Cummins {12}MerCruiser{13} Diesel。Cummins 的正确工具是 {14}Insite{15} / InPower / PowerCommand，NMEA 2000 通过原厂或第三方网关（{16}Actisense{17}、{18}Yacht Devices{19}、{20}Maretron{21}）。MTU 的 ECU 编号 (7/8/9) 和 UNIC/SaCoSone 版本因系列和年份而异——请按具体型号目录核对。"
+],
+"7.2 Подвесные моторы и малые суда": [
+"7.2 Outboards and small craft",
+"7.2 舷外机与小型船舶"
+],
+"Таблица 10 — Подвесные моторы: электроника, сеть, сервисный инструмент": [
+"Table 10 — Outboards: electronics, network, service tool",
+"表 10——舷外机：电子系统、网络、维修工具"
+],
+"Бренд": [
+"Brand",
+"品牌"
+],
+"Электроника": [
+"Electronics",
+"电子系统"
+],
+"Управление и сеть": [
+"Control and network",
+"控制与网络"
+],
+"Сервисный инструмент": [
+"Service tool",
+"维修工具"
+],
+"Проприетарный CAN SmartCraft; шлюз NMEA 2000; VesselView; JPO, {0}Skyhook{1}, Active Trim": [
+"Proprietary SmartCraft CAN; NMEA 2000 gateway; VesselView; JPO, {0}Skyhook{1}, Active Trim",
+"专有 SmartCraft CAN；NMEA 2000 网关；VesselView；JPO、{0}Skyhook{1}、Active Trim"
+],
+"ЭБУ {0}EFI{1}, {2}Command Link{3} / {4}Command Link Plus{5}": [
+"{0}EFI{1} ECU, {2}Command Link{3} / {4}Command Link Plus{5}",
+"{0}EFI{1} ECU、{2}Command Link{3} / {4}Command Link Plus{5}"
+],
+"CAN-сеть Command Link; шлюз NMEA 2000; {0}Helm Master{1} / Helm Master EX": [
+"Command Link CAN network; NMEA 2000 gateway; {0}Helm Master{1} / Helm Master EX",
+"Command Link CAN 网络；NMEA 2000 网关；{0}Helm Master{1} / Helm Master EX"
+],
+"ЭБУ EFI + {0}Lean Burn{1}, Precision Control (DBW)": [
+"EFI ECU + {0}Lean Burn{1}, Precision Control (DBW)",
+"EFI ECU + {0}Lean Burn{1}、Precision Control (DBW)"
+],
+"CAN, штатный или опциональный шлюз NMEA 2000": [
+"CAN, standard or optional NMEA 2000 gateway",
+"CAN，原装或选装 NMEA 2000 网关"
+],
+"ЭБУ EFI, BLAST, Lean Burn": [
+"EFI ECU, BLAST, Lean Burn",
+"EFI ECU、BLAST、Lean Burn"
+],
+"CAN и шлюз NMEA 2000 по модели": [
+"CAN and NMEA 2000 gateway, depending on model",
+"CAN 和 NMEA 2000 网关，视型号而定"
+],
+"ЭБУ на EFI-моделях": [
+"ECU on EFI models",
+"EFI 型号配 ECU"
+],
+"CAN и шлюз в старших моделях": [
+"CAN and gateway on larger models",
+"大功率型号配 CAN 和网关"
+],
+"Заводской сканер": [
+"Factory scanner",
+"原厂诊断仪"
+],
+"EMM: ЭБУ + впрыск + масло в одном модуле; G2 + iControl/Icon": [
+"EMM: ECU + injection + oil in one module; G2 + iControl/Icon",
+"EMM：ECU + 喷射 + 机油集成于一个模块；G2 + iControl/Icon"
+],
+"CAN, шлюз NMEA 2000": [
+"CAN, NMEA 2000 gateway",
+"CAN、NMEA 2000 网关"
+],
+"{0}Parsun{1} / {2}Hidea{3} и др. CN": [
+"{0}Parsun{1} / {2}Hidea{3} and other CN makes",
+"{0}Parsun{1} / {2}Hidea{3} 等中国品牌"
+],
+"Часть EFI на автомобильных ЭБУ (Delphi/Bosch/Continental) или мото-ЭБУ (Ecotrons и аналоги)": [
+"Some EFI engines use car ECUs (Delphi/Bosch/Continental) or motorcycle ECUs (Ecotrons and similar)",
+"部分 EFI 使用汽车 ECU（Delphi/Bosch/Continental）或摩托车 ECU（Ecotrons 等）"
+],
+"Часто без шлюзов, протокол закрытый или полупроприетарный": [
+"Often no gateways, the protocol is closed or semi-proprietary",
+"常无网关，协议封闭或半专有"
+],
+"Заводской софт, иногда только blink-коды": [
+"Factory software, sometimes only blink codes",
+"原厂软件，有时只有闪码"
+],
+"{0}Важно для мастерской:{1} {2}CDI{3}-коммутатор и power pack старых двухтактников — {4}не ЭБУ{5}: там нет ни карт, ни шины, ни кодов. И {6}BRP{7} прекратила выпуск подвесных Evinrude в 2020 году — это влияет на доступность EMM, софта и лицензий при ремонте E-TEC.": [
+"{0}Important for a workshop:{1} the {2}CDI{3} switch box and power pack of old two-strokes are {4}not an ECU{5}: they have no maps, no bus and no codes. And {6}BRP{7} stopped making Evinrude outboards in 2020, which affects the availability of EMMs, software and licences for E-TEC repairs.",
+"{0}对维修车间很重要：{1}老式二冲程机的 {2}CDI{3} 点火器和 power pack {4}不是 ECU{5}：没有脉谱图、总线和故障码。另外 {6}BRP{7} 于 2020 年停止生产 Evinrude 舷外机——这影响 E-TEC 维修时 EMM、软件和许可证的获取。"
+],
+"На большом судне поверх двигателя стоит автоматика другого вендора: Kongsberg K-Chief, ABB, Valmet, Nabtesco. Двигатель отдаёт ей десятки аналоговых и сотни цифровых сигналов, а команды (пуск, стоп, заданные обороты) идут через дублированный интерфейс дистанционного управления.": [
+"On a large ship another vendor’s automation sits above the engine: Kongsberg K-Chief, ABB, Valmet, Nabtesco. The engine gives it dozens of analogue and hundreds of digital signals, while commands (start, stop, set speed) go through a duplicated remote control interface.",
+"大型船舶上，发动机之上还有其他供应商的自动化系统：Kongsberg K-Chief、ABB、Valmet、Nabtesco。发动机向其提供几十个模拟信号和数百个数字信号，而指令（启动、停止、设定转速）通过冗余遥控接口传送。"
+],
+"8.1 CAN: физика, которую надо знать наизусть": [
+"8.1 CAN: the physics to know by heart",
+"8.1 CAN：必须熟记的物理层知识"
+],
+"Витая пара, дифференциальная передача: рецессивный бит CAN_H ≈ CAN_L ≈ 2,5 В; доминантный CAN_H ≈ 3,5 В, CAN_L ≈ 1,5 В.": [
+"Twisted pair, differential signalling: recessive bit CAN_H ≈ CAN_L ≈ 2.5 V; dominant CAN_H ≈ 3.5 V, CAN_L ≈ 1.5 V.",
+"双绞线，差分传输：隐性位 CAN_H ≈ CAN_L ≈ 2.5 V；显性位 CAN_H ≈ 3.5 V，CAN_L ≈ 1.5 V。"
+],
+"Терминаторы {0}120 Ω на двух концах{1}; при выключенном питании между H и L ≈ {2}60 Ω{3}. Один терминатор — шина «звенит»; ноль терминаторов — не работает.": [
+"Terminators {0}120 Ω at both ends{1}; with the power off, ≈ {2}60 Ω{3} between H and L. One terminator and the bus “rings”; no terminators and it does not work.",
+"终端电阻{0}两端各 120 Ω{1}；断电时 H 与 L 之间 ≈ {2}60 Ω{3}。只有一个终端——总线“振铃”；没有终端——无法工作。"
+],
+"Арбитраж по идентификатору: доминантный «0» побеждает → {0}меньший ID = выше приоритет{1}. Проигравший узел повторяет позже, кадры не теряются.": [
+"Arbitration by identifier: the dominant “0” wins → {0}lower ID = higher priority{1}. The node that loses repeats later; frames are not lost.",
+"按标识符仲裁：显性“0”获胜 → {0}ID 越小优先级越高{1}。失败的节点稍后重发，帧不会丢失。"
+],
+"Надёжность: {0}bit stuffing{1}, {2}CRC-15{3}, {4}ACK{5}-слот, {6}error frame{7}, счётчики {8}TEC/REC{9} → {10}error-passive{11} (128) → {12}{13}bus-off{14} (256){15}. {16}Bus-off{17} — штатная самозащита узла, а не «сгоревший адаптер».": [
+"Reliability: {0}bit stuffing{1}, {2}CRC-15{3}, {4}ACK{5} slot, {6}error frame{7}, {8}TEC/REC{9} counters → {10}error-passive{11} (128) → {12}{13}bus-off{14} (256){15}. {16}Bus-off{17} is a node’s normal self-protection, not a “burnt adapter”.",
+"可靠性：{0}bit stuffing{1}、{2}CRC-15{3}、{4}ACK{5} 槽、{6}error frame{7}、{8}TEC/REC{9} 计数器 → {10}error-passive{11} (128) → {12}{13}bus-off{14} (256){15}。{16}Bus-off{17} 是节点的正常自我保护，而不是“适配器烧坏”。"
+],
+"Скорость против длины (ориентировочно): 250 кбит/с ≈ до 250 м, 500 кбит/с ≈ до 100 м, 1 Мбит/с ≈ до 40 м.": [
+"Speed versus length (approximate): 250 kbit/s ≈ up to 250 m, 500 kbit/s ≈ up to 100 m, 1 Mbit/s ≈ up to 40 m.",
+"速率与长度（大致）：250 kbit/s ≈ 250 米以内，500 kbit/s ≈ 100 米以内，1 Mbit/s ≈ 40 米以内。"
+],
+"Отводы (stub) короткие; топология — линия, не звезда. Звезда на катере — классическая причина «плавающих» ошибок.": [
+"Stubs are short; the topology is a line, not a star. A star on a boat is the classic cause of intermittent errors.",
+"支线要短；拓扑为线形而非星形。快艇上的星形布线是间歇性错误的经典原因。"
+],
+"{0}CAN FD{1} (до 5–8 Мбит/с в фазе данных) в судовой электронике пока редок; {2}USB-CAN{3} адаптеры класса {4}CANalyst-II{5} его {6}не поддерживают{7}.": [
+"{0}CAN FD{1} (up to 5–8 Mbit/s in the data phase) is still rare in marine electronics; {2}USB-CAN{3} adapters of the {4}CANalyst-II{5} class {6}do not support{7} it.",
+"{0}CAN FD{1}（数据段可达 5–8 Mbit/s）在船舶电子中仍少见；{4}CANalyst-II{5} 级别的 {2}USB-CAN{3} 适配器{6}不支持{7}它。"
+],
+"8.2 SAE J1939: как читать 29-битный идентификатор": [
+"8.2 SAE J1939: how to read a 29-bit identifier",
+"8.2 SAE J1939：如何读懂 29 位标识符"
+],
+"Структура: {0}{1}Priority{2} (3) | {3}EDP{4} (1) | {5}DP{6} (1) | {7}PF{8} (8) | {9}PS{10} (8) | {11}SA{12} (8){13}. Если PF < 240 — {14}{15}PDU1{16}{17}, PS = адрес получателя (точка-точка). Если PF ≥ 240 — {18}{19}PDU2{20}{21}, PS = group extension, широковещательно. {22}PGN{23} собирается из DP + PF + (PS или 00).": [
+"Structure: {0}{1}Priority{2} (3) | {3}EDP{4} (1) | {5}DP{6} (1) | {7}PF{8} (8) | {9}PS{10} (8) | {11}SA{12} (8){13}. If PF < 240, it is {14}{15}PDU1{16}{17} and PS = the destination address (point to point). If PF ≥ 240, it is {18}{19}PDU2{20}{21} and PS = the group extension, broadcast. The {22}PGN{23} is assembled from DP + PF + (PS or 00).",
+"结构：{0}{1}Priority{2} (3) | {3}EDP{4} (1) | {5}DP{6} (1) | {7}PF{8} (8) | {9}PS{10} (8) | {11}SA{12} (8){13}。若 PF < 240——{14}{15}PDU1{16}{17}，PS = 目标地址（点对点）。若 PF ≥ 240——{18}{19}PDU2{20}{21}，PS = group extension，广播。{22}PGN{23} 由 DP + PF +（PS 或 00）组成。"
+],
+"Пример: PGN 61444 = 0xF004 (EEC1)": [
+"Example: PGN 61444 = 0xF004 (EEC1)",
+"示例：PGN 61444 = 0xF004 (EEC1)"
+],
+"Кадр: ID 18F00400, {0}DLC{1} 8": [
+"Frame: ID 18F00400, {0}DLC{1} 8",
+"帧：ID 18F00400，{0}DLC{1} 8"
+],
+"приоритет 6 | PF = F0 | GE = 04 | SA = 00 (Engine #1)": [
+"priority 6 | PF = F0 | GE = 04 | SA = 00 (Engine #1)",
+"优先级 6 | PF = F0 | GE = 04 | SA = 00 (Engine #1)"
+],
+"Таблица 11 — Раскладка EEC1 (PGN 61444) — главный кадр двигателя": [
+"Table 11 — Layout of EEC1 (PGN 61444), the engine’s main frame",
+"表 11——EEC1 (PGN 61444) 布局：发动机主帧"
+],
+"Байты": [
+"Bytes",
+"字节"
+],
+"Масштаб": [
+"Scale",
+"比例"
+],
+"Режим момента (+ дробная часть момента)": [
+"Torque mode (+ fractional part of torque)",
+"扭矩模式（+ 扭矩小数部分）"
+],
+"по битам": [
+"by bits",
+"按位"
+],
+"Требуемый момент (запрос)": [
+"Demanded torque (request)",
+"请求扭矩"
+],
+"1 %/бит, {0}offset{1} −125": [
+"1%/bit, {0}offset{1} −125",
+"1%/位，{0}offset{1} −125"
+],
+"Фактический момент": [
+"Actual torque",
+"实际扭矩"
+],
+"1 %/бит, offset −125": [
+"1%/bit, offset −125",
+"1%/位，offset −125"
+],
+"Обороты двигателя": [
+"Engine speed",
+"发动机转速"
+],
+"0,125 об/мин/бит, {0}little-endian{1}": [
+"0.125 rpm/bit, {0}little-endian{1}",
+"0.125 转/分/位，{0}little-endian{1}"
+],
+"SA управляющего устройства": [
+"SA of the controlling device",
+"控制设备的 SA"
+],
+"Режим стартера": [
+"Starter mode",
+"起动机模式"
+],
+"Требуемый момент двигателя": [
+"Engine demanded torque",
+"发动机请求扭矩"
+],
+"Рабочий пример:": [
+"Worked example:",
+"计算示例："
+],
+"байты 4–5 = 20 1C → 0x1C20 = 7200 → 7200 × 0,125 = 900 об/мин": [
+"bytes 4–5 = 20 1C → 0x1C20 = 7200 → 7200 × 0.125 = 900 rpm",
+"字节 4–5 = 20 1C → 0x1C20 = 7200 → 7200 × 0.125 = 900 转/分"
+],
+"Это 90 % пользы от подключения к шине: обороты, момент и нагрузка без всякого сканера.": [
+"This is 90% of the benefit of connecting to the bus: speed, torque and load without any scanner.",
+"这就是接入总线 90% 的价值：无需诊断仪即可获得转速、扭矩和负荷。"
+],
+"8.3 Основные PGN — шпаргалка": [
+"8.3 Main PGNs: a cheat sheet",
+"8.3 主要 PGN 速查"
+],
+"Таблица 12 — Ключевые PGN J1939 для судового двигателя": [
+"Table 12 — Key J1939 PGNs for a marine engine",
+"表 12——船用发动机关键 J1939 PGN"
+],
+"Имя": [
+"Name",
+"名称"
+],
+"Что даёт": [
+"What it gives",
+"提供内容"
+],
+"Период": [
+"Period",
+"周期"
+],
+"Обороты, момент": [
+"Speed, torque",
+"转速、扭矩"
+],
+"10–100 мс": [
+"10–100 ms",
+"10–100 毫秒"
+],
+"Педаль/рукоятка, % нагрузки": [
+"Pedal/lever, % load",
+"踏板/手柄，负荷 %"
+],
+"50 мс": [
+"50 ms",
+"50 毫秒"
+],
+"Температура ОЖ (110), топлива (174), масла (175)": [
+"Temperature of coolant (110), fuel (174), oil (175)",
+"冷却液 (110)、燃油 (174)、机油 (175) 温度"
+],
+"1 с": [
+"1 s",
+"1 秒"
+],
+"Давление масла (100), топлива (94), уровень ОЖ (111)": [
+"Pressure of oil (100), fuel (94), coolant level (111)",
+"机油压力 (100)、燃油压力 (94)、冷却液液位 (111)"
+],
+"0,5 с": [
+"0.5 s",
+"0.5 秒"
+],
+"Наддув (102), температура впуска (105)": [
+"Boost (102), intake temperature (105)",
+"增压 (102)、进气温度 (105)"
+],
+"Напряжение бортсети (168)": [
+"System voltage (168)",
+"电网电压 (168)"
+],
+"Моточасы (247), полные обороты (249)": [
+"Running hours (247), total revolutions (249)",
+"运行小时 (247)、总转数 (249)"
+],
+"по запросу": [
+"on request",
+"按请求"
+],
+"Расход топлива (183), суммарное топливо (250)": [
+"Fuel rate (183), total fuel (250)",
+"燃油流量 (183)、累计燃油 (250)"
+],
+"Мгновенная и средняя экономичность": [
+"Instantaneous and average economy",
+"瞬时和平均油耗"
+],
+"Активные неисправности и лампы": [
+"Active faults and lamps",
+"当前故障和指示灯"
+],
+"Ранее активные неисправности": [
+"Previously active faults",
+"历史故障"
+],
+"Идентификация ПО": [
+"Software identification",
+"软件标识"
+],
+"Идентификация компонентов": [
+"Component identification",
+"部件标识"
+],
+"{0}NAME{1} и захват адреса": [
+"{0}NAME{1} and address claim",
+"{0}NAME{1} 和地址声明"
+],
+"при старте": [
+"at start-up",
+"启动时"
+],
+"Запрос PGN": [
+"PGN request",
+"请求 PGN"
+],
+"Подтверждение или отказ": [
+"Acknowledgement or refusal",
+"确认或拒绝"
+],
+"Транспорт длинных сообщений ({0}BAM{1}/{2}CMDT{3})": [
+"Transport of long messages ({0}BAM{1}/{2}CMDT{3})",
+"长消息传输（{0}BAM{1}/{2}CMDT{3}）"
+],
+"{0}Масштабы, которые надо помнить:{1} SPN 190 — 0,125 об/мин; SPN 110 — 1 °C с offset −40; SPN 100 — 4 кПа; SPN 102 — 2 кПа; SPN 168 — 0,05 В; SPN 183 — 0,05 л/ч; SPN 247 — 0,05 ч; SPN 157 (рейл) — 0,1 {2}МПа{3}. Значения 0xFF (1 байт) и 0xFFFF (2 байта) означают «недоступно», 0xFE для однобайтовых — «ошибка».": [
+"{0}Scales to remember:{1} SPN 190 — 0.125 rpm; SPN 110 — 1 °C with offset −40; SPN 100 — 4 kPa; SPN 102 — 2 kPa; SPN 168 — 0.05 V; SPN 183 — 0.05 l/h; SPN 247 — 0.05 h; SPN 157 (rail) — 0.1 {2}MPa{3}. The values 0xFF (1 byte) and 0xFFFF (2 bytes) mean “not available”, and 0xFE for single bytes means “error”.",
+"{0}须记住的比例：{1}SPN 190——0.125 转/分；SPN 110——1 °C，offset −40；SPN 100——4 kPa；SPN 102——2 kPa；SPN 168——0.05 V；SPN 183——0.05 升/小时；SPN 247——0.05 小时；SPN 157（共轨）——0.1 {2}MPa{3}。0xFF（1 字节）和 0xFFFF（2 字节）表示“不可用”，单字节 0xFE 表示“错误”。"
+],
+"{0}Адреса (J1939-81):{1} 0 — Engine #1, 1 — Engine #2, 3 — трансмиссия, 11 — тормоза, 23 — щиток приборов, 33 — body controller, {2}249 (0xF9) — сервисный инструмент{3}, 254 — null, 255 — global. При конфликте адресов побеждает NAME с меньшим значением — отсюда «пропадающие» дисплеи при двух одинаковых шлюзах.": [
+"{0}Addresses (J1939-81):{1} 0 — Engine #1, 1 — Engine #2, 3 — transmission, 11 — brakes, 23 — instrument cluster, 33 — body controller, {2}249 (0xF9) — service tool{3}, 254 — null, 255 — global. In an address conflict the NAME with the lower value wins, hence “disappearing” displays with two identical gateways.",
+"{0}地址 (J1939-81)：{1}0——Engine #1，1——Engine #2，3——变速器，11——制动，23——仪表板，33——body controller，{2}249 (0xF9)——维修工具{3}，254——null，255——global。地址冲突时数值较小的 NAME 获胜——因此两个相同网关会导致显示器“消失”。"
+],
+"Запросы «руками» (SA = 249, к двигателю SA = 0):": [
+"Requests “by hand” (SA = 249, to the engine SA = 0):",
+"“手动”请求（SA = 249，发往发动机 SA = 0）："
+],
+"18EA00F9 [3] E5 FE 00 → запрос PGN 65253 (моточасы)": [
+"18EA00F9 [3] E5 FE 00 → request for PGN 65253 (running hours)",
+"18EA00F9 [3] E5 FE 00 → 请求 PGN 65253（运行小时）"
+],
+"18EA00F9 [3] CA FE 00 → запрос DM1 (65226)": [
+"18EA00F9 [3] CA FE 00 → request for DM1 (65226)",
+"18EA00F9 [3] CA FE 00 → 请求 DM1 (65226)"
+],
+"18EAFFF9 [3] 00 EE 00 → запрос Address Claim у всех узлов": [
+"18EAFFF9 [3] 00 EE 00 → Address Claim request to all nodes",
+"18EAFFF9 [3] 00 EE 00 → 向所有节点请求 Address Claim"
+],
+"{0}DM1 внутри:{1} байты состояния ламп ({2}MIL{3}, red stop, amber warning, protect) + по 4 байта на код: SPN (19 бит), {4}FMI{5} (5 бит), {6}OC{7} — счётчик появлений (7 бит), CM (1 бит).": [
+"{0}Inside DM1:{1} lamp status bytes ({2}MIL{3}, red stop, amber warning, protect) + 4 bytes per code: SPN (19 bits), {4}FMI{5} (5 bits), {6}OC{7} — occurrence count (7 bits), CM (1 bit).",
+"{0}DM1 内部：{1}指示灯状态字节（{2}MIL{3}、red stop、amber warning、protect）+ 每个故障码 4 字节：SPN（19 位）、{4}FMI{5}（5 位）、{6}OC{7}——出现次数（7 位）、CM（1 位）。"
+],
+"{0}Частые FMI:{1} 0/1 — выше/ниже нормы (критично), 2 — недостоверно, 3/4 — {2}КЗ{3} на плюс или обрыв по напряжению, 5/6 — обрыв/КЗ по току, 7 — механика не отвечает, 9 — нет обновлений по сети, 10 — слишком быстрое изменение, 13 — нужна калибровка, 31 — состояние присутствует.": [
+"{0}Common FMIs:{1} 0/1 — above/below normal (critical), 2 — erratic data, 3/4 — {2}short{3} to positive or open by voltage, 5/6 — open/short by current, 7 — mechanics not responding, 9 — no updates over the network, 10 — changing too fast, 13 — calibration needed, 31 — condition exists.",
+"{0}常见 FMI：{1}0/1——高于/低于正常（严重），2——数据不可信，3/4——对正极{2}短路{3}或电压断路，5/6——电流断路/短路，7——机械无响应，9——网络无更新，10——变化过快，13——需要标定，31——状态存在。"
+],
+"{0}Семейство {1}DM{2}:{3} DM3/DM11/DM16/DM22 — стирание кодов разной гранулярности, DM4 — {4}freeze frame{5}, DM14/15 — доступ к памяти, DM19 — калибровки, DM28 — постоянные коды, DM13 — остановка вещания. Знать, какие DM запрещены на работающем двигателе, — часть профессиональной этики.": [
+"{0}The {1}DM{2} family:{3} DM3/DM11/DM16/DM22 — clearing codes at different levels, DM4 — {4}freeze frame{5}, DM14/15 — memory access, DM19 — calibrations, DM28 — permanent codes, DM13 — stop broadcast. Knowing which DMs are forbidden on a running engine is part of professional ethics.",
+"{0}{1}DM{2} 系列：{3}DM3/DM11/DM16/DM22——不同粒度的清码，DM4——{4}freeze frame{5}，DM14/15——存储器访问，DM19——标定，DM28——永久故障码，DM13——停止广播。知道哪些 DM 在发动机运行时禁止使用，是职业道德的一部分。"
+],
+"CAN 250 кбит/с, {0}питание по сети 12 В{1}, до 50 узлов; магистраль до ~200 м ({2}thick{3}), отвод ≤ 6 м, суммарная длина отводов ограничена; нагрузка считается в {4}{5}LEN{6} (1 LEN = 50 мА){7}.": [
+"CAN 250 kbit/s, {0}12 V power over the network{1}, up to 50 nodes; backbone up to ~200 m ({2}thick{3}), drop ≤ 6 m, total drop length is limited; load is counted in {4}{5}LEN{6} (1 LEN = 50 mA){7}.",
+"CAN 250 kbit/s，{0}网络 12 V 供电{1}，最多 50 个节点；主干约 200 米（{2}thick{3}），支线 ≤ 6 米，支线总长受限；负载以 {4}{5}LEN{6} 计（1 LEN = 50 mA）{7}。"
+],
+"По терминатору на каждом конце магистрали, питание через T-коннектор, топология строго линией.": [
+"One terminator at each end of the backbone, power through a T-connector, topology strictly a line.",
+"主干两端各一个终端电阻，经 T 型接头供电，拓扑严格为线形。"
+],
+"Ключевые PGN: {0}127488{1} Engine Rapid (обороты 0,25 об/мин/бит, наддув, тилт/трим), {2}127489{3} Engine Dynamic (давления, температуры, расход, моточасы, % нагрузки и момента), 127493 Transmission, 127497 Trip, 127498 Static, 127505 Fluid Level, 127508 Battery, 126993 {4}Heartbeat{5}, 126996 Product Info, 126998 Configuration, 60928 Address Claim, 59904 ISO Request, 126208 Group Function.": [
+"Key PGNs: {0}127488{1} Engine Rapid (speed 0.25 rpm/bit, boost, tilt/trim), {2}127489{3} Engine Dynamic (pressures, temperatures, fuel rate, running hours, % load and torque), 127493 Transmission, 127497 Trip, 127498 Static, 127505 Fluid Level, 127508 Battery, 126993 {4}Heartbeat{5}, 126996 Product Info, 126998 Configuration, 60928 Address Claim, 59904 ISO Request, 126208 Group Function.",
+"关键 PGN：{0}127488{1} Engine Rapid（转速 0.25 转/分/位、增压、起翘/纵倾），{2}127489{3} Engine Dynamic（压力、温度、油耗、运行小时、负荷和扭矩 %），127493 Transmission，127497 Trip，127498 Static，127505 Fluid Level，127508 Battery，126993 {4}Heartbeat{5}，126996 Product Info，126998 Configuration，60928 Address Claim，59904 ISO Request，126208 Group Function。"
+],
+"Проприетарные области: {0}126720{1} и {2}130816–130845{3} — сюда «прячут» SmartCraft, Command Link и прочее.": [
+"Proprietary ranges: {0}126720{1} and {2}130816–130845{3} — this is where SmartCraft, Command Link and others are “hidden”.",
+"专有区域：{0}126720{1} 和 {2}130816–130845{3}——SmartCraft、Command Link 等都“藏”在这里。"
+],
+"{0}{1}Instance{2}:{3} 0 — единственный или левый, 1 — правый. Два мотора с одинаковым {4}instance{5} — классическая причина «дисплей показывает один двигатель дважды».": [
+"{0}{1}Instance{2}:{3} 0 — single or port, 1 — starboard. Two engines with the same {4}instance{5} are the classic cause of “the display shows one engine twice”.",
+"{0}{1}Instance{2}：{3}0——单机或左机，1——右机。两台发动机使用相同 {4}instance{5} 是“显示器把一台发动机显示两次”的经典原因。"
+],
+"Таблица 13 — Соответствие J1939 → NMEA 2000 (работа шлюза)": [
+"Table 13 — J1939 → NMEA 2000 mapping (what a gateway does)",
+"表 13——J1939 → NMEA 2000 对应关系（网关的工作）"
+],
+"EEC1 SPN 190 (обороты)": [
+"EEC1 SPN 190 (speed)",
+"EEC1 SPN 190（转速）"
+],
+"IC1 SPN 102 (наддув)": [
+"IC1 SPN 102 (boost)",
+"IC1 SPN 102（增压）"
+],
+"127489 Temperature (ОЖ)": [
+"127489 Temperature (coolant)",
+"127489 Temperature（冷却液）"
+],
+"Проприетарные и групповые сообщения, часто с потерей деталей": [
+"Proprietary and group messages, often with loss of detail",
+"专有和组消息，常丢失细节"
+],
+"{0}Важно:{1} шлюз почти всегда теряет диагностику. Коды {2}SPN/FMI{3} в NMEA 2000 полноценно не живут — для ремонта нужен «родной» J1939 или проприетарный порт.": [
+"{0}Important:{1} a gateway almost always loses the diagnostics. {2}SPN/FMI{3} codes do not fully live in NMEA 2000: for repair you need native J1939 or the proprietary port.",
+"{0}重要：{1}网关几乎总会丢失诊断信息。{2}SPN/FMI{3} 故障码无法在 NMEA 2000 中完整存在——维修需要原生 J1939 或专有接口。"
+],
+"8.5 Полная таблица протоколов": [
+"8.5 Full table of protocols",
+"8.5 协议总表"
+],
+"Таблица 14 — Протоколы морской электроники: физика, применение, особенности": [
+"Table 14 — Marine electronics protocols: physics, use, features",
+"表 14——船舶电子协议：物理层、应用、特点"
+],
+"Протокол": [
+"Protocol",
+"协议"
+],
+"Физика и скорость": [
+"Physics and speed",
+"物理层与速率"
+],
+"Применение": [
+"Use",
+"应用"
+],
+"Особенности": [
+"Features",
+"特点"
+],
+"Витая пара, 250 кбит/с (J1939-14 — 500), ≤ 30 узлов на сегмент по J1939-11": [
+"Twisted pair, 250 kbit/s (J1939-14 — 500), ≤ 30 nodes per segment to J1939-11",
+"双绞线，250 kbit/s（J1939-14 为 500），按 J1939-11 每段 ≤ 30 个节点"
+],
+"ЭБУ дизелей, коробки, дисплеи": [
+"Diesel ECUs, gearboxes, displays",
+"柴油机 ECU、齿轮箱、显示器"
+],
+"PGN/SPN/DM; де-факто основа для двигателей малой и средней мощности": [
+"PGN/SPN/DM; the de facto basis for small and medium engines",
+"PGN/SPN/DM；中小功率发动机的事实标准"
+],
+"CAN до 1 Мбит/с": [
+"CAN up to 1 Mbit/s",
+"CAN，最高 1 Mbit/s"
+],
+"Подруливающие, рули, приводы": [
+"Thrusters, rudders, drives",
+"侧推器、舵、驱动"
+],
+"CiA 301/401/402, профили устройств": [
+"CiA 301/401/402, device profiles",
+"CiA 301/401/402，设备协议"
+],
+"CAN 250 кбит/с, ≤ 50 узлов, питание в сети": [
+"CAN 250 kbit/s, ≤ 50 nodes, power in the network",
+"CAN 250 kbit/s，≤ 50 个节点，网络供电"
+],
+"Малые суда, дисплеи, шлюзы с J1939": [
+"Small craft, displays, gateways from J1939",
+"小型船舶、显示器、J1939 网关"
+],
+"LEN, instance, проприетарные PGN": [
+"LEN, instance, proprietary PGNs",
+"LEN、instance、专有 PGN"
+],
+"RS-485, 9,6 кбит/с": [
+"RS-485, 9.6 kbit/s",
+"RS-485，9.6 kbit/s"
+],
+"Старые Cat, Detroit, Volvo": [
+"Older Cat, Detroit, Volvo",
+"老款 Cat、Detroit、Volvo"
+],
+"Вытесняется J1939": [
+"Being replaced by J1939",
+"正被 J1939 取代"
+],
+"{0}UART{1} 4800 (38400 для скоростных потребителей)": [
+"{0}UART{1} 4800 (38400 for fast consumers)",
+"{0}UART{1} 4800（高速设备 38400）"
+],
+"Текст, один передатчик; для двигателей почти не используется": [
+"Text, one talker; almost unused for engines",
+"文本，单一发送方；发动机几乎不用"
+],
+"RS-485, 9,6–115,2 кбит/с, ≤ 247 ведомых": [
+"RS-485, 9.6–115.2 kbit/s, ≤ 247 slaves",
+"RS-485，9.6–115.2 kbit/s，≤ 247 个从站"
+],
+"Шлюз двигателя в ДАУ, датчики": [
+"Engine gateway to remote control, sensors",
+"发动机至主机遥控网关、传感器"
+],
+"Просто; нет меток времени и самодиагностики": [
+"Simple; no timestamps or self-diagnostics",
+"简单；无时间戳和自诊断"
+],
+"Ethernet, порт 502": [
+"Ethernet, port 502",
+"以太网，端口 502"
+],
+"Двигатель ↔︎ судовая автоматика": [
+"Engine ↔︎ ship automation",
+"发动机 ↔︎ 船舶自动化"
+],
+"Самый частый «большой» интерфейс (оценка, см. ч. 11)": [
+"The most common “large” interface (estimate, see part 11)",
+"最常见的“大型”接口（估计，见第 11 部分）"
+],
+"RS-485, до 12 Мбит/с, 126 адресов": [
+"RS-485, up to 12 Mbit/s, 126 addresses",
+"RS-485，最高 12 Mbit/s，126 个地址"
+],
+"Распределённый ввод-вывод": [
+"Distributed I/O",
+"分布式 I/O"
+],
+"Наследие Siemens/ABB, уступает {0}PROFINET{1}": [
+"Siemens/ABB heritage, giving way to {0}PROFINET{1}",
+"Siemens/ABB 遗产，正让位于 {0}PROFINET{1}"
+],
+"Промышленный Ethernet ≥ 100 Мбит/с": [
+"Industrial Ethernet ≥ 100 Mbit/s",
+"工业以太网 ≥ 100 Mbit/s"
+],
+"ПЛК, автоматизация": [
+"PLCs, automation",
+"PLC、自动化"
+],
+"Кольца MRP, жёсткие требования по времени": [
+"MRP rings, strict timing requirements",
+"MRP 环网，严格的时间要求"
+],
+"Ethernet 100 Мбит/с": [
+"Ethernet 100 Mbit/s",
+"以太网 100 Mbit/s"
+],
+"Интегрированный мостик": [
+"Integrated bridge",
+"综合驾驶台"
+],
+"Multicast; -460 — защищённые шлюзы": [
+"Multicast; -460 — secure gateways",
+"Multicast；-460——安全网关"
+],
+"Новое поколение малых и средних судов": [
+"New generation of small and medium vessels",
+"新一代中小型船舶"
+],
+"Развитие N2K на Ethernet": [
+"N2K developed onto Ethernet",
+"N2K 在以太网上的发展"
+],
+"ДАУ → верхний уровень и облако": [
+"Automation → upper level and cloud",
+"自动化 → 上层与云"
+],
+"Модель данных, шифрование, аутентификация": [
+"Data model, encryption, authentication",
+"数据模型、加密、认证"
+],
+"TCP, публикация-подписка": [
+"TCP, publish–subscribe",
+"TCP，发布-订阅"
+],
+"Телеметрия на берег через спутник": [
+"Telemetry to shore over satellite",
+"经卫星向岸上遥测"
+],
+"Малый трафик при дорогой связи": [
+"Little traffic where communication is expensive",
+"通信昂贵时流量小"
+],
+"{0}Modbus на практике:{1} функции 03/04 (чтение holding/input), 06/16 (запись), 01/02/05 (дискретные). Подводные камни: масштабные множители, знаковость, {2}порядок слов во float{3} (бывает ABCD и CDAB), {4}heartbeat{5}-регистр для контроля связи, отсутствие меток времени (ДАУ ставит свои). Команды пуск/стоп/обороты по шине обязательно дублируются жёсткими сигналами.": [
+"{0}Modbus in practice:{1} functions 03/04 (read holding/input), 06/16 (write), 01/02/05 (discrete). Pitfalls: scale factors, signedness, {2}word order in floats{3} (both ABCD and CDAB occur), a {4}heartbeat{5} register to monitor the link, no timestamps (the automation adds its own). Start/stop/speed commands over the bus must be duplicated by hard-wired signals.",
+"{0}Modbus 实践：{1}功能码 03/04（读 holding/input）、06/16（写）、01/02/05（离散）。陷阱：比例系数、符号、{2}float 的字序{3}（有 ABCD 和 CDAB）、监测连接的 {4}heartbeat{5} 寄存器、无时间戳（由自动化系统自行添加）。通过总线的启动/停止/转速指令必须有硬线信号备份。"
+],
+"8.6 Где какой протокол живёт": [
+"8.6 Which protocol lives where",
+"8.6 哪种协议用在哪里"
+],
+"Таблица 15 — Преобладающие протоколы по участкам": [
+"Table 15 — Prevailing protocols by section",
+"表 15——各环节的主流协议"
+],
+"Участок": [
+"Section",
+"环节"
+],
+"Что соединяет": [
+"What it connects",
+"连接对象"
+],
+"Преобладающий протокол": [
+"Prevailing protocol",
+"主流协议"
+],
+"Внутри двигателя": [
+"Inside the engine",
+"发动机内部"
+],
+"Цилиндровые модули, ЭБУ, датчики": [
+"Cylinder modules, ECU, sensors",
+"气缸模块、ECU、传感器"
+],
+"CAN (J1939 или профиль производителя)": [
+"CAN (J1939 or the maker’s profile)",
+"CAN（J1939 或厂家协议）"
+],
+"Двигатель — ДАУ": [
+"Engine — automation",
+"发动机——自动化"
+],
+"Интерфейсный блок ↔︎ автоматика": [
+"Interface unit ↔︎ automation",
+"接口单元 ↔︎ 自动化"
+],
+"Modbus TCP/RTU, реже PROFIBUS/PROFINET": [
+"Modbus TCP/RTU, less often PROFIBUS/PROFINET",
+"Modbus TCP/RTU，较少用 PROFIBUS/PROFINET"
+],
+"Двигатель — мостик на малых судах": [
+"Engine — helm on small craft",
+"小型船舶的发动机——驾驶台"
+],
+"ЭБУ, дисплеи, джойстики": [
+"ECUs, displays, joysticks",
+"ECU、显示器、操纵杆"
+],
+"J1939 и NMEA 2000 (+ проприетарный CAN)": [
+"J1939 and NMEA 2000 (+ proprietary CAN)",
+"J1939 和 NMEA 2000（+ 专有 CAN）"
+],
+"Автоматика — берег": [
+"Automation — shore",
+"自动化——岸上"
+],
+"ДАУ, системы мониторинга": [
+"Automation, monitoring systems",
+"自动化、监测系统"
+],
+"OPC UA, MQTT, {0}VPN{1} поверх спутника": [
+"OPC UA, MQTT, {0}VPN{1} over satellite",
+"OPC UA、MQTT、经卫星的 {0}VPN{1}"
+],
+"9.1 Цепочка и границы доверия": [
+"9.1 The chain and trust boundaries",
+"9.1 链路与信任边界"
+],
+"Датчики и актуаторы → модули двигателя (CAN, аналог, дискретные сигналы).": [
+"Sensors and actuators → engine modules (CAN, analogue, digital signals).",
+"传感器和执行器 → 发动机模块（CAN、模拟、开关量信号）。"
+],
+"Интерфейсный блок (EICU и аналоги) → ДАУ (Modbus, PROFIBUS, Ethernet) плюс жёсткие провода для критичных сигналов.": [
+"Interface unit (EICU and similar) → automation (Modbus, PROFIBUS, Ethernet) plus hard wires for critical signals.",
+"接口单元（EICU 等）→ 自动化（Modbus、PROFIBUS、以太网），关键信号另用硬线。"
+],
+"ДАУ → пульты машинного отделения и мостика, сигнализация, журналы, PMS.": [
+"Automation → engine room and bridge consoles, alarms, logs, PMS.",
+"自动化 → 机舱和驾驶台控制台、报警、日志、PMS。"
+],
+"Через межсетевой экран и {0}однонаправленный шлюз (data diode){1} → аналитика по OPC UA или MQTT.": [
+"Through a firewall and a {0}one-way gateway (data diode){1} → analytics over OPC UA or MQTT.",
+"经防火墙和{0}单向网关 (data diode){1} → 通过 OPC UA 或 MQTT 进行分析。"
+],
+"Граница между шагами 3 и 4 — главный предмет кибер-аудита: данные наружу можно, команды внутрь — нет.": [
+"The boundary between steps 3 and 4 is the main subject of a cyber audit: data may go out, commands may not come in.",
+"第 3 步与第 4 步之间的边界是网络安全审计的主要对象：数据可以出去，指令不能进来。"
+],
+"9.2 Требования и что они означают для «мозгов»": [
+"9.2 Requirements and what they mean for the “brains”",
+"9.2 要求及其对“大脑”的意义"
+],
+"Таблица 16 — Нормативные требования и их технические следствия": [
+"Table 16 — Regulatory requirements and their technical consequences",
+"表 16——法规要求及其技术影响"
+],
+"Источник": [
+"Source",
+"来源"
+],
+"Следствие": [
+"Consequence",
+"影响"
+],
+"Независимая аварийная защита": [
+"Independent emergency protection",
+"独立紧急保护"
+],
+"{0}SOLAS{1} II-1; правила {2}DNV{3}, {4}LR{5}, {6}ABS{7}, {8}BV{9}, {10}RINA{11}, {12}ClassNK{13}, {14}РМРС{15}": [
+"{0}SOLAS{1} II-1; rules of {2}DNV{3}, {4}LR{5}, {6}ABS{7}, {8}BV{9}, {10}RINA{11}, {12}ClassNK{13}, {14}RS{15}",
+"{0}SOLAS{1} II-1；{2}DNV{3}、{4}LR{5}、{6}ABS{7}、{8}BV{9}、{10}RINA{11}、{12}ClassNK{13}、{14}RS{15} 规则"
+],
+"Превышение оборотов и падение давления масла глушат двигатель без участия основного ЭБУ": [
+"Overspeed and loss of oil pressure stop the engine without the main ECU",
+"超速和机油压力下降时无需主 ECU 即可停机"
+],
+"Резервирование": [
+"Redundancy",
+"冗余"
+],
+"Правила классификационных обществ": [
+"Classification society rules",
+"船级社规则"
+],
+"Двойное питание и шина; отказ модуля не равен останову двигателя": [
+"Dual supply and bus; failure of a module does not mean engine stop",
+"双路供电和总线；模块失效不等于停机"
+],
+"Одобрение типа": [
+"Type approval",
+"型式认可"
+],
+"{0}IACS{1} {2}UR{3} {4}E10{5} (среда, {6}ЭМС{7}), UR {8}E22{9} (программируемые системы)": [
+"{0}IACS{1} {2}UR{3} {4}E10{5} (environment, {6}EMC{7}), UR {8}E22{9} (programmable systems)",
+"{0}IACS{1} {2}UR{3} {4}E10{5}（环境、{6}EMC{7}），UR {8}E22{9}（可编程系统）"
+],
+"Вибрация, температура, влажность, ЭМС, вариации питания": [
+"Vibration, temperature, humidity, EMC, supply variations",
+"振动、温度、湿度、EMC、供电波动"
+],
+"Киберустойчивость судна и оборудования": [
+"Cyber resilience of ship and equipment",
+"船舶和设备的网络韧性"
+],
+"IACS UR E26 и E27": [
+"IACS UR E26 and E27",
+"IACS UR E26 和 E27"
+],
+"Для судов, законтрактованных на постройку с 1 июля 2024: сегментация, управление доступом, контроль обновлений ПО, журналы. Редакции уточнялись в 2024–2025 — сверяйте актуальную у своего класса": [
+"For ships contracted for construction from 1 July 2024: segmentation, access control, control of software updates, logs. The texts were revised in 2024–2025: check the current one with your class",
+"适用于 2024 年 7 月 1 日起签订建造合同的船舶：网络分段、访问控制、软件更新管控、日志。文本在 2024–2025 年有修订——请向您的船级社核实现行版本"
+],
+"Киберриски в {0}СУБ{1}": [
+"Cyber risks in the {0}SMS{1}",
+"{0}安全管理体系{1}中的网络风险"
+],
+"Киберриски включены в {0}ISM{1}-систему компании (с 2021 г.)": [
+"Cyber risks are included in the company’s {0}ISM{1} system (since 2021)",
+"网络风险纳入公司 {0}ISM{1} 体系（自 2021 年起）"
+],
+"Контроль выбросов": [
+"Emission control",
+"排放控制"
+],
+"Tier II/III, SCR/EGR/газ, журнал параметров, NOx-документация": [
+"Tier II/III, SCR/EGR/gas, parameter log, NOx documentation",
+"Tier II/III、SCR/EGR/燃气、参数日志、NOx 文件"
+],
+"Малые суда и внутренние водные пути": [
+"Small craft and inland waterways",
+"小型船舶和内河"
+],
+"Своя сертификация и своя диагностика": [
+"Own certification and own diagnostics",
+"单独的认证和诊断"
+],
+"Формулы Tier (г/кВт·ч, n — об/мин), которые полезно знать наизусть:": [
+"Tier formulas (g/kWh, n in rpm) worth knowing by heart:",
+"值得熟记的 Tier 公式（克/千瓦时，n 为转/分）："
+],
+"{0}NECA{1}: Северная Америка и Карибы (с 2016), Балтика и Северное море (для судов с 2021); новые зоны (Канадская Арктика, Норвежское море) — уточняйте даты вступления в силу. Практический смысл: превышение оборотов — единственная защита, которую нельзя обойти кнопкой; всё остальное — предмет проектного решения и записи в журнале.": [
+"{0}NECA{1}: North America and the Caribbean (since 2016), the Baltic and North Sea (for ships from 2021); new areas (Canadian Arctic, Norwegian Sea) — check the dates of entry into force. The practical point: overspeed is the only protection that cannot be bypassed by a button; everything else is a matter of design decision and a log entry.",
+"{0}NECA{1}：北美和加勒比（2016 年起）、波罗的海和北海（2021 年起的船舶）；新区域（加拿大北极、挪威海）——请核实生效日期。实际意义：超速是唯一不能用按钮绕过的保护；其他均属设计决定和日志记录问题。"
+],
+"Таблица 17 — Куда движется судовая электроника": [
+"Table 17 — Where marine electronics are heading",
+"表 17——船舶电子的发展方向"
+],
+"Тенденция": [
+"Trend",
+"趋势"
+],
+"Что происходит": [
+"What is happening",
+"正在发生什么"
+],
+"Двухтопливные и безуглеродные": [
+"Dual-fuel and zero-carbon",
+"双燃料和无碳燃料"
+],
+"Газ, метанол (ME-LGIM, W32 methanol), аммиак (X-DF-A, ME-LGIA, W25 Ammonia) — от пилотов к серии в середине 2020-х": [
+"Gas, methanol (ME-LGIM, W32 methanol), ammonia (X-DF-A, ME-LGIA, W25 Ammonia): from pilots to series production in the mid-2020s",
+"燃气、甲醇（ME-LGIM、W32 methanol）、氨（X-DF-A、ME-LGIA、W25 Ammonia）——2020 年代中期从试点走向批量"
+],
+"Больше модулей и датчиков, длиннее ESD, новые протоколы безопасности топлива": [
+"More modules and sensors, longer ESD, new fuel safety protocols",
+"更多模块和传感器、更长的 ESD、新的燃料安全协议"
+],
+"Метановый проскок": [
+"Methane slip",
+"甲烷逃逸"
+],
+"iCER и подобные решения для Otto-DF; ужесточение учёта {0}GHG{1} ({2}FuelEU{3}, {4}CII{5})": [
+"iCER and similar solutions for Otto-DF; tighter {0}GHG{1} accounting ({2}FuelEU{3}, {4}CII{5})",
+"用于 Otto-DF 的 iCER 等方案；{0}GHG{1} 核算趋严（{2}FuelEU{3}、{4}CII{5}）"
+],
+"Контроллер становится инструментом отчётности по выбросам": [
+"The controller becomes an emission reporting tool",
+"控制器成为排放报告工具"
+],
+"Ethernet вместо полевых шин": [
+"Ethernet instead of fieldbuses",
+"以太网取代现场总线"
+],
+"Выше скорость → нужна сегментация и мышление по IEC 62443": [
+"Higher speed → segmentation and IEC 62443 thinking are needed",
+"速度更高 → 需要网络分段和 IEC 62443 思维"
+],
+"Киберустойчивость": [
+"Cyber resilience",
+"网络韧性"
+],
+"UR {0}E26/E27{1} как условие постройки": [
+"UR {0}E26/E27{1} as a condition of construction",
+"UR {0}E26/E27{1} 成为建造条件"
+],
+"Подписанное ПО, {0}secure boot{1}, {2}RBAC{3}, журнал доступа": [
+"Signed software, {0}secure boot{1}, {2}RBAC{3}, access log",
+"签名软件、{0}secure boot{1}、{2}RBAC{3}、访问日志"
+],
+"Предиктив и цифровые двойники": [
+"Prediction and digital twins",
+"预测性维护与数字孪生"
+],
+"Облака производителей, тренды индицирования и вибрации": [
+"Makers’ clouds, trends of indication and vibration",
+"厂家云平台，示功和振动趋势"
+],
+"Меньше внеплановых остановок; вопрос владения данными": [
+"Fewer unplanned stops; the question of who owns the data",
+"减少非计划停机；数据归属问题"
+],
+"Гибрид и PMS": [
+"Hybrid and PMS",
+"混合动力与 PMS"
+],
+"Батареи, валогенераторы, shaft motor, DC-сети": [
+"Batteries, shaft generators, shaft motor, DC grids",
+"电池、轴带发电机、shaft motor、直流电网"
+],
+"ЭБУ двигателя — часть энергоменеджмента, а не изолированный узел": [
+"The engine ECU is part of energy management, not an isolated unit",
+"发动机 ECU 是能量管理的一部分，而非孤立部件"
+],
+"CAN FD и автомобильные платформы": [
+"CAN FD and automotive platforms",
+"CAN FD 与汽车平台"
+],
+"Приходят с новыми поколениями высокоскоростных дизелей": [
+"Arriving with new generations of high-speed diesels",
+"随新一代高速柴油机到来"
+],
+"Старые адаптеры CAN 2.0 перестанут «видеть» часть шин": [
+"Old CAN 2.0 adapters will stop “seeing” some buses",
+"旧的 CAN 2.0 适配器将“看不到”部分总线"
+],
+"Публичной статистики «сколько процентов двигателей говорят по Modbus» не существует. Поэтому материал разделён на три уровня достоверности — это важнее красивых цифр.": [
+"There are no public statistics on “what percentage of engines speak Modbus”. So the material is split into three levels of confidence, and that matters more than pretty figures.",
+"不存在“百分之多少的发动机使用 Modbus”的公开统计。因此内容按三个可信度等级划分——这比漂亮的数字更重要。"
+],
+"11.1 Уровень A — документируемые факты": [
+"11.1 Level A: documented facts",
+"11.1 A 级——有据可查的事实"
+],
+"Скорости, лимиты узлов, длины сегментов, номера PGN/SPN — из стандартов SAE J1939, IEC 61162-3, CiA, Modbus Organization.": [
+"Speeds, node limits, segment lengths, PGN/SPN numbers: from SAE J1939, IEC 61162-3, CiA and Modbus Organization standards.",
+"速率、节点上限、段长、PGN/SPN 编号——来自 SAE J1939、IEC 61162-3、CiA、Modbus Organization 标准。"
+],
+"Даты: UR E26/E27 — контракты с 1 июля 2024; MSC.428(98) — в СУБ с 2021; Tier III в NECA — с 2016/2021.": [
+"Dates: UR E26/E27 — contracts from 1 July 2024; MSC.428(98) — in the SMS from 2021; Tier III in NECA — from 2016/2021.",
+"日期：UR E26/E27——2024 年 7 月 1 日起的合同；MSC.428(98)——2021 年起纳入安全管理体系；NECA 的 Tier III——2016/2021 年起。"
+],
+"Структура рынка двухтактных: конструкции MAN B&W и WinGD лицензируются азиатскими заводами ({0}HHI{1}, Hyundai/Doosan, {2}CSSC{3}, Mitsui и др.) — дуополия по конструкциям, а не по заводам.": [
+"Structure of the two-stroke market: MAN B&W and WinGD designs are licensed by Asian works ({0}HHI{1}, Hyundai/Doosan, {2}CSSC{3}, Mitsui and others): a duopoly of designs, not of works.",
+"二冲程市场结构：MAN B&W 和 WinGD 的设计由亚洲工厂获许可生产（{0}HHI{1}、Hyundai/Doosan、{2}CSSC{3}、Mitsui 等）——是设计的双头垄断，而非工厂的。"
+],
+"BRP прекратила выпуск подвесных Evinrude в 2020 году.": [
+"BRP stopped making Evinrude outboards in 2020.",
+"BRP 于 2020 年停止生产 Evinrude 舷外机。"
+],
+"Практически все новые сертифицированные судовые дизели мощнее 130 кВт имеют электронное управление или как минимум электронный регулятор плюс защиту.": [
+"Practically all new certified marine diesels over 130 kW have electronic control, or at least an electronic governor plus protection.",
+"几乎所有新认证的 130 千瓦以上船用柴油机都采用电子控制，或至少有电子调速器加保护。"
+],
+"11.2 Уровень B — отраслевые оценки (порядок величин)": [
+"11.2 Level B: industry estimates (order of magnitude)",
+"11.2 B 级——行业估计（数量级）"
+],
+"Таблица 18 — Оценки рынка: порядок величин и где проверять": [
+"Table 18 — Market estimates: order of magnitude and where to check",
+"表 18——市场估计：数量级与核实渠道"
+],
+"Показатель": [
+"Indicator",
+"指标"
+],
+"Оценка": [
+"Estimate",
+"估计"
+],
+"Где проверять": [
+"Where to check",
+"核实渠道"
+],
+"Мировой торговый флот ≥ 100 GT": [
+"World merchant fleet ≥ 100 GT",
+"世界商船队 ≥ 100 GT"
+],
+"~100–110 тыс. судов": [
+"~100–110 thousand ships",
+"约 10–11 万艘"
+],
+"Доля конструкций MAN B&W в малооборотном флоте (по мощности)": [
+"Share of MAN B&W designs in the low-speed fleet (by power)",
+"MAN B&W 设计在低速机船队中的份额（按功率）"
+],
+"Clarksons, годовые отчёты MAN ES и WinGD": [
+"Clarksons, MAN ES and WinGD annual reports",
+"Clarksons、MAN ES 和 WinGD 年报"
+],
+"те же источники": [
+"the same sources",
+"同上"
+],
+"Wärtsilä обычно лидер; MAN, HiMSEN, Cat/MaK, Yanmar, Daihatsu делят остальное; доли зависят от сегмента": [
+"Wärtsilä usually leads; MAN, HiMSEN, Cat/MaK, Yanmar and Daihatsu share the rest; shares depend on the segment",
+"Wärtsilä 通常领先；MAN、HiMSEN、Cat/MaK、Yanmar、Daihatsu 分享其余；份额视细分市场而定"
+],
+"Отчёты производителей, судостроительная статистика": [
+"Makers’ reports, shipbuilding statistics",
+"厂家报告、造船统计"
+],
+"Подвесные моторы, мировые продажи в штуках": [
+"Outboards, world sales in units",
+"舷外机全球销量（台）"
+],
+"Yamaha ~35–45 %, Mercury ~25–35 %, Suzuki ~10–15 %, Honda ~7–12 %, Tohatsu ~4–8 %; китайские бренды крупны в малых мощностях": [
+"Yamaha ~35–45%, Mercury ~25–35%, Suzuki ~10–15%, Honda ~7–12%, Tohatsu ~4–8%; Chinese brands are large in low power",
+"Yamaha 约 35–45%、Mercury 约 25–35%、Suzuki 约 10–15%、Honda 约 7–12%、Tohatsu 约 4–8%；中国品牌在小功率中份额较大"
+],
+"{0}NMMA{1}, отчёты Yamaha/BRP/Brunswick, таможенные данные": [
+"{0}NMMA{1}, Yamaha/BRP/Brunswick reports, customs data",
+"{0}NMMA{1}、Yamaha/BRP/Brunswick 报告、海关数据"
+],
+"Альтернативные топлива": [
+"Alternative fuels",
+"替代燃料"
+],
+"Тысячи судов (флот + заказ); {0}LNG{1} — крупнейшая группа, метанол — быстрорастущая": [
+"Thousands of ships (fleet + orders); {0}LNG{1} is the largest group, methanol the fastest growing",
+"数千艘船（在役 + 订单）；{0}LNG{1} 是最大群体，甲醇增长最快"
+],
+"Россия, подвесные": [
+"Russia, outboards",
+"俄罗斯，舷外机"
+],
+"Японские бренды в среднем и большом классе; Parsun/Hidea и др. — массовый бюджетный сегмент; парк двухтактников 1990-х велик": [
+"Japanese brands in the middle and large classes; Parsun/Hidea and others are the mass budget segment; the stock of 1990s two-strokes is large",
+"中大功率以日本品牌为主；Parsun/Hidea 等为大众经济型；1990 年代二冲程机保有量大"
+],
+"Импортная статистика, дилерские данные": [
+"Import statistics, dealer data",
+"进口统计、经销商数据"
+],
+"11.3 Уровень C — экспертные оценки по протоколам": [
+"11.3 Level C: expert estimates for protocols",
+"11.3 C 级——关于协议的专家估计"
+],
+"Таблица 19 — Распространённость протоколов: именно оценки, а не измерения": [
+"Table 19 — Prevalence of protocols: estimates, not measurements",
+"表 19——协议普及度：是估计，而非测量"
+],
+"Сегмент": [
+"Segment",
+"细分"
+],
+"Что доминирует": [
+"What dominates",
+"主流"
+],
+"Оценка доли": [
+"Estimated share",
+"估计份额"
+],
+"Новые мало- и среднеоборотные: двигатель ↔︎ ДАУ": [
+"New low- and medium-speed: engine ↔︎ automation",
+"新造中低速机：发动机 ↔︎ 自动化"
+],
+"~50–70 % новых проектов": [
+"~50–70% of new projects",
+"约占新项目的 50–70%"
+],
+"Простота, поддержка всеми ДАУ, дешёвый шлюз": [
+"Simplicity, support by all automation systems, a cheap gateway",
+"简单、所有自动化系统都支持、网关便宜"
+],
+"Наследие 2000–2015 (европейская постройка)": [
+"Legacy of 2000–2015 (European build)",
+"2000–2015 年遗留（欧洲建造）"
+],
+"PROFIBUS DP, Modbus RTU, много hardwire": [
+"PROFIBUS DP, Modbus RTU, a lot of hardwire",
+"PROFIBUS DP、Modbus RTU、大量硬线"
+],
+"значительная доля": [
+"a significant share",
+"相当大的份额"
+],
+"Инерция платформ Siemens/ABB": [
+"Inertia of Siemens/ABB platforms",
+"Siemens/ABB 平台的惯性"
+],
+"Новые проекты": [
+"New projects",
+"新项目"
+],
+"~10–25 % и вверх": [
+"~10–25% and rising",
+"约 10–25% 且上升"
+],
+"Кольцевое резервирование, интеграция с PMS": [
+"Ring redundancy, integration with PMS",
+"环网冗余、与 PMS 集成"
+],
+"Малые суда: двигатель ↔︎ дисплей": [
+"Small craft: engine ↔︎ display",
+"小型船舶：发动机 ↔︎ 显示器"
+],
+"J1939 + NMEA 2000 через шлюз": [
+"J1939 + NMEA 2000 through a gateway",
+"J1939 + 经网关的 NMEA 2000"
+],
+"близко к 100 % новых EFI-установок": [
+"close to 100% of new EFI installations",
+"接近新 EFI 安装的 100%"
+],
+"Требования рынка дисплеев": [
+"Demands of the display market",
+"显示器市场的要求"
+],
+"Подвесные брендовые": [
+"Brand outboards",
+"品牌舷外机"
+],
+"Проприетарный CAN (SmartCraft, Command Link и др.)": [
+"Proprietary CAN (SmartCraft, Command Link and others)",
+"专有 CAN（SmartCraft、Command Link 等）"
+],
+"почти все": [
+"almost all",
+"几乎全部"
+],
+"Вендорлок как бизнес-модель": [
+"Vendor lock-in as a business model",
+"以厂商锁定为商业模式"
+],
+"Двигатель → берег": [
+"Engine → shore",
+"发动机 → 岸上"
+],
+"растёт, но меньше половины флота": [
+"growing, but less than half the fleet",
+"增长中，但不到船队的一半"
+],
+"Экономика спутника и кибер-требования": [
+"Satellite economics and cyber requirements",
+"卫星经济性和网络安全要求"
+],
+"Наследие": [
+"Legacy",
+"遗留系统"
+],
+"J1708/J1587, NMEA 0183 для двигателей": [
+"J1708/J1587, NMEA 0183 for engines",
+"J1708/J1587、用于发动机的 NMEA 0183"
+],
+"единицы процентов": [
+"a few per cent",
+"百分之几"
+],
+"Только ремонт старых установок": [
+"Only repair of old installations",
+"仅用于旧装置维修"
+],
+"{0}Как получить свою статистику вместо чужих оценок:{1} считать по собственной базе (парк клиентов, модели, годы), по спецификациям новостроек в заказе, по реестру сертифицированных устройств NMEA, по типовым сертификатам класса. Это единственный способ получить цифры, за которые вы отвечаете.": [
+"{0}How to get your own statistics instead of others’ estimates:{1} count from your own database (clients’ fleet, models, years), from specifications of newbuildings on order, from the NMEA register of certified devices, from class type certificates. It is the only way to get figures you answer for.",
+"{0}如何获得自己的统计而不是他人的估计：{1}根据自己的数据库（客户船队、型号、年份）、在建新船规格书、NMEA 认证设备名录、船级社型式证书统计。这是获得您能负责的数字的唯一方法。"
+],
+"12.1 Ранжирование причин (сервисный опыт, не статистика)": [
+"12.1 Ranking the causes (service experience, not statistics)",
+"12.1 原因排序（维修经验，而非统计）"
+],
+"{0}Разъёмы:{1} окисление, вода, расшатанные пины, ремонт скруткой вместо пайки и гильз.": [
+"{0}Connectors:{1} oxidation, water, loose pins, repairs by twisting instead of soldering or crimping.",
+"{0}插头：{1}氧化、进水、针脚松动、用绞接代替焊接或压接。"
+],
+"{0}Массы и питание:{1} падение на массе, общий минус с лебёдкой или стартером, просадка при пуске.": [
+"{0}Grounds and power supply:{1} voltage drop on the ground, a negative shared with a winch or starter, sag when cranking.",
+"{0}接地和供电：{1}接地压降、与绞盘或起动机共用负极、起动时电压跌落。"
+],
+"{0}Датчики:{1} уход характеристики, обрыв экрана, перепутанная полярность VR-датчика.": [
+"{0}Sensors:{1} drift, broken screen, reversed polarity of a VR sensor.",
+"{0}传感器：{1}特性漂移、屏蔽断开、VR 传感器极性接反。"
+],
+"{0}Проводка:{1} потёртость о раму, перегрев у турбины, повреждение при монтаже.": [
+"{0}Wiring:{1} chafing on the frame, overheating near the turbine, damage during installation.",
+"{0}线束：{1}与机架磨损、涡轮旁过热、安装损伤。"
+],
+"{0}Актуаторы:{1} залипание EGR или wastegate, износ дозатора, засорение форсунки.": [
+"{0}Actuators:{1} sticking EGR or wastegate, worn doser, clogged injector.",
+"{0}执行器：{1}EGR 或 wastegate 卡滞、计量器磨损、喷油器堵塞。"
+],
+"{0}ПО и калибровка:{1} несовпадение версии прошивки и калибровки, «чужой» ЭБУ с другой картой.": [
+"{0}Software and calibration:{1} mismatch of firmware and calibration versions, a “foreign” ECU with a different map.",
+"{0}软件与标定：{1}固件与标定版本不匹配、装了其他脉谱图的“外来”ECU。"
+],
+"{0}Сам ЭБУ:{1} редко — обычно после воды, переполюсовки, сварки по корпусу без отключения.": [
+"{0}The ECU itself:{1} rarely; usually after water, reversed polarity, or welding on the hull without disconnecting it.",
+"{0}ECU 本身：{1}很少——通常在进水、反接或未断开就在船体上焊接之后。"
+],
+"12.2 Симптом → проверка": [
+"12.2 Symptom → check",
+"12.2 症状 → 检查"
+],
+"Таблица 20 — Диагностическая таблица «симптом — причина — проверка»": [
+"Table 20 — Diagnostic table: symptom, cause, check",
+"表 20——诊断表：症状——原因——检查"
+],
+"Симптом": [
+"Symptom",
+"症状"
+],
+"Как проверить": [
+"How to check",
+"如何检查"
+],
+"Не запускается, сканер «нет связи»": [
+"Will not start, scanner shows “no communication”",
+"无法启动，诊断仪显示“无通信”"
+],
+"Питание и масса ЭБУ, терминаторы, обрыв шины": [
+"ECU supply and ground, terminators, open bus",
+"ECU 供电和接地、终端电阻、总线断路"
+],
+"Напряжение под нагрузкой; 60 Ω между H и L при выключенном питании; осциллограф": [
+"Voltage under load; 60 Ω between H and L with the power off; oscilloscope",
+"带载电压；断电时 H 与 L 之间 60 Ω；示波器"
+],
+"Обороты «прыгают» в логе": [
+"RPM “jumps” in the log",
+"日志中转速“跳动”"
+],
+"Ошибки кадров, неверная точка выборки, звезда или длинные отводы": [
+"Frame errors, wrong sample point, star or long stubs",
+"帧错误、采样点错误、星形或过长支线"
+],
+"Счётчики ошибок, {0}eye-diagram{1}, длина отводов": [
+"Error counters, {0}eye diagram{1}, stub length",
+"错误计数器、{0}眼图{1}、支线长度"
+],
+"Bus-off у одного узла": [
+"Bus-off on one node",
+"单个节点 bus-off"
+],
+"КЗ H-L или H-GND, дефект трансивера": [
+"H-L or H-GND short, faulty transceiver",
+"H-L 或 H-GND 短路、收发器损坏"
+],
+"Отключать узлы по одному, смотреть TEC/REC": [
+"Disconnect nodes one by one, watch TEC/REC",
+"逐个断开节点，观察 TEC/REC"
+],
+"Плавающая температура или давление": [
+"Wandering temperature or pressure",
+"温度或压力漂移"
+],
+"Плохая масса датчика, окисленный пин": [
+"Poor sensor ground, oxidised pin",
+"传感器接地不良、针脚氧化"
+],
+"Падение на массе под нагрузкой, {0}wiggle{1}-тест": [
+"Ground voltage drop under load, {0}wiggle{1} test",
+"带载接地压降、{0}wiggle{1} 测试"
+],
+"Дым при разгоне": [
+"Smoke on acceleration",
+"加速冒烟"
+],
+"MAP и наддув, дым-лимитер, залипший EGR": [
+"MAP and boost, smoke limiter, stuck EGR",
+"MAP 和增压、冒烟限制器、EGR 卡滞"
+],
+"Лог MAP против топлива, актуаторный тест": [
+"Log of MAP versus fuel, actuator test",
+"MAP 与燃油对比日志、执行器测试"
+],
+"Дерейт без явной причины": [
+"Derate with no obvious cause",
+"无明显原因的降功率"
+],
+"NOx и мочевина, тепловой протект, датчик масла": [
+"NOx and urea, thermal protection, oil sensor",
+"NOx 和尿素、热保护、机油传感器"
+],
+"DM1 плюс freeze frame, журнал дерейта": [
+"DM1 plus freeze frame, derate log",
+"DM1 加 freeze frame、降功率日志"
+],
+"Мотор «не даёт обороты» на воде": [
+"Engine “won’t rev” on the water",
+"在水上发动机“转速上不去”"
+],
+"Защитный режим (перегрев, масло, детонация), нейтраль или чек": [
+"Protection mode (overheating, oil, knock), neutral or safety cord",
+"保护模式（过热、机油、爆震）、空挡或安全绳"
+],
+"Читать коды до сброса; импеллер, термостат": [
+"Read codes before clearing; impeller, thermostat",
+"清除前读码；叶轮、节温器"
+],
+"Один мотор дублируется на дисплее": [
+"One engine appears twice on the display",
+"一台发动机在显示器上重复出现"
+],
+"Одинаковый address или instance": [
+"Same address or instance",
+"address 或 instance 相同"
+],
+"Проверить NAME и instance, перенастроить шлюз": [
+"Check NAME and instance, reconfigure the gateway",
+"检查 NAME 和 instance，重新配置网关"
+],
+"12.3 Правила, которые экономят деньги": [
+"12.3 Rules that save money",
+"12.3 省钱的规则"
+],
+"{0}Сначала считать, потом стирать:{1} DM1 + DM2 + freeze frame → в файл → только потом очистка.": [
+"{0}Read first, clear later:{1} DM1 + DM2 + freeze frame → to a file → only then clear.",
+"{0}先读取，后清除：{1}DM1 + DM2 + freeze frame → 存入文件 → 然后才清除。"
+],
+"Не «менять мозги» без подтверждения питания, масс и шины.": [
+"Do not “change the brains” without confirming the supply, grounds and bus.",
+"未确认供电、接地和总线前，不要“换大脑”。"
+],
+"Не варить по корпусу с подключённым ЭБУ; не «прикуривать» 24 В на 12 В систему.": [
+"Do not weld on the hull with the ECU connected; do not jump-start a 12 V system from 24 V.",
+"ECU 连接时不要在船体上焊接；不要用 24 V 给 12 V 系统搭电。"
+],
+"Записывать версии ПО и калибровок, а также моточасы до и после работ.": [
+"Record software and calibration versions, and running hours before and after the work.",
+"记录软件和标定版本，以及施工前后的运行小时。"
+],
+"Помнить: шлюз NMEA 2000 не заменит заводской сканер для кодов и актуаторных тестов.": [
+"Remember: an NMEA 2000 gateway does not replace a factory scanner for codes and actuator tests.",
+"记住：NMEA 2000 网关不能代替原厂诊断仪读码和执行器测试。"
+],
+"13.1 Что делает ЭБУ подвесника, чего нет у большого дизеля": [
+"13.1 What an outboard ECU does that a large diesel’s does not",
+"13.1 舷外机 ECU 有哪些大型柴油机没有的功能"
+],
+"EFI и зажигание в одном блоке; у двухтактников с непосредственным впрыском (E-TEC) — ещё и {0}дозирование масла{1} (EMM = ЭБУ + впрыск + масло).": [
+"EFI and ignition in one unit; on direct-injection two-strokes (E-TEC) also {0}oil metering{1} (EMM = ECU + injection + oil).",
+"EFI 和点火集成在一个单元；直喷二冲程 (E-TEC) 还有{0}机油计量{1}（EMM = ECU + 喷射 + 机油）。"
+],
+"Тилт/трим, блокировка пуска в передаче (нейтральный выключатель), чек безопасности (lanyard, {0}kill switch{1}).": [
+"Tilt/trim, start-in-gear lockout (neutral switch), safety cord (lanyard, {0}kill switch{1}).",
+"起翘/纵倾、挂挡启动锁止（空挡开关）、安全绳（lanyard、{0}kill switch{1}）。"
+],
+"Ограничитель максимальных оборотов, режим обкатки ({0}break-in{1}), управление холостым ходом и обогащением при холодном пуске.": [
+"Maximum rpm limiter, running-in mode ({0}break-in{1}), idle control and cold-start enrichment.",
+"最高转速限制、磨合模式（{0}break-in{1}）、怠速控制和冷启动加浓。"
+],
+"Регулирование зарядного тока, контроль напряжения бортсети, детонационный контроль на части моделей.": [
+"Charging current regulation, system voltage monitoring, knock control on some models.",
+"充电电流调节、电网电压监测、部分型号有爆震控制。"
+],
+"Lean Burn (Suzuki, Honda) — бедная смесь в крейсерском режиме; управление наддувом у нагнетательных Verado.": [
+"Lean Burn (Suzuki, Honda): lean mixture at cruise; boost control on supercharged Verado.",
+"Lean Burn（Suzuki、Honda）——巡航时稀薄燃烧；机械增压 Verado 的增压控制。"
+],
+"{0}{1}Drive-by-wire{2}:{3} Mercury {4}DTS{5}, Suzuki Precision Control, Yamaha Helm Master EX, Evinrude Icon — рукоятка больше не тросик, а сетевой узел.": [
+"{0}{1}Drive-by-wire{2}:{3} Mercury {4}DTS{5}, Suzuki Precision Control, Yamaha Helm Master EX, Evinrude Icon — the lever is no longer a cable but a network node.",
+"{0}{1}Drive-by-wire{2}：{3}Mercury {4}DTS{5}、Suzuki Precision Control、Yamaha Helm Master EX、Evinrude Icon——手柄不再是拉线，而是网络节点。"
+],
+"Джойстик, удержание позиции, автотрим, {0}trolling{1} — уровень судовой сети: логика живёт в шлюзах и контроллерах, общаясь с ЭБУ по CAN.": [
+"Joystick, position hold, auto-trim, {0}trolling{1} belong to the boat network: the logic lives in gateways and controllers that talk to the ECU over CAN.",
+"操纵杆、定位保持、自动纵倾、{0}trolling{1}——属于船舶网络层：逻辑在网关和控制器中，通过 CAN 与 ECU 通信。"
+],
+"13.2 Защитные режимы — то, с чем чаще всего приезжают в мастерскую": [
+"13.2 Protection modes: what most often brings people to the workshop",
+"13.2 保护模式——最常见的送修原因"
+],
+"Таблица 21 — Защитные режимы подвесных моторов по брендам": [
+"Table 21 — Outboard protection modes by brand",
+"表 21——各品牌舷外机保护模式"
+],
+"Название режима": [
+"Name of the mode",
+"模式名称"
+],
+"Типовые триггеры": [
+"Typical triggers",
+"典型触发条件"
+],
+"Перегрев, низкое давление масла (4-такт), превышение оборотов, вода в топливе": [
+"Overheating, low oil pressure (4-stroke), overspeed, water in fuel",
+"过热、机油压力低（四冲程）、超速、燃油含水"
+],
+"Перегрев, низкое давление масла, отказ датчика": [
+"Overheating, low oil pressure, sensor failure",
+"过热、机油压力低、传感器失效"
+],
+"Перегрев, низкое давление масла, превышение оборотов, вода в топливе": [
+"Overheating, low oil pressure, overspeed, water in fuel",
+"过热、机油压力低、超速、燃油含水"
+],
+"Engine protection, логика BLAST": [
+"Engine protection, BLAST logic",
+"Engine protection、BLAST 逻辑"
+],
+"Перегрев, давление масла, детонация": [
+"Overheating, oil pressure, knock",
+"过热、机油压力、爆震"
+],
+"{0}S.L.O.W{1}., SystemCheck, QuickStart (старые); у E-TEC свои режимы": [
+"{0}S.L.O.W{1}., SystemCheck, QuickStart (older); E-TEC has its own modes",
+"{0}S.L.O.W{1}.、SystemCheck、QuickStart（老款）；E-TEC 有自己的模式"
+],
+"Перегрев, масло (уровень и подача), превышение оборотов, датчики": [
+"Overheating, oil (level and supply), overspeed, sensors",
+"过热、机油（油位和供给）、超速、传感器"
+],
+"Порядок величин: ограничение обычно до ~2000–3000 об/мин с зуммером и индикацией; точные значения и условия входа/выхода — только из Service Manual конкретной модели.": [
+"Order of magnitude: the limit is usually ~2000–3000 rpm with a buzzer and lamp; exact values and entry/exit conditions come only from the Service Manual for the model.",
+"数量级：通常限制在约 2000–3000 转/分，并有蜂鸣和指示；准确数值及进入/退出条件只能查具体型号的 Service Manual。"
+],
+"{0}Главное правило диагностики:{1} защитный режим — это симптом, а не диагноз. Клиент говорит «не даёт обороты» — вы ищете, какой параметр вышел за границу: импеллер или термостат, маслонасос, датчик, перегрев под нагрузкой из-за шага винта или загрязнения корпуса. Менять ЭБУ в этом сценарии почти всегда ошибка.": [
+"{0}The main rule of diagnostics:{1} protection mode is a symptom, not a diagnosis. The client says “it won’t rev”, and you look for the parameter that went out of limits: impeller or thermostat, oil pump, sensor, overheating under load because of propeller pitch or a fouled hull. Changing the ECU in this case is almost always a mistake.",
+"{0}诊断的首要规则：{1}保护模式是症状，不是诊断结论。客户说“转速上不去”——您要找出哪个参数超限：叶轮或节温器、机油泵、传感器、因螺距或船底污损造成的带载过热。这种情况下更换 ECU 几乎总是错误。"
+],
+"13.3 Что даёт заводской сканер, а что — шина": [
+"13.3 What a factory scanner gives and what the bus gives",
+"13.3 原厂诊断仪能提供什么，总线能提供什么"
+],
+"Таблица 22 — Возможности разных источников данных": [
+"Table 22 — Capabilities of different data sources",
+"表 22——不同数据来源的能力"
+],
+"Источник данных": [
+"Data source",
+"数据来源"
+],
+"Обороты и температуры": [
+"Speed and temperatures",
+"转速和温度"
+],
+"Коды SPN/FMI или заводские": [
+"SPN/FMI or factory codes",
+"SPN/FMI 或原厂故障码"
+],
+"Актуаторные тесты": [
+"Actuator tests",
+"执行器测试"
+],
+"Прошивка": [
+"Firmware",
+"固件"
+],
+"NMEA 2000 через шлюз": [
+"NMEA 2000 through a gateway",
+"经网关的 NMEA 2000"
+],
+"да": [
+"yes",
+"是"
+],
+"частично, агрегировано": [
+"partly, aggregated",
+"部分，汇总"
+],
+"Проприетарный CAN, пассивно": [
+"Proprietary CAN, passive",
+"专有 CAN，被动监听"
+],
+"зависит от протокола": [
+"depends on the protocol",
+"取决于协议"
+],
+"иногда": [
+"sometimes",
+"有时"
+],
+"Заводской сканер (YDIS, CDS G3, SDS, HDS, EVDiag)": [
+"Factory scanner (YDIS, CDS G3, SDS, HDS, EVDiag)",
+"原厂诊断仪（YDIS、CDS G3、SDS、HDS、EVDiag）"
+],
+"Мигание лампы, blink-коды": [
+"Blinking lamp, blink codes",
+"指示灯闪烁、闪码"
+],
+"грубо": [
+"roughly",
+"粗略"
+],
+"Скорость шины и распиновку сервисного разъёма {0}не угадывайте{1}: у разных поколений одного бренда встречаются и 250, и 500 кбит/с и разные коннекторы. Смотрите схему в мануале или измеряйте (осциллограф, адаптер в {2}listen-only{3}).": [
+"{0}Do not guess{1} the bus speed and service connector pinout: different generations of one brand use both 250 and 500 kbit/s and different connectors. Look at the diagram in the manual or measure (oscilloscope, adapter in {2}listen-only{3}).",
+"总线速率和维修接口针脚定义{0}不要猜{1}：同一品牌不同代次可能是 250 或 500 kbit/s，接插件也不同。请看手册电路图或实测（示波器、{2}listen-only{3} 模式的适配器）。"
+],
+"13.4 Что реально ломается (по частоте, сервисный опыт)": [
+"13.4 What really breaks (by frequency, service experience)",
+"13.4 真正会坏的是什么（按频率，维修经验）"
+],
+"Разъёмы и массы под колпаком: соль, окисление, «зелёнка» на пинах ЭБУ/EMM.": [
+"Connectors and grounds under the cowl: salt, oxidation, green corrosion on ECU/EMM pins.",
+"罩壳下的插头和接地：盐、氧化、ECU/EMM 针脚“绿锈”。"
+],
+"Система охлаждения: импеллер, термостат, отложения → вход в защитный режим.": [
+"Cooling system: impeller, thermostat, deposits → protection mode.",
+"冷却系统：叶轮、节温器、沉积物 → 进入保护模式。"
+],
+"Топливная система: VST и насос, форсунки после этанольного бензина, фильтр с водой.": [
+"Fuel system: VST and pump, injectors after ethanol petrol, filter with water.",
+"燃油系统：VST 和油泵、使用乙醇汽油后的喷油器、含水滤清器。"
+],
+"Зарядная цепь: статор, реле-регулятор → просадки питания → «глюки» ЭБУ, которые лечат не заменой ЭБУ.": [
+"Charging circuit: stator, regulator → supply dips → ECU “glitches” that are not cured by replacing the ECU.",
+"充电回路：定子、调节器 → 供电跌落 → ECU“抽风”，换 ECU 并不能解决。"
+],
+"Датчики: {0}TPS{1} (износ дорожки), MAP (шланг, забитый канал), температура, давление масла.": [
+"Sensors: {0}TPS{1} (worn track), MAP (hose, blocked passage), temperature, oil pressure.",
+"传感器：{0}TPS{1}（滑轨磨损）、MAP（软管、通道堵塞）、温度、机油压力。"
+],
+"Механика и гидравлика: тросики и датчик нейтрали, тилт-трим, lanyard.": [
+"Mechanics and hydraulics: cables and neutral sensor, tilt-trim, lanyard.",
+"机械和液压：拉线和空挡传感器、起翘/纵倾、lanyard。"
+],
+"Масляная система старых двухтактников: снятая Injection плюс премикс, но оставленный датчик уровня → вечная тревога.": [
+"Oil system of old two-strokes: oil injection removed and premix used, but the level sensor left in place → constant alarm.",
+"老式二冲程的机油系统：拆除机油喷射改用预混油，却保留油位传感器 → 一直报警。"
+],
+"Сам ЭБУ/EMM: вода, переполюсовка, «прикуривание» 24 В, сварка на корпусе.": [
+"The ECU/EMM itself: water, reversed polarity, jump-starting from 24 V, welding on the hull.",
+"ECU/EMM 本身：进水、反接、24 V 搭电、在船体上焊接。"
+],
+"13.5 Порядок работ в мастерской": [
+"13.5 Order of work in the workshop",
+"13.5 车间工作顺序"
+],
+"Опрос: когда, на каких оборотах, под нагрузкой или на нейтрали, что горело и пищало.": [
+"Questions: when, at what revs, under load or in neutral, what lit up and beeped.",
+"询问：何时、什么转速、带载还是空挡、哪些灯亮、哪里蜂鸣。"
+],
+"{0}Считать коды и записать{1} (включая freeze frame) — до любого сброса.": [
+"{0}Read and record the codes{1} (including freeze frame) before any reset.",
+"{0}读取并记录故障码{1}（包括 freeze frame）——在任何清除之前。"
+],
+"АКБ под нагрузкой, падения напряжения на массах, состояние клемм.": [
+"Battery under load, voltage drops on the grounds, condition of the terminals.",
+"带载测蓄电池、接地压降、接线端子状态。"
+],
+"Визуальный осмотр: следы воды, потёртости жгута, ремонт скрутками.": [
+"Visual inspection: traces of water, chafed harness, twisted repairs.",
+"目视检查：水迹、线束磨损、绞接修补。"
+],
+"Охлаждение: импеллер, термостат, поток воды (в бочке или с промывкой, винт снят).": [
+"Cooling: impeller, thermostat, water flow (in a tank or on a flush kit, propeller removed).",
+"冷却：叶轮、节温器、水流（在水箱中或接冲洗装置，拆下螺旋桨）。"
+],
+"Топливо: давление, качество, вода, фильтр.": [
+"Fuel: pressure, quality, water, filter.",
+"燃油：压力、质量、含水、滤清器。"
+],
+"Компрессия и {0}leak-down{1} — чтобы не лечить электронику в механически мёртвом моторе.": [
+"Compression and {0}leak-down{1}, so as not to cure the electronics of a mechanically dead engine.",
+"压缩压力和 {0}leak-down{1}——以免在机械已坏的发动机上修电子。"
+],
+"Зажигание и впрыск по мануалу, зазоры датчиков коленвала.": [
+"Ignition and injection by the manual, crankshaft sensor gaps.",
+"按手册检查点火和喷射、曲轴传感器间隙。"
+],
+"Шина и сканер: коды, live-данные, актуаторные тесты.": [
+"Bus and scanner: codes, live data, actuator tests.",
+"总线和诊断仪：故障码、实时数据、执行器测试。"
+],
+"Ходовой тест с логом (обороты, температура, давление, наддув, напряжение).": [
+"Sea trial with a log (rpm, temperature, pressure, boost, voltage).",
+"带日志试航（转速、温度、压力、增压、电压）。"
+],
+"Техника безопасности. На работающем двигателе — только пассивное чтение. Никаких запросов DM3/DM11/DM16/DM22 (стирание), DM14/15 (доступ к памяти) и тем более управляющих кадров. Активные эксперименты — на стенде или симуляторе. Гальваническая развязка обязательна: на катере разность потенциалов масс легко даёт десятки вольт импульсно.": [
+"Safety. On a running engine, passive reading only. No DM3/DM11/DM16/DM22 requests (clearing), no DM14/15 (memory access), and certainly no control frames. Active experiments belong on a bench or simulator. Galvanic isolation is compulsory: on a boat the difference in ground potential easily gives pulses of tens of volts.",
+"安全。发动机运行时只能被动读取。不得发送 DM3/DM11/DM16/DM22 请求（清除）、DM14/15（存储器访问），更不得发送控制帧。主动实验只在台架或模拟器上进行。必须电气隔离：快艇上接地电位差很容易产生几十伏的脉冲。"
+],
+"14.1 Что нужно знать про сам адаптер": [
+"14.1 What to know about the adapter itself",
+"14.1 关于适配器本身需要知道什么"
+],
+"CAN 2.0A/B, до 1 Мбит/с; {0}CAN FD не поддерживается{1} — часть новых шин прочитать не получится.": [
+"CAN 2.0A/B, up to 1 Mbit/s; {0}CAN FD is not supported{1}, so some new buses cannot be read.",
+"CAN 2.0A/B，最高 1 Mbit/s；{0}不支持 CAN FD{1}——部分新总线无法读取。"
+],
+"Два канала; {0}API{1} — библиотека производителя ({2}ControlCAN{3}), фильтры {4}acceptance code/mask{5}.": [
+"Two channels; the {0}API{1} is the maker’s library ({2}ControlCAN{3}), filters by {4}acceptance code/mask{5}.",
+"两个通道；{0}API{1} 为厂家库 ({2}ControlCAN{3})，过滤器 {4}acceptance code/mask{5}。"
+],
+"Терминатор: у разных ревизий по-разному — {0}проверьте омметром{1} (60 Ω = два терминатора на шине, 120 Ω = один, бесконечность = нет).": [
+"Terminator: it differs between revisions, so {0}check with an ohmmeter{1} (60 Ω = two terminators on the bus, 120 Ω = one, infinity = none).",
+"终端电阻：不同版本不一样——{0}请用欧姆表检查{1}（60 Ω = 总线上有两个终端，120 Ω = 一个，无穷大 = 没有）。"
+],
+"{0}{1}Listen-only{2}:{3} адаптер не участвует в ACK. Если на шине всего два узла и один в listen-only — второй начнёт сыпать ошибками. Это не поломка.": [
+"{0}{1}Listen-only{2}:{3} the adapter does not take part in ACK. If the bus has only two nodes and one is in listen-only, the other will start throwing errors. It is not a fault.",
+"{0}{1}Listen-only{2}：{3}适配器不参与 ACK。如果总线上只有两个节点且其中一个为 listen-only，另一个会不断报错。这不是故障。"
+],
+"Метки времени: точность зависит от прошивки и библиотеки; проверьте по генератору с известным периодом, прежде чем строить на них диагностику {0}jitter{1}.": [
+"Timestamps: accuracy depends on the firmware and library; check against a generator with a known period before building {0}jitter{1} diagnostics on them.",
+"时间戳：精度取决于固件和库；用已知周期的发生器校验后，再据此诊断 {0}jitter{1}。"
+],
+"14.2 Лабораторные работы": [
+"14.2 Lab exercises",
+"14.2 实验练习"
+],
+"Таблица 23 — Девять лабораторных работ: от первого кадра до Modbus": [
+"Table 23 — Nine lab exercises: from the first frame to Modbus",
+"表 23——九个实验：从第一帧到 Modbus"
+],
+"Задача": [
+"Task",
+"任务"
+],
+"Как": [
+"How",
+"方法"
+],
+"Критерий успеха": [
+"Success criterion",
+"成功标准"
+],
+"Первый кадр": [
+"First frame",
+"第一帧"
+],
+"250 кбит/с, listen-only, лог 60 с": [
+"250 kbit/s, listen-only, 60 s log",
+"250 kbit/s，listen-only，记录 60 秒"
+],
+"Видны периодические 18F004xx": [
+"Periodic 18F004xx frames are visible",
+"可见周期性 18F004xx"
+],
+"Обороты": [
+"Engine speed",
+"转速"
+],
+"Фильтр по PGN 61444, декод байтов 4–5": [
+"Filter by PGN 61444, decode bytes 4–5",
+"按 PGN 61444 过滤，解码字节 4–5"
+],
+"RPM совпадает с тахометром ±1": [
+"RPM matches the tachometer ±1",
+"RPM 与转速表相差 ±1"
+],
+"Запрос по требованию": [
+"Request on demand",
+"按需请求"
+],
+"18EA00F9 [3] E5 FE 00 (моточасы)": [
+"18EA00F9 [3] E5 FE 00 (running hours)",
+"18EA00F9 [3] E5 FE 00（运行小时）"
+],
+"Пришёл PGN 65253": [
+"PGN 65253 has arrived",
+"收到 PGN 65253"
+],
+"Инвентаризация узлов": [
+"Node inventory",
+"节点清查"
+],
+"Список Address Claim и NAME": [
+"List of Address Claims and NAMEs",
+"Address Claim 和 NAME 列表"
+],
+"Длинное сообщение": [
+"Long message",
+"长消息"
+],
+"Собрать {0}TP.BAM{1} (60416/60160)": [
+"Assemble {0}TP.BAM{1} (60416/60160)",
+"组装 {0}TP.BAM{1} (60416/60160)"
+],
+"VIN/SOFT склеен корректно": [
+"VIN/SOFT is joined correctly",
+"VIN/SOFT 拼接正确"
+],
+"DM1 (65226) + запрос DM2": [
+"DM1 (65226) + DM2 request",
+"DM1 (65226) + 请求 DM2"
+],
+"Разложены SPN/FMI/OC": [
+"SPN/FMI/OC are decoded",
+"已解析 SPN/FMI/OC"
+],
+"Два мотора не путаются": [
+"Two engines are not confused",
+"两台发动机不混淆"
+],
+"Опрос шлюза или симулятора, порт 502": [
+"Polling a gateway or simulator, port 502",
+"轮询网关或模拟器，端口 502"
+],
+"Значения совпадают с CAN-логом": [
+"Values match the CAN log",
+"数值与 CAN 日志一致"
+],
+"Дефекты шины": [
+"Bus defects",
+"总线缺陷"
+],
+"Снять терминатор, неверный {0}bitrate{1}": [
+"Remove a terminator, wrong {0}bitrate{1}",
+"拆下终端电阻、错误 {0}bitrate{1}"
+],
+"Понятно, как выглядит ошибка и bus-off": [
+"It is clear what an error and bus-off look like",
+"清楚错误和 bus-off 的表现"
+],
+"14.3 Минимальный парсер (псевдокод)": [
+"14.3 A minimal parser (pseudocode)",
+"14.3 最小解析器（伪代码）"
+],
+"# J1939: ID -> поля": [
+"# J1939: ID -> fields",
+"# J1939: ID -> 字段"
+],
+"# EEC1: обороты": [
+"# EEC1: engine speed",
+"# EEC1: 转速"
+],
+"# ET1: температура ОЖ": [
+"# ET1: coolant temperature",
+"# ET1: 冷却液温度"
+],
+"# EFL: давление масла (позицию байта сверять по раскладке PGN)": [
+"# EFL: oil pressure (check the byte position in the PGN layout)",
+"# EFL: 机油压力（字节位置按 PGN 布局核对）"
+],
+"# DM1: коды (после 2 байт ламп)": [
+"# DM1: codes (after 2 lamp bytes)",
+"# DM1: 故障码（2 个灯字节之后）"
+],
+"{0}TP.BAM:{1} TP.CM (60416), control = 32, далее размер (2 байта), число пакетов, 0xFF, PGN (3 байта); затем TP.DT (60160) — номер последовательности и 7 байт данных. Максимум 1785 байт (255 × 7). Обязательно: таймаут сборки, отбрасывание незавершённых сессий, отдельный буфер на пару (SA, PGN).": [
+"{0}TP.BAM:{1} TP.CM (60416), control = 32, then size (2 bytes), number of packets, 0xFF, PGN (3 bytes); then TP.DT (60160) — sequence number and 7 data bytes. Maximum 1785 bytes (255 × 7). Compulsory: an assembly timeout, dropping unfinished sessions, a separate buffer per (SA, PGN) pair.",
+"{0}TP.BAM：{1}TP.CM (60416)，control = 32，然后是大小（2 字节）、包数、0xFF、PGN（3 字节）；接着是 TP.DT (60160)——序号和 7 字节数据。最多 1785 字节 (255 × 7)。必须有：组装超时、丢弃未完成会话、每个 (SA, PGN) 对单独缓冲。"
+],
+"{0}Что заложить в приложение сразу:{1} сохранение сырых кадров с метками времени (декодировать можно потом), {2}DBC{3} и словарь SPN как внешний файл, детект «пропал узел» по таймауту периода, счётчики ошибок и bus-off, экспорт в {4}CSV{5} или {6}BLF{7}-подобный формат, режим «только чтение» по умолчанию.": [
+"{0}What to build into an application from the start:{1} storage of raw frames with timestamps (decode later), {2}DBC{3} and the SPN dictionary as an external file, detection of a “lost node” by period timeout, error and bus-off counters, export to {4}CSV{5} or a {6}BLF{7}-like format, “read-only” mode by default.",
+"{0}应用程序一开始就应包含：{1}保存带时间戳的原始帧（以后再解码）、{2}DBC{3} 和 SPN 字典作为外部文件、按周期超时检测“节点丢失”、错误和 bus-off 计数、导出为 {4}CSV{5} 或类 {6}BLF{7} 格式、默认“只读”模式。"
+],
+"15.1 Проектирование и закупка интерфейса «двигатель — судно»": [
+"15.1 Design and purchase of the engine–ship interface",
+"15.1 “发动机——船舶”接口的设计与采购"
+],
+"Получена официальная карта регистров/PGN и версия ПО интерфейсного блока.": [
+"The official register/PGN map and the interface unit’s software version have been received.",
+"已获得官方寄存器/PGN 映射表和接口单元软件版本。"
+],
+"Определено, что идёт по шине, а что обязано идти жёстким проводом (стоп, аварийные).": [
+"It is defined what goes over the bus and what must go by hard wire (stop, emergency).",
+"已确定哪些走总线、哪些必须走硬线（停机、紧急）。"
+],
+"Шлюз гальванически развязан; экраны заземлены с одной стороны; топология — линия.": [
+"The gateway is galvanically isolated; screens are grounded at one end; the topology is a line.",
+"网关已电气隔离；屏蔽层单端接地；拓扑为线形。"
+],
+"Терминация посчитана, а не поставлена где пришлось.": [
+"Termination is calculated, not placed wherever it happened to fit.",
+"终端电阻经过计算，而不是随处安装。"
+],
+"Питание интерфейса и ДАУ — от разных источников, с контролем пропадания.": [
+"The interface and automation are supplied from different sources, with loss monitoring.",
+"接口和自动化由不同电源供电，并监测断电。"
+],
+"Heartbeat/{0}watchdog{1} связи в обе стороны; поведение при потере связи описано.": [
+"Heartbeat/{0}watchdog{1} of the link in both directions; the behaviour on loss of communication is described.",
+"双向 Heartbeat/{0}watchdog{1}；已说明通信丢失时的行为。"
+],
+"Масштабы, знаковость, порядок слов во float и значения «недоступно» задокументированы.": [
+"Scales, signedness, word order in floats and “not available” values are documented.",
+"比例、符号、float 字序和“不可用”值均有文档。"
+],
+"DM1 передаётся в ДАУ без потери SPN/FMI.": [
+"DM1 is passed to the automation without losing SPN/FMI.",
+"DM1 传至自动化系统时不丢失 SPN/FMI。"
+],
+"Кибер: наружу только данные, команды внутрь запрещены, журнал доступа ведётся.": [
+"Cyber: only data go out, commands in are forbidden, an access log is kept.",
+"网络安全：只允许数据外出，禁止指令进入，保留访问日志。"
+],
+"Приёмка: сверка показаний шины с независимым прибором (тахометр, манометр, термометр).": [
+"Acceptance: bus readings are compared with an independent instrument (tachometer, pressure gauge, thermometer).",
+"验收：总线读数与独立仪表（转速表、压力表、温度计）比对。"
+],
+"15.2 Десять типичных ошибок": [
+"15.2 Ten typical mistakes",
+"15.2 十个常见错误"
+],
+"Подключиться к шине работающего двигателя в активном режиме «просто посмотреть».": [
+"Connecting to the bus of a running engine in active mode “just to have a look”.",
+"以主动模式接入运行中发动机的总线，“只是看看”。"
+],
+"Стереть коды до того, как их прочитали.": [
+"Clearing codes before they have been read.",
+"还没读取就清除故障码。"
+],
+"Считать шлюз NMEA 2000 полноценным диагностическим инструментом.": [
+"Treating an NMEA 2000 gateway as a full diagnostic tool.",
+"把 NMEA 2000 网关当作完整诊断工具。"
+],
+"Звезда вместо линии, длинные отводы, терминатор в середине.": [
+"A star instead of a line, long stubs, a terminator in the middle.",
+"用星形代替线形、支线过长、终端电阻装在中间。"
+],
+"Общая масса силовой лебёдки и электроники.": [
+"A common ground for a power winch and electronics.",
+"动力绞盘与电子设备共用接地。"
+],
+"Приписать бренду чужую платформу (VesselView ≠ Cummins).": [
+"Attributing another maker’s platform to a brand (VesselView ≠ Cummins).",
+"把别家的平台归于某品牌（VesselView ≠ Cummins）。"
+],
+"Угадывать скорость шины вместо измерения или мануала.": [
+"Guessing the bus speed instead of measuring or using the manual.",
+"猜测总线速率，而不是测量或查手册。"
+],
+"Считать «Modbus TCP самый частый» статистикой, а не оценкой.": [
+"Treating “Modbus TCP is the most common” as statistics rather than an estimate.",
+"把“Modbus TCP 最常见”当成统计而非估计。"
+],
+"Лечить защитный режим заменой ЭБУ.": [
+"Curing protection mode by replacing the ECU.",
+"用更换 ECU 来处理保护模式。"
+],
+"Верить общей таблице вместо Service Manual по серийному диапазону.": [
+"Trusting a general table instead of the Service Manual for the serial range.",
+"相信通用表格，而不是对应序列范围的 Service Manual。"
+],
+"Таблица 24 — Сводная шпаргалка по цифрам": [
+"Table 24 — Summary cheat sheet of numbers",
+"表 24——数字速查汇总"
+],
+"Значение": [
+"Value",
+"数值"
+],
+"CAN рецессив/доминант": [
+"CAN recessive/dominant",
+"CAN 隐性/显性"
+],
+"≈ 2,5 В / 3,5 и 1,5 В": [
+"≈ 2.5 V / 3.5 and 1.5 V",
+"≈ 2.5 V / 3.5 和 1.5 V"
+],
+"Терминация": [
+"Termination",
+"终端"
+],
+"120 Ω × 2 → 60 Ω измеренных": [
+"120 Ω × 2 → 60 Ω measured",
+"120 Ω × 2 → 实测 60 Ω"
+],
+"250 кбит/с (J1939-14 — 500), ≤ 30 узлов на сегмент по J1939-11": [
+"250 kbit/s (J1939-14 — 500), ≤ 30 nodes per segment to J1939-11",
+"250 kbit/s（J1939-14 为 500），按 J1939-11 每段 ≤ 30 个节点"
+],
+"250 кбит/с, ≤ 50 узлов, отвод ≤ 6 м, 1 LEN = 50 мА": [
+"250 kbit/s, ≤ 50 nodes, drop ≤ 6 m, 1 LEN = 50 mA",
+"250 kbit/s，≤ 50 个节点，支线 ≤ 6 米，1 LEN = 50 mA"
+],
+"TCP порт 502; RTU ≤ 247 ведомых": [
+"TCP port 502; RTU ≤ 247 slaves",
+"TCP 端口 502；RTU ≤ 247 个从站"
+],
+"0,125 об/мин / 1 °C − 40 / 4 кПа / 2 кПа": [
+"0.125 rpm / 1 °C − 40 / 4 kPa / 2 kPa",
+"0.125 转/分 / 1 °C − 40 / 4 kPa / 2 kPa"
+],
+"0,05 В / 0,05 л/ч / 0,05 ч": [
+"0.05 V / 0.05 l/h / 0.05 h",
+"0.05 V / 0.05 升/小时 / 0.05 小时"
+],
+"N2K 127488, обороты": [
+"N2K 127488, engine speed",
+"N2K 127488，转速"
+],
+"0,25 об/мин/бит": [
+"0.25 rpm/bit",
+"0.25 转/分/位"
+],
+"TP.BAM, максимум": [
+"TP.BAM, maximum",
+"TP.BAM，最大"
+],
+"1785 байт": [
+"1785 bytes",
+"1785 字节"
+],
+"Давление рейла": [
+"Rail pressure",
+"共轨压力"
+],
+"HS CR 1600–2500 бар; малооборотный FO 600–1000 бар; сервомасло 200–300 бар": [
+"HS CR 1600–2500 bar; low-speed FO 600–1000 bar; servo oil 200–300 bar",
+"高速 CR 1600–2500 bar；低速机 FO 600–1000 bar；伺服油 200–300 bar"
+],
+"Газ": [
+"Gas",
+"燃气"
+],
+"ME-GI ~300 бар; X-DF — низкое давление": [
+"ME-GI ~300 bar; X-DF — low pressure",
+"ME-GI 约 300 bar；X-DF——低压"
+],
+"Пилотное топливо": [
+"Pilot fuel",
+"引燃油"
+],
+"ME-GI — единицы процентов; X-DF ~1 %": [
+"ME-GI — a few per cent; X-DF ~1%",
+"ME-GI——百分之几；X-DF 约 1%"
+],
+"Окно SCR": [
+"SCR window",
+"SCR 窗口"
+],
+"Shutdown по превышению оборотов": [
+"Overspeed shutdown",
+"超速 shutdown"
+],
+"обычно ~112–115 % номинала": [
+"usually ~112–115% of rated",
+"通常为额定值约 112–115%"
+],
+"Расход масла на цилиндр": [
+"Cylinder oil consumption",
+"气缸油耗"
+],
+"типично 0,6–1,2 г/кВт·ч": [
+"typically 0.6–1.2 g/kWh",
+"通常 0.6–1.2 克/千瓦时"
+],
+"{0}SFOC{1}, ориентир": [
+"{0}SFOC{1}, guide value",
+"{0}SFOC{1}，参考值"
+],
+"малооборотные ~160–175; среднеоборотные ~180–195; высокооборотные ~200–220 г/кВт·ч": [
+"low-speed ~160–175; medium-speed ~180–195; high-speed ~200–220 g/kWh",
+"低速约 160–175；中速约 180–195；高速约 200–220 克/千瓦时"
+],
+"3,4 / 9·n^(−0,2) / 2,0 г/кВт·ч": [
+"3.4 / 9·n^(−0.2) / 2.0 g/kWh",
+"3.4 / 9·n^(−0.2) / 2.0 克/千瓦时"
+],
+"контракты на постройку с 1 июля 2024": [
+"construction contracts from 1 July 2024",
+"2024 年 7 月 1 日起的建造合同"
+],
+"Термины в порядке алфавита. Для каждого — что это и где встречается.": [
+"Terms in alphabetical order. For each: what it is and where it is found.",
+"术语按字母顺序排列。每条说明是什么、用在哪里。"
+],
+"Термин": [
+"Term",
+"术语"
+],
+"Auxiliary Control Unit — вспомогательный блок управления (MAN ME)": [
+"Auxiliary Control Unit (MAN ME)",
+"Auxiliary Control Unit——辅助控制单元 (MAN ME)"
+],
+"Advanced Diesel Engine Management — платформа управления дизелями Caterpillar": [
+"Advanced Diesel Engine Management — Caterpillar’s diesel control platform",
+"Advanced Diesel Engine Management——Caterpillar 柴油机控制平台"
+],
+"AMS / ДАУ": [
+"AMS / remote control",
+"AMS / 主机遥控"
+],
+"Alarm and Monitoring System / Дистанционное Автоматизированное Управление — судовая автоматика": [
+"Alarm and Monitoring System / remote automatic control — ship automation",
+"Alarm and Monitoring System / 远程自动控制——船舶自动化"
+],
+"Broadcast Announce Message — широковещательная передача длинных сообщений в J1939": [
+"Broadcast Announce Message — broadcast transfer of long messages in J1939",
+"Broadcast Announce Message——J1939 中长消息的广播传输"
+],
+"Crank Angle 50 — угол поворота коленвала, при котором сгорело 50 % топлива": [
+"Crank Angle 50 — the crank angle at which 50% of the fuel has burnt",
+"Crank Angle 50——50% 燃料燃尽时的曲轴转角"
+],
+"Cylinder Control Unit — блок управления цилиндром": [
+"Cylinder Control Unit",
+"Cylinder Control Unit——气缸控制单元"
+],
+"CAT Data Link — проприетарная шина Caterpillar": [
+"CAT Data Link — Caterpillar’s proprietary bus",
+"CAT Data Link——Caterpillar 专有总线"
+],
+"Common Rail — система впрыска с общей топливной рампой": [
+"Common Rail — an injection system with a shared fuel rail",
+"Common Rail——共用燃油轨的喷射系统"
+],
+"Dual Fuel — двухтопливный двигатель (дизель + газ)": [
+"Dual Fuel — an engine that runs on two fuels (diesel + gas)",
+"Dual Fuel——双燃料发动机（柴油 + 燃气）"
+],
+"Diagnostic Message — диагностическое сообщение в J1939 (DM1 активные, DM2 ранее активные и т.д.)": [
+"Diagnostic Message in J1939 (DM1 active, DM2 previously active, etc.)",
+"Diagnostic Message——J1939 诊断消息（DM1 当前、DM2 历史等）"
+],
+"Diagnostic Trouble Code — код неисправности": [
+"Diagnostic Trouble Code — a fault code",
+"Diagnostic Trouble Code——故障码"
+],
+"Electronic Control Unit / Engine Control Module / Engine Management System — контроллер двигателя": [
+"Electronic Control Unit / Engine Control Module / Engine Management System — the engine controller",
+"Electronic Control Unit / Engine Control Module / Engine Management System——发动机控制器"
+],
+"Exhaust Gas Recirculation — рециркуляция выхлопных газов для снижения NOx": [
+"Exhaust Gas Recirculation — returning exhaust gas to reduce NOx",
+"Exhaust Gas Recirculation——废气再循环，降低 NOx"
+],
+"Engine Interface Control Unit — интерфейсный блок двигателя для связи с судовой автоматикой": [
+"Engine Interface Control Unit — the engine’s interface to ship automation",
+"Engine Interface Control Unit——发动机与船舶自动化通信的接口单元"
+],
+"Electronically Fuel Injection / Gas Injection — электронный впрыск топлива/газа (MAN)": [
+"Electronically Fuel Injection / Gas Injection — electronic fuel/gas injection (MAN)",
+"Electronically Fuel Injection / Gas Injection——电子燃油/燃气喷射 (MAN)"
+],
+"Engine Management Module — единый модуль управления (ЭБУ + впрыск + масло) на подвесных моторах, напр. E-TEC": [
+"Engine Management Module — a single control module (ECU + injection + oil) on outboards, e.g. E-TEC",
+"Engine Management Module——舷外机集成控制模块（ECU + 喷射 + 机油），如 E-TEC"
+],
+"Emergency Shutdown — аварийная остановка двигателя": [
+"Emergency Shutdown — emergency stop of the engine",
+"Emergency Shutdown——发动机紧急停机"
+],
+"Flex Control Module — цилиндровый модуль управления в системе WECS WinGD": [
+"Flex Control Module — cylinder control module in WinGD’s WECS",
+"Flex Control Module——WinGD WECS 系统的气缸控制模块"
+],
+"Fuel Injection Valve Actuation — гидравлический привод клапана впрыска (MAN ME)": [
+"Fuel Injection Valve Actuation — hydraulic drive of the injection valve (MAN ME)",
+"Fuel Injection Valve Actuation——喷射阀液压驱动 (MAN ME)"
+],
+"Failure Mode Identifier — код типа отказа в диагностике (0–31)": [
+"Failure Mode Identifier — the failure type code in diagnostics (0–31)",
+"Failure Mode Identifier——诊断中的故障类型代码 (0–31)"
+],
+"Gas Injection — впрыск газа высокого давления (цикл дизеля, напр. ME-GI)": [
+"Gas Injection — high-pressure gas injection (diesel cycle, e.g. ME-GI)",
+"Gas Injection——高压燃气喷射（柴油循环，如 ME-GI）"
+],
+"High-availability Seamless Redundancy / Parallel Redundancy Protocol — резервирование сетей по IEC 62439-3": [
+"High-availability Seamless Redundancy / Parallel Redundancy Protocol — network redundancy to IEC 62439-3",
+"High-availability Seamless Redundancy / Parallel Redundancy Protocol——按 IEC 62439-3 的网络冗余"
+],
+"intelligent Control by Exhaust Recycling — система снижения метанового проскока (WinGD)": [
+"intelligent Control by Exhaust Recycling — a system that reduces methane slip (WinGD)",
+"intelligent Control by Exhaust Recycling——降低甲烷逃逸的系统 (WinGD)"
+],
+"Indicated Mean Effective Pressure — индикаторное среднее эффективное давление": [
+"Indicated Mean Effective Pressure",
+"Indicated Mean Effective Pressure——平均指示有效压力"
+],
+"Load Equivalency Number — единица электрической нагрузки в NMEA 2000 (1 LEN = 50 мА)": [
+"Load Equivalency Number — the unit of electrical load in NMEA 2000 (1 LEN = 50 mA)",
+"Load Equivalency Number——NMEA 2000 电气负载单位 (1 LEN = 50 mA)"
+],
+"Liquid Gas Injection Methanol / {0}LPG{1} / Ammonia — впрыск метанола, сжиженного газа, аммиака (MAN)": [
+"Liquid Gas Injection Methanol / {0}LPG{1} / Ammonia — injection of methanol, liquefied gas, ammonia (MAN)",
+"Liquid Gas Injection Methanol / {0}LPG{1} / Ammonia——甲醇、液化气、氨喷射 (MAN)"
+],
+"MAN Electronic Control System — система управления двухтактными двигателями MAN": [
+"MAN Electronic Control System — control system of MAN two-stroke engines",
+"MAN Electronic Control System——MAN 二冲程机控制系统"
+],
+"Malfunction Indicator Lamp — лампа индикации неисправности": [
+"Malfunction Indicator Lamp",
+"Malfunction Indicator Lamp——故障指示灯"
+],
+"Main Operating Panel — главная панель управления (MAN)": [
+"Main Operating Panel (MAN)",
+"Main Operating Panel——主操作面板 (MAN)"
+],
+"Nitrogen Oxide Emission Control Area — зона контроля выбросов оксидов азота": [
+"Nitrogen Oxide Emission Control Area",
+"Nitrogen Oxide Emission Control Area——氮氧化物排放控制区"
+],
+"Occurrence Count — счётчик появлений кода неисправности": [
+"Occurrence Count — how many times a fault code has appeared",
+"Occurrence Count——故障码出现次数"
+],
+"Oil Mist Detector — детектор масляного тумана в картере": [
+"Oil Mist Detector — detects oil mist in the crankcase",
+"Oil Mist Detector——曲轴箱油雾探测器"
+],
+"Parameter Group Number — номер группы параметров в J1939": [
+"Parameter Group Number in J1939",
+"Parameter Group Number——J1939 参数组编号"
+],
+"Power Management System — система управления распределением мощности": [
+"Power Management System — controls power distribution",
+"Power Management System——功率分配管理系统"
+],
+"Source Address / Destination Address — адрес источника/получателя в J1939": [
+"Source Address / Destination Address in J1939",
+"Source Address / Destination Address——J1939 源地址/目标地址"
+],
+"Safety and Control System — система безопасности и управления четырёхтактных двигателей MAN": [
+"Safety and Control System — safety and control system of MAN four-stroke engines",
+"Safety and Control System——MAN 四冲程机安全与控制系统"
+],
+"Selective Catalytic Reduction — селективная каталитическая нейтрализация (дизель + мочевина)": [
+"Selective Catalytic Reduction (diesel + urea)",
+"Selective Catalytic Reduction——选择性催化还原（柴油 + 尿素）"
+],
+"Safety Integrity Level — уровень полноты безопасности по IEC 61508": [
+"Safety Integrity Level to IEC 61508",
+"Safety Integrity Level——IEC 61508 安全完整性等级"
+],
+"Start Of Injection — начало впрыска": [
+"Start Of Injection",
+"Start Of Injection——喷射起始"
+],
+"Suspect Parameter Number — номер подозрительного параметра в диагностике": [
+"Suspect Parameter Number — the number of the suspect parameter in diagnostics",
+"Suspect Parameter Number——诊断中的可疑参数编号"
+],
+"Top Dead Center — верхняя мёртвая точка поршня": [
+"Top Dead Center of the piston",
+"Top Dead Center——活塞上止点"
+],
+"Transport Protocol Connection Management / Data Transfer — транспорт длинных сообщений в J1939": [
+"Transport Protocol Connection Management / Data Transfer — transport of long messages in J1939",
+"Transport Protocol Connection Management / Data Transfer——J1939 长消息传输"
+],
+"UNified Intelligent Control — система управления двигателями Wärtsilä": [
+"UNified Intelligent Control — Wärtsilä’s engine control system",
+"UNified Intelligent Control——Wärtsilä 发动机控制系统"
+],
+"Variable Geometry Turbocharger — турбокомпрессор с изменяемой геометрией": [
+"Variable Geometry Turbocharger",
+"Variable Geometry Turbocharger——可变截面涡轮增压器"
+],
+"WinGD Engine Control System — система управления двигателями WinGD": [
+"WinGD Engine Control System",
+"WinGD Engine Control System——WinGD 发动机控制系统"
+],
+"двухтопливный двигатель низкого давления с циклом Отто (WinGD)": [
+"low-pressure dual-fuel engine with the Otto cycle (WinGD)",
+"采用 Otto 循环的低压双燃料发动机 (WinGD)"
+],
+"18.1 Иерархия достоверности источников": [
+"18.1 Hierarchy of source reliability",
+"18.1 资料来源可信度等级"
+],
+"{0}Service / Workshop Manual конкретной модели{1} + {2}Wiring Diagram{3}, {4}Parts Catalog{5}, Technical Bulletin — это первоисточник для ремонта.": [
+"{0}The Service / Workshop Manual for the model{1} + {2}Wiring Diagram{3}, {4}Parts Catalog{5}, Technical Bulletin: the primary source for repair.",
+"{0}具体型号的 Service / Workshop Manual{1} + {2}Wiring Diagram{3}、{4}Parts Catalog{5}、Technical Bulletin——维修的第一手资料。"
+],
+"{0}Официальная интерфейсная документация:{1} список поддерживаемых PGN, карта Modbus-регистров, версия ПО.": [
+"{0}Official interface documentation:{1} list of supported PGNs, Modbus register map, software version.",
+"{0}官方接口文档：{1}支持的 PGN 列表、Modbus 寄存器映射、软件版本。"
+],
+"{0}Стандарты:{1} SAE J1939 (-11/-14/-21/-71/-73/-81), ISO 11898, IEC 61162-1/-2/-3/-450/-460, IEC 62443, IEC 61508, ISO 8528-5.": [
+"{0}Standards:{1} SAE J1939 (-11/-14/-21/-71/-73/-81), ISO 11898, IEC 61162-1/-2/-3/-450/-460, IEC 62443, IEC 61508, ISO 8528-5.",
+"{0}标准：{1}SAE J1939 (-11/-14/-21/-71/-73/-81)、ISO 11898、IEC 61162-1/-2/-3/-450/-460、IEC 62443、IEC 61508、ISO 8528-5。"
+],
+"{0}Правила класса и IACS:{1} UR E10, E22, E26, E27; SOLAS II-1; MARPOL Annex VI и NOx Technical Code 2008; MSC.428(98).": [
+"{0}Class and IACS rules:{1} UR E10, E22, E26, E27; SOLAS II-1; MARPOL Annex VI and NOx Technical Code 2008; MSC.428(98).",
+"{0}船级和 IACS 规则：{1}UR E10、E22、E26、E27；SOLAS II-1；MARPOL Annex VI 和 NOx Technical Code 2008；MSC.428(98)。"
+],
+"{0}Отраслевая статистика:{1} UNCTAD, Clarksons, DNV AFI, NMMA, отчёты производителей.": [
+"{0}Industry statistics:{1} UNCTAD, Clarksons, DNV AFI, NMMA, makers’ reports.",
+"{0}行业统计：{1}UNCTAD、Clarksons、DNV AFI、NMMA、厂家报告。"
+],
+"{0}Форумы и чужие логи{1} — гипотезы, а не факты.": [
+"{0}Forums and other people’s logs{1} are hypotheses, not facts.",
+"{0}论坛和他人的日志{1}——是假设，不是事实。"
+],
+"18.2 Для базы мануалов: что фиксировать в метаданных": [
+"18.2 For a manual database: what to record in the metadata",
+"18.2 手册数据库：元数据应记录什么"
+],
+"Модель и мощность · годы выпуска · {0}серийный диапазон{1} (у Mercury — префиксы серий, у Yamaha — код модели, у Honda — диапазоны номеров рамы и двигателя, у Evinrude — схема номера модели) · тип документа (Service / Workshop / Supplement / Wiring / Parts / Bulletin) · номер публикации завода · язык · что покрывает (механика, EFI, сеть, диагностика) · совпадение с ревизией ЭБУ.": [
+"Model and power · years of production · {0}serial range{1} (Mercury — series prefixes, Yamaha — model code, Honda — frame and engine number ranges, Evinrude — model number scheme) · document type (Service / Workshop / Supplement / Wiring / Parts / Bulletin) · maker’s publication number · language · what it covers (mechanics, EFI, network, diagnostics) · match with the ECU revision.",
+"型号和功率 · 生产年份 · {0}序列范围{1}（Mercury——系列前缀，Yamaha——型号代码，Honda——机架和发动机编号范围，Evinrude——型号编号规则）· 文件类型（Service / Workshop / Supplement / Wiring / Parts / Bulletin）· 厂家出版物编号 · 语言 · 涵盖内容（机械、EFI、网络、诊断）· 与 ECU 版本的对应。"
+],
+"{0}Без серийного диапазона мануал опасен:{1} одна и та же модель до и после смены ЭБУ имеет разные схемы, разные коды неисправностей и разные уставки защит.": [
+"{0}Without the serial range a manual is dangerous:{1} the same model before and after an ECU change has different diagrams, different fault codes and different protection setpoints.",
+"{0}没有序列范围的手册是危险的：{1}同一型号更换 ECU 前后，电路图、故障码和保护设定值都不同。"
+],
+"18.3 Самопроверка: эксперт или ещё нет (12 вопросов)": [
+"18.3 Self-check: an expert or not yet (12 questions)",
+"18.3 自测：是专家了吗（12 个问题）"
+],
+"Почему защита по превышению оборотов не может жить в основном ЭБУ?": [
+"Why can overspeed protection not live in the main ECU?",
+"为什么超速保护不能放在主 ECU 中？"
+],
+"Как из кадра 18F00400 получить обороты, не подглядывая в таблицу?": [
+"How do you get the engine speed from frame 18F00400 without looking at the table?",
+"如何不看表格从帧 18F00400 得到转速？"
+],
+"Чем PDU1 отличается от PDU2 в J1939?": [
+"How does PDU1 differ from PDU2 in J1939?",
+"J1939 中 PDU1 与 PDU2 有何区别？"
+],
+"Что произойдёт на шине при одном терминаторе вместо двух?": [
+"What happens on the bus with one terminator instead of two?",
+"只有一个而非两个终端电阻时总线会怎样？"
+],
+"Зачем нужен шлюз J1939 → NMEA 2000 и что он теряет?": [
+"Why is a J1939 → NMEA 2000 gateway needed and what does it lose?",
+"为什么需要 J1939 → NMEA 2000 网关，它会丢失什么？"
+],
+"Почему у параллельных дизель-генераторов нужен droop, а не {0}isochronous{1}?": [
+"Why do parallel diesel generators need droop and not {0}isochronous{1}?",
+"为什么并联柴油发电机需要 droop 而不是 {0}isochronous{1}？"
+],
+"Что такое дым-лимитер и что он спасает?": [
+"What is a smoke limiter and what does it save?",
+"什么是冒烟限制器，它保护什么？"
+],
+"Чем ME-GI отличается от X-DF по давлению газа, пилотному топливу и метановому проскоку?": [
+"How does ME-GI differ from X-DF in gas pressure, pilot fuel and methane slip?",
+"ME-GI 与 X-DF 在燃气压力、引燃油和甲烷逃逸上有何不同？"
+],
+"Slowdown против Shutdown: три примера каждого.": [
+"Slowdown versus shutdown: three examples of each.",
+"Slowdown 与 Shutdown：各举三例。"
+],
+"Где граница кибер-аудита в цепочке «двигатель → берег»?": [
+"Where is the boundary of a cyber audit in the “engine → shore” chain?",
+"在“发动机 → 岸上”链路中，网络安全审计的边界在哪里？"
+],
+"Как собрать сообщение, если оно пришло через BAM?": [
+"How do you assemble a message that came by BAM?",
+"如何组装通过 BAM 收到的消息？"
+],
+"Почему «мотор не даёт обороты» — не повод менять ЭБУ?": [
+"Why is “the engine won’t rev” no reason to change the ECU?",
+"为什么“发动机转速上不去”不是更换 ECU 的理由？"
+],
+"Отвечаете на все без подсказки — статья свою задачу выполнила.": [
+"If you can answer them all without help, the article has done its job.",
+"如果能不看提示全部回答，本文就完成了任务。"
+],
+"Версия ПО и калибровки ЭБУ.": [
+"Version of the ECU software and calibration.",
+"ECU 软件和标定版本。"
+],
+"Официальный список поддерживаемых PGN и карта регистров.": [
+"Official list of supported PGNs and the register map.",
+"支持的 PGN 官方列表和寄存器映射。"
+],
+"Скорость и распиновка сервисной шины.": [
+"Speed and pinout of the service bus.",
+"维修总线速率和针脚定义。"
+],
+"Уставки защит и условия входа/выхода из защитных режимов.": [
+"Protection setpoints and the conditions for entering and leaving protection modes.",
+"保护设定值及进入/退出保护模式的条件。"
+],
+"Допустимые DM-операции.": [
+"Permitted DM operations.",
+"允许的 DM 操作。"
+],
+"Требования класса к дублированию команд.": [
+"Class requirements for duplicating commands.",
+"船级对指令冗余的要求。"
+],
+"Серийный диапазон применимости мануала.": [
+"The serial range the manual applies to.",
+"手册适用的序列范围。"
+],
+"Актуальная редакция UR E26/E27 у вашего классификационного общества.": [
+"The current edition of UR E26/E27 at your classification society.",
+"您的船级社现行 UR E26/E27 版本。"
+],
+"Controller Area Network — последовательная шина, по которой блоки управления обмениваются короткими сообщениями. Пришла из автомобилей, стала основой судовых сетей.": [
+"Controller Area Network — a serial bus over which control units exchange short messages. It came from cars and became the basis of marine networks.",
+"Controller Area Network——控制单元交换短消息的串行总线。源自汽车，成为船舶网络的基础。"
+],
+"Стандарт SAE для обмена данными по CAN в тяжёлой технике и дизелях: описывает адреса блоков, номера параметров и коды неисправностей.": [
+"An SAE standard for data exchange over CAN in heavy machinery and diesels: it describes unit addresses, parameter numbers and fault codes.",
+"SAE 标准，用于重型机械和柴油机通过 CAN 交换数据：规定单元地址、参数编号和故障码。"
+],
+"Сокращённое название NMEA 2000.": [
+"Short name for NMEA 2000.",
+"NMEA 2000 的简称。"
+],
+"Общество автомобильных инженеров, автор стандартов J1939.": [
+"Society of Automotive Engineers, author of the J1939 standards.",
+"汽车工程师学会，J1939 标准制定者。"
+],
+"Международная электротехническая комиссия, автор стандартов на электрооборудование.": [
+"International Electrotechnical Commission, author of electrical equipment standards.",
+"国际电工委员会，电气设备标准制定者。"
+],
+"Международная морская организация ООН.": [
+"The UN International Maritime Organization.",
+"联合国国际海事组织。"
+],
+"Руководство по ремонту в мастерской.": [
+"A manual for repairs in a workshop.",
+"车间维修手册。"
+],
+"Перепускной клапан турбины, ограничивающий давление наддува.": [
+"Turbine bypass valve that limits boost pressure.",
+"限制增压压力的涡轮旁通阀。"
+],
+"Variable Geometry Turbocharger — турбина с изменяемой геометрией.": [
+"Variable Geometry Turbocharger — a turbine whose geometry can change.",
+"Variable Geometry Turbocharger——可变截面涡轮。"
+],
+"Exhaust Gas Recirculation — рециркуляция отработавших газов для снижения выбросов NOx.": [
+"Exhaust Gas Recirculation — returning exhaust gas to reduce NOx emissions.",
+"Exhaust Gas Recirculation——废气再循环，降低 NOx 排放。"
+],
+"Цикл Миллера — раннее или позднее закрытие впускного клапана для снижения температуры сгорания.": [
+"The Miller cycle — early or late closing of the intake valve to lower combustion temperature.",
+"米勒循环——进气门早关或晚关以降低燃烧温度。"
+],
+"Топливный насос высокого давления.": [
+"High-pressure fuel injection pump.",
+"高压燃油泵。"
+],
+"Start of Injection — момент начала впрыска.": [
+"Start of Injection — the moment injection begins.",
+"Start of Injection——喷射开始时刻。"
+],
+"Предварительный, основной и дополнительный впрыски за один цикл.": [
+"Pilot, main and post injections within one cycle.",
+"一个循环内的预喷、主喷和后喷。"
+],
+"Оксиды азота — вредные выбросы, нормируемые IMO.": [
+"Nitrogen oxides — harmful emissions regulated by the IMO.",
+"氮氧化物——受 IMO 限制的有害排放。"
+],
+"Selective Catalytic Reduction — нейтрализатор, где мочевина превращает NOx в азот и воду.": [
+"Selective Catalytic Reduction — a converter in which urea turns NOx into nitrogen and water.",
+"Selective Catalytic Reduction——用尿素将 NOx 转化为氮气和水的催化器。"
+],
+"Электронный блок управления двигателем.": [
+"The electronic control unit of the engine.",
+"发动机电子控制单元。"
+],
+"Ограничитель дымности: не даёт подать больше топлива, чем позволяет воздух.": [
+"Smoke limiter: it does not allow more fuel than the air can burn.",
+"冒烟限制器：不允许供油超过空气所能承受的量。"
+],
+"Микроконтроллер — процессор блока управления.": [
+"Microcontroller — the processor of the control unit.",
+"微控制器——控制单元的处理器。"
+],
+"Сигнальный процессор для быстрой обработки сигналов датчиков.": [
+"Signal processor for fast processing of sensor signals.",
+"用于快速处理传感器信号的信号处理器。"
+],
+"Программируемая логическая микросхема для точных по времени задач.": [
+"A programmable logic chip for tasks with precise timing.",
+"用于精确定时任务的可编程逻辑芯片。"
+],
+"Давление наддува.": [
+"Boost pressure.",
+"增压压力。"
+],
+"Широтно-импульсная модуляция — управление мощностью быстрым включением и выключением.": [
+"Pulse-width modulation — controlling power by fast switching on and off.",
+"脉宽调制——通过快速通断控制功率。"
+],
+"Терморезистор, сопротивление которого падает при нагреве, — типовой датчик температуры.": [
+"A thermistor whose resistance falls as it heats up — a typical temperature sensor.",
+"热敏电阻，受热时阻值下降——典型温度传感器。"
+],
+"Платиновый датчик температуры с сопротивлением 1000 Ом при 0 °C.": [
+"Platinum temperature sensor with a resistance of 1000 ohms at 0 °C.",
+"0 °C 时阻值 1000 欧的铂电阻温度传感器。"
+],
+"Top Dead Center — верхняя мёртвая точка поршня.": [
+"Top Dead Center of the piston.",
+"Top Dead Center——活塞上止点。"
+],
+"Variable Reluctance — индуктивный датчик положения: сигнал растёт с оборотами.": [
+"Variable Reluctance — an inductive position sensor whose signal grows with speed.",
+"Variable Reluctance——电感式位置传感器：信号随转速增大。"
+],
+"Шнур аварийной чеки, который крепится к водителю.": [
+"The safety cord attached to the driver.",
+"系在驾驶者身上的安全绳。"
+],
+"Сторожевой таймер: перезапускает контроллер, если программа зависла.": [
+"Watchdog timer: restarts the controller if the program hangs.",
+"看门狗定时器：程序卡死时重启控制器。"
+],
+"Аналого-цифровой преобразователь: переводит сигнал датчика в число.": [
+"Analogue-to-digital converter: turns a sensor signal into a number.",
+"模数转换器：将传感器信号转换为数字。"
+],
+"Оперативная память.": [
+"Working memory.",
+"运行内存。"
+],
+"Программное обеспечение.": [
+"Computer programs of the unit.",
+"软件。"
+],
+"Энергонезависимая память, в которой хранится программа блока.": [
+"Non-volatile memory that holds the unit’s program.",
+"存储控制单元程序的非易失性存储器。"
+],
+"Энергонезависимая память для настроек и счётчиков.": [
+"Non-volatile memory for settings and counters.",
+"存储设置和计数的非易失性存储器。"
+],
+"Идентификационный номер изделия.": [
+"Product identification number.",
+"产品识别号。"
+],
+"Контрольная сумма для проверки целостности данных или прошивки.": [
+"A checksum that verifies the integrity of data or firmware.",
+"用于校验数据或固件完整性的校验和。"
+],
+"Двухпроводная линия связи для промышленных контроллеров, часто под Modbus RTU.": [
+"A two-wire link for industrial controllers, often used for Modbus RTU.",
+"工业控制器的两线通信，常用于 Modbus RTU。"
+],
+"Стандартная проводная компьютерная сеть.": [
+"A standard wired computer network.",
+"标准有线计算机网络。"
+],
+"Простая медленная шина для второстепенных устройств.": [
+"A simple slow bus for secondary devices.",
+"用于次要设备的简单低速总线。"
+],
+"Однопроводная диагностическая линия старых блоков управления.": [
+"A single-wire diagnostic line of old control units.",
+"旧式控制单元的单线诊断线。"
+],
+"Степени защиты от пыли и воды: IP67 выдерживает кратковременное погружение.": [
+"Protection against dust and water: IP67 withstands brief submersion.",
+"防尘防水等级：IP67 可承受短时浸水。"
+],
+"Датчик абсолютного давления во впускном коллекторе.": [
+"Absolute pressure sensor in the intake manifold.",
+"进气歧管绝对压力传感器。"
+],
+"Охлаждающая жидкость.": [
+"Engine coolant.",
+"冷却液。"
+],
+"Миллионные доли.": [
+"Parts per million.",
+"百万分之一。"
+],
+"Инфракрасный.": [
+"Infrared.",
+"红外。"
+],
+"Нижний концентрационный предел распространения пламени — минимальная концентрация газа, при которой возможен взрыв.": [
+"Lower explosive limit — the minimum gas concentration at which an explosion is possible.",
+"爆炸下限——可能发生爆炸的最低气体浓度。"
+],
+"Emergency Shutdown — аварийная остановка.": [
+"Emergency Shutdown.",
+"Emergency Shutdown——紧急停机。"
+],
+"Oil Mist Detector — датчик масляного тумана в картере, предупреждает о перегреве подшипников.": [
+"Oil Mist Detector — a sensor of oil mist in the crankcase that warns of overheating bearings.",
+"Oil Mist Detector——曲轴箱油雾传感器，预警轴承过热。"
+],
+"Аварийная остановка двигателя.": [
+"Emergency stop of the engine.",
+"发动机紧急停机。"
+],
+"Платиновый датчик температуры с сопротивлением 100 Ом при 0 °C.": [
+"Platinum temperature sensor with a resistance of 100 ohms at 0 °C.",
+"0 °C 时阻值 100 欧的铂电阻温度传感器。"
+],
+"Аварийное снижение нагрузки двигателя без остановки.": [
+"Emergency reduction of engine load without stopping.",
+"发动机不停机的紧急减负荷。"
+],
+"«Общая рампа» — система впрыска, в которой топливо под высоким давлением хранится в общей трубе, а форсунки открываются по команде ЭБУ.": [
+"An injection system in which high-pressure fuel is kept in a shared pipe and the injectors open on a command from the ECU.",
+"“共轨”——高压燃油储存在公共管路中、由 ECU 指令打开喷油器的喷射系统。"
+],
+"Caterpillar — американский производитель дизелей.": [
+"Caterpillar — an American diesel maker.",
+"Caterpillar——美国柴油机厂家。"
+],
+"Немецкий производитель быстроходных дизелей (Rolls-Royce Power Systems).": [
+"German maker of high-speed diesels (Rolls-Royce Power Systems).",
+"德国高速柴油机厂家 (Rolls-Royce Power Systems)。"
+],
+"Клапан MAN, управляющий впрыском топлива и выпускным клапаном.": [
+"MAN valve that controls fuel injection and the exhaust valve.",
+"控制燃油喷射和排气阀的 MAN 阀。"
+],
+"Электронный впрыск топлива MAN.": [
+"MAN electronic fuel injection.",
+"MAN 电子燃油喷射。"
+],
+"MAN Energy Solutions — немецкий производитель судовых двигателей.": [
+"MAN Energy Solutions — a German maker of marine engines.",
+"MAN Energy Solutions——德国船用发动机厂家。"
+],
+"Малооборотный двигатель MAN с электронным управлением.": [
+"MAN low-speed engine with electronic control.",
+"MAN 电子控制低速机。"
+],
+"Упрощённая серия малооборотных двигателей MAN.": [
+"A simplified series of MAN low-speed engines.",
+"MAN 低速机简化系列。"
+],
+"Электронный впрыск газа MAN.": [
+"MAN electronic gas injection.",
+"MAN 电子燃气喷射。"
+],
+"Двухтопливный двигатель MAN, работающий на газе высокого давления.": [
+"MAN dual-fuel engine running on high-pressure gas.",
+"使用高压燃气的 MAN 双燃料发动机。"
+],
+"Цикл Отто — воспламенение смеси от искры или запальной порции.": [
+"The Otto cycle — the mixture is ignited by a spark or a pilot dose.",
+"奥托循环——由火花或引燃油点燃混合气。"
+],
+"Швейцарско-китайский производитель малооборотных двигателей (бывшее подразделение Wärtsilä).": [
+"Swiss-Chinese maker of low-speed engines (a former Wärtsilä division).",
+"瑞士-中国低速机厂家（原 Wärtsilä 部门）。"
+],
+"Двухтопливные малооборотные двигатели WinGD.": [
+"WinGD dual-fuel low-speed engines.",
+"WinGD 双燃料低速机。"
+],
+"Малооборотные двигатели с Common Rail (Wärtsilä/WinGD).": [
+"Low-speed engines with Common Rail (Wärtsilä/WinGD).",
+"采用 Common Rail 的低速机 (Wärtsilä/WinGD)。"
+],
+"Ступень норм IMO по выбросам NOx (Tier I, II, III).": [
+"A stage of the IMO NOx limits (Tier I, II, III).",
+"IMO NOx 排放限值等级 (Tier I、II、III)。"
+],
+"Финский производитель судовых двигателей и автоматики.": [
+"Finnish maker of marine engines and automation.",
+"芬兰船用发动机和自动化厂家。"
+],
+"Агентство по охране окружающей среды США.": [
+"The US Environmental Protection Agency.",
+"美国环境保护署。"
+],
+"Drive-by-wire — электронное управление вместо тросов.": [
+"Drive-by-wire — electronic control instead of cables.",
+"Drive-by-wire——以电子控制代替拉线。"
+],
+"Упреждающее управление: регулятор действует заранее по известному возмущению.": [
+"Feedforward control: the regulator acts in advance on a known disturbance.",
+"前馈控制：调节器根据已知扰动提前动作。"
+],
+"Регулятор, учитывающий отклонение, его накопление и скорость изменения.": [
+"A regulator that takes account of the deviation, its accumulation and its rate of change.",
+"考虑偏差、偏差累积和变化速率的调节器。"
+],
+"Изохронный режим — постоянные обороты при любой нагрузке.": [
+"Isochronous mode — constant speed at any load.",
+"无差模式——任何负荷下转速恒定。"
+],
+"Дизель-генератор.": [
+"Diesel generator set.",
+"柴油发电机组。"
+],
+"Регулирование со статизмом: обороты немного падают с ростом нагрузки — так генераторы делят нагрузку.": [
+"Droop control: speed falls slightly as load grows, which is how generators share the load.",
+"有差调节：转速随负荷增加略降——发电机由此分担负荷。"
+],
+"Регулирование со статизмом.": [
+"Control with droop.",
+"有差调节。"
+],
+"Power Management System — система управления электростанцией судна.": [
+"Power Management System — controls the ship’s power plant.",
+"Power Management System——船舶电站管理系统。"
+],
+"Полное обесточивание судна.": [
+"Complete loss of power on board.",
+"船舶全船失电。"
+],
+"Винт регулируемого шага и винт фиксированного шага.": [
+"Controllable pitch propeller and fixed pitch propeller.",
+"可调螺距桨和定螺距桨。"
+],
+"Международная организация по стандартизации.": [
+"International Organization for Standardization.",
+"国际标准化组织。"
+],
+"Угол поворота коленвала, при котором сгорело 50 % топлива.": [
+"The crank angle at which 50% of the fuel has burnt.",
+"50% 燃料燃尽时的曲轴转角。"
+],
+"Среднее индикаторное давление в цилиндре.": [
+"Mean indicated pressure in the cylinder.",
+"气缸平均指示压力。"
+],
+"Коэффициент избытка воздуха в смеси.": [
+"The excess air ratio of the mixture.",
+"混合气过量空气系数。"
+],
+"Проскок аммиака через нейтрализатор SCR.": [
+"Ammonia passing through the SCR converter.",
+"氨穿过 SCR 催化器逃逸。"
+],
+"Принудительное ограничение мощности, если система очистки выхлопа не работает.": [
+"Forced power limitation when the exhaust treatment system does not work.",
+"排气净化系统不工作时的强制限功率。"
+],
+"Engine Control Unit — электронный блок управления двигателем (ЭБУ).": [
+"Engine Control Unit — the electronic control unit of the engine.",
+"Engine Control Unit——发动机电子控制单元 (ECU)。"
+],
+"Engine Control Module — то же, что ЭБУ.": [
+"Engine Control Module — the same as an ECU.",
+"Engine Control Module——与 ECU 相同。"
+],
+"Engine Management System — система управления двигателем; у Volvo Penta и Scania — название их ЭБУ.": [
+"Engine Management System; at Volvo Penta and Scania it is the name of their ECU.",
+"Engine Management System——发动机管理系统；在 Volvo Penta 和 Scania 是其 ECU 的名称。"
+],
+"Электронная система управления малооборотными двигателями MAN серии ME.": [
+"Electronic control system of MAN ME low-speed engines.",
+"MAN ME 系列低速机电子控制系统。"
+],
+"Wärtsilä Engine Control System — система управления двигателями WinGD/Wärtsilä.": [
+"Wärtsilä Engine Control System — control system of WinGD/Wärtsilä engines.",
+"Wärtsilä Engine Control System——WinGD/Wärtsilä 发动机控制系统。"
+],
+"Система управления двигателями Wärtsilä.": [
+"Wärtsilä engine control system.",
+"Wärtsilä 发动机控制系统。"
+],
+"Система управления двигателями Caterpillar.": [
+"Caterpillar engine control system.",
+"Caterpillar 发动机控制系统。"
+],
+"Система управления двигателями MTU.": [
+"MTU engine control system.",
+"MTU 发动机控制系统。"
+],
+"Система управления и защиты двигателей MAN Energy Solutions.": [
+"Control and protection system of MAN Energy Solutions engines.",
+"MAN Energy Solutions 发动机控制与保护系统。"
+],
+"Программируемый логический контроллер.": [
+"Programmable logic controller.",
+"可编程逻辑控制器。"
+],
+"Alarm and Monitoring System — судовая система аварийной сигнализации и контроля.": [
+"Alarm and Monitoring System of a ship.",
+"Alarm and Monitoring System——船舶报警与监测系统。"
+],
+"Дистанционное автоматизированное управление — система управления двигателем и реверсом с поста на мостике.": [
+"Remote automatic control of the engine and reversing from the bridge.",
+"远程自动控制——从驾驶台控制发动机和倒车的系统。"
+],
+"Норвежский производитель судовой автоматики.": [
+"Norwegian maker of ship automation.",
+"挪威船舶自动化厂家。"
+],
+"Система судовой автоматизации Kongsberg.": [
+"Kongsberg ship automation system.",
+"Kongsberg 船舶自动化系统。"
+],
+"Сервисное руководство производителя по ремонту.": [
+"The maker’s service manual for repairs.",
+"厂家维修手册。"
+],
+"Аккумуляторная батарея.": [
+"Storage battery.",
+"蓄电池。"
+],
+"Источник бесперебойного питания.": [
+"Uninterruptible power supply.",
+"不间断电源。"
+],
+"Cylinder Control Unit — модуль управления цилиндром MAN.": [
+"Cylinder Control Unit — MAN’s cylinder control module.",
+"Cylinder Control Unit——MAN 气缸控制模块。"
+],
+"Parallel Redundancy Protocol — дублирование сети: каждый пакет идёт по двум независимым сетям.": [
+"Parallel Redundancy Protocol — network duplication: every packet travels over two independent networks.",
+"Parallel Redundancy Protocol——网络冗余：每个数据包经两个独立网络传输。"
+],
+"High-availability Seamless Redundancy — кольцевая сеть с дублированием без потери пакетов.": [
+"High-availability Seamless Redundancy — a ring network with duplication and no packet loss.",
+"High-availability Seamless Redundancy——不丢包的冗余环网。"
+],
+"Защита срабатывает при пропадании питания — так обрыв провода тоже ведёт к остановке.": [
+"Protection trips when power is lost, so a broken wire also leads to a stop.",
+"失电时保护动作——因此断线也会导致停机。"
+],
+"Принцип, при котором отказ переводит систему в безопасное состояние.": [
+"The principle by which a failure puts the system in a safe state.",
+"故障时系统转入安全状态的原则。"
+],
+"Уровень полноты безопасности системы защиты.": [
+"Safety integrity level of a protection system.",
+"保护系统的安全完整性等级。"
+],
+"Американский производитель регуляторов оборотов и систем управления.": [
+"American maker of speed governors and control systems.",
+"美国调速器和控制系统厂家。"
+],
+"Немецкий производитель регуляторов оборотов.": [
+"German maker of speed governors.",
+"德国调速器厂家。"
+],
+"Американский производитель дизельных двигателей.": [
+"American diesel engine maker.",
+"美国柴油发动机厂家。"
+],
+"Шведский производитель судовых двигателей и колонок.": [
+"Swedish maker of marine engines and drives.",
+"瑞典船用发动机和尾机厂家。"
+],
+"Шведский производитель дизельных двигателей.": [
+"Swedish diesel engine maker.",
+"瑞典柴油发动机厂家。"
+],
+"Японский производитель дизелей.": [
+"Japanese diesel maker.",
+"日本柴油机厂家。"
+],
+"Система управления двигателями WinGD.": [
+"WinGD engine control system.",
+"WinGD 发动机控制系统。"
+],
+"Auxiliary Control Unit — вспомогательный модуль управления MAN.": [
+"Auxiliary Control Unit — MAN’s auxiliary control module.",
+"Auxiliary Control Unit——MAN 辅助控制模块。"
+],
+"Engine Interface Control Unit — модуль связи двигателя MAN с судовой автоматикой.": [
+"Engine Interface Control Unit — links a MAN engine to the ship’s automation.",
+"Engine Interface Control Unit——MAN 发动机与船舶自动化的通信模块。"
+],
+"Main Operating Panel — главная панель управления двигателем MAN.": [
+"Main Operating Panel — the main control panel of a MAN engine.",
+"Main Operating Panel——MAN 发动机主操作面板。"
+],
+"Цилиндровый модуль управления системы WECS.": [
+"Cylinder control module of the WECS system.",
+"WECS 系统的气缸控制模块。"
+],
+"Двигатель MAN на метаноле.": [
+"MAN engine running on methanol.",
+"使用甲醇的 MAN 发动机。"
+],
+"Двигатель MAN на аммиаке.": [
+"MAN engine running on ammonia.",
+"使用氨的 MAN 发动机。"
+],
+"Вариант Modbus для последовательной линии RS-485.": [
+"Modbus over an RS-485 serial line.",
+"用于 RS-485 串行线路的 Modbus。"
+],
+"Протокол передачи данных в компьютерных сетях с гарантией доставки.": [
+"A data transfer protocol for computer networks with guaranteed delivery.",
+"保证送达的计算机网络传输协议。"
+],
+"Простой промышленный протокол «запрос — ответ» для чтения и записи регистров контроллеров.": [
+"A simple industrial request–response protocol for reading and writing controller registers.",
+"用于读写控制器寄存器的简单“请求——响应”工业协议。"
+],
+"Американский производитель дизелей и техники.": [
+"American maker of diesels and machinery.",
+"美国柴油机和机械设备厂家。"
+],
+"Среднеоборотные двигатели Caterpillar.": [
+"Caterpillar medium-speed engines.",
+"Caterpillar 中速机。"
+],
+"Панель управления генераторами Caterpillar.": [
+"Caterpillar generator control panel.",
+"Caterpillar 发电机控制面板。"
+],
+"Система управления генераторами Cummins.": [
+"Cummins generator control system.",
+"Cummins 发电机控制系统。"
+],
+"Стандарт судовой сети на базе CAN: двигатели, приборы, навигация и дисплеи обмениваются данными по одному кабелю. Разработан Национальной ассоциацией морской электроники США (NMEA).": [
+"A CAN-based boat network standard: engines, instruments, navigation and displays exchange data over one cable. Developed by the US National Marine Electronics Association (NMEA).",
+"基于 CAN 的船舶网络标准：发动机、仪表、导航和显示器通过一根电缆交换数据。由美国国家海洋电子协会 (NMEA) 制定。"
+],
+"Inboard Performance System — поворотные пропульсивные колонки Volvo Penta с тянущими винтами.": [
+"Inboard Performance System — Volvo Penta steerable drives with pulling propellers.",
+"Inboard Performance System——Volvo Penta 牵引式螺旋桨可转向推进装置。"
+],
+"Electronic Vessel Control — электронная система управления судном Volvo Penta.": [
+"Electronic Vessel Control — Volvo Penta’s electronic boat control system.",
+"Electronic Vessel Control——Volvo Penta 船舶电子控制系统。"
+],
+"Среднеоборотные двигатели Hyundai.": [
+"Hyundai medium-speed engines.",
+"Hyundai 中速机。"
+],
+"Многофункциональный дисплей Mercury.": [
+"Mercury multifunction display.",
+"Mercury 多功能显示器。"
+],
+"Американский производитель подвесных моторов и стационарных двигателей.": [
+"American maker of outboards and inboard engines.",
+"美国舷外机和内置发动机厂家。"
+],
+"Цифровая сеть Mercury для моторов, приборов и управления.": [
+"Mercury’s digital network for engines, instruments and controls.",
+"Mercury 用于发动机、仪表和操控的数字网络。"
+],
+"Совместное предприятие.": [
+"A joint venture.",
+"合资企业。"
+],
+"Стационарные двигатели и колонки Mercury.": [
+"Mercury inboard engines and sterndrives.",
+"Mercury 内置发动机和尾机。"
+],
+"Диагностическая программа Cummins.": [
+"Cummins diagnostic software.",
+"Cummins 诊断软件。"
+],
+"Британский производитель шлюзов и кабелей NMEA 2000.": [
+"British maker of NMEA 2000 gateways and cables.",
+"英国 NMEA 2000 网关和电缆厂家。"
+],
+"Производитель недорогих шлюзов и адаптеров NMEA 2000.": [
+"Maker of inexpensive NMEA 2000 gateways and adapters.",
+"平价 NMEA 2000 网关和适配器厂家。"
+],
+"Американский производитель датчиков и шлюзов NMEA 2000.": [
+"American maker of NMEA 2000 sensors and gateways.",
+"美国 NMEA 2000 传感器和网关厂家。"
+],
+"Серия мощных четырёхтактных моторов Mercury.": [
+"A series of powerful Mercury four-stroke outboards.",
+"Mercury 大功率四冲程舷外机系列。"
+],
+"Серия четырёхтактных моторов Mercury.": [
+"A series of Mercury four-stroke outboards.",
+"Mercury 四冲程舷外机系列。"
+],
+"Двухтактные моторы Mercury с прямым впрыском.": [
+"Mercury direct-injection two-strokes.",
+"Mercury 直喷二冲程机。"
+],
+"Режим удержания позиции катера Mercury по GPS.": [
+"Mercury GPS position-hold mode.",
+"Mercury GPS 定位保持模式。"
+],
+"Японский производитель подвесных моторов.": [
+"Japanese outboard maker.",
+"日本舷外机厂家。"
+],
+"Electronic Fuel Injection — электронный впрыск топлива.": [
+"Electronic Fuel Injection.",
+"Electronic Fuel Injection——电子燃油喷射。"
+],
+"Цифровая шина приборов и управления Yamaha.": [
+"Yamaha’s digital bus for instruments and controls.",
+"Yamaha 仪表和操控数字总线。"
+],
+"Цифровые приборы Yamaha, получающие данные от мотора по сети.": [
+"Yamaha digital instruments that receive engine data over the network.",
+"通过网络接收发动机数据的 Yamaha 数字仪表。"
+],
+"Система электронного управления Yamaha: джойстик, удержание позиции, синхронизация моторов.": [
+"Yamaha electronic control system: joystick, position hold, engine synchronisation.",
+"Yamaha 电子操控系统：操纵杆、定位保持、发动机同步。"
+],
+"Диагностическая программа Yamaha.": [
+"Yamaha diagnostic software.",
+"Yamaha 诊断软件。"
+],
+"«Обеднённое сгорание» — режим работы на смеси с избытком воздуха для экономии топлива.": [
+"Running on a mixture with excess air to save fuel.",
+"“稀薄燃烧”——使用过量空气混合气以节省燃油。"
+],
+"Диагностическая система Suzuki.": [
+"Suzuki diagnostic system.",
+"Suzuki 诊断系统。"
+],
+"Диагностическая система Honda.": [
+"Honda diagnostic system.",
+"Honda 诊断系统。"
+],
+"Американская марка двухтактных подвесных моторов.": [
+"American brand of two-stroke outboards.",
+"美国二冲程舷外机品牌。"
+],
+"Двухтактные моторы Evinrude с прямым впрыском.": [
+"Evinrude direct-injection two-strokes.",
+"Evinrude 直喷二冲程机。"
+],
+"Диагностическая программа Evinrude.": [
+"Evinrude diagnostic software.",
+"Evinrude 诊断软件。"
+],
+"Китайский производитель подвесных моторов.": [
+"Chinese outboard maker.",
+"中国舷外机厂家。"
+],
+"Конденсаторное зажигание.": [
+"Capacitor discharge ignition.",
+"电容放电点火。"
+],
+"Канадская компания, владелец марки Evinrude.": [
+"Canadian company, owner of the Evinrude brand.",
+"加拿大公司，Evinrude 品牌所有者。"
+],
+"Вставка дополнительного бита после пяти одинаковых подряд, чтобы приёмники не теряли синхронизацию.": [
+"Inserting an extra bit after five identical ones in a row so that receivers do not lose synchronisation.",
+"连续五个相同位后插入附加位，以免接收方失去同步。"
+],
+"Контрольная сумма длиной 15 бит, по которой приёмник проверяет целостность кадра CAN.": [
+"A 15-bit checksum by which the receiver verifies a CAN frame.",
+"接收方校验 CAN 帧完整性的 15 位校验和。"
+],
+"Подтверждение приёма.": [
+"Acknowledgement of receipt.",
+"接收确认。"
+],
+"Служебный кадр CAN, которым узел сообщает всем об обнаруженной ошибке передачи.": [
+"A special CAN frame by which a node tells everyone about a transmission error.",
+"节点向所有节点通报传输错误的 CAN 专用帧。"
+],
+"Счётчики ошибок передачи и приёма в контроллере CAN.": [
+"Transmit and receive error counters in a CAN controller.",
+"CAN 控制器的发送和接收错误计数器。"
+],
+"Состояние узла CAN после многих ошибок: он ещё передаёт, но уже не может активно сигнализировать об ошибках.": [
+"The state of a CAN node after many errors: it still transmits but can no longer actively signal errors.",
+"CAN 节点多次出错后的状态：仍可发送，但不能主动报错。"
+],
+"Состояние, в котором узел CAN сам отключается от шины после слишком большого числа ошибок — защита сети от неисправного блока.": [
+"The state in which a CAN node disconnects itself from the bus after too many errors, protecting the network from a faulty unit.",
+"CAN 节点错误过多后自行脱离总线的状态——保护网络免受故障单元影响。"
+],
+"Состояние, в котором узел CAN сам отключается от шины после слишком большого числа ошибок.": [
+"The state in which a CAN node disconnects itself from the bus after too many errors.",
+"CAN 节点错误过多后自行脱离总线的状态。"
+],
+"Новая версия CAN с большей скоростью и длиной данных в кадре (до 64 байт).": [
+"A new version of CAN with higher speed and more data per frame (up to 64 bytes).",
+"CAN 新版本，速率更高、每帧数据更长（最多 64 字节）。"
+],
+"Адаптер, через который компьютер подключается к шине CAN по USB.": [
+"An adapter that connects a computer to a CAN bus over USB.",
+"通过 USB 将计算机接入 CAN 总线的适配器。"
+],
+"Недорогой двухканальный USB-адаптер для подключения компьютера к шине CAN.": [
+"An inexpensive two-channel USB adapter for connecting a computer to a CAN bus.",
+"将计算机接入 CAN 总线的平价双通道 USB 适配器。"
+],
+"Приоритет сообщения: чем меньше число, тем раньше оно проходит по шине.": [
+"Message priority: the lower the number, the sooner it passes over the bus.",
+"消息优先级：数字越小，越先通过总线。"
+],
+"Extended Data Page — служебный бит в идентификаторе J1939.": [
+"Extended Data Page — a service bit in the J1939 identifier.",
+"Extended Data Page——J1939 标识符中的服务位。"
+],
+"Data Page — бит страницы данных в идентификаторе J1939.": [
+"Data Page — the data page bit in the J1939 identifier.",
+"Data Page——J1939 标识符中的数据页位。"
+],
+"PDU Format — поле идентификатора J1939, задающее тип сообщения.": [
+"PDU Format — the J1939 identifier field that sets the message type.",
+"PDU Format——J1939 标识符中决定消息类型的字段。"
+],
+"PDU Specific — поле идентификатора J1939: адрес получателя или расширение номера группы.": [
+"PDU Specific — a J1939 identifier field: destination address or group number extension.",
+"PDU Specific——J1939 标识符字段：目标地址或组编号扩展。"
+],
+"Source Address — адрес блока-отправителя в сети J1939.": [
+"Source Address — the address of the sending unit in a J1939 network.",
+"Source Address——J1939 网络中发送单元的地址。"
+],
+"Формат идентификатора J1939 для сообщений конкретному адресату.": [
+"J1939 identifier format for messages to a particular destination.",
+"发往特定目标的 J1939 标识符格式。"
+],
+"Формат идентификатора J1939 для широковещательных сообщений.": [
+"J1939 identifier format for broadcast messages.",
+"广播消息的 J1939 标识符格式。"
+],
+"Parameter Group Number — номер группы параметров в J1939 и NMEA 2000: определяет, какие данные лежат в сообщении.": [
+"Parameter Group Number in J1939 and NMEA 2000: it defines which data the message contains.",
+"Parameter Group Number——J1939 和 NMEA 2000 中的参数组编号：决定消息包含哪些数据。"
+],
+"Data Length Code — длина поля данных в кадре CAN.": [
+"Data Length Code — the length of the data field in a CAN frame.",
+"Data Length Code——CAN 帧数据字段长度。"
+],
+"Suspect Parameter Number — номер параметра в J1939, например давление масла или температура.": [
+"Suspect Parameter Number — a parameter’s number in J1939, e.g. oil pressure or temperature.",
+"Suspect Parameter Number——J1939 中的参数编号，例如机油压力或温度。"
+],
+"Смещение — число, которое прибавляют к значению при пересчёте сырых данных в физическую величину.": [
+"A number added when raw data are converted to a physical value.",
+"偏移量——将原始数据换算为物理量时加上的数。"
+],
+"Порядок байтов, при котором младший байт числа передаётся первым.": [
+"Byte order in which the least significant byte is sent first.",
+"低位字节先传送的字节序。"
+],
+"Сообщение J1939 с активными кодами неисправностей.": [
+"J1939 message with active fault codes.",
+"包含当前故障码的 J1939 消息。"
+],
+"Сообщение J1939 с сохранёнными (неактивными) кодами неисправностей.": [
+"J1939 message with stored (inactive) fault codes.",
+"包含已存储（非当前）故障码的 J1939 消息。"
+],
+"«Захват адреса» — процедура J1939, при которой блок при включении заявляет свой адрес в сети и разрешает конфликты.": [
+"A J1939 procedure in which a unit claims its network address at power-up and resolves conflicts.",
+"“地址声明”——单元上电时在网络中声明地址并解决冲突的 J1939 过程。"
+],
+"64-битный уникальный идентификатор блока в сети J1939, по которому решаются конфликты адресов.": [
+"A 64-bit unique identifier of a unit in a J1939 network, used to settle address conflicts.",
+"J1939 网络中单元的 64 位唯一标识符，用于解决地址冲突。"
+],
+"Служебное сообщение транспортного протокола J1939, объявляющее передачу длинного сообщения по частям.": [
+"A J1939 transport protocol message announcing that a long message will be sent in parts.",
+"J1939 传输协议的服务消息，宣告将分段发送长消息。"
+],
+"Пакет данных транспортного протокола J1939 — часть длинного сообщения.": [
+"A J1939 transport protocol data packet — part of a long message.",
+"J1939 传输协议数据包——长消息的一部分。"
+],
+"Broadcast Announce Message — широковещательная передача длинного сообщения J1939.": [
+"Broadcast Announce Message — broadcast of a long J1939 message.",
+"Broadcast Announce Message——J1939 长消息广播传输。"
+],
+"Передача длинного сообщения J1939 конкретному адресату с подтверждением.": [
+"Transfer of a long J1939 message to a particular destination with acknowledgement.",
+"向特定目标发送 J1939 长消息并确认。"
+],
+"Мегапаскаль: 1 МПа = 10 бар.": [
+"Megapascal: 1 MPa = 10 bar.",
+"兆帕：1 MPa = 10 bar。"
+],
+"Лампа индикации неисправности.": [
+"Fault indicator lamp.",
+"故障指示灯。"
+],
+"Failure Mode Identifier — тип неисправности параметра: выше нормы, ниже нормы, обрыв, замыкание и т. д.": [
+"Failure Mode Identifier — the type of fault: above normal, below normal, open, short, etc.",
+"Failure Mode Identifier——参数故障类型：过高、过低、断路、短路等。"
+],
+"Occurrence Count — счётчик, сколько раз возникала неисправность.": [
+"Occurrence Count — how many times the fault has occurred.",
+"Occurrence Count——故障发生次数。"
+],
+"Короткое замыкание.": [
+"Short circuit.",
+"短路。"
+],
+"Diagnostic Message — диагностические сообщения J1939 (DM1, DM2 и т. д.).": [
+"Diagnostic Message — J1939 diagnostic messages (DM1, DM2, etc.).",
+"Diagnostic Message——J1939 诊断消息（DM1、DM2 等）。"
+],
+"«Стоп-кадр» — снимок параметров двигателя в момент появления неисправности.": [
+"A snapshot of engine parameters at the moment a fault appears.",
+"“冻结帧”——故障出现时的发动机参数快照。"
+],
+"Толстый магистральный кабель сети NMEA 2000.": [
+"The thick backbone cable of an NMEA 2000 network.",
+"NMEA 2000 网络的粗主干电缆。"
+],
+"Load Equivalency Number — единица потребления тока устройством в сети NMEA 2000, 1 LEN = 50 мА.": [
+"Load Equivalency Number — the unit of current drawn by a device in an NMEA 2000 network, 1 LEN = 50 mA.",
+"Load Equivalency Number——NMEA 2000 网络中设备电流消耗单位，1 LEN = 50 mA。"
+],
+"Периодическое сообщение «я жив», по которому другие блоки понимают, что узел работает.": [
+"A periodic “I am alive” message that tells other units the node is working.",
+"周期性“我在线”消息，其他单元据此知道节点正常。"
+],
+"Номер экземпляра устройства в NMEA 2000.": [
+"Instance number of a device in NMEA 2000.",
+"NMEA 2000 设备实例编号。"
+],
+"Номер экземпляра устройства в NMEA 2000 — отличает, например, левый двигатель от правого.": [
+"Instance number of a device in NMEA 2000: it tells, for example, the port engine from the starboard one.",
+"NMEA 2000 设备实例编号——例如区分左机和右机。"
+],
+"Пара «номер параметра + тип неисправности» — так J1939 описывает код ошибки.": [
+"The pair “parameter number + fault type”: this is how J1939 describes a fault code.",
+"“参数编号 + 故障类型”组合——J1939 描述故障码的方式。"
+],
+"Протокол поверх CAN для промышленной автоматики, распространён в судовых системах и приводах.": [
+"A protocol over CAN for industrial automation, common in ship systems and drives.",
+"基于 CAN 的工业自动化协议，常用于船舶系统和驱动。"
+],
+"Промышленная сеть на базе CAN, в основном для заводской автоматики.": [
+"A CAN-based industrial network, mainly for factory automation.",
+"基于 CAN 的工业网络，主要用于工厂自动化。"
+],
+"Старая шина тяжёлой техники, предшественница J1939.": [
+"An old heavy-vehicle bus, the predecessor of J1939.",
+"旧式重型机械总线，J1939 的前身。"
+],
+"Протокол данных, работавший поверх J1708.": [
+"A data protocol that ran over J1708.",
+"运行于 J1708 之上的数据协议。"
+],
+"National Marine Electronics Association — Национальная ассоциация морской электроники США, автор стандартов судовых сетей NMEA 0183 и NMEA 2000.": [
+"National Marine Electronics Association (USA), author of the NMEA 0183 and NMEA 2000 boat network standards.",
+"National Marine Electronics Association——美国国家海洋电子协会，船舶网络标准 NMEA 0183 和 NMEA 2000 的制定者。"
+],
+"Простой последовательный интерфейс микроконтроллеров.": [
+"A simple serial interface of microcontrollers.",
+"微控制器的简单串行接口。"
+],
+"Вариант Modbus для сети Ethernet.": [
+"Modbus for Ethernet networks.",
+"用于以太网的 Modbus。"
+],
+"Промышленная полевая шина Siemens.": [
+"Siemens industrial fieldbus.",
+"Siemens 工业现场总线。"
+],
+"Промышленная сеть на базе Ethernet от Siemens.": [
+"Siemens industrial network based on Ethernet.",
+"Siemens 基于以太网的工业网络。"
+],
+"Промышленный протокол поверх Ethernet.": [
+"An industrial protocol over Ethernet.",
+"基于以太网的工业协议。"
+],
+"Промышленный протокол обмена данными между системами автоматизации с описанием структуры данных и защитой.": [
+"An industrial protocol for data exchange between automation systems with a data model and security.",
+"自动化系统间的数据交换工业协议，含数据结构描述和安全机制。"
+],
+"Протокол передачи данных в сетях без гарантии доставки, но с малой задержкой.": [
+"A network protocol without guaranteed delivery but with low delay.",
+"不保证送达但延迟低的网络协议。"
+],
+"Time-Sensitive Networking — Ethernet с гарантированным временем доставки.": [
+"Time-Sensitive Networking — Ethernet with guaranteed delivery time.",
+"Time-Sensitive Networking——保证送达时间的以太网。"
+],
+"Лёгкий протокол передачи данных от датчиков на сервер или в облако.": [
+"A light protocol for sending data from sensors to a server or cloud.",
+"将传感器数据发送到服务器或云端的轻量协议。"
+],
+"Периодическое сообщение «я жив».": [
+"A periodic “I am alive” message.",
+"周期性“我在线”消息。"
+],
+"Защищённый канал связи через интернет.": [
+"A secure channel over the internet.",
+"经互联网的安全通道。"
+],
+"Международная конвенция по охране человеческой жизни на море.": [
+"International Convention for the Safety of Life at Sea.",
+"国际海上人命安全公约。"
+],
+"Норвежское классификационное общество.": [
+"Norwegian classification society.",
+"挪威船级社。"
+],
+"Регистр Ллойда — британское классификационное общество.": [
+"Lloyd’s Register — a British classification society.",
+"劳氏船级社——英国船级社。"
+],
+"Американское бюро судоходства — классификационное общество.": [
+"American Bureau of Shipping — a classification society.",
+"美国船级社。"
+],
+"Bureau Veritas — французское классификационное общество.": [
+"Bureau Veritas — a French classification society.",
+"Bureau Veritas——法国船级社。"
+],
+"Итальянское классификационное общество.": [
+"Italian classification society.",
+"意大利船级社。"
+],
+"Японское классификационное общество.": [
+"Japanese classification society.",
+"日本船级社。"
+],
+"Российский морской регистр судоходства — классификационное общество.": [
+"Russian Maritime Register of Shipping — a classification society.",
+"俄罗斯船级社。"
+],
+"Международная ассоциация классификационных обществ.": [
+"International Association of Classification Societies.",
+"国际船级社协会。"
+],
+"Unified Requirements — единые требования IACS.": [
+"Unified Requirements of IACS.",
+"Unified Requirements——IACS 统一要求。"
+],
+"Требование IACS к испытаниям электронного оборудования.": [
+"IACS requirement for testing electronic equipment.",
+"IACS 电子设备试验要求。"
+],
+"Электромагнитная совместимость — устойчивость оборудования к помехам и отсутствие собственных помех.": [
+"Electromagnetic compatibility — immunity to interference and absence of own interference.",
+"电磁兼容性——设备抗干扰且不产生干扰。"
+],
+"Требование IACS к программируемым системам на судах.": [
+"IACS requirement for programmable systems on ships.",
+"IACS 船舶可编程系统要求。"
+],
+"Система управления безопасностью.": [
+"Safety management system.",
+"安全管理体系。"
+],
+"Международный кодекс управления безопасностью судов.": [
+"International Safety Management Code for ships.",
+"国际船舶安全管理规则。"
+],
+"Международная конвенция по предотвращению загрязнения с судов.": [
+"International Convention for the Prevention of Pollution from Ships.",
+"国际防止船舶造成污染公约。"
+],
+"Приложение MARPOL о загрязнении атмосферы, в том числе о выбросах NOx.": [
+"MARPOL annex on air pollution, including NOx emissions.",
+"MARPOL 关于大气污染（包括 NOx 排放）的附则。"
+],
+"Директива ЕС о маломерных судах.": [
+"EU directive on small craft.",
+"欧盟小型船舶指令。"
+],
+"Район контроля выбросов NOx, где действуют нормы Tier III.": [
+"A NOx emission control area where Tier III limits apply.",
+"适用 Tier III 限值的 NOx 排放控制区。"
+],
+"Парниковые газы.": [
+"Greenhouse gases.",
+"温室气体。"
+],
+"Регламент ЕС об углеродоёмкости топлива судов.": [
+"EU regulation on the carbon intensity of ship fuel.",
+"欧盟船用燃料碳强度法规。"
+],
+"Показатель углеродоёмкости судна IMO.": [
+"IMO carbon intensity indicator of a ship.",
+"IMO 船舶碳强度指标。"
+],
+"Требования IACS по кибербезопасности судов и оборудования.": [
+"IACS requirements for cyber security of ships and equipment.",
+"IACS 船舶和设备网络安全要求。"
+],
+"Защищённая загрузка: блок запускает только подписанную производителем прошивку.": [
+"Secure boot: the unit runs only firmware signed by the maker.",
+"安全启动：单元只运行厂家签名的固件。"
+],
+"Разграничение доступа по ролям пользователей.": [
+"Access rights by user role.",
+"按用户角色划分访问权限。"
+],
+"Hyundai Heavy Industries — корейский судостроитель и производитель двигателей HiMSEN.": [
+"Hyundai Heavy Industries — a Korean shipbuilder and maker of HiMSEN engines.",
+"Hyundai Heavy Industries——韩国造船厂和 HiMSEN 发动机厂家。"
+],
+"Китайская государственная судостроительная корпорация.": [
+"China State Shipbuilding Corporation.",
+"中国船舶集团。"
+],
+"Конференция ООН по торговле и развитию, публикует обзоры морского транспорта.": [
+"UN Conference on Trade and Development, publishes reviews of maritime transport.",
+"联合国贸易和发展会议，发布海运评述。"
+],
+"Британская компания, ведущая статистику мирового флота.": [
+"British company that keeps statistics on the world fleet.",
+"统计世界船队的英国公司。"
+],
+"Национальная ассоциация производителей судов США.": [
+"US National Marine Manufacturers Association.",
+"美国国家船舶制造商协会。"
+],
+"Сжиженный природный газ.": [
+"Liquefied natural gas.",
+"液化天然气。"
+],
+"«Глазковая диаграмма» — осциллограмма для оценки качества сигнала на линии.": [
+"An oscillogram used to judge the signal quality on a line.",
+"“眼图”——评估线路信号质量的示波图。"
+],
+"Проверка шевелением жгутов и разъёмов во время работы — так ищут плохой контакт.": [
+"Moving harnesses and connectors while the system runs, to find a bad contact.",
+"运行中晃动线束和插头的检查——用于查找接触不良。"
+],
+"Аварийный выключатель двигателя с чекой на шнуре.": [
+"Emergency engine stop switch with a clip on a cord.",
+"带安全绳的发动机紧急停机开关。"
+],
+"Режим обкатки нового двигателя.": [
+"Running-in mode of a new engine.",
+"新发动机磨合模式。"
+],
+"Управление «по проводам»: рукоятка передаёт команду электрическим сигналом вместо троса.": [
+"Control “by wire”: the lever sends an electrical signal instead of pulling a cable.",
+"“线控”：手柄以电信号代替拉线传递指令。"
+],
+"Digital Throttle and Shift — электронное управление газом и реверсом Mercury.": [
+"Digital Throttle and Shift — Mercury’s electronic throttle and shift.",
+"Digital Throttle and Shift——Mercury 电子油门和换挡。"
+],
+"Режим очень малого хода для троллинга.": [
+"Very slow running mode for trolling.",
+"用于拖钓的极低速模式。"
+],
+"Система защиты моторов Mercury: снижает обороты при неисправности.": [
+"Mercury engine protection system: reduces rpm on a fault.",
+"Mercury 发动机保护系统：故障时降低转速。"
+],
+"Обороты в минуту.": [
+"Revolutions per minute.",
+"每分钟转数。"
+],
+"Режим Suzuki с ограничением оборотов при неисправности.": [
+"Suzuki mode that limits rpm on a fault.",
+"Suzuki 故障时限制转速的模式。"
+],
+"Режим адаптера «только слушать»: он читает шину, ничего не отправляя и не подтверждая кадры, — безопасно для работающего двигателя.": [
+"“Listen only” adapter mode: it reads the bus without sending anything or acknowledging frames, which is safe for a running engine.",
+"适配器“只听”模式：读取总线但不发送、不确认帧——对运行中的发动机安全。"
+],
+"Датчик положения дроссельной заслонки.": [
+"Throttle position sensor.",
+"节气门位置传感器。"
+],
+"Тест утечки воздуха из цилиндра — оценивает состояние колец и клапанов.": [
+"Cylinder air leakage test: assesses the condition of rings and valves.",
+"气缸漏气测试——评估活塞环和气门状况。"
+],
+"Программный интерфейс — набор функций для работы с устройством из своей программы.": [
+"Programming interface — a set of functions for working with a device from your own program.",
+"编程接口——从自己的程序操作设备的一组函数。"
+],
+"Библиотека производителя адаптера CANalyst-II для работы с ним из программ.": [
+"The CANalyst-II maker’s library for using the adapter from programs.",
+"CANalyst-II 适配器厂家库，用于在程序中操作。"
+],
+"Фильтр в адаптере CAN, пропускающий только нужные идентификаторы.": [
+"A filter in a CAN adapter that lets only the needed identifiers through.",
+"CAN 适配器中只允许所需标识符通过的过滤器。"
+],
+"Режим адаптера «только слушать», без передачи в шину.": [
+"“Listen only” adapter mode, without sending to the bus.",
+"适配器“只听”模式，不向总线发送。"
+],
+"Разброс времени прихода периодических сообщений.": [
+"Variation in the arrival time of periodic messages.",
+"周期性消息到达时间的抖动。"
+],
+"Широковещательная передача длинного сообщения J1939 без подтверждений.": [
+"Broadcast of a long J1939 message without acknowledgements.",
+"无确认的 J1939 长消息广播。"
+],
+"Скорость передачи данных по шине.": [
+"Data rate on the bus.",
+"总线数据传输速率。"
+],
+"Килопаскаль.": [
+"Kilopascal.",
+"千帕。"
+],
+"Формат файла с описанием сообщений и сигналов шины CAN.": [
+"A file format describing the messages and signals of a CAN bus.",
+"描述 CAN 总线消息和信号的文件格式。"
+],
+"Табличный текстовый формат, открывается в Excel.": [
+"A tabular text format that opens in Excel.",
+"可用 Excel 打开的表格文本格式。"
+],
+"Формат файла записи шины CAN программ Vector.": [
+"A CAN bus log file format used by Vector software.",
+"Vector 软件的 CAN 总线记录文件格式。"
+],
+"Удельный расход топлива, г/кВт·ч.": [
+"Specific fuel consumption, g/kWh.",
+"燃油消耗率，克/千瓦时。"
+],
+"Diagnostic Trouble Code — код неисправности.": [
+"Diagnostic Trouble Code — a fault code.",
+"Diagnostic Trouble Code——故障码。"
+],
+"Сжиженный нефтяной газ.": [
+"Liquefied petroleum gas.",
+"液化石油气。"
+],
+"Destination Address — адрес получателя.": [
+"Destination Address — the address of the recipient.",
+"Destination Address——接收方地址。"
+],
+"Электрическая схема.": [
+"Wiring diagram.",
+"电路图。"
+],
+"Каталог запасных частей.": [
+"Spare parts catalogue.",
+"零件目录。"
 ]
 }

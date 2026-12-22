@@ -209,10 +209,13 @@ def head(t, u, own):
     a = alts(u)
     i = t.find("</title>")
     return t[:i + 8] + "\n" + a + t[i + 8:] if i > 0 else t
+NOTE = re.compile(r'<span class="mn" tabindex="0">([^<]*)<span class="mn-note"><b>[^<]*</b> — (.*?)</span></span>', re.S)
 def page(u, L):
     global CUR, CTX
     CUR = u; CTX = "boty" if u.startswith("/boty/") else "dok" if u.startswith("/dokumenty/") and u != "/dokumenty/" else ""
-    doc = SRC[u]; out = []; td = 0; lg = NAME[L]
+    doc = SRC[u]; out = []; td = 0; lg = NAME[L]; notes = []
+    def note(m): notes.append(m.group(2)); return f'<i class="mn{len(notes) - 1}">{m.group(1)}</i>'
+    if 'class="mn-note"' in doc: doc = NOTE.sub(note, doc)   # всплывающие пояснения терминов переводим отдельно
     for kind, s in split_html(doc):
         if kind == "js":
             if "ld+json" in s[:60]:
@@ -237,6 +240,7 @@ def page(u, L):
         else:
             for q, x in pieces(s): out.append(x if q == "raw" and not x.strip().startswith("<") else "".join(t_tag(y, L) if y.startswith("<") else y for y in re.split(r"(<[^>]+>)", x)) if q == "raw" else t_seg(x, L))
     t = "".join(out)
+    if notes: t = re.sub(r'<i class="mn(\d+)">(.*?)</i>', lambda m: f'<span class="mn" tabindex="0">{m.group(2)}<span class="mn-note"><b>{m.group(2)}</b> — {esc(T(norm(html.unescape(notes[int(m.group(1))])), L))}</span></span>', t, flags=re.S)
     t = re.sub(r'<html\b[^>]*>', f'<html lang="{HL[lg]}">', t, count=1)
     t = re.sub(r'<meta property="og:locale"[^>]*>', f'<meta property="og:locale" content="{"en_US" if L == 0 else "zh_CN"}">', t)
     t = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + f"{SITE}/{lg}{u}", t)

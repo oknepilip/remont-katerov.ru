@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>船用发动机的大脑：控制系统与协议 — remontkaterov.ru 资料库</title>
+<!--i18n--><link rel="alternate" hreflang="ru" href="https://remontkaterov.ru/baza-znanij/mozgi-morskih-dvigatelej.html"><link rel="alternate" hreflang="en" href="https://remontkaterov.ru/en/baza-znanij/mozgi-morskih-dvigatelej.html"><link rel="alternate" hreflang="zh-CN" href="https://remontkaterov.ru/zh/baza-znanij/mozgi-morskih-dvigatelej.html"><link rel="alternate" hreflang="x-default" href="https://remontkaterov.ru/baza-znanij/mozgi-morskih-dvigatelej.html"><!--/i18n-->
+<meta name="description" content="船用柴油机和舷外机控制单元的构造、系统发展代际、CAN、J1939 与 NMEA 2000 协议、船上集成、典型故障、诊断以及 USB-CAN 适配器实操。">
+<link rel="canonical" href="https://remontkaterov.ru/zh/baza-znanij/mozgi-morskih-dvigatelej.html">
+
+<meta property="og:type" content="website"><meta property="og:title" content="船用发动机的大脑：控制系统与协议 — remontkaterov.ru 资料库"><meta property="og:description" content="船用柴油机和舷外机控制单元的构造、系统发展代际、CAN、J1939 与 NMEA 2000 协议、船上集成、典型故障、诊断以及 USB-CAN 适配器实操。"><meta property="og:url" content="https://remontkaterov.ru/zh/baza-znanij/mozgi-morskih-dvigatelej.html">
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=48">
+<link rel="stylesheet" href="/assets/lang.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://remontkaterov.ru/zh/"},{"@type":"ListItem","position":2,"name":"资料库","item":"https://remontkaterov.ru/zh/biblioteka/"},{"@type":"ListItem","position":3,"name":"船用发动机的大脑：控制系统与协议"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"船用发动机的大脑：控制系统与协议","description":"船用柴油机和舷外机控制单元的构造、系统发展代际、CAN、J1939 与 NMEA 2000 协议、船上集成、典型故障、诊断以及 USB-CAN 适配器实操。","inLanguage":"zh-CN","author":{"@type":"LocalBusiness","@id":"https://remontkaterov.ru/zh/#business","name":"Manyana Management","alternateName":"remontkaterov.ru","legalName":"Manyana Management 有限责任公司","url":"https://remontkaterov.ru/zh/","logo":"https://remontkaterov.ru/logo.jpg","image":"https://remontkaterov.ru/hero-photo.png","telephone":"+7 921 772-71-77","email":"info@mmgmt.ru","address":{"@type":"PostalAddress","streetAddress":"克鲁森施滕大街18号，“海洋立面”客运港","addressLocality":"圣彼得堡","addressRegion":"圣彼得堡","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":59.944534,"longitude":30.178689},"hasMap":"https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map"},"publisher":{"@type":"LocalBusiness","@id":"https://remontkaterov.ru/zh/#business","name":"Manyana Management","alternateName":"remontkaterov.ru","legalName":"Manyana Management 有限责任公司","url":"https://remontkaterov.ru/zh/","logo":"https://remontkaterov.ru/logo.jpg","image":"https://remontkaterov.ru/hero-photo.png","telephone":"+7 921 772-71-77","email":"info@mmgmt.ru","address":{"@type":"PostalAddress","streetAddress":"克鲁森施滕大街18号，“海洋立面”客运港","addressLocality":"圣彼得堡","addressRegion":"圣彼得堡","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":59.944534,"longitude":30.178689},"hasMap":"https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map"},"mainEntityOfPage":"https://remontkaterov.ru/zh/baza-znanij/mozgi-morskih-dvigatelej.html","datePublished":"2026-12-13","dateModified":"2026-12-13"}</script>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109135905','ym');ym(109135905,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/109135905" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<link rel="stylesheet" href="/assets/i18n.css?v=1"></head>
+<body class="gen">
+<nav id="mainNav">
+  <a href="/zh/" class="logo">
+    <div class="logo-icon"><img src="/logo-128.webp" alt="remontkaterov.ru"></div>
+    <div style="display:flex;flex-direction:column;">
+      <div class="logo-name">REMONTKATEROV.RU</div>
+      <div class="logo-sub">专业船舶维修</div>
+    </div>
+  </a>
+  <div class="nav-phone-center"><a class="npc-tel" href="tel:+79217727177" aria-label="致电：+7 921 772-71-77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+7 921 772-71-77</a><a class="npc-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
+
+  <button class="nav-burger" id="burger" aria-label="菜单" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/zh/works.html">维修案例</a></li>
+    <li><a href="/zh/biblioteka/" class="active">资料库</a></li>
+    <li><a href="/zh/magazin/">商店</a></li>
+    <li><a href="/zh/ceny/">价格</a></li>
+    <li><a href="/zh/boty/">工具</a></li>
+    <li class="nav-services-li" id="navServicesLi">
+      <button class="nav-services-trigger" id="navServicesTrigger" aria-expanded="false" aria-haspopup="true"> 服务 <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <ul class="nav-services-drop" id="navServicesDrop" role="menu">
+        <li role="none"><a href="/zh/service-diagnostika.html" role="menuitem">诊断</a></li>
+        <li role="none"><a href="/zh/service-mechanika.html" role="menuitem">机械</a></li>
+        <li role="none"><a href="/zh/remont-lodochnyh-motorov/" role="menuitem">舷外机维修</a></li>
+        <li role="none"><a href="/zh/obsluzhivanie-lodochnyh-motorov/" role="menuitem">发动机保养</a></li>
+        <li role="none"><a href="/zh/service-elektrika.html" role="menuitem">电气</a></li>
+        <li role="none"><a href="/zh/service-korpus.html" role="menuitem">船体工程</a></li>
+        <li role="none"><a href="/zh/service-interer.html" role="menuitem">内装</a></li>
+        <li role="none"><a href="/zh/service-proektirovanie.html" role="menuitem">设计</a></li>
+        <li role="none"><a href="/zh/service-upravlenie.html" role="menuitem">项目管理</a></li>
+        <li role="none"><a href="/zh/service-zapchasti.html" role="menuitem">设备与供应</a></li>
+        <li role="none"><a href="/zh/hranenie/" role="menuitem">存放</a></li>
+        <li role="none"><a href="/zh/termousadochnaya-plenka/" role="menuitem">热缩膜包装</a></li>
+        <li role="none"><a href="/zh/organizaciyam/" role="menuitem">企业客户</a></li>
+      </ul>
+    </li>
+    <li class="nav-cta-li"><a href="/zh/#zayavka">咨询</a></li>
+  </ul>
+  <div class="lang-sw" role="group" aria-label="网站语言">
+    <a href="/baza-znanij/mozgi-morskih-dvigatelej.html" lang="ru" hreflang="ru" aria-label="Русский" title="Русский"><img src="/assets/flags/ru.svg" width="24" height="16" alt=""></a>
+    <a href="/en/baza-znanij/mozgi-morskih-dvigatelej.html" lang="en" hreflang="en" aria-label="English" title="English"><img src="/assets/flags/en.svg" width="24" height="16" alt=""></a>
+    <a href="/zh/baza-znanij/mozgi-morskih-dvigatelej.html" class="on" aria-current="true" lang="zh-CN" hreflang="zh-CN" aria-label="中文" title="中文"><img src="/assets/flags/zh.svg" width="24" height="16" alt=""></a>
+  </div>
+</nav>
+<div class="page-hero gen-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="page-hero-left">
+      <div class="page-eyebrow">资料库 · 诊断</div>
+      <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:clamp(28px,3.5vw,52px);line-height:0.98;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.3s 0.175s both;">船用发动机的大脑：控制系统与协议</h1>
+      <p class="page-hero-desc">船用柴油机和舷外机控制单元的构造、系统发展代际、CAN、J1939 与 NMEA 2000 协议、船上集成、典型故障、诊断以及 USB-CAN 适配器实操。</p>
+      <a href="#main" class="hero-scroll-cta"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>阅读文章</a>
+    </div>
+  </div>
+  <div class="page-hero-waterline"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,7 C100,2 200,12 300,7 C400,2 500,12 600,7 C700,2 800,12 900,7 C1000,2 1100,12 1200,7" stroke="rgba(212,90,0,0.45)" stroke-width="1.5" fill="none"/></svg></div>
+</div>
+<main id="main">
+<div class="crumbs" role="navigation" aria-label="导航"><a href="/zh/">首页</a> <span>›</span> <a href="/zh/biblioteka/">资料库</a> <span>›</span> <span>船用发动机的大脑：控制系统与协议</span></div>
+<article class="text has-notes">
+  
+  
+  
+  <p class="updated muted">remontkaterov.ru 维修车间资料库 · 更新于 13.12.2026</p>
+  <div class="toc-box" aria-label="目录"><b>目录</b><ol><li><a href="#s1">如何阅读本文</a></li><li><a href="#s2">什么是船用发动机的“大脑”</a></li><li><a href="#s3">第 1 部分：电子系统究竟调节什么</a></li><li><a href="#s4">第 2 部分：控制器解剖：铁盒子里有什么</a></li><li><a href="#s5">第 3 部分：传感器与执行器</a></li><li><a href="#s6">第 4 部分：算法：“大脑”如何思考</a></li><li><a href="#s7">第 5 部分：“大脑”的四个层级与保护的独立性</a></li><li><a href="#s8">第 6 部分：代次：越新，机械决定的越少</a></li><li><a href="#s9">第 7 部分：哪种系统用在哪种发动机上</a></li><li><a href="#s10">第 8 部分：协议：从物理层到帧</a></li><li><a href="#s11">第 9 部分：船上集成与船级要求</a></li><li><a href="#s12">第 10 部分：趋势</a></li><li><a href="#s13">第 11 部分：统计与普及度：事实还是估计</a></li><li><a href="#s14">第 12 部分：诊断：典型故障及排查方法</a></li><li><a href="#s15">第 13 部分：舷外机：另一个世界</a></li><li><a href="#s16">第 14 部分：USB-CAN 适配器实操 (CANalyst-II)</a></li><li><a href="#s17">第 15 部分：检查清单与常见错误</a></li><li><a href="#s18">第 16 部分：速查表：值得记住的数字</a></li><li><a href="#s19">第 17 部分：术语表</a></li><li><a href="#s20">第 18 部分：如何核实事实、读什么</a></li><li><a href="#s21">附录 B：施工前向厂家确认什么</a></li></ol></div>
+<h2 id="s1">如何阅读本文</h2>
+<p>内容分为五个阶段。新手按顺序阅读（第 1–8 部分）。已经接触过总线的读者可将第 9–14 部分作为参考。第 14 部分是动手实操，第 15–18 部分是检查清单、速查表、术语表和自查资料。</p>
+<p><strong>表 1——阅读路线：五个阶段</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>阶段</strong></th>
+<th><strong>部分</strong></th>
+<th><strong>学完后能做什么</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>新手</td>
+<td>1–3</td>
+<td>理解电子系统在物理上调节什么、控制单元由什么组成</td>
+</tr>
+<tr class="even">
+<td>实践者</td>
+<td>4–7</td>
+<td>会看图、区分代次和平台，知道“谁用什么”</td>
+</tr>
+<tr class="odd">
+<td>工程师</td>
+<td>8–11</td>
+<td>解析 <span class="mn" tabindex="0">CAN<span class="mn-note"><b>CAN</b> — Controller Area Network——控制单元交换短消息的串行总线。源自汽车，成为船舶网络的基础。</span></span>/<span class="mn" tabindex="0">J1939<span class="mn-note"><b>J1939</b> — SAE 标准，用于重型机械和柴油机通过 CAN 交换数据：规定单元地址、参数编号和故障码。</span></span>/<span class="mn" tabindex="0">N2K<span class="mn-note"><b>N2K</b> — NMEA 2000 的简称。</span></span> 帧，理解集成与船级要求</td>
+</tr>
+<tr class="even">
+<td>维修技师</td>
+<td>12–15</td>
+<td>诊断故障、记录日志、使用适配器</td>
+</tr>
+<tr class="odd">
+<td>专家</td>
+<td>16–18</td>
+<td>设计、用厂家的语言与其讨论、核实事实</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>关于准确性的说明。技术细节依据厂家公开资料、<span class="mn" tabindex="0">SAE<span class="mn-note"><b>SAE</b> — 汽车工程师学会，J1939 标准制定者。</span></span>/<span class="mn" tabindex="0">IEC<span class="mn-note"><b>IEC</b> — 国际电工委员会，电气设备标准制定者。</span></span>/<span class="mn" tabindex="0">IMO<span class="mn-note"><b>IMO</b> — 联合国国际海事组织。</span></span> 标准和船级社规则，未与最新版本核对。第 11 部分的市场份额和协议普及度数字明确标注为估计值。设计、维修或采购前，请核对具体型号的 Service/<span class="mn" tabindex="0">Workshop Manual<span class="mn-note"><b>Workshop Manual</b> — 车间维修手册。</span></span> 和厂家通报。</em></p>
+<h2 id="s2">什么是船用发动机的“大脑”</h2>
+<p>船用发动机的“大脑”不是一个单元，而是四个层级的电子系统：从发动机上的喷射控制器到船舶自动化系统和岸上服务。每个层级解决自己的任务，使用自己的“语言”（协议）。分层不是营销，而是安全要求：控制回路和紧急保护回路必须能独立失效。详见第 5 部分。</p>
+<h2 id="s3">第 1 部分：电子系统究竟调节什么</h2>
+<p>柴油机是一台需要<strong>在正确时刻将正确量的燃油喷入正确体积空气</strong>的机器。其他一切都服务于这三个“正确”：</p>
+<ul>
+<li><p><strong>空气：</strong>增压（涡轮、<span class="mn" tabindex="0">wastegate<span class="mn-note"><b>wastegate</b> — 限制增压压力的涡轮旁通阀。</span></span>/<span class="mn" tabindex="0">VGT<span class="mn-note"><b>VGT</b> — Variable Geometry Turbocharger——可变截面涡轮。</span></span>、两级增压）、增压空气温度、<span class="mn" tabindex="0">EGR<span class="mn-note"><b>EGR</b> — Exhaust Gas Recirculation——废气再循环，降低 NOx 排放。</span></span>、旁通、配气相位（<span class="mn" tabindex="0">Miller<span class="mn-note"><b>Miller</b> — 米勒循环——进气门早关或晚关以降低燃烧温度。</span></span>）。</p></li>
+<li><p><strong>燃油：</strong>压力（共轨/<span class="mn" tabindex="0">高压油泵<span class="mn-note"><b>高压油泵</b> — 高压燃油泵。</span></span>）、喷射起始时刻（<span class="mn" tabindex="0">SOI<span class="mn-note"><b>SOI</b> — Start of Injection——喷射开始时刻。</span></span>）、持续时间和形式（<span class="mn" tabindex="0">pilot/main/post<span class="mn-note"><b>pilot/main/post</b> — 一个循环内的预喷、主喷和后喷。</span></span>）、每循环喷射次数。</p></li>
+<li><p><strong>时刻：</strong>曲轴转角。没有曲轴和凸轮轴传感器的同步，电子系统就是“盲”的。</p></li>
+</ul>
+<p>由此得出任何控制器的基本三步：测量位置 → 测量状态（压力/温度）→ 以曲轴转角一度的精度输出控制。在 1000 转/分时，一度约为 167 微秒。因此喷射回路以毫秒和微秒计，而不是像船舶自动化那样以“数百毫秒”计。</p>
+<h3 id="ключевой-компромисс-nox-сажа-расход">1.1 关键权衡：NOx ↔︎ 碳烟 ↔︎ 油耗</h3>
+<p>早喷 = 温度更高 = <span class="mn" tabindex="0">NOx<span class="mn-note"><b>NOx</b> — 氮氧化物——受 IMO 限制的有害排放。</span></span> 更多、碳烟更少。晚喷则相反。电子系统可按负荷和转速（脉谱图）移动这一权衡，而 <span class="mn" tabindex="0">SCR<span class="mn-note"><b>SCR</b> — Selective Catalytic Reduction——用尿素将 NOx 转化为氮气和水的催化器。</span></span>/EGR 负责“再净化”排气，从而可重新优化气缸本身。现代标定就是在这条边界上行走。</p>
+<h3 id="второй-компромисс-воздух-и-топливо-при-разгоне">1.2 第二个权衡：加速时的空气与燃油</h3>
+<p>供油多于涡轮来得及供给的空气 → 冒烟、过热、积碳。因此每个 <span class="mn" tabindex="0">ECU<span class="mn-note"><b>ECU</b> — 发动机电子控制单元。</span></span> 都有 <span class="mn" tabindex="0">smoke limiter<span class="mn-note"><b>smoke limiter</b> — 冒烟限制器：不允许供油超过空气所能承受的量。</span></span>（按实际增压压力限制燃油）和负荷增加速率限制。快艇驾驶者的感受就是“发动机不会马上提速”。</p>
+<h2 id="s4">第 2 部分：控制器解剖：铁盒子里有什么</h2>
+<p><strong>表 2——ECU 子系统及其设计原因</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>子系统</strong></th>
+<th><strong>是什么</strong></th>
+<th><strong>为什么这样设计</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>处理器</td>
+<td><span class="mn" tabindex="0">MCU<span class="mn-note"><b>MCU</b> — 微控制器——控制单元的处理器。</span></span>/<span class="mn" tabindex="0">DSP<span class="mn-note"><b>DSP</b> — 用于快速处理传感器信号的信号处理器。</span></span>，常为双核并带独立安全核；有时用 <span class="mn" tabindex="0">FPGA<span class="mn-note"><b>FPGA</b> — 用于精确定时任务的可编程逻辑芯片。</span></span> 处理角度事件</td>
+<td>喷射按转角而非定时器计算 → 需要“角度”调度器</td>
+</tr>
+<tr class="even">
+<td>喷油器驱动</td>
+<td>带 50–100 V <span class="mn" tabindex="0">boost<span class="mn-note"><b>boost</b> — 增压压力。</span></span> 电压的驱动级，peak &amp; hold 电流控制</td>
+<td>电磁阀需快速打开并以小电流保持；压电式需数百伏</td>
+</tr>
+<tr class="odd">
+<td>执行器驱动</td>
+<td>H 桥、<span class="mn" tabindex="0">PWM<span class="mn-note"><b>PWM</b> — 脉宽调制——通过快速通断控制功率。</span></span> 通道、电流反馈</td>
+<td>比例阀、节气门、EGR、尿素计量</td>
+</tr>
+<tr class="even">
+<td>模拟输入</td>
+<td>0–5 V、4–20 mA、<span class="mn" tabindex="0">NTC<span class="mn-note"><b>NTC</b> — 热敏电阻，受热时阻值下降——典型温度传感器。</span></span>/<span class="mn" tabindex="0">PT1000<span class="mn-note"><b>PT1000</b> — 0 °C 时阻值 1000 欧的铂电阻温度传感器。</span></span>、热电偶、应变（气缸压力）</td>
+<td>不同年代、不同类型的传感器</td>
+</tr>
+<tr class="odd">
+<td>频率输入</td>
+<td>曲轴、凸轮轴、<span class="mn" tabindex="0">TDC<span class="mn-note"><b>TDC</b> — Top Dead Center——活塞上止点。</span></span>、涡轮转速</td>
+<td><span class="mn" tabindex="0">VR<span class="mn-note"><b>VR</b> — Variable Reluctance——电感式位置传感器：信号随转速增大。</span></span> 传感器的幅值随转速变化；霍尔传感器电平稳定</td>
+</tr>
+<tr class="even">
+<td>开关量输入</td>
+<td>紧急、“停止”、空挡、安全绳（<span class="mn" tabindex="0">lanyard<span class="mn-note"><b>lanyard</b> — 系在驾驶者身上的安全绳。</span></span>）</td>
+<td>部分信号由硬件处理，绕过逻辑</td>
+</tr>
+<tr class="odd">
+<td>供电</td>
+<td>12/24 V DC，宽容差，防反接、load dump 和起动电压跌落</td>
+<td>起动机起动时电压降至 6–8 V——ECU 不得重启</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">Watchdog<span class="mn-note"><b>Watchdog</b> — 看门狗定时器：程序卡死时重启控制器。</span></span> 和监控器</td>
+<td>外部和内部看门狗，监控 <span class="mn" tabindex="0">ADC<span class="mn-note"><b>ADC</b> — 模数转换器：将传感器信号转换为数字。</span></span>/<span class="mn" tabindex="0">RAM<span class="mn-note"><b>RAM</b> — 运行内存。</span></span></td>
+<td><span class="mn" tabindex="0">软件<span class="mn-note"><b>软件</b> — 软件。</span></span>失效必须进入安全状态，而不是“全油门”</td>
+</tr>
+<tr class="odd">
+<td>存储器</td>
+<td><span class="mn" tabindex="0">Flash<span class="mn-note"><b>Flash</b> — 存储控制单元程序的非易失性存储器。</span></span>（软件和脉谱图）、<span class="mn" tabindex="0">EEPROM<span class="mn-note"><b>EEPROM</b> — 存储设置和计数的非易失性存储器。</span></span>（运行小时、<span class="mn" tabindex="0">VIN<span class="mn-note"><b>VIN</b> — 产品识别号。</span></span>、故障码）、标定页</td>
+<td>带 <span class="mn" tabindex="0">checksum<span class="mn-note"><b>checksum</b> — 用于校验数据或固件完整性的校验和。</span></span>/签名的独立保护区</td>
+</tr>
+<tr class="even">
+<td>通信</td>
+<td>1–3 个 CAN 通道、<span class="mn" tabindex="0">RS-485<span class="mn-note"><b>RS-485</b> — 工业控制器的两线通信，常用于 Modbus RTU。</span></span>、<span class="mn" tabindex="0">Ethernet<span class="mn-note"><b>Ethernet</b> — 标准有线计算机网络。</span></span>，有时有 <span class="mn" tabindex="0">LIN<span class="mn-note"><b>LIN</b> — 用于次要设备的简单低速总线。</span></span>/<span class="mn" tabindex="0">K-line<span class="mn-note"><b>K-line</b> — 旧式控制单元的单线诊断线。</span></span> 供维修使用</td>
+<td>内部总线 ≠ 外部总线 ≠ 维修总线</td>
+</tr>
+<tr class="odd">
+<td>结构</td>
+<td>铸造壳体、<span class="mn" tabindex="0">IP65/IP67<span class="mn-note"><b>IP65/IP67</b> — 防尘防水等级：IP67 可承受短时浸水。</span></span>、三防涂层、−40…+85/105 °C</td>
+<td>机舱：油、盐、振动，涡轮旁 +60 °C</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>给维修技师的第 1 条实用结论：</strong>ECU 是这条链中最可靠的部件。故障顺序为：插头/氧化 → 接地和供电 → 传感器 → 线束（与机架磨损）→ 执行器 → 最后才是控制单元本身。“换大脑”之前，先检查带载供电和接地压降。</p>
+<h2 id="s5">第 3 部分：传感器与执行器</h2>
+<h3 id="датчики">3.1 传感器</h3>
+<p><strong>表 3——发动机传感器：量程及失效时 ECU 的反应</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>参数</strong></th>
+<th><strong>典型传感器</strong></th>
+<th><strong>数量级</strong></th>
+<th><strong>ECU 对失效的反应</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>曲轴位置</td>
+<td>电感式/霍尔，齿圈或信号盘</td>
+<td>60−2 齿，间隙 0.5–1.5 毫米</td>
+<td>无同步 → 无法启动/停机</td>
+</tr>
+<tr class="even">
+<td>相位（凸轮轴）</td>
+<td>霍尔</td>
+<td>每循环 1 个脉冲</td>
+<td>“按曲轴”启动但精度下降，或禁止启动</td>
+</tr>
+<tr class="odd">
+<td>TDC（低速机）</td>
+<td>电感式，冗余</td>
+<td>每缸一个</td>
+<td>切换至备用通道，报警</td>
+</tr>
+<tr class="even">
+<td>共轨压力</td>
+<td>压阻式，0.5–4.5 V</td>
+<td>高速 CR 1600–2500 bar；低速机 FO 600–1000 bar</td>
+<td>限功率或停机</td>
+</tr>
+<tr class="odd">
+<td>增压压力（<span class="mn" tabindex="0">MAP<span class="mn-note"><b>MAP</b> — 进气歧管绝对压力传感器。</span></span>）</td>
+<td>绝压式，0.5–4.5 V</td>
+<td>1.5–4.5 bar 绝压</td>
+<td>冒烟限制器转入保守脉谱图</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">冷却液<span class="mn-note"><b>冷却液</b> — 冷却液。</span></span>/机油温度</td>
+<td>NTC</td>
+<td>−40…+150 °C</td>
+<td>代入“安全”值，降功率</td>
+</tr>
+<tr class="odd">
+<td>机油压力</td>
+<td>电阻式 / 4–20 mA</td>
+<td>1–6 bar</td>
+<td>由独立回路进行紧急保护</td>
+</tr>
+<tr class="even">
+<td>各缸排气温度</td>
+<td>K/N 型热电偶</td>
+<td>250–600 °C</td>
+<td>气缸不平衡报警</td>
+</tr>
+<tr class="odd">
+<td>气缸压力</td>
+<td>压电石英（示功通道）</td>
+<td>可达 200+ bar</td>
+<td>关闭气缸闭环控制</td>
+</tr>
+<tr class="even">
+<td>爆震/失火</td>
+<td>压力传感器或结构噪声</td>
+<td>角度窗口</td>
+<td>调整喷射、修正混合气、单缸降功率</td>
+</tr>
+<tr class="odd">
+<td>NOx / λ (SCR)</td>
+<td>加热式陶瓷探头</td>
+<td><span class="mn" tabindex="0">ppm<span class="mn-note"><b>ppm</b> — 百万分之一。</span></span> / λ</td>
+<td>基于模型计量，按规则降功率</td>
+</tr>
+<tr class="even">
+<td>燃气泄漏 (DF)</td>
+<td>催化/<span class="mn" tabindex="0">红外<span class="mn-note"><b>红外</b> — 红外。</span></span> CH4 传感器</td>
+<td>% <span class="mn" tabindex="0">LEL<span class="mn-note"><b>LEL</b> — 爆炸下限——可能发生爆炸的最低气体浓度。</span></span></td>
+<td><span class="mn" tabindex="0">ESD<span class="mn-note"><b>ESD</b> — Emergency Shutdown——紧急停机。</span></span>：主阀、吹扫、切换至柴油</td>
+</tr>
+<tr class="odd">
+<td>曲轴箱油雾（<span class="mn" tabindex="0">OMD<span class="mn-note"><b>OMD</b> — Oil Mist Detector——曲轴箱油雾传感器，预警轴承过热。</span></span>）</td>
+<td>光学式</td>
+<td>毫克/升</td>
+<td>独立 <span class="mn" tabindex="0">shutdown<span class="mn-note"><b>shutdown</b> — 发动机紧急停机。</span></span></td>
+</tr>
+<tr class="even">
+<td>轴承温度</td>
+<td><span class="mn" tabindex="0">PT100<span class="mn-note"><b>PT100</b> — 0 °C 时阻值 100 欧的铂电阻温度传感器。</span></span>/热电偶</td>
+<td>60–120 °C</td>
+<td>按船级要求 <span class="mn" tabindex="0">Slowdown<span class="mn-note"><b>Slowdown</b> — 发动机不停机的紧急减负荷。</span></span>/shutdown</td>
+</tr>
+<tr class="odd">
+<td>燃油含水液位</td>
+<td>电容式/浮子式</td>
+<td>—</td>
+<td>报警，有时降功率</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="исполнительные-механизмы">3.2 执行器</h3>
+<p><strong>表 4——执行器：作用与应用</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>装置</strong></th>
+<th><strong>作用</strong></th>
+<th><strong>应用</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>电磁/压电喷油器</td>
+<td>喷射量和形式</td>
+<td>所有 <span class="mn" tabindex="0">Common Rail<span class="mn-note"><b>Common Rail</b> — “共轨”——高压燃油储存在公共管路中、由 ECU 指令打开喷油器的喷射系统。</span></span> 柴油机</td>
+</tr>
+<tr class="even">
+<td>泵喷嘴 (unit injector)</td>
+<td>压力在气缸单元内产生</td>
+<td>老款 <span class="mn" tabindex="0">Cat<span class="mn-note"><b>Cat</b> — Caterpillar——美国柴油机厂家。</span></span>/Detroit、部分 <span class="mn" tabindex="0">MTU<span class="mn-note"><b>MTU</b> — 德国高速柴油机厂家 (Rolls-Royce Power Systems)。</span></span></td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">FIVA<span class="mn-note"><b>FIVA</b> — 控制燃油喷射和排气阀的 MAN 阀。</span></span> / <span class="mn" tabindex="0">ELFI<span class="mn-note"><b>ELFI</b> — MAN 电子燃油喷射。</span></span></td>
+<td>液压控制喷射</td>
+<td><span class="mn" tabindex="0">MAN<span class="mn-note"><b>MAN</b> — MAN Energy Solutions——德国船用发动机厂家。</span></span> <span class="mn" tabindex="0">ME-C<span class="mn-note"><b>ME-C</b> — MAN 电子控制低速机。</span></span> / <span class="mn" tabindex="0">ME-B<span class="mn-note"><b>ME-B</b> — MAN 低速机简化系列。</span></span></td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">ELGI<span class="mn-note"><b>ELGI</b> — MAN 电子燃气喷射。</span></span> 和气体单元</td>
+<td>高压气体喷射</td>
+<td>MAN <span class="mn" tabindex="0">ME-GI<span class="mn-note"><b>ME-GI</b> — 使用高压燃气的 MAN 双燃料发动机。</span></span></td>
+</tr>
+<tr class="odd">
+<td>低压气体阀</td>
+<td>气体进入进气/扫气，<span class="mn" tabindex="0">Otto<span class="mn-note"><b>Otto</b> — 奥托循环——由火花或引燃油点燃混合气。</span></span> 循环</td>
+<td><span class="mn" tabindex="0">WinGD<span class="mn-note"><b>WinGD</b> — 瑞士-中国低速机厂家（原 Wärtsilä 部门）。</span></span> <span class="mn" tabindex="0">X-DF<span class="mn-note"><b>X-DF</b> — WinGD 双燃料低速机。</span></span>, W50DF, W31DF</td>
+</tr>
+<tr class="even">
+<td>排气阀液压驱动</td>
+<td>电子“正时”代替凸轮</td>
+<td><span class="mn" tabindex="0">RT-flex<span class="mn-note"><b>RT-flex</b> — 采用 Common Rail 的低速机 (Wärtsilä/WinGD)。</span></span> / X, ME-C</td>
+</tr>
+<tr class="odd">
+<td>高压油泵齿条驱动</td>
+<td>电子调速器</td>
+<td>第 2 代</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">Wastegate<span class="mn-note"><b>Wastegate</b> — 限制增压压力的涡轮旁通阀。</span></span> / VGT / 旁通</td>
+<td>增压控制</td>
+<td>四冲程机</td>
+</tr>
+<tr class="odd">
+<td>EGR 阀和鼓风机</td>
+<td>为满足 <span class="mn" tabindex="0">Tier<span class="mn-note"><b>Tier</b> — IMO NOx 排放限值等级 (Tier I、II、III)。</span></span> III 的再循环</td>
+<td>MAN ME-C EGR, <span class="mn" tabindex="0">Wärtsilä<span class="mn-note"><b>Wärtsilä</b> — 芬兰船用发动机和自动化厂家。</span></span>, MTU</td>
+</tr>
+<tr class="even">
+<td>尿素计量器</td>
+<td>SCR</td>
+<td>四冲程机满足 Tier III / <span class="mn" tabindex="0">EPA<span class="mn-note"><b>EPA</b> — 美国环境保护署。</span></span></td>
+</tr>
+<tr class="odd">
+<td>Alpha Lubricator / 注油器</td>
+<td>定量气缸润滑</td>
+<td>低速机</td>
+</tr>
+<tr class="even">
+<td>电子节气门执行器</td>
+<td>进气/换挡，<span class="mn" tabindex="0">DBW<span class="mn-note"><b>DBW</b> — Drive-by-wire——以电子控制代替拉线。</span></span></td>
+<td>快艇、DF 发电机</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>值得记住的数字：</strong>ME-GI 的柴油引燃量为能量的百分之几，X-DF（Otto，低压）约 1%；ME-GI 气体压力约 300 bar，X-DF 较低（几至几十 bar，视型号而定）；气缸润滑通常 0.6–1.2 克/千瓦时，油的 BN 按燃油含硫量选择；SCR 窗口约 300–450 °C（低负荷时是问题）。</p>
+<h2 id="s6">第 4 部分：算法：“大脑”如何思考</h2>
+<h3 id="три-слоя-внутри-одного-эбу">4.1 一个 ECU 内的三层</h3>
+<ol type="1">
+<li><p><strong>脉谱图（<span class="mn" tabindex="0">feedforward<span class="mn-note"><b>feedforward</b> — 前馈控制：调节器根据已知扰动提前动作。</span></span>）。</strong>转速 + 负荷 → 基本设定值：共轨压力、SOI、持续时间、增压、λ。由台架标定得出，数千个点。</p></li>
+<li><p><strong>闭环（<span class="mn" tabindex="0">PID<span class="mn-note"><b>PID</b> — 考虑偏差、偏差累积和变化速率的调节器。</span></span> 和观测器）。</strong>共轨压力、λ、温度、转速、增压。脉谱图给出“大致正确”，闭环使其精确。</p></li>
+<li><p><strong>限制器与仲裁器。</strong>冒烟限制、热降功率、爆震、轴/齿轮箱保护、NOx 和尿素降功率。<strong>最保守的</strong>要求优先。</p></li>
+</ol>
+<h3 id="регулятор-оборотов-то-что-отличает-судно-от-автомобиля">4.2 调速器：船与汽车的区别</h3>
+<p><strong>表 5——转速与功率调节模式</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>模式</strong></th>
+<th><strong>要点</strong></th>
+<th><strong>应用场合</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Isochronous<span class="mn-note"><b>Isochronous</b> — 无差模式——任何负荷下转速恒定。</span></span>（无差）</td>
+<td>转速和频率不随负荷变化</td>
+<td>单台<span class="mn" tabindex="0">柴油发电机<span class="mn-note"><b>柴油发电机</b> — 柴油发电机组。</span></span>供电，孤网模式</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">Droop<span class="mn-note"><b>Droop</b> — 有差调节：转速随负荷增加略降——发电机由此分担负荷。</span></span> 3–5%（有差）</td>
+<td>转速随负荷略降</td>
+<td>发电机并联：没有 <span class="mn" tabindex="0">droop<span class="mn-note"><b>droop</b> — 有差调节。</span></span> 负荷会“游走”</td>
+</tr>
+<tr class="odd">
+<td>Load sharing / load control</td>
+<td>有功和无功负荷分配</td>
+<td>船舶电站 <span class="mn" tabindex="0">PMS<span class="mn-note"><b>PMS</b> — Power Management System——船舶电站管理系统。</span></span></td>
+</tr>
+<tr class="even">
+<td>Load-dependent start/stop</td>
+<td>按负荷自动启停机组</td>
+<td>PMS，节省运行小时</td>
+</tr>
+<tr class="odd">
+<td>Load shedding</td>
+<td>过载时卸载非重要负荷</td>
+<td>防止 <span class="mn" tabindex="0">blackout<span class="mn-note"><b>blackout</b> — 船舶全船失电。</span></span></td>
+</tr>
+<tr class="even">
+<td>螺旋桨轴 Speed/torque 模式</td>
+<td>按手柄控制转速或推力</td>
+<td>主推进装置，<span class="mn" tabindex="0">CPP/FPP<span class="mn-note"><b>CPP/FPP</b> — 可调螺距桨和定螺距桨。</span></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>瞬态要求由 <strong><span class="mn" tabindex="0">ISO<span class="mn-note"><b>ISO</b> — 国际标准化组织。</span></span> 8528</strong> 规定（发电机组 G2/G3 级）：突加负荷时的频率跌落和恢复时间。因此“带电子调速器的柴油发电机” ≠ “任意电子调速器”：针对突加负荷的标定比漂亮的脉谱图更重要。</p>
+<h3 id="продвинутые-контуры-признак-поколения-4">4.3 高级回路——第 4 代的标志</h3>
+<ul>
+<li><p><strong>按气缸压力平衡：</strong>由示功图计算 <span class="mn" tabindex="0">CA50<span class="mn-note"><b>CA50</b> — 50% 燃料燃尽时的曲轴转角。</span></span>（50% 燃烧角）和 <span class="mn" tabindex="0">IMEP<span class="mn-note"><b>IMEP</b> — 气缸平均指示压力。</span></span>；ECU 按做功而非相同喷射时长平衡各缸。</p></li>
+<li><p><strong>燃气机 Knock/misfire control：</strong>调整点火和引燃喷射时刻、修正 λ；持续爆震时切换至柴油。</p></li>
+<li><p><strong><span class="mn" tabindex="0">Lambda<span class="mn-note"><b>Lambda</b> — 混合气过量空气系数。</span></span> control：</strong>Otto-DF 的 λ 约 1.7–2.0；超出窗口 = 爆震或失火 → 立即修正。</p></li>
+<li><p><strong>SCR 计量：</strong>NOx 模型 + NOx 传感器 + 温度；防止 <span class="mn" tabindex="0">ammonia slip<span class="mn-note"><b>ammonia slip</b> — 氨穿过 SCR 催化器逃逸。</span></span>；尿素罐空时按规定降功率（<span class="mn" tabindex="0">inducement<span class="mn-note"><b>inducement</b> — 排气净化系统不工作时的强制限功率。</span></span>），而非停用。</p></li>
+<li><p><strong>EGR：</strong>按负荷确定再循环比例、鼓风机、冷凝水和洗涤水的处理与排放。</p></li>
+<li><p><strong>燃气控制 (DF/GI)：</strong>喷射窗口、压力和泄漏监测、双壁管、通风、氮气吹扫、自动切换至液体燃料并记录原因。</p></li>
+<li><p><strong>气缸润滑：</strong>按负荷和燃油含硫量计量，与活塞位置同步；油耗趋势是缸套磨损的早期指标。</p></li>
+</ul>
+<h2 id="s7">第 5 部分：“大脑”的四个层级与保护的独立性</h2>
+<p><strong>表 6——船舶动力装置电子系统的四个层级</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>层级</strong></th>
+<th><strong>作用</strong></th>
+<th><strong>示例</strong></th>
+<th><strong>响应时间</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. 发动机控制器（<span class="mn" tabindex="0">ECU<span class="mn-note"><b>ECU</b> — Engine Control Unit——发动机电子控制单元 (ECU)。</span></span>/<span class="mn" tabindex="0">ECM<span class="mn-note"><b>ECM</b> — Engine Control Module——与 ECU 相同。</span></span>/<span class="mn" tabindex="0">EMS<span class="mn-note"><b>EMS</b> — Engine Management System——发动机管理系统；在 Volvo Penta 和 Scania 是其 ECU 的名称。</span></span>）</td>
+<td>喷射、正时、增压、EGR/SCR、转速调节</td>
+<td>MAN <span class="mn" tabindex="0">ME-ECS<span class="mn-note"><b>ME-ECS</b> — MAN ME 系列低速机电子控制系统。</span></span>, WinGD <span class="mn" tabindex="0">WECS<span class="mn-note"><b>WECS</b> — Wärtsilä Engine Control System——WinGD/Wärtsilä 发动机控制系统。</span></span>, Wärtsilä <span class="mn" tabindex="0">UNIC<span class="mn-note"><b>UNIC</b> — Wärtsilä 发动机控制系统。</span></span>, Cat <span class="mn" tabindex="0">ADEM<span class="mn-note"><b>ADEM</b> — Caterpillar 发动机控制系统。</span></span>, MTU <span class="mn" tabindex="0">ADEC<span class="mn-note"><b>ADEC</b> — MTU 发动机控制系统。</span></span></td>
+<td>几毫秒（角度事件为微秒级）</td>
+</tr>
+<tr class="even">
+<td>2. 保护（Safety/<span class="mn" tabindex="0">Shutdown<span class="mn-note"><b>Shutdown</b> — 发动机紧急停机。</span></span>/ESD）</td>
+<td>独立紧急停机和减负荷</td>
+<td>WECS 安全模块、UNIC、<span class="mn" tabindex="0">SaCoSone<span class="mn-note"><b>SaCoSone</b> — MAN Energy Solutions 发动机控制与保护系统。</span></span>；独立继电器和 <span class="mn" tabindex="0">PLC<span class="mn-note"><b>PLC</b> — 可编程逻辑控制器。</span></span>、OMD</td>
+<td>几十毫秒</td>
+</tr>
+<tr class="odd">
+<td>3. 船舶自动化（<span class="mn" tabindex="0">AMS<span class="mn-note"><b>AMS</b> — Alarm and Monitoring System——船舶报警与监测系统。</span></span>、<span class="mn" tabindex="0">主机遥控<span class="mn-note"><b>主机遥控</b> — 远程自动控制——从驾驶台控制发动机和倒车的系统。</span></span>、PMS）</td>
+<td>报警、遥控、功率分配</td>
+<td><span class="mn" tabindex="0">Kongsberg<span class="mn-note"><b>Kongsberg</b> — 挪威船舶自动化厂家。</span></span> <span class="mn" tabindex="0">K-Chief<span class="mn-note"><b>K-Chief</b> — Kongsberg 船舶自动化系统。</span></span>, ABB System 800xA, Wärtsilä NACOS, Valmet DNA, Nabtesco</td>
+<td>数百毫秒</td>
+</tr>
+<tr class="even">
+<td>4. 数据与分析</td>
+<td>状态监测、预测、排放和燃油报告</td>
+<td>WinGD WiDE、MAN CEON、Wärtsilä Expert Insight、云平台</td>
+<td>数秒及更长</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么必须分离。</strong>如果同一处理器既计算喷射又判断“该停机了”，它失效会使两种功能同时丧失。因此船级要求：超速停机和机油压力极低停机<strong>不依赖</strong>主 ECU（独立传感器、独立逻辑，通常为硬件），“停止”指令同时通过总线和独立导线传送。</p>
+<h3 id="slowdown-против-shutdown">5.1 Slowdown 与 Shutdown</h3>
+<p><strong>表 7——典型保护逻辑（准确设定值见 <span class="mn" tabindex="0">Service Manual<span class="mn-note"><b>Service Manual</b> — 厂家维修手册。</span></span>）</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>反应</strong></th>
+<th><strong>典型原因</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Slowdown（减负荷）</td>
+<td>冷却液和机油高温、增压空气高温、气缸排温偏差、注油器故障、滤清器堵塞</td>
+</tr>
+<tr class="even">
+<td>Shutdown（停机）</td>
+<td>超速（通常为额定值约 112–115%，独立通道）、机油压力极低、曲轴箱油雾、扫气箱着火、紧急停机</td>
+</tr>
+<tr class="odd">
+<td>Override</td>
+<td>对于主推进装置，船级允许在紧急情况下 override 部分 shutdown——<strong>超速除外</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="резервирование-и-функциональная-безопасность">5.2 冗余与功能安全</h3>
+<ul>
+<li><p>由不同 24 V 母线双路供电（或<span class="mn" tabindex="0">蓄电池<span class="mn-note"><b>蓄电池</b> — 蓄电池。</span></span> + <span class="mn" tabindex="0">UPS<span class="mn-note"><b>UPS</b> — 不间断电源。</span></span>），双 CAN 总线 A/B。</p></li>
+<li><p>单个气缸模块（<span class="mn" tabindex="0">CCU<span class="mn-note"><b>CCU</b> — Cylinder Control Unit——MAN 气缸控制模块。</span></span>/FCM）失效不会使发动机停机——切除该缸并降功率运行。</p></li>
+<li><p>关键网络采用以太网环网 (MRP)、符合 IEC 62439-3 的 <span class="mn" tabindex="0">PRP<span class="mn-note"><b>PRP</b> — Parallel Redundancy Protocol——网络冗余：每个数据包经两个独立网络传输。</span></span>/<span class="mn" tabindex="0">HSR<span class="mn-note"><b>HSR</b> — High-availability Seamless Redundancy——不丢包的冗余环网。</span></span>。</p></li>
+<li><p>紧急通道采用 2oo2/2oo3 表决；<span class="mn" tabindex="0">de-energize to trip<span class="mn-note"><b>de-energize to trip</b> — 失电时保护动作——因此断线也会导致停机。</span></span> 作为 <span class="mn" tabindex="0">fail-safe<span class="mn-note"><b>fail-safe</b> — 故障时系统转入安全状态的原则。</span></span>。</p></li>
+<li><p>保护回路按 IEC 61508 的 <span class="mn" tabindex="0">SIL<span class="mn-note"><b>SIL</b> — 保护系统的安全完整性等级。</span></span>（通常为 SIL 2——这是设计决定，而非通用数值）。</p></li>
+</ul>
+<h2 id="s8">第 6 部分：代次：越新，机械决定的越少</h2>
+<p><strong>表 8——四代控制系统，至今都仍在船上使用</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>代次</strong></th>
+<th><strong>电子系统控制什么</strong></th>
+<th><strong>典型发动机</strong></th>
+<th><strong>方案示例</strong></th>
+<th><strong>年代</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. 机械式</td>
+<td>无：机械调速器维持转速，凸轮轴决定喷射</td>
+<td>老式中低速柴油机、辅助发电机组</td>
+<td><span class="mn" tabindex="0">Woodward<span class="mn-note"><b>Woodward</b> — 美国调速器和控制系统厂家。</span></span> UG/PG 机械液压调速器</td>
+<td>至 1980 年代，船上仍在使用</td>
+</tr>
+<tr class="even">
+<td>2. 电子调速器</td>
+<td>仅维持转速（油泵齿条）和保护</td>
+<td>柴油发电机组、辅机</td>
+<td>Woodward 2301A/D, <span class="mn" tabindex="0">Heinzmann<span class="mn-note"><b>Heinzmann</b> — 德国调速器厂家。</span></span>, Lyngsø</td>
+<td>1980–2000 年代</td>
+</tr>
+<tr class="odd">
+<td>3. 电子喷射 (Common Rail)</td>
+<td>共轨压力、喷射时刻和时长、增压、EGR/SCR</td>
+<td>高速和中速四冲程柴油机</td>
+<td>Cat ADEM A4, MTU ADEC, <span class="mn" tabindex="0">Cummins<span class="mn-note"><b>Cummins</b> — 美国柴油发动机厂家。</span></span> CM, <span class="mn" tabindex="0">Volvo Penta<span class="mn-note"><b>Volvo Penta</b> — 瑞典船用发动机和尾机厂家。</span></span> EMS, <span class="mn" tabindex="0">Scania<span class="mn-note"><b>Scania</b> — 瑞典柴油发动机厂家。</span></span> EMS, <span class="mn" tabindex="0">Yanmar<span class="mn-note"><b>Yanmar</b> — 日本柴油机厂家。</span></span></td>
+<td>1996 年至今</td>
+</tr>
+<tr class="even">
+<td>4. 全电子式</td>
+<td>喷射、排气阀、气缸润滑、供气、平衡</td>
+<td>低速二冲程及双燃料 DF/GI/X-DF</td>
+<td>MAN ME-ECS, WinGD <span class="mn" tabindex="0">WECS-9520<span class="mn-note"><b>WECS-9520</b> — WinGD 发动机控制系统。</span></span>, Wärtsilä UNIC</td>
+<td>2000 年代至今</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>如何在港口 30 秒内辨别：</strong>有共轨和共轨压力传感器 → 第 3 代及以上。无共轨，但油泵上有执行器和电子调速器 → 第 2 代。只有拉杆和调速器“蘑菇头” → 第 1 代。每缸独立模块、液压代替凸轮 → 第 4 代。</p>
+<p>控制器内通常有多个物理模块。MAN ME 有 ECU（主）、CCU（每缸）、<span class="mn" tabindex="0">ACU<span class="mn-note"><b>ACU</b> — Auxiliary Control Unit——MAN 辅助控制模块。</span></span>（辅助）、<span class="mn" tabindex="0">EICU<span class="mn-note"><b>EICU</b> — Engine Interface Control Unit——MAN 发动机与船舶自动化的通信模块。</span></span>（与船舶自动化接口）和 <span class="mn" tabindex="0">MOP<span class="mn-note"><b>MOP</b> — Main Operating Panel——MAN 发动机主操作面板。</span></span> A/B 面板。WinGD 为 WECS-9520，每缸配 <span class="mn" tabindex="0">FCM-20<span class="mn-note"><b>FCM-20</b> — WECS 系统的气缸控制模块。</span></span> 模块。这种划分提供冗余：一个气缸模块失效不会使其他模块停止。</p>
+<p><strong>双燃料是单独的类别。</strong>DF、GI、X-DF、ME-GI、<span class="mn" tabindex="0">ME-LGIM<span class="mn-note"><b>ME-LGIM</b> — 使用甲醇的 MAN 发动机。</span></span>、<span class="mn" tabindex="0">ME-LGIA<span class="mn-note"><b>ME-LGIA</b> — 使用氨的 MAN 发动机。</span></span> 增加了双壁气体管路、主阀和联锁、通风、CH4 传感器、氮气吹扫、燃料切换逻辑和甲烷逃逸控制。模块和传感器明显更多，ESD 回路也比柴油机长。</p>
+<h2 id="s9">第 7 部分：哪种系统用在哪种发动机上</h2>
+<h3 id="большие-и-средние-двигатели">7.1 大型和中型发动机</h3>
+<p><strong>表 9——各厂家控制平台</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>厂家</strong></th>
+<th><strong>发动机</strong></th>
+<th><strong>控制平台</strong></th>
+<th><strong>外部接口</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MAN Energy Solutions (MAN B&amp;W)</td>
+<td>二冲程 ME-C、ME-B、ME-GI/GA、LGIM/LGIP</td>
+<td>ME-ECS：ECU、CCU、ACU、EICU、MOP A/B 面板</td>
+<td>模块间用 CAN；<span class="mn" tabindex="0">Modbus RTU<span class="mn-note"><b>Modbus RTU</b> — 用于 RS-485 串行线路的 Modbus。</span></span>/<span class="mn" tabindex="0">TCP<span class="mn-note"><b>TCP</b> — 保证送达的计算机网络传输协议。</span></span> 和以太网接主机遥控；关键指令用硬线</td>
+</tr>
+<tr class="even">
+<td>WinGD</td>
+<td>RT-flex, X, X-DF, X-DF-A</td>
+<td>WECS-9520，每缸 FCM-20 模块</td>
+<td>内部 CAN；Modbus RTU/TCP 接主机遥控</td>
+</tr>
+<tr class="odd">
+<td>MAN ES（四冲程）</td>
+<td>L21/31, L32/44CR, 51/60DF, 32/44CR</td>
+<td>SaCoS / SaCoSone（新版本）</td>
+<td>Ethernet, CAN, <span class="mn" tabindex="0">Modbus<span class="mn-note"><b>Modbus</b> — 用于读写控制器寄存器的简单“请求——响应”工业协议。</span></span></td>
+</tr>
+<tr class="even">
+<td>Wärtsilä</td>
+<td>W20, W26, W31, W32, W46F, W50DF, W25</td>
+<td>UNIC (C1/C2/C3)</td>
+<td>内部 CAN；Modbus 和以太网接主机遥控</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Caterpillar<span class="mn-note"><b>Caterpillar</b> — 美国柴油机和机械设备厂家。</span></span> / <span class="mn" tabindex="0">MaK<span class="mn-note"><b>MaK</b> — Caterpillar 中速机。</span></span></td>
+<td>C18, C32, 3500, C175; MaK M20C/M25/M32</td>
+<td>ADEM A4 / ECM；发电机组用 <span class="mn" tabindex="0">EMCP<span class="mn-note"><b>EMCP</b> — Caterpillar 发电机控制面板。</span></span></td>
+<td>J1939、CAT Data Link（专有 CAN）、经网关的 Modbus</td>
+</tr>
+<tr class="even">
+<td>Cummins</td>
+<td>QSB, QSM, QSK</td>
+<td>CM 单元（CM2150/2350/850 等），发电机组用 <span class="mn" tabindex="0">PowerCommand<span class="mn-note"><b>PowerCommand</b> — Cummins 发电机控制系统。</span></span></td>
+<td>J1939；经网关的 Modbus 和 <span class="mn" tabindex="0">NMEA 2000<span class="mn-note"><b>NMEA 2000</b> — 基于 CAN 的船舶网络标准：发动机、仪表、导航和显示器通过一根电缆交换数据。由美国国家海洋电子协会 (NMEA) 制定。</span></span></td>
+</tr>
+<tr class="odd">
+<td>Volvo Penta</td>
+<td>D 系列，<span class="mn" tabindex="0">IPS<span class="mn-note"><b>IPS</b> — Inboard Performance System——Volvo Penta 牵引式螺旋桨可转向推进装置。</span></span> 尾机</td>
+<td>EMS 2.x + <span class="mn" tabindex="0">EVC<span class="mn-note"><b>EVC</b> — Electronic Vessel Control——Volvo Penta 船舶电子控制系统。</span></span>（船级层）</td>
+<td>CAN（J1939 及自有协议）；经网关的 NMEA 2000</td>
+</tr>
+<tr class="even">
+<td>MTU (Rolls-Royce Power Systems)</td>
+<td>2000, 4000, 8000</td>
+<td>ADEC（不同代次的 ECU）、MCS-5/MCS-6、NautIQ 品牌</td>
+<td>CAN, Ethernet, Modbus</td>
+</tr>
+<tr class="odd">
+<td>Yanmar</td>
+<td>4JH, 6LY, 6AYM</td>
+<td>Yanmar 自有 ECU</td>
+<td>J1939；休闲船用 NMEA 2000</td>
+</tr>
+<tr class="even">
+<td>Scania, John Deere, Baudouin</td>
+<td>船用 13 升，4 缸和 6 缸</td>
+<td>厂家 EMS / ECU</td>
+<td>J1939</td>
+</tr>
+<tr class="odd">
+<td>Hyundai <span class="mn" tabindex="0">HiMSEN<span class="mn-note"><b>HiMSEN</b> — Hyundai 中速机。</span></span>, Daihatsu, Niigata</td>
+<td>中速发电机组</td>
+<td>自有控制器 + 主机遥控</td>
+<td>Modbus、CAN、开关量信号</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>重要：</strong><span class="mn" tabindex="0">VesselView<span class="mn-note"><b>VesselView</b> — Mercury 多功能显示器。</span></span> 是 <strong><span class="mn" tabindex="0">Mercury<span class="mn-note"><b>Mercury</b> — 美国舷外机和内置发动机厂家。</span></span> <span class="mn" tabindex="0">SmartCraft<span class="mn-note"><b>SmartCraft</b> — Mercury 用于发动机、仪表和操控的数字网络。</span></span></strong> 品牌，而不是 Cummins。历史上的混淆源于<span class="mn" tabindex="0">合资企业<span class="mn-note"><b>合资企业</b> — 合资企业。</span></span> Cummins <span class="mn" tabindex="0">MerCruiser<span class="mn-note"><b>MerCruiser</b> — Mercury 内置发动机和尾机。</span></span> Diesel。Cummins 的正确工具是 <span class="mn" tabindex="0">Insite<span class="mn-note"><b>Insite</b> — Cummins 诊断软件。</span></span> / InPower / PowerCommand，NMEA 2000 通过原厂或第三方网关（<span class="mn" tabindex="0">Actisense<span class="mn-note"><b>Actisense</b> — 英国 NMEA 2000 网关和电缆厂家。</span></span>、<span class="mn" tabindex="0">Yacht Devices<span class="mn-note"><b>Yacht Devices</b> — 平价 NMEA 2000 网关和适配器厂家。</span></span>、<span class="mn" tabindex="0">Maretron<span class="mn-note"><b>Maretron</b> — 美国 NMEA 2000 传感器和网关厂家。</span></span>）。MTU 的 ECU 编号 (7/8/9) 和 UNIC/SaCoSone 版本因系列和年份而异——请按具体型号目录核对。</p>
+<h3 id="подвесные-моторы-и-малые-суда">7.2 舷外机与小型船舶</h3>
+<p><strong>表 10——舷外机：电子系统、网络、维修工具</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>品牌</strong></th>
+<th><strong>电子系统</strong></th>
+<th><strong>控制与网络</strong></th>
+<th><strong>维修工具</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mercury / MerCruiser</td>
+<td>SmartCraft ECM (<span class="mn" tabindex="0">Verado<span class="mn-note"><b>Verado</b> — Mercury 大功率四冲程舷外机系列。</span></span>, <span class="mn" tabindex="0">FourStroke<span class="mn-note"><b>FourStroke</b> — Mercury 四冲程舷外机系列。</span></span>, <span class="mn" tabindex="0">Optimax<span class="mn-note"><b>Optimax</b> — Mercury 直喷二冲程机。</span></span>)</td>
+<td>专有 SmartCraft CAN；NMEA 2000 网关；VesselView；JPO、<span class="mn" tabindex="0">Skyhook<span class="mn-note"><b>Skyhook</b> — Mercury GPS 定位保持模式。</span></span>、Active Trim</td>
+<td>CDS G3</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">Yamaha<span class="mn-note"><b>Yamaha</b> — 日本舷外机厂家。</span></span></td>
+<td><span class="mn" tabindex="0">EFI<span class="mn-note"><b>EFI</b> — Electronic Fuel Injection——电子燃油喷射。</span></span> ECU、<span class="mn" tabindex="0">Command Link<span class="mn-note"><b>Command Link</b> — Yamaha 仪表和操控数字总线。</span></span> / <span class="mn" tabindex="0">Command Link Plus<span class="mn-note"><b>Command Link Plus</b> — 通过网络接收发动机数据的 Yamaha 数字仪表。</span></span></td>
+<td>Command Link CAN 网络；NMEA 2000 网关；<span class="mn" tabindex="0">Helm Master<span class="mn-note"><b>Helm Master</b> — Yamaha 电子操控系统：操纵杆、定位保持、发动机同步。</span></span> / Helm Master EX</td>
+<td><span class="mn" tabindex="0">YDIS<span class="mn-note"><b>YDIS</b> — Yamaha 诊断软件。</span></span></td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Suzuki<span class="mn-note"><b>Suzuki</b> — 日本舷外机厂家。</span></span></td>
+<td>EFI ECU + <span class="mn" tabindex="0">Lean Burn<span class="mn-note"><b>Lean Burn</b> — “稀薄燃烧”——使用过量空气混合气以节省燃油。</span></span>、Precision Control (DBW)</td>
+<td>CAN，原装或选装 NMEA 2000 网关</td>
+<td><span class="mn" tabindex="0">SDS<span class="mn-note"><b>SDS</b> — Suzuki 诊断系统。</span></span></td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">Honda<span class="mn-note"><b>Honda</b> — 日本舷外机厂家。</span></span></td>
+<td>EFI ECU、BLAST、Lean Burn</td>
+<td>CAN 和 NMEA 2000 网关，视型号而定</td>
+<td><span class="mn" tabindex="0">HDS<span class="mn-note"><b>HDS</b> — Honda 诊断系统。</span></span> Marine / iHDS</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Tohatsu<span class="mn-note"><b>Tohatsu</b> — 日本舷外机厂家。</span></span> / Nissan</td>
+<td>EFI 型号配 ECU</td>
+<td>大功率型号配 CAN 和网关</td>
+<td>原厂诊断仪</td>
+</tr>
+<tr class="even">
+<td>Johnson / <span class="mn" tabindex="0">Evinrude<span class="mn-note"><b>Evinrude</b> — 美国二冲程舷外机品牌。</span></span> <span class="mn" tabindex="0">E-TEC<span class="mn-note"><b>E-TEC</b> — Evinrude 直喷二冲程机。</span></span></td>
+<td>EMM：ECU + 喷射 + 机油集成于一个模块；G2 + iControl/Icon</td>
+<td>CAN、NMEA 2000 网关</td>
+<td>EV Diagnostic (<span class="mn" tabindex="0">EVDiag<span class="mn-note"><b>EVDiag</b> — Evinrude 诊断软件。</span></span>)</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Parsun<span class="mn-note"><b>Parsun</b> — 中国舷外机厂家。</span></span> / <span class="mn" tabindex="0">Hidea<span class="mn-note"><b>Hidea</b> — 中国舷外机厂家。</span></span> 等中国品牌</td>
+<td>部分 EFI 使用汽车 ECU（Delphi/Bosch/Continental）或摩托车 ECU（Ecotrons 等）</td>
+<td>常无网关，协议封闭或半专有</td>
+<td>原厂软件，有时只有闪码</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>对维修车间很重要：</strong>老式二冲程机的 <span class="mn" tabindex="0">CDI<span class="mn-note"><b>CDI</b> — 电容放电点火。</span></span> 点火器和 power pack <strong>不是 ECU</strong>：没有脉谱图、总线和故障码。另外 <span class="mn" tabindex="0">BRP<span class="mn-note"><b>BRP</b> — 加拿大公司，Evinrude 品牌所有者。</span></span> 于 2020 年停止生产 Evinrude 舷外机——这影响 E-TEC 维修时 EMM、软件和许可证的获取。</p>
+<p>大型船舶上，发动机之上还有其他供应商的自动化系统：Kongsberg K-Chief、ABB、Valmet、Nabtesco。发动机向其提供几十个模拟信号和数百个数字信号，而指令（启动、停止、设定转速）通过冗余遥控接口传送。</p>
+<h2 id="s10">第 8 部分：协议：从物理层到帧</h2>
+<h3 id="can-физика-которую-надо-знать-наизусть">8.1 CAN：必须熟记的物理层知识</h3>
+<ul>
+<li><p>双绞线，差分传输：隐性位 CAN_H ≈ CAN_L ≈ 2.5 V；显性位 CAN_H ≈ 3.5 V，CAN_L ≈ 1.5 V。</p></li>
+<li><p>终端电阻<strong>两端各 120 Ω</strong>；断电时 H 与 L 之间 ≈ <strong>60 Ω</strong>。只有一个终端——总线“振铃”；没有终端——无法工作。</p></li>
+<li><p>按标识符仲裁：显性“0”获胜 → <strong>ID 越小优先级越高</strong>。失败的节点稍后重发，帧不会丢失。</p></li>
+<li><p>可靠性：<span class="mn" tabindex="0">bit stuffing<span class="mn-note"><b>bit stuffing</b> — 连续五个相同位后插入附加位，以免接收方失去同步。</span></span>、<span class="mn" tabindex="0">CRC-15<span class="mn-note"><b>CRC-15</b> — 接收方校验 CAN 帧完整性的 15 位校验和。</span></span>、<span class="mn" tabindex="0">ACK<span class="mn-note"><b>ACK</b> — 接收确认。</span></span> 槽、<span class="mn" tabindex="0">error frame<span class="mn-note"><b>error frame</b> — 节点向所有节点通报传输错误的 CAN 专用帧。</span></span>、<span class="mn" tabindex="0">TEC/REC<span class="mn-note"><b>TEC/REC</b> — CAN 控制器的发送和接收错误计数器。</span></span> 计数器 → <span class="mn" tabindex="0">error-passive<span class="mn-note"><b>error-passive</b> — CAN 节点多次出错后的状态：仍可发送，但不能主动报错。</span></span> (128) → <strong><span class="mn" tabindex="0">bus-off<span class="mn-note"><b>bus-off</b> — CAN 节点错误过多后自行脱离总线的状态——保护网络免受故障单元影响。</span></span> (256)</strong>。<span class="mn" tabindex="0">Bus-off<span class="mn-note"><b>Bus-off</b> — CAN 节点错误过多后自行脱离总线的状态。</span></span> 是节点的正常自我保护，而不是“适配器烧坏”。</p></li>
+<li><p>速率与长度（大致）：250 kbit/s ≈ 250 米以内，500 kbit/s ≈ 100 米以内，1 Mbit/s ≈ 40 米以内。</p></li>
+<li><p>支线要短；拓扑为线形而非星形。快艇上的星形布线是间歇性错误的经典原因。</p></li>
+<li><p><span class="mn" tabindex="0">CAN FD<span class="mn-note"><b>CAN FD</b> — CAN 新版本，速率更高、每帧数据更长（最多 64 字节）。</span></span>（数据段可达 5–8 Mbit/s）在船舶电子中仍少见；<span class="mn" tabindex="0">CANalyst-II<span class="mn-note"><b>CANalyst-II</b> — 将计算机接入 CAN 总线的平价双通道 USB 适配器。</span></span> 级别的 <span class="mn" tabindex="0">USB-CAN<span class="mn-note"><b>USB-CAN</b> — 通过 USB 将计算机接入 CAN 总线的适配器。</span></span> 适配器<strong>不支持</strong>它。</p></li>
+</ul>
+<h3 id="sae-j1939-как-читать-29-битный-идентификатор">8.2 SAE J1939：如何读懂 29 位标识符</h3>
+<p>结构：<strong><span class="mn" tabindex="0">Priority<span class="mn-note"><b>Priority</b> — 消息优先级：数字越小，越先通过总线。</span></span> (3) | <span class="mn" tabindex="0">EDP<span class="mn-note"><b>EDP</b> — Extended Data Page——J1939 标识符中的服务位。</span></span> (1) | <span class="mn" tabindex="0">DP<span class="mn-note"><b>DP</b> — Data Page——J1939 标识符中的数据页位。</span></span> (1) | <span class="mn" tabindex="0">PF<span class="mn-note"><b>PF</b> — PDU Format——J1939 标识符中决定消息类型的字段。</span></span> (8) | <span class="mn" tabindex="0">PS<span class="mn-note"><b>PS</b> — PDU Specific——J1939 标识符字段：目标地址或组编号扩展。</span></span> (8) | <span class="mn" tabindex="0">SA<span class="mn-note"><b>SA</b> — Source Address——J1939 网络中发送单元的地址。</span></span> (8)</strong>。若 PF &lt; 240——<strong><span class="mn" tabindex="0">PDU1<span class="mn-note"><b>PDU1</b> — 发往特定目标的 J1939 标识符格式。</span></span></strong>，PS = 目标地址（点对点）。若 PF ≥ 240——<strong><span class="mn" tabindex="0">PDU2<span class="mn-note"><b>PDU2</b> — 广播消息的 J1939 标识符格式。</span></span></strong>，PS = group extension，广播。<span class="mn" tabindex="0">PGN<span class="mn-note"><b>PGN</b> — Parameter Group Number——J1939 和 NMEA 2000 中的参数组编号：决定消息包含哪些数据。</span></span> 由 DP + PF +（PS 或 00）组成。</p>
+<blockquote>
+<p>示例：PGN 61444 = 0xF004 (EEC1)</p>
+<p>帧：ID 18F00400，<span class="mn" tabindex="0">DLC<span class="mn-note"><b>DLC</b> — Data Length Code——CAN 帧数据字段长度。</span></span> 8</p>
+<p>优先级 6 | PF = F0 | GE = 04 | SA = 00 (Engine #1)</p>
+</blockquote>
+<p><strong>表 11——EEC1 (PGN 61444) 布局：发动机主帧</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>字节</strong></th>
+<th><strong>字段</strong></th>
+<th><strong><span class="mn" tabindex="0">SPN<span class="mn-note"><b>SPN</b> — Suspect Parameter Number——J1939 中的参数编号，例如机油压力或温度。</span></span></strong></th>
+<th><strong>比例</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>扭矩模式（+ 扭矩小数部分）</td>
+<td>899 / 4154</td>
+<td>按位</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>请求扭矩</td>
+<td>512</td>
+<td>1%/位，<span class="mn" tabindex="0">offset<span class="mn-note"><b>offset</b> — 偏移量——将原始数据换算为物理量时加上的数。</span></span> −125</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>实际扭矩</td>
+<td>513</td>
+<td>1%/位，offset −125</td>
+</tr>
+<tr class="even">
+<td>4–5</td>
+<td><strong>发动机转速</strong></td>
+<td>190</td>
+<td><strong>0.125 转/分/位，<span class="mn" tabindex="0">little-endian<span class="mn-note"><b>little-endian</b> — 低位字节先传送的字节序。</span></span></strong></td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>控制设备的 SA</td>
+<td>1483</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>起动机模式</td>
+<td>1675</td>
+<td>按位</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>发动机请求扭矩</td>
+<td>2432</td>
+<td>1%/位，offset −125</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>计算示例：</p>
+<p>18F00400 [8] 00 7D 7D 20 1C 00 FF FF</p>
+<p>字节 4–5 = 20 1C → 0x1C20 = 7200 → 7200 × 0.125 = 900 转/分</p>
+</blockquote>
+<p>这就是接入总线 90% 的价值：无需诊断仪即可获得转速、扭矩和负荷。</p>
+<h3 id="основные-pgn-шпаргалка">8.3 主要 PGN 速查</h3>
+<p><strong>表 12——船用发动机关键 J1939 PGN</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>PGN</strong></th>
+<th><strong>名称</strong></th>
+<th><strong>提供内容</strong></th>
+<th><strong>周期</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>61444 / F004</td>
+<td>EEC1</td>
+<td>转速、扭矩</td>
+<td>10–100 毫秒</td>
+</tr>
+<tr class="even">
+<td>61443 / F003</td>
+<td>EEC2</td>
+<td>踏板/手柄，负荷 %</td>
+<td>50 毫秒</td>
+</tr>
+<tr class="odd">
+<td>65262 / FEEE</td>
+<td>ET1</td>
+<td>冷却液 (110)、燃油 (174)、机油 (175) 温度</td>
+<td>1 秒</td>
+</tr>
+<tr class="even">
+<td>65263 / FEEF</td>
+<td>EFL/P1</td>
+<td>机油压力 (100)、燃油压力 (94)、冷却液液位 (111)</td>
+<td>0.5 秒</td>
+</tr>
+<tr class="odd">
+<td>65270 / FEF6</td>
+<td>IC1</td>
+<td>增压 (102)、进气温度 (105)</td>
+<td>1 秒</td>
+</tr>
+<tr class="even">
+<td>65271 / FEF7</td>
+<td>VEP1</td>
+<td>电网电压 (168)</td>
+<td>1 秒</td>
+</tr>
+<tr class="odd">
+<td>65253 / FEE5</td>
+<td>HOURS</td>
+<td>运行小时 (247)、总转数 (249)</td>
+<td>按请求</td>
+</tr>
+<tr class="even">
+<td>65257 / FEE9</td>
+<td>LFE</td>
+<td>燃油流量 (183)、累计燃油 (250)</td>
+<td>1 秒</td>
+</tr>
+<tr class="odd">
+<td>65266 / FEF2</td>
+<td>LFE1</td>
+<td>瞬时和平均油耗</td>
+<td>1 秒</td>
+</tr>
+<tr class="even">
+<td>65226 / FEDA</td>
+<td><strong><span class="mn" tabindex="0">DM1<span class="mn-note"><b>DM1</b> — 包含当前故障码的 J1939 消息。</span></span></strong></td>
+<td>当前故障和指示灯</td>
+<td>1 秒</td>
+</tr>
+<tr class="odd">
+<td>65227 / FEDB</td>
+<td><span class="mn" tabindex="0">DM2<span class="mn-note"><b>DM2</b> — 包含已存储（非当前）故障码的 J1939 消息。</span></span></td>
+<td>历史故障</td>
+<td>按请求</td>
+</tr>
+<tr class="even">
+<td>65242 / FEEA</td>
+<td>SOFT</td>
+<td>软件标识</td>
+<td>按请求</td>
+</tr>
+<tr class="odd">
+<td>65259 / FEEB</td>
+<td>CI</td>
+<td>部件标识</td>
+<td>按请求</td>
+</tr>
+<tr class="even">
+<td>60928 / EE00</td>
+<td><span class="mn" tabindex="0">Address Claim<span class="mn-note"><b>Address Claim</b> — “地址声明”——单元上电时在网络中声明地址并解决冲突的 J1939 过程。</span></span></td>
+<td><span class="mn" tabindex="0">NAME<span class="mn-note"><b>NAME</b> — J1939 网络中单元的 64 位唯一标识符，用于解决地址冲突。</span></span> 和地址声明</td>
+<td>启动时</td>
+</tr>
+<tr class="odd">
+<td>59904 / EA00</td>
+<td>Request</td>
+<td>请求 PGN</td>
+<td>按需</td>
+</tr>
+<tr class="even">
+<td>59392 / E800</td>
+<td>ACK</td>
+<td>确认或拒绝</td>
+<td>按需</td>
+</tr>
+<tr class="odd">
+<td>60416 / EC00 + 60160 / EB00</td>
+<td><span class="mn" tabindex="0">TP.CM<span class="mn-note"><b>TP.CM</b> — J1939 传输协议的服务消息，宣告将分段发送长消息。</span></span> / <span class="mn" tabindex="0">TP.DT<span class="mn-note"><b>TP.DT</b> — J1939 传输协议数据包——长消息的一部分。</span></span></td>
+<td>长消息传输（<span class="mn" tabindex="0">BAM<span class="mn-note"><b>BAM</b> — Broadcast Announce Message——J1939 长消息广播传输。</span></span>/<span class="mn" tabindex="0">CMDT<span class="mn-note"><b>CMDT</b> — 向特定目标发送 J1939 长消息并确认。</span></span>）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>须记住的比例：</strong>SPN 190——0.125 转/分；SPN 110——1 °C，offset −40；SPN 100——4 kPa；SPN 102——2 kPa；SPN 168——0.05 V；SPN 183——0.05 升/小时；SPN 247——0.05 小时；SPN 157（共轨）——0.1 <span class="mn" tabindex="0">MPa<span class="mn-note"><b>MPa</b> — 兆帕：1 MPa = 10 bar。</span></span>。0xFF（1 字节）和 0xFFFF（2 字节）表示“不可用”，单字节 0xFE 表示“错误”。</p>
+<p><strong>地址 (J1939-81)：</strong>0——Engine #1，1——Engine #2，3——变速器，11——制动，23——仪表板，33——body controller，<strong>249 (0xF9)——维修工具</strong>，254——null，255——global。地址冲突时数值较小的 NAME 获胜——因此两个相同网关会导致显示器“消失”。</p>
+<blockquote>
+<p>“手动”请求（SA = 249，发往发动机 SA = 0）：</p>
+<p>18EA00F9 [3] E5 FE 00 → 请求 PGN 65253（运行小时）</p>
+<p>18EA00F9 [3] CA FE 00 → 请求 DM1 (65226)</p>
+<p>18EAFFF9 [3] 00 EE 00 → 向所有节点请求 Address Claim</p>
+</blockquote>
+<p><strong>DM1 内部：</strong>指示灯状态字节（<span class="mn" tabindex="0">MIL<span class="mn-note"><b>MIL</b> — 故障指示灯。</span></span>、red stop、amber warning、protect）+ 每个故障码 4 字节：SPN（19 位）、<span class="mn" tabindex="0">FMI<span class="mn-note"><b>FMI</b> — Failure Mode Identifier——参数故障类型：过高、过低、断路、短路等。</span></span>（5 位）、<span class="mn" tabindex="0">OC<span class="mn-note"><b>OC</b> — Occurrence Count——故障发生次数。</span></span>——出现次数（7 位）、CM（1 位）。</p>
+<p><strong>常见 FMI：</strong>0/1——高于/低于正常（严重），2——数据不可信，3/4——对正极<span class="mn" tabindex="0">短路<span class="mn-note"><b>短路</b> — 短路。</span></span>或电压断路，5/6——电流断路/短路，7——机械无响应，9——网络无更新，10——变化过快，13——需要标定，31——状态存在。</p>
+<p><strong><span class="mn" tabindex="0">DM<span class="mn-note"><b>DM</b> — Diagnostic Message——J1939 诊断消息（DM1、DM2 等）。</span></span> 系列：</strong>DM3/DM11/DM16/DM22——不同粒度的清码，DM4——<span class="mn" tabindex="0">freeze frame<span class="mn-note"><b>freeze frame</b> — “冻结帧”——故障出现时的发动机参数快照。</span></span>，DM14/15——存储器访问，DM19——标定，DM28——永久故障码，DM13——停止广播。知道哪些 DM 在发动机运行时禁止使用，是职业道德的一部分。</p>
+<h3 id="nmea-2000-iec-61162-3">8.4 NMEA 2000 (IEC 61162-3)</h3>
+<ul>
+<li><p>CAN 250 kbit/s，<strong>网络 12 V 供电</strong>，最多 50 个节点；主干约 200 米（<span class="mn" tabindex="0">thick<span class="mn-note"><b>thick</b> — NMEA 2000 网络的粗主干电缆。</span></span>），支线 ≤ 6 米，支线总长受限；负载以 <strong><span class="mn" tabindex="0">LEN<span class="mn-note"><b>LEN</b> — Load Equivalency Number——NMEA 2000 网络中设备电流消耗单位，1 LEN = 50 mA。</span></span> 计（1 LEN = 50 mA）</strong>。</p></li>
+<li><p>主干两端各一个终端电阻，经 T 型接头供电，拓扑严格为线形。</p></li>
+<li><p>关键 PGN：<strong>127488</strong> Engine Rapid（转速 0.25 转/分/位、增压、起翘/纵倾），<strong>127489</strong> Engine Dynamic（压力、温度、油耗、运行小时、负荷和扭矩 %），127493 Transmission，127497 Trip，127498 Static，127505 Fluid Level，127508 Battery，126993 <span class="mn" tabindex="0">Heartbeat<span class="mn-note"><b>Heartbeat</b> — 周期性“我在线”消息，其他单元据此知道节点正常。</span></span>，126996 Product Info，126998 Configuration，60928 Address Claim，59904 ISO Request，126208 Group Function。</p></li>
+<li><p>专有区域：<strong>126720</strong> 和 <strong>130816–130845</strong>——SmartCraft、Command Link 等都“藏”在这里。</p></li>
+<li><p><strong><span class="mn" tabindex="0">Instance<span class="mn-note"><b>Instance</b> — NMEA 2000 设备实例编号。</span></span>：</strong>0——单机或左机，1——右机。两台发动机使用相同 <span class="mn" tabindex="0">instance<span class="mn-note"><b>instance</b> — NMEA 2000 设备实例编号——例如区分左机和右机。</span></span> 是“显示器把一台发动机显示两次”的经典原因。</p></li>
+</ul>
+<p><strong>表 13——J1939 → NMEA 2000 对应关系（网关的工作）</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>J1939</strong></th>
+<th><strong>NMEA 2000</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EEC1 SPN 190（转速）</td>
+<td>127488 Engine Speed</td>
+</tr>
+<tr class="even">
+<td>IC1 SPN 102（增压）</td>
+<td>127488 Boost</td>
+</tr>
+<tr class="odd">
+<td>EFL SPN 100 / ET1 SPN 175</td>
+<td>127489 Oil Pressure / Oil Temp</td>
+</tr>
+<tr class="even">
+<td>ET1 SPN 110</td>
+<td>127489 Temperature（冷却液）</td>
+</tr>
+<tr class="odd">
+<td>LFE SPN 183 / HOURS SPN 247</td>
+<td>127489 Fuel Rate / Total Hours</td>
+</tr>
+<tr class="even">
+<td>DM1</td>
+<td>专有和组消息，常丢失细节</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>重要：</strong>网关几乎总会丢失诊断信息。<span class="mn" tabindex="0">SPN/FMI<span class="mn-note"><b>SPN/FMI</b> — “参数编号 + 故障类型”组合——J1939 描述故障码的方式。</span></span> 故障码无法在 NMEA 2000 中完整存在——维修需要原生 J1939 或专有接口。</p>
+<h3 id="полная-таблица-протоколов">8.5 协议总表</h3>
+<p><strong>表 14——船舶电子协议：物理层、应用、特点</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>协议</strong></th>
+<th><strong>物理层与速率</strong></th>
+<th><strong>应用</strong></th>
+<th><strong>特点</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CAN / SAE J1939</td>
+<td>双绞线，250 kbit/s（J1939-14 为 500），按 J1939-11 每段 ≤ 30 个节点</td>
+<td>柴油机 ECU、齿轮箱、显示器</td>
+<td>PGN/SPN/DM；中小功率发动机的事实标准</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">CANopen<span class="mn-note"><b>CANopen</b> — 基于 CAN 的工业自动化协议，常用于船舶系统和驱动。</span></span> / <span class="mn" tabindex="0">DeviceNet<span class="mn-note"><b>DeviceNet</b> — 基于 CAN 的工业网络，主要用于工厂自动化。</span></span></td>
+<td>CAN，最高 1 Mbit/s</td>
+<td>侧推器、舵、驱动</td>
+<td>CiA 301/401/402，设备协议</td>
+</tr>
+<tr class="odd">
+<td>NMEA 2000 (IEC 61162-3)</td>
+<td>CAN 250 kbit/s，≤ 50 个节点，网络供电</td>
+<td>小型船舶、显示器、J1939 网关</td>
+<td>LEN、instance、专有 PGN</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">J1708<span class="mn-note"><b>J1708</b> — 旧式重型机械总线，J1939 的前身。</span></span> / <span class="mn" tabindex="0">J1587<span class="mn-note"><b>J1587</b> — 运行于 J1708 之上的数据协议。</span></span></td>
+<td>RS-485，9.6 kbit/s</td>
+<td>老款 Cat、Detroit、Volvo</td>
+<td>正被 J1939 取代</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">NMEA<span class="mn-note"><b>NMEA</b> — National Marine Electronics Association——美国国家海洋电子协会，船舶网络标准 NMEA 0183 和 NMEA 2000 的制定者。</span></span> 0183 (IEC 61162-1/-2)</td>
+<td><span class="mn" tabindex="0">UART<span class="mn-note"><b>UART</b> — 微控制器的简单串行接口。</span></span> 4800（高速设备 38400）</td>
+<td>导航</td>
+<td>文本，单一发送方；发动机几乎不用</td>
+</tr>
+<tr class="even">
+<td>Modbus RTU</td>
+<td>RS-485，9.6–115.2 kbit/s，≤ 247 个从站</td>
+<td>发动机至主机遥控网关、传感器</td>
+<td>简单；无时间戳和自诊断</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">Modbus TCP<span class="mn-note"><b>Modbus TCP</b> — 用于以太网的 Modbus。</span></span></td>
+<td>以太网，端口 502</td>
+<td>发动机 ↔︎ 船舶自动化</td>
+<td>最常见的“大型”接口（估计，见第 11 部分）</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">PROFIBUS<span class="mn-note"><b>PROFIBUS</b> — Siemens 工业现场总线。</span></span> DP</td>
+<td>RS-485，最高 12 Mbit/s，126 个地址</td>
+<td>分布式 I/O</td>
+<td>Siemens/ABB 遗产，正让位于 <span class="mn" tabindex="0">PROFINET<span class="mn-note"><b>PROFINET</b> — Siemens 基于以太网的工业网络。</span></span></td>
+</tr>
+<tr class="odd">
+<td>PROFINET / <span class="mn" tabindex="0">EtherNet/IP<span class="mn-note"><b>EtherNet/IP</b> — 基于以太网的工业协议。</span></span></td>
+<td>工业以太网 ≥ 100 Mbit/s</td>
+<td>PLC、自动化</td>
+<td>MRP 环网，严格的时间要求</td>
+</tr>
+<tr class="even">
+<td>IEC 61162-450 / -460</td>
+<td>以太网 100 Mbit/s</td>
+<td>综合驾驶台</td>
+<td>Multicast；-460——安全网关</td>
+</tr>
+<tr class="odd">
+<td>NMEA OneNet</td>
+<td>Ethernet, IPv6</td>
+<td>新一代中小型船舶</td>
+<td>N2K 在以太网上的发展</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">OPC UA<span class="mn-note"><b>OPC UA</b> — 自动化系统间的数据交换工业协议，含数据结构描述和安全机制。</span></span></td>
+<td>TCP (+ PubSub/<span class="mn" tabindex="0">UDP<span class="mn-note"><b>UDP</b> — 不保证送达但延迟低的网络协议。</span></span>/<span class="mn" tabindex="0">TSN<span class="mn-note"><b>TSN</b> — Time-Sensitive Networking——保证送达时间的以太网。</span></span>)</td>
+<td>自动化 → 上层与云</td>
+<td>数据模型、加密、认证</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">MQTT<span class="mn-note"><b>MQTT</b> — 将传感器数据发送到服务器或云端的轻量协议。</span></span> (+ Sparkplug B)</td>
+<td>TCP，发布-订阅</td>
+<td>经卫星向岸上遥测</td>
+<td>通信昂贵时流量小</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Modbus 实践：</strong>功能码 03/04（读 holding/input）、06/16（写）、01/02/05（离散）。陷阱：比例系数、符号、<strong>float 的字序</strong>（有 ABCD 和 CDAB）、监测连接的 <span class="mn" tabindex="0">heartbeat<span class="mn-note"><b>heartbeat</b> — 周期性“我在线”消息。</span></span> 寄存器、无时间戳（由自动化系统自行添加）。通过总线的启动/停止/转速指令必须有硬线信号备份。</p>
+<h3 id="где-какой-протокол-живёт">8.6 哪种协议用在哪里</h3>
+<p><strong>表 15——各环节的主流协议</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>环节</strong></th>
+<th><strong>连接对象</strong></th>
+<th><strong>主流协议</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>发动机内部</td>
+<td>气缸模块、ECU、传感器</td>
+<td>CAN（J1939 或厂家协议）</td>
+</tr>
+<tr class="even">
+<td>发动机——自动化</td>
+<td>接口单元 ↔︎ 自动化</td>
+<td>Modbus TCP/RTU，较少用 PROFIBUS/PROFINET</td>
+</tr>
+<tr class="odd">
+<td>小型船舶的发动机——驾驶台</td>
+<td>ECU、显示器、操纵杆</td>
+<td>J1939 和 NMEA 2000（+ 专有 CAN）</td>
+</tr>
+<tr class="even">
+<td>自动化——岸上</td>
+<td>自动化、监测系统</td>
+<td>OPC UA、MQTT、经卫星的 <span class="mn" tabindex="0">VPN<span class="mn-note"><b>VPN</b> — 经互联网的安全通道。</span></span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s11">第 9 部分：船上集成与船级要求</h2>
+<h3 id="цепочка-и-границы-доверия">9.1 链路与信任边界</h3>
+<ol type="1">
+<li><p>传感器和执行器 → 发动机模块（CAN、模拟、开关量信号）。</p></li>
+<li><p>接口单元（EICU 等）→ 自动化（Modbus、PROFIBUS、以太网），关键信号另用硬线。</p></li>
+<li><p>自动化 → 机舱和驾驶台控制台、报警、日志、PMS。</p></li>
+<li><p>经防火墙和<strong>单向网关 (data diode)</strong> → 通过 OPC UA 或 MQTT 进行分析。</p></li>
+</ol>
+<p><strong>第 3 步与第 4 步之间的边界是网络安全审计的主要对象：数据可以出去，指令不能进来。</strong></p>
+<h3 id="требования-и-что-они-означают-для-мозгов">9.2 要求及其对“大脑”的意义</h3>
+<p><strong>表 16——法规要求及其技术影响</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>要求</strong></th>
+<th><strong>来源</strong></th>
+<th><strong>影响</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>独立紧急保护</td>
+<td><span class="mn" tabindex="0">SOLAS<span class="mn-note"><b>SOLAS</b> — 国际海上人命安全公约。</span></span> II-1；<span class="mn" tabindex="0">DNV<span class="mn-note"><b>DNV</b> — 挪威船级社。</span></span>、<span class="mn" tabindex="0">LR<span class="mn-note"><b>LR</b> — 劳氏船级社——英国船级社。</span></span>、<span class="mn" tabindex="0">ABS<span class="mn-note"><b>ABS</b> — 美国船级社。</span></span>、<span class="mn" tabindex="0">BV<span class="mn-note"><b>BV</b> — Bureau Veritas——法国船级社。</span></span>、<span class="mn" tabindex="0">RINA<span class="mn-note"><b>RINA</b> — 意大利船级社。</span></span>、<span class="mn" tabindex="0">ClassNK<span class="mn-note"><b>ClassNK</b> — 日本船级社。</span></span>、<span class="mn" tabindex="0">RS<span class="mn-note"><b>RS</b> — 俄罗斯船级社。</span></span> 规则</td>
+<td>超速和机油压力下降时无需主 ECU 即可停机</td>
+</tr>
+<tr class="even">
+<td>冗余</td>
+<td>船级社规则</td>
+<td>双路供电和总线；模块失效不等于停机</td>
+</tr>
+<tr class="odd">
+<td>型式认可</td>
+<td><span class="mn" tabindex="0">IACS<span class="mn-note"><b>IACS</b> — 国际船级社协会。</span></span> <span class="mn" tabindex="0">UR<span class="mn-note"><b>UR</b> — Unified Requirements——IACS 统一要求。</span></span> <span class="mn" tabindex="0">E10<span class="mn-note"><b>E10</b> — IACS 电子设备试验要求。</span></span>（环境、<span class="mn" tabindex="0">EMC<span class="mn-note"><b>EMC</b> — 电磁兼容性——设备抗干扰且不产生干扰。</span></span>），UR <span class="mn" tabindex="0">E22<span class="mn-note"><b>E22</b> — IACS 船舶可编程系统要求。</span></span>（可编程系统）</td>
+<td>振动、温度、湿度、EMC、供电波动</td>
+</tr>
+<tr class="even">
+<td>船舶和设备的网络韧性</td>
+<td>IACS UR E26 和 E27</td>
+<td>适用于 2024 年 7 月 1 日起签订建造合同的船舶：网络分段、访问控制、软件更新管控、日志。文本在 2024–2025 年有修订——请向您的船级社核实现行版本</td>
+</tr>
+<tr class="odd">
+<td><span class="mn" tabindex="0">安全管理体系<span class="mn-note"><b>安全管理体系</b> — 安全管理体系。</span></span>中的网络风险</td>
+<td>IMO MSC.428(98), MSC-FAL.1/Circ.3</td>
+<td>网络风险纳入公司 <span class="mn" tabindex="0">ISM<span class="mn-note"><b>ISM</b> — 国际船舶安全管理规则。</span></span> 体系（自 2021 年起）</td>
+</tr>
+<tr class="even">
+<td>排放控制</td>
+<td><span class="mn" tabindex="0">MARPOL<span class="mn-note"><b>MARPOL</b> — 国际防止船舶造成污染公约。</span></span> <span class="mn" tabindex="0">Annex VI<span class="mn-note"><b>Annex VI</b> — MARPOL 关于大气污染（包括 NOx 排放）的附则。</span></span>, NOx Technical Code 2008</td>
+<td>Tier II/III、SCR/EGR/燃气、参数日志、NOx 文件</td>
+</tr>
+<tr class="odd">
+<td>小型船舶和内河</td>
+<td>EU <span class="mn" tabindex="0">RCD<span class="mn-note"><b>RCD</b> — 欧盟小型船舶指令。</span></span> 2013/53/EU; EPA Tier 3/4; EU Stage V (Regulation 2016/1628)</td>
+<td>单独的认证和诊断</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>值得熟记的 Tier 公式（克/千瓦时，n 为转/分）：</strong></p>
+<ul>
+<li><p><strong>Tier II:</strong> n &lt; 130 → 14.4; 130 ≤ n &lt; 2000 → 44·n^(−0.23); n ≥ 2000 → 7.7.</p></li>
+<li><p><strong>Tier III:</strong> n &lt; 130 → 3.4; 130 ≤ n &lt; 2000 → 9·n^(−0.2); n ≥ 2000 → 2.0.</p></li>
+</ul>
+<p><span class="mn" tabindex="0">NECA<span class="mn-note"><b>NECA</b> — 适用 Tier III 限值的 NOx 排放控制区。</span></span>：北美和加勒比（2016 年起）、波罗的海和北海（2021 年起的船舶）；新区域（加拿大北极、挪威海）——请核实生效日期。实际意义：超速是唯一不能用按钮绕过的保护；其他均属设计决定和日志记录问题。</p>
+<h2 id="s12">第 10 部分：趋势</h2>
+<p><strong>表 17——船舶电子的发展方向</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>趋势</strong></th>
+<th><strong>正在发生什么</strong></th>
+<th><strong>影响</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>双燃料和无碳燃料</td>
+<td>燃气、甲醇（ME-LGIM、W32 methanol）、氨（X-DF-A、ME-LGIA、W25 Ammonia）——2020 年代中期从试点走向批量</td>
+<td>更多模块和传感器、更长的 ESD、新的燃料安全协议</td>
+</tr>
+<tr class="even">
+<td>甲烷逃逸</td>
+<td>用于 Otto-DF 的 iCER 等方案；<span class="mn" tabindex="0">GHG<span class="mn-note"><b>GHG</b> — 温室气体。</span></span> 核算趋严（<span class="mn" tabindex="0">FuelEU<span class="mn-note"><b>FuelEU</b> — 欧盟船用燃料碳强度法规。</span></span>、<span class="mn" tabindex="0">CII<span class="mn-note"><b>CII</b> — IMO 船舶碳强度指标。</span></span>）</td>
+<td>控制器成为排放报告工具</td>
+</tr>
+<tr class="odd">
+<td>以太网取代现场总线</td>
+<td>Modbus TCP, PROFINET, OPC UA, TSN, NMEA OneNet</td>
+<td>速度更高 → 需要网络分段和 IEC 62443 思维</td>
+</tr>
+<tr class="even">
+<td>网络韧性</td>
+<td>UR <span class="mn" tabindex="0">E26/E27<span class="mn-note"><b>E26/E27</b> — IACS 船舶和设备网络安全要求。</span></span> 成为建造条件</td>
+<td>签名软件、<span class="mn" tabindex="0">secure boot<span class="mn-note"><b>secure boot</b> — 安全启动：单元只运行厂家签名的固件。</span></span>、<span class="mn" tabindex="0">RBAC<span class="mn-note"><b>RBAC</b> — 按用户角色划分访问权限。</span></span>、访问日志</td>
+</tr>
+<tr class="odd">
+<td>预测性维护与数字孪生</td>
+<td>厂家云平台，示功和振动趋势</td>
+<td>减少非计划停机；数据归属问题</td>
+</tr>
+<tr class="even">
+<td>混合动力与 PMS</td>
+<td>电池、轴带发电机、shaft motor、直流电网</td>
+<td>发动机 ECU 是能量管理的一部分，而非孤立部件</td>
+</tr>
+<tr class="odd">
+<td>CAN FD 与汽车平台</td>
+<td>随新一代高速柴油机到来</td>
+<td>旧的 CAN 2.0 适配器将“看不到”部分总线</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s13">第 11 部分：统计与普及度：事实还是估计</h2>
+<p>不存在“百分之多少的发动机使用 Modbus”的公开统计。因此内容按三个可信度等级划分——这比漂亮的数字更重要。</p>
+<h3 id="уровень-a-документируемые-факты">11.1 A 级——有据可查的事实</h3>
+<ul>
+<li><p>速率、节点上限、段长、PGN/SPN 编号——来自 SAE J1939、IEC 61162-3、CiA、Modbus Organization 标准。</p></li>
+<li><p>日期：UR E26/E27——2024 年 7 月 1 日起的合同；MSC.428(98)——2021 年起纳入安全管理体系；NECA 的 Tier III——2016/2021 年起。</p></li>
+<li><p>二冲程市场结构：MAN B&amp;W 和 WinGD 的设计由亚洲工厂获许可生产（<span class="mn" tabindex="0">HHI<span class="mn-note"><b>HHI</b> — Hyundai Heavy Industries——韩国造船厂和 HiMSEN 发动机厂家。</span></span>、Hyundai/Doosan、<span class="mn" tabindex="0">CSSC<span class="mn-note"><b>CSSC</b> — 中国船舶集团。</span></span>、Mitsui 等）——是设计的双头垄断，而非工厂的。</p></li>
+<li><p>BRP 于 2020 年停止生产 Evinrude 舷外机。</p></li>
+<li><p>几乎所有新认证的 130 千瓦以上船用柴油机都采用电子控制，或至少有电子调速器加保护。</p></li>
+</ul>
+<h3 id="уровень-b-отраслевые-оценки-порядок-величин">11.2 B 级——行业估计（数量级）</h3>
+<p><strong>表 18——市场估计：数量级与核实渠道</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>指标</strong></th>
+<th><strong>估计</strong></th>
+<th><strong>核实渠道</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>世界商船队 ≥ 100 GT</td>
+<td>约 10–11 万艘</td>
+<td><span class="mn" tabindex="0">UNCTAD<span class="mn-note"><b>UNCTAD</b> — 联合国贸易和发展会议，发布海运评述。</span></span> Review of Maritime Transport, <span class="mn" tabindex="0">Clarksons<span class="mn-note"><b>Clarksons</b> — 统计世界船队的英国公司。</span></span></td>
+</tr>
+<tr class="even">
+<td>MAN B&amp;W 设计在低速机船队中的份额（按功率）</td>
+<td>~75–85 %</td>
+<td>Clarksons、MAN ES 和 WinGD 年报</td>
+</tr>
+<tr class="odd">
+<td>WinGD</td>
+<td>~15–20 %</td>
+<td>同上</td>
+</tr>
+<tr class="even">
+<td>中速发电机组</td>
+<td>Wärtsilä 通常领先；MAN、HiMSEN、Cat/MaK、Yanmar、Daihatsu 分享其余；份额视细分市场而定</td>
+<td>厂家报告、造船统计</td>
+</tr>
+<tr class="odd">
+<td>舷外机全球销量（台）</td>
+<td>Yamaha 约 35–45%、Mercury 约 25–35%、Suzuki 约 10–15%、Honda 约 7–12%、Tohatsu 约 4–8%；中国品牌在小功率中份额较大</td>
+<td><span class="mn" tabindex="0">NMMA<span class="mn-note"><b>NMMA</b> — 美国国家船舶制造商协会。</span></span>、Yamaha/BRP/Brunswick 报告、海关数据</td>
+</tr>
+<tr class="even">
+<td>替代燃料</td>
+<td>数千艘船（在役 + 订单）；<span class="mn" tabindex="0">LNG<span class="mn-note"><b>LNG</b> — 液化天然气。</span></span> 是最大群体，甲醇增长最快</td>
+<td>DNV Alternative Fuels Insight</td>
+</tr>
+<tr class="odd">
+<td>俄罗斯，舷外机</td>
+<td>中大功率以日本品牌为主；Parsun/Hidea 等为大众经济型；1990 年代二冲程机保有量大</td>
+<td>进口统计、经销商数据</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="уровень-c-экспертные-оценки-по-протоколам">11.3 C 级——关于协议的专家估计</h3>
+<p><strong>表 19——协议普及度：是估计，而非测量</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>细分</strong></th>
+<th><strong>主流</strong></th>
+<th><strong>估计份额</strong></th>
+<th><strong>论证</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>新造中低速机：发动机 ↔︎ 自动化</td>
+<td>Modbus TCP/RTU</td>
+<td>约占新项目的 50–70%</td>
+<td>简单、所有自动化系统都支持、网关便宜</td>
+</tr>
+<tr class="even">
+<td>2000–2015 年遗留（欧洲建造）</td>
+<td>PROFIBUS DP、Modbus RTU、大量硬线</td>
+<td>相当大的份额</td>
+<td>Siemens/ABB 平台的惯性</td>
+</tr>
+<tr class="odd">
+<td>新项目</td>
+<td>PROFINET / EtherNet-IP</td>
+<td>约 10–25% 且上升</td>
+<td>环网冗余、与 PMS 集成</td>
+</tr>
+<tr class="even">
+<td>小型船舶：发动机 ↔︎ 显示器</td>
+<td>J1939 + 经网关的 NMEA 2000</td>
+<td>接近新 EFI 安装的 100%</td>
+<td>显示器市场的要求</td>
+</tr>
+<tr class="odd">
+<td>品牌舷外机</td>
+<td>专有 CAN（SmartCraft、Command Link 等）</td>
+<td>几乎全部</td>
+<td>以厂商锁定为商业模式</td>
+</tr>
+<tr class="even">
+<td>发动机 → 岸上</td>
+<td>OPC UA, MQTT</td>
+<td>增长中，但不到船队的一半</td>
+<td>卫星经济性和网络安全要求</td>
+</tr>
+<tr class="odd">
+<td>遗留系统</td>
+<td>J1708/J1587、用于发动机的 NMEA 0183</td>
+<td>百分之几</td>
+<td>仅用于旧装置维修</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>如何获得自己的统计而不是他人的估计：</strong>根据自己的数据库（客户船队、型号、年份）、在建新船规格书、NMEA 认证设备名录、船级社型式证书统计。这是获得您能负责的数字的唯一方法。</p>
+<h2 id="s14">第 12 部分：诊断：典型故障及排查方法</h2>
+<h3 id="ранжирование-причин-сервисный-опыт-не-статистика">12.1 原因排序（维修经验，而非统计）</h3>
+<ol type="1">
+<li><p><strong>插头：</strong>氧化、进水、针脚松动、用绞接代替焊接或压接。</p></li>
+<li><p><strong>接地和供电：</strong>接地压降、与绞盘或起动机共用负极、起动时电压跌落。</p></li>
+<li><p><strong>传感器：</strong>特性漂移、屏蔽断开、VR 传感器极性接反。</p></li>
+<li><p><strong>线束：</strong>与机架磨损、涡轮旁过热、安装损伤。</p></li>
+<li><p><strong>执行器：</strong>EGR 或 wastegate 卡滞、计量器磨损、喷油器堵塞。</p></li>
+<li><p><strong>软件与标定：</strong>固件与标定版本不匹配、装了其他脉谱图的“外来”ECU。</p></li>
+<li><p><strong>ECU 本身：</strong>很少——通常在进水、反接或未断开就在船体上焊接之后。</p></li>
+</ol>
+<h3 id="симптом-проверка">12.2 症状 → 检查</h3>
+<p><strong>表 20——诊断表：症状——原因——检查</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>症状</strong></th>
+<th><strong>可能原因</strong></th>
+<th><strong>如何检查</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>无法启动，诊断仪显示“无通信”</td>
+<td>ECU 供电和接地、终端电阻、总线断路</td>
+<td>带载电压；断电时 H 与 L 之间 60 Ω；示波器</td>
+</tr>
+<tr class="even">
+<td>日志中转速“跳动”</td>
+<td>帧错误、采样点错误、星形或过长支线</td>
+<td>错误计数器、<span class="mn" tabindex="0">眼图<span class="mn-note"><b>眼图</b> — “眼图”——评估线路信号质量的示波图。</span></span>、支线长度</td>
+</tr>
+<tr class="odd">
+<td>单个节点 bus-off</td>
+<td>H-L 或 H-GND 短路、收发器损坏</td>
+<td>逐个断开节点，观察 TEC/REC</td>
+</tr>
+<tr class="even">
+<td>温度或压力漂移</td>
+<td>传感器接地不良、针脚氧化</td>
+<td>带载接地压降、<span class="mn" tabindex="0">wiggle<span class="mn-note"><b>wiggle</b> — 运行中晃动线束和插头的检查——用于查找接触不良。</span></span> 测试</td>
+</tr>
+<tr class="odd">
+<td>加速冒烟</td>
+<td>MAP 和增压、冒烟限制器、EGR 卡滞</td>
+<td>MAP 与燃油对比日志、执行器测试</td>
+</tr>
+<tr class="even">
+<td>无明显原因的降功率</td>
+<td>NOx 和尿素、热保护、机油传感器</td>
+<td>DM1 加 freeze frame、降功率日志</td>
+</tr>
+<tr class="odd">
+<td>在水上发动机“转速上不去”</td>
+<td>保护模式（过热、机油、爆震）、空挡或安全绳</td>
+<td>清除前读码；叶轮、节温器</td>
+</tr>
+<tr class="even">
+<td>一台发动机在显示器上重复出现</td>
+<td>address 或 instance 相同</td>
+<td>检查 NAME 和 instance，重新配置网关</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="правила-которые-экономят-деньги">12.3 省钱的规则</h3>
+<ul>
+<li><p><strong>先读取，后清除：</strong>DM1 + DM2 + freeze frame → 存入文件 → 然后才清除。</p></li>
+<li><p>未确认供电、接地和总线前，不要“换大脑”。</p></li>
+<li><p>ECU 连接时不要在船体上焊接；不要用 24 V 给 12 V 系统搭电。</p></li>
+<li><p>记录软件和标定版本，以及施工前后的运行小时。</p></li>
+<li><p>记住：NMEA 2000 网关不能代替原厂诊断仪读码和执行器测试。</p></li>
+</ul>
+<h2 id="s15">第 13 部分：舷外机：另一个世界</h2>
+<h3 id="что-делает-эбу-подвесника-чего-нет-у-большого-дизеля">13.1 舷外机 ECU 有哪些大型柴油机没有的功能</h3>
+<ul>
+<li><p>EFI 和点火集成在一个单元；直喷二冲程 (E-TEC) 还有<strong>机油计量</strong>（EMM = ECU + 喷射 + 机油）。</p></li>
+<li><p>起翘/纵倾、挂挡启动锁止（空挡开关）、安全绳（lanyard、<span class="mn" tabindex="0">kill switch<span class="mn-note"><b>kill switch</b> — 带安全绳的发动机紧急停机开关。</span></span>）。</p></li>
+<li><p>最高转速限制、磨合模式（<span class="mn" tabindex="0">break-in<span class="mn-note"><b>break-in</b> — 新发动机磨合模式。</span></span>）、怠速控制和冷启动加浓。</p></li>
+<li><p>充电电流调节、电网电压监测、部分型号有爆震控制。</p></li>
+<li><p>Lean Burn（Suzuki、Honda）——巡航时稀薄燃烧；机械增压 Verado 的增压控制。</p></li>
+<li><p><strong><span class="mn" tabindex="0">Drive-by-wire<span class="mn-note"><b>Drive-by-wire</b> — “线控”：手柄以电信号代替拉线传递指令。</span></span>：</strong>Mercury <span class="mn" tabindex="0">DTS<span class="mn-note"><b>DTS</b> — Digital Throttle and Shift——Mercury 电子油门和换挡。</span></span>、Suzuki Precision Control、Yamaha Helm Master EX、Evinrude Icon——手柄不再是拉线，而是网络节点。</p></li>
+<li><p>操纵杆、定位保持、自动纵倾、<span class="mn" tabindex="0">trolling<span class="mn-note"><b>trolling</b> — 用于拖钓的极低速模式。</span></span>——属于船舶网络层：逻辑在网关和控制器中，通过 CAN 与 ECU 通信。</p></li>
+</ul>
+<h3 id="защитные-режимы-то-с-чем-чаще-всего-приезжают-в-мастерскую">13.2 保护模式——最常见的送修原因</h3>
+<p><strong>表 21——各品牌舷外机保护模式</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>品牌</strong></th>
+<th><strong>模式名称</strong></th>
+<th><strong>典型触发条件</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mercury / MerCruiser</td>
+<td><span class="mn" tabindex="0">Guardian<span class="mn-note"><b>Guardian</b> — Mercury 发动机保护系统：故障时降低转速。</span></span> / Engine Protection</td>
+<td>过热、机油压力低（四冲程）、超速、燃油含水</td>
+</tr>
+<tr class="even">
+<td>Yamaha</td>
+<td><span class="mn" tabindex="0">RPM<span class="mn-note"><b>RPM</b> — 每分钟转数。</span></span> reduction mode</td>
+<td>过热、机油压力低、传感器失效</td>
+</tr>
+<tr class="odd">
+<td>Suzuki</td>
+<td>RPM LIMIT MODE / Engine caution</td>
+<td>过热、机油压力低、超速、燃油含水</td>
+</tr>
+<tr class="even">
+<td>Honda</td>
+<td>Engine protection、BLAST 逻辑</td>
+<td>过热、机油压力、爆震</td>
+</tr>
+<tr class="odd">
+<td>Johnson / Evinrude</td>
+<td><span class="mn" tabindex="0">S.L.O.W<span class="mn-note"><b>S.L.O.W</b> — Suzuki 故障时限制转速的模式。</span></span>.、SystemCheck、QuickStart（老款）；E-TEC 有自己的模式</td>
+<td>过热、机油（油位和供给）、超速、传感器</td>
+</tr>
+</tbody>
+</table></div>
+<p>数量级：通常限制在约 2000–3000 转/分，并有蜂鸣和指示；准确数值及进入/退出条件只能查具体型号的 Service Manual。</p>
+<p><strong>诊断的首要规则：</strong>保护模式是症状，不是诊断结论。客户说“转速上不去”——您要找出哪个参数超限：叶轮或节温器、机油泵、传感器、因螺距或船底污损造成的带载过热。这种情况下更换 ECU 几乎总是错误。</p>
+<h3 id="что-даёт-заводской-сканер-а-что-шина">13.3 原厂诊断仪能提供什么，总线能提供什么</h3>
+<p><strong>表 22——不同数据来源的能力</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>数据来源</strong></th>
+<th><strong>转速和温度</strong></th>
+<th><strong>SPN/FMI 或原厂故障码</strong></th>
+<th><strong>Freeze frame</strong></th>
+<th><strong>执行器测试</strong></th>
+<th><strong>固件</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>经网关的 NMEA 2000</td>
+<td>是</td>
+<td>部分，汇总</td>
+<td>不可以</td>
+<td>不可以</td>
+<td>不可以</td>
+</tr>
+<tr class="even">
+<td>专有 CAN，被动监听</td>
+<td>是</td>
+<td>取决于协议</td>
+<td>有时</td>
+<td>不可以</td>
+<td>不可以</td>
+</tr>
+<tr class="odd">
+<td>原厂诊断仪（YDIS、CDS G3、SDS、HDS、EVDiag）</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr class="even">
+<td>指示灯闪烁、闪码</td>
+<td>不可以</td>
+<td>粗略</td>
+<td>不可以</td>
+<td>不可以</td>
+<td>不可以</td>
+</tr>
+</tbody>
+</table></div>
+<p>总线速率和维修接口针脚定义<strong>不要猜</strong>：同一品牌不同代次可能是 250 或 500 kbit/s，接插件也不同。请看手册电路图或实测（示波器、<span class="mn" tabindex="0">listen-only<span class="mn-note"><b>listen-only</b> — 适配器“只听”模式：读取总线但不发送、不确认帧——对运行中的发动机安全。</span></span> 模式的适配器）。</p>
+<h3 id="что-реально-ломается-по-частоте-сервисный-опыт">13.4 真正会坏的是什么（按频率，维修经验）</h3>
+<ol type="1">
+<li><p>罩壳下的插头和接地：盐、氧化、ECU/EMM 针脚“绿锈”。</p></li>
+<li><p>冷却系统：叶轮、节温器、沉积物 → 进入保护模式。</p></li>
+<li><p>燃油系统：VST 和油泵、使用乙醇汽油后的喷油器、含水滤清器。</p></li>
+<li><p>充电回路：定子、调节器 → 供电跌落 → ECU“抽风”，换 ECU 并不能解决。</p></li>
+<li><p>传感器：<span class="mn" tabindex="0">TPS<span class="mn-note"><b>TPS</b> — 节气门位置传感器。</span></span>（滑轨磨损）、MAP（软管、通道堵塞）、温度、机油压力。</p></li>
+<li><p>机械和液压：拉线和空挡传感器、起翘/纵倾、lanyard。</p></li>
+<li><p>老式二冲程的机油系统：拆除机油喷射改用预混油，却保留油位传感器 → 一直报警。</p></li>
+<li><p>ECU/EMM 本身：进水、反接、24 V 搭电、在船体上焊接。</p></li>
+</ol>
+<h3 id="порядок-работ-в-мастерской">13.5 车间工作顺序</h3>
+<ol type="1">
+<li><p>询问：何时、什么转速、带载还是空挡、哪些灯亮、哪里蜂鸣。</p></li>
+<li><p><strong>读取并记录故障码</strong>（包括 freeze frame）——在任何清除之前。</p></li>
+<li><p>带载测蓄电池、接地压降、接线端子状态。</p></li>
+<li><p>目视检查：水迹、线束磨损、绞接修补。</p></li>
+<li><p>冷却：叶轮、节温器、水流（在水箱中或接冲洗装置，拆下螺旋桨）。</p></li>
+<li><p>燃油：压力、质量、含水、滤清器。</p></li>
+<li><p>压缩压力和 <span class="mn" tabindex="0">leak-down<span class="mn-note"><b>leak-down</b> — 气缸漏气测试——评估活塞环和气门状况。</span></span>——以免在机械已坏的发动机上修电子。</p></li>
+<li><p>按手册检查点火和喷射、曲轴传感器间隙。</p></li>
+<li><p>总线和诊断仪：故障码、实时数据、执行器测试。</p></li>
+<li><p>带日志试航（转速、温度、压力、增压、电压）。</p></li>
+</ol>
+<h2 id="s16">第 14 部分：USB-CAN 适配器实操 (CANalyst-II)</h2>
+<p><em>安全。发动机运行时只能被动读取。不得发送 DM3/DM11/DM16/DM22 请求（清除）、DM14/15（存储器访问），更不得发送控制帧。主动实验只在台架或模拟器上进行。必须电气隔离：快艇上接地电位差很容易产生几十伏的脉冲。</em></p>
+<h3 id="что-нужно-знать-про-сам-адаптер">14.1 关于适配器本身需要知道什么</h3>
+<ul>
+<li><p>CAN 2.0A/B，最高 1 Mbit/s；<strong>不支持 CAN FD</strong>——部分新总线无法读取。</p></li>
+<li><p>两个通道；<span class="mn" tabindex="0">API<span class="mn-note"><b>API</b> — 编程接口——从自己的程序操作设备的一组函数。</span></span> 为厂家库 (<span class="mn" tabindex="0">ControlCAN<span class="mn-note"><b>ControlCAN</b> — CANalyst-II 适配器厂家库，用于在程序中操作。</span></span>)，过滤器 <span class="mn" tabindex="0">acceptance code/mask<span class="mn-note"><b>acceptance code/mask</b> — CAN 适配器中只允许所需标识符通过的过滤器。</span></span>。</p></li>
+<li><p>终端电阻：不同版本不一样——<strong>请用欧姆表检查</strong>（60 Ω = 总线上有两个终端，120 Ω = 一个，无穷大 = 没有）。</p></li>
+<li><p><strong><span class="mn" tabindex="0">Listen-only<span class="mn-note"><b>Listen-only</b> — 适配器“只听”模式，不向总线发送。</span></span>：</strong>适配器不参与 ACK。如果总线上只有两个节点且其中一个为 listen-only，另一个会不断报错。这不是故障。</p></li>
+<li><p>时间戳：精度取决于固件和库；用已知周期的发生器校验后，再据此诊断 <span class="mn" tabindex="0">jitter<span class="mn-note"><b>jitter</b> — 周期性消息到达时间的抖动。</span></span>。</p></li>
+</ul>
+<h3 id="лабораторные-работы">14.2 实验练习</h3>
+<p><strong>表 23——九个实验：从第一帧到 Modbus</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>№</strong></th>
+<th><strong>任务</strong></th>
+<th><strong>方法</strong></th>
+<th><strong>成功标准</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>第一帧</td>
+<td>250 kbit/s，listen-only，记录 60 秒</td>
+<td>可见周期性 18F004xx</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>转速</td>
+<td>按 PGN 61444 过滤，解码字节 4–5</td>
+<td>RPM 与转速表相差 ±1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>按需请求</td>
+<td>18EA00F9 [3] E5 FE 00（运行小时）</td>
+<td>收到 PGN 65253</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>节点清查</td>
+<td>18EAFFF9 [3] 00 EE 00</td>
+<td>Address Claim 和 NAME 列表</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>长消息</td>
+<td>组装 <span class="mn" tabindex="0">TP.BAM<span class="mn-note"><b>TP.BAM</b> — 无确认的 J1939 长消息广播。</span></span> (60416/60160)</td>
+<td>VIN/SOFT 拼接正确</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>诊断</td>
+<td>DM1 (65226) + 请求 DM2</td>
+<td>已解析 SPN/FMI/OC</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>NMEA 2000</td>
+<td>127488/127489, instance</td>
+<td>两台发动机不混淆</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Modbus TCP</td>
+<td>轮询网关或模拟器，端口 502</td>
+<td>数值与 CAN 日志一致</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>总线缺陷</td>
+<td>拆下终端电阻、错误 <span class="mn" tabindex="0">bitrate<span class="mn-note"><b>bitrate</b> — 总线数据传输速率。</span></span></td>
+<td>清楚错误和 bus-off 的表现</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="минимальный-парсер-псевдокод">14.3 最小解析器（伪代码）</h3>
+<blockquote>
+<p># J1939: ID -&gt; 字段</p>
+<p>prio = (id &gt;&gt; 26) &amp; 7</p>
+<p>PF = (id &gt;&gt; 16) &amp; 0xFF</p>
+<p>PS = (id &gt;&gt; 8) &amp; 0xFF</p>
+<p>SA = id &amp; 0xFF</p>
+<p>PGN = (PF &lt;&lt; 8) | (PF &gt;= 240 ? PS : 0)</p>
+<p># EEC1: 转速</p>
+<p><span class="mn" tabindex="0">rpm<span class="mn-note"><b>rpm</b> — 每分钟转数。</span></span> = (d[3] | d[4] &lt;&lt; 8) * 0.125 # 0xFFFF -&gt; not available</p>
+<p># ET1: 冷却液温度</p>
+<p>coolant = d[0] - 40 # 0xFF -&gt; n/a, 0xFE -&gt; error</p>
+<p># EFL: 机油压力（字节位置按 PGN 布局核对）</p>
+<p>oil_<span class="mn" tabindex="0">kPa<span class="mn-note"><b>kPa</b> — 千帕。</span></span> = d[3] * 4</p>
+<p># DM1: 故障码（2 个灯字节之后）</p>
+<p>for k in range(2, len(d), 4):</p>
+<p>spn = d[k] | (d[k+1] &lt;&lt; 8) | ((d[k+2] &gt;&gt; 5) &lt;&lt; 16)</p>
+<p>fmi = d[k+2] &amp; 0x1F</p>
+<p>oc = d[k+3] &amp; 0x7F</p>
+<p># NMEA 2000, PGN 127488</p>
+<p>rpm_n2k = (d[1] | d[2] &lt;&lt; 8) * 0.25</p>
+</blockquote>
+<p><strong>TP.BAM：</strong>TP.CM (60416)，control = 32，然后是大小（2 字节）、包数、0xFF、PGN（3 字节）；接着是 TP.DT (60160)——序号和 7 字节数据。最多 1785 字节 (255 × 7)。必须有：组装超时、丢弃未完成会话、每个 (SA, PGN) 对单独缓冲。</p>
+<p><strong>应用程序一开始就应包含：</strong>保存带时间戳的原始帧（以后再解码）、<span class="mn" tabindex="0">DBC<span class="mn-note"><b>DBC</b> — 描述 CAN 总线消息和信号的文件格式。</span></span> 和 SPN 字典作为外部文件、按周期超时检测“节点丢失”、错误和 bus-off 计数、导出为 <span class="mn" tabindex="0">CSV<span class="mn-note"><b>CSV</b> — 可用 Excel 打开的表格文本格式。</span></span> 或类 <span class="mn" tabindex="0">BLF<span class="mn-note"><b>BLF</b> — Vector 软件的 CAN 总线记录文件格式。</span></span> 格式、默认“只读”模式。</p>
+<h2 id="s17">第 15 部分：检查清单与常见错误</h2>
+<h3 id="проектирование-и-закупка-интерфейса-двигатель-судно">15.1 “发动机——船舶”接口的设计与采购</h3>
+<ul>
+<li><p>已获得官方寄存器/PGN 映射表和接口单元软件版本。</p></li>
+<li><p>已确定哪些走总线、哪些必须走硬线（停机、紧急）。</p></li>
+<li><p>网关已电气隔离；屏蔽层单端接地；拓扑为线形。</p></li>
+<li><p>终端电阻经过计算，而不是随处安装。</p></li>
+<li><p>接口和自动化由不同电源供电，并监测断电。</p></li>
+<li><p>双向 Heartbeat/<span class="mn" tabindex="0">watchdog<span class="mn-note"><b>watchdog</b> — 看门狗定时器：程序卡死时重启控制器。</span></span>；已说明通信丢失时的行为。</p></li>
+<li><p>比例、符号、float 字序和“不可用”值均有文档。</p></li>
+<li><p>DM1 传至自动化系统时不丢失 SPN/FMI。</p></li>
+<li><p>网络安全：只允许数据外出，禁止指令进入，保留访问日志。</p></li>
+<li><p>验收：总线读数与独立仪表（转速表、压力表、温度计）比对。</p></li>
+</ul>
+<h3 id="десять-типичных-ошибок">15.2 十个常见错误</h3>
+<ol type="1">
+<li><p>以主动模式接入运行中发动机的总线，“只是看看”。</p></li>
+<li><p>还没读取就清除故障码。</p></li>
+<li><p>把 NMEA 2000 网关当作完整诊断工具。</p></li>
+<li><p>用星形代替线形、支线过长、终端电阻装在中间。</p></li>
+<li><p>动力绞盘与电子设备共用接地。</p></li>
+<li><p>把别家的平台归于某品牌（VesselView ≠ Cummins）。</p></li>
+<li><p>猜测总线速率，而不是测量或查手册。</p></li>
+<li><p>把“Modbus TCP 最常见”当成统计而非估计。</p></li>
+<li><p>用更换 ECU 来处理保护模式。</p></li>
+<li><p>相信通用表格，而不是对应序列范围的 Service Manual。</p></li>
+</ol>
+<h2 id="s18">第 16 部分：速查表：值得记住的数字</h2>
+<p><strong>表 24——数字速查汇总</strong></p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>内容</strong></th>
+<th><strong>数值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CAN 隐性/显性</td>
+<td>≈ 2.5 V / 3.5 和 1.5 V</td>
+</tr>
+<tr class="even">
+<td>终端</td>
+<td>120 Ω × 2 → 实测 60 Ω</td>
+</tr>
+<tr class="odd">
+<td>J1939</td>
+<td>250 kbit/s（J1939-14 为 500），按 J1939-11 每段 ≤ 30 个节点</td>
+</tr>
+<tr class="even">
+<td>NMEA 2000</td>
+<td>250 kbit/s，≤ 50 个节点，支线 ≤ 6 米，1 LEN = 50 mA</td>
+</tr>
+<tr class="odd">
+<td>Modbus</td>
+<td>TCP 端口 502；RTU ≤ 247 个从站</td>
+</tr>
+<tr class="even">
+<td>SPN 190 / 110 / 100 / 102</td>
+<td>0.125 转/分 / 1 °C − 40 / 4 kPa / 2 kPa</td>
+</tr>
+<tr class="odd">
+<td>SPN 168 / 183 / 247</td>
+<td>0.05 V / 0.05 升/小时 / 0.05 小时</td>
+</tr>
+<tr class="even">
+<td>N2K 127488，转速</td>
+<td>0.25 转/分/位</td>
+</tr>
+<tr class="odd">
+<td>TP.BAM，最大</td>
+<td>1785 字节</td>
+</tr>
+<tr class="even">
+<td>共轨压力</td>
+<td>高速 CR 1600–2500 bar；低速机 FO 600–1000 bar；伺服油 200–300 bar</td>
+</tr>
+<tr class="odd">
+<td>燃气</td>
+<td>ME-GI 约 300 bar；X-DF——低压</td>
+</tr>
+<tr class="even">
+<td>引燃油</td>
+<td>ME-GI——百分之几；X-DF 约 1%</td>
+</tr>
+<tr class="odd">
+<td>SCR 窗口</td>
+<td>~300–450 °C</td>
+</tr>
+<tr class="even">
+<td>超速 shutdown</td>
+<td>通常为额定值约 112–115%</td>
+</tr>
+<tr class="odd">
+<td>气缸油耗</td>
+<td>通常 0.6–1.2 克/千瓦时</td>
+</tr>
+<tr class="even">
+<td><span class="mn" tabindex="0">SFOC<span class="mn-note"><b>SFOC</b> — 燃油消耗率，克/千瓦时。</span></span>，参考值</td>
+<td>低速约 160–175；中速约 180–195；高速约 200–220 克/千瓦时</td>
+</tr>
+<tr class="odd">
+<td>Tier III NOx</td>
+<td>3.4 / 9·n^(−0.2) / 2.0 克/千瓦时</td>
+</tr>
+<tr class="even">
+<td>UR E26/E27</td>
+<td>2024 年 7 月 1 日起的建造合同</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s19">第 17 部分：术语表</h2>
+<p>术语按字母顺序排列。每条说明是什么、用在哪里。</p>
+<div class="tbl"><table>
+
+<thead>
+<tr class="header">
+<th><strong>术语</strong></th>
+<th><strong>是什么</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>ACU</strong></td>
+<td>Auxiliary Control Unit——辅助控制单元 (MAN ME)</td>
+</tr>
+<tr class="even">
+<td><strong>ADEM</strong></td>
+<td>Advanced Diesel Engine Management——Caterpillar 柴油机控制平台</td>
+</tr>
+<tr class="odd">
+<td><strong>AMS / 主机遥控</strong></td>
+<td>Alarm and Monitoring System / 远程自动控制——船舶自动化</td>
+</tr>
+<tr class="even">
+<td><strong>BAM</strong></td>
+<td>Broadcast Announce Message——J1939 中长消息的广播传输</td>
+</tr>
+<tr class="odd">
+<td><strong>CA50</strong></td>
+<td>Crank Angle 50——50% 燃料燃尽时的曲轴转角</td>
+</tr>
+<tr class="even">
+<td><strong>CCU</strong></td>
+<td>Cylinder Control Unit——气缸控制单元</td>
+</tr>
+<tr class="odd">
+<td><strong>CDL</strong></td>
+<td>CAT Data Link——Caterpillar 专有总线</td>
+</tr>
+<tr class="even">
+<td><strong>CR</strong></td>
+<td>Common Rail——共用燃油轨的喷射系统</td>
+</tr>
+<tr class="odd">
+<td><strong>DF</strong></td>
+<td>Dual Fuel——双燃料发动机（柴油 + 燃气）</td>
+</tr>
+<tr class="even">
+<td><strong>DM</strong></td>
+<td>Diagnostic Message——J1939 诊断消息（DM1 当前、DM2 历史等）</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="mn" tabindex="0">DTC<span class="mn-note"><b>DTC</b> — Diagnostic Trouble Code——故障码。</span></span></strong></td>
+<td>Diagnostic Trouble Code——故障码</td>
+</tr>
+<tr class="even">
+<td><strong>ECU / ECM / EMS</strong></td>
+<td>Electronic Control Unit / Engine Control Module / Engine Management System——发动机控制器</td>
+</tr>
+<tr class="odd">
+<td><strong>EGR</strong></td>
+<td>Exhaust Gas Recirculation——废气再循环，降低 NOx</td>
+</tr>
+<tr class="even">
+<td><strong>EICU</strong></td>
+<td>Engine Interface Control Unit——发动机与船舶自动化通信的接口单元</td>
+</tr>
+<tr class="odd">
+<td><strong>ELFI / ELGI</strong></td>
+<td>Electronically Fuel Injection / Gas Injection——电子燃油/燃气喷射 (MAN)</td>
+</tr>
+<tr class="even">
+<td><strong>EMM</strong></td>
+<td>Engine Management Module——舷外机集成控制模块（ECU + 喷射 + 机油），如 E-TEC</td>
+</tr>
+<tr class="odd">
+<td><strong>ESD</strong></td>
+<td>Emergency Shutdown——发动机紧急停机</td>
+</tr>
+<tr class="even">
+<td><strong>FCM-20</strong></td>
+<td>Flex Control Module——WinGD WECS 系统的气缸控制模块</td>
+</tr>
+<tr class="odd">
+<td><strong>FIVA</strong></td>
+<td>Fuel Injection Valve Actuation——喷射阀液压驱动 (MAN ME)</td>
+</tr>
+<tr class="even">
+<td><strong>FMI</strong></td>
+<td>Failure Mode Identifier——诊断中的故障类型代码 (0–31)</td>
+</tr>
+<tr class="odd">
+<td><strong>GI</strong></td>
+<td>Gas Injection——高压燃气喷射（柴油循环，如 ME-GI）</td>
+</tr>
+<tr class="even">
+<td><strong>HSR / PRP</strong></td>
+<td>High-availability Seamless Redundancy / Parallel Redundancy Protocol——按 IEC 62439-3 的网络冗余</td>
+</tr>
+<tr class="odd">
+<td><strong>iCER</strong></td>
+<td>intelligent Control by Exhaust Recycling——降低甲烷逃逸的系统 (WinGD)</td>
+</tr>
+<tr class="even">
+<td><strong>IMEP</strong></td>
+<td>Indicated Mean Effective Pressure——平均指示有效压力</td>
+</tr>
+<tr class="odd">
+<td><strong>LEN</strong></td>
+<td>Load Equivalency Number——NMEA 2000 电气负载单位 (1 LEN = 50 mA)</td>
+</tr>
+<tr class="even">
+<td><strong>LGIM / LGIP / LGIA</strong></td>
+<td>Liquid Gas Injection Methanol / <span class="mn" tabindex="0">LPG<span class="mn-note"><b>LPG</b> — 液化石油气。</span></span> / Ammonia——甲醇、液化气、氨喷射 (MAN)</td>
+</tr>
+<tr class="odd">
+<td><strong>ME-ECS</strong></td>
+<td>MAN Electronic Control System——MAN 二冲程机控制系统</td>
+</tr>
+<tr class="even">
+<td><strong>MIL</strong></td>
+<td>Malfunction Indicator Lamp——故障指示灯</td>
+</tr>
+<tr class="odd">
+<td><strong>MOP</strong></td>
+<td>Main Operating Panel——主操作面板 (MAN)</td>
+</tr>
+<tr class="even">
+<td><strong>NECA</strong></td>
+<td>Nitrogen Oxide Emission Control Area——氮氧化物排放控制区</td>
+</tr>
+<tr class="odd">
+<td><strong>OC</strong></td>
+<td>Occurrence Count——故障码出现次数</td>
+</tr>
+<tr class="even">
+<td><strong>OMD</strong></td>
+<td>Oil Mist Detector——曲轴箱油雾探测器</td>
+</tr>
+<tr class="odd">
+<td><strong>PGN</strong></td>
+<td>Parameter Group Number——J1939 参数组编号</td>
+</tr>
+<tr class="even">
+<td><strong>PMS</strong></td>
+<td>Power Management System——功率分配管理系统</td>
+</tr>
+<tr class="odd">
+<td><strong>SA / <span class="mn" tabindex="0">DA<span class="mn-note"><b>DA</b> — Destination Address——接收方地址。</span></span></strong></td>
+<td>Source Address / Destination Address——J1939 源地址/目标地址</td>
+</tr>
+<tr class="even">
+<td><strong>SaCoS / SaCoSone</strong></td>
+<td>Safety and Control System——MAN 四冲程机安全与控制系统</td>
+</tr>
+<tr class="odd">
+<td><strong>SCR</strong></td>
+<td>Selective Catalytic Reduction——选择性催化还原（柴油 + 尿素）</td>
+</tr>
+<tr class="even">
+<td><strong>SIL</strong></td>
+<td>Safety Integrity Level——IEC 61508 安全完整性等级</td>
+</tr>
+<tr class="odd">
+<td><strong>SOI</strong></td>
+<td>Start Of Injection——喷射起始</td>
+</tr>
+<tr class="even">
+<td><strong>SPN</strong></td>
+<td>Suspect Parameter Number——诊断中的可疑参数编号</td>
+</tr>
+<tr class="odd">
+<td><strong>TDC</strong></td>
+<td>Top Dead Center——活塞上止点</td>
+</tr>
+<tr class="even">
+<td><strong>TP.CM / TP.DT</strong></td>
+<td>Transport Protocol Connection Management / Data Transfer——J1939 长消息传输</td>
+</tr>
+<tr class="odd">
+<td><strong>UNIC</strong></td>
+<td>UNified Intelligent Control——Wärtsilä 发动机控制系统</td>
+</tr>
+<tr class="even">
+<td><strong>VGT</strong></td>
+<td>Variable Geometry Turbocharger——可变截面涡轮增压器</td>
+</tr>
+<tr class="odd">
+<td><strong>WECS</strong></td>
+<td>WinGD Engine Control System——WinGD 发动机控制系统</td>
+</tr>
+<tr class="even">
+<td><strong>X-DF</strong></td>
+<td>采用 Otto 循环的低压双燃料发动机 (WinGD)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s20">第 18 部分：如何核实事实、读什么</h2>
+<h3 id="иерархия-достоверности-источников">18.1 资料来源可信度等级</h3>
+<ol type="1">
+<li><p><strong>具体型号的 Service / Workshop Manual</strong> + <span class="mn" tabindex="0">Wiring Diagram<span class="mn-note"><b>Wiring Diagram</b> — 电路图。</span></span>、<span class="mn" tabindex="0">Parts Catalog<span class="mn-note"><b>Parts Catalog</b> — 零件目录。</span></span>、Technical Bulletin——维修的第一手资料。</p></li>
+<li><p><strong>官方接口文档：</strong>支持的 PGN 列表、Modbus 寄存器映射、软件版本。</p></li>
+<li><p><strong>标准：</strong>SAE J1939 (-11/-14/-21/-71/-73/-81)、ISO 11898、IEC 61162-1/-2/-3/-450/-460、IEC 62443、IEC 61508、ISO 8528-5。</p></li>
+<li><p><strong>船级和 IACS 规则：</strong>UR E10、E22、E26、E27；SOLAS II-1；MARPOL Annex VI 和 NOx Technical Code 2008；MSC.428(98)。</p></li>
+<li><p><strong>行业统计：</strong>UNCTAD、Clarksons、DNV AFI、NMMA、厂家报告。</p></li>
+<li><p><strong>论坛和他人的日志</strong>——是假设，不是事实。</p></li>
+</ol>
+<h3 id="для-базы-мануалов-что-фиксировать-в-метаданных">18.2 手册数据库：元数据应记录什么</h3>
+<p>型号和功率 · 生产年份 · <strong>序列范围</strong>（Mercury——系列前缀，Yamaha——型号代码，Honda——机架和发动机编号范围，Evinrude——型号编号规则）· 文件类型（Service / Workshop / Supplement / Wiring / Parts / Bulletin）· 厂家出版物编号 · 语言 · 涵盖内容（机械、EFI、网络、诊断）· 与 ECU 版本的对应。</p>
+<p><strong>没有序列范围的手册是危险的：</strong>同一型号更换 ECU 前后，电路图、故障码和保护设定值都不同。</p>
+<h3 id="самопроверка-эксперт-или-ещё-нет-12-вопросов">18.3 自测：是专家了吗（12 个问题）</h3>
+<ol type="1">
+<li><p>为什么超速保护不能放在主 ECU 中？</p></li>
+<li><p>如何不看表格从帧 18F00400 得到转速？</p></li>
+<li><p>J1939 中 PDU1 与 PDU2 有何区别？</p></li>
+<li><p>只有一个而非两个终端电阻时总线会怎样？</p></li>
+<li><p>为什么需要 J1939 → NMEA 2000 网关，它会丢失什么？</p></li>
+<li><p>为什么并联柴油发电机需要 droop 而不是 <span class="mn" tabindex="0">isochronous<span class="mn-note"><b>isochronous</b> — 无差模式——任何负荷下转速恒定。</span></span>？</p></li>
+<li><p>什么是冒烟限制器，它保护什么？</p></li>
+<li><p>ME-GI 与 X-DF 在燃气压力、引燃油和甲烷逃逸上有何不同？</p></li>
+<li><p>Slowdown 与 Shutdown：各举三例。</p></li>
+<li><p>在“发动机 → 岸上”链路中，网络安全审计的边界在哪里？</p></li>
+<li><p>如何组装通过 BAM 收到的消息？</p></li>
+<li><p>为什么“发动机转速上不去”不是更换 ECU 的理由？</p></li>
+</ol>
+<p>如果能不看提示全部回答，本文就完成了任务。</p>
+<h2 id="s21">附录 B：施工前向厂家确认什么</h2>
+<ul>
+<li><p>ECU 软件和标定版本。</p></li>
+<li><p>支持的 PGN 官方列表和寄存器映射。</p></li>
+<li><p>维修总线速率和针脚定义。</p></li>
+<li><p>保护设定值及进入/退出保护模式的条件。</p></li>
+<li><p>允许的 DM 操作。</p></li>
+<li><p>船级对指令冗余的要求。</p></li>
+<li><p>手册适用的序列范围。</p></li>
+<li><p>您的船级社现行 UR E26/E27 版本。</p></li>
+</ul>
+
+  
+  
+  <div class="svc-cta"><h2>交给我们来做</h2><p>诊断 10 000 ₽ 起，保养 15 000 ₽ 起，工时 3 000 ₽ 起。维修车间位于圣彼得堡，可在市内及列宁格勒州上门服务，经协商可前往其他地区及国外。</p><p><a class="svc-btn" href="tel:+79217727177">+7 921 772-71-77</a> <a class="svc-link" href="/zh/ceny/">全部价格 →</a></p></div>
+  <div class="lead-form" data-type="article" data-topic="文章：船用发动机的大脑：控制系统与协议" data-title="需要帮助解决此故障？"></div>
+  <div class="box"><h2>延伸阅读</h2><ul><li><a href="/zh/baza-znanij/volvo-penta-vodia-codes.html">如何读取 Volvo Penta VODIA 故障码</a></li></ul><p><a href="/zh/biblioteka/">资料库全部文章 →</a></p></div>
+  <p class="note">本文仅供参考。具体发动机的保养周期和参数请参阅厂家手册。</p>
+</article><script>
+(function(){
+  var art=document.querySelector('.text.has-notes'); if(!art) return;
+  var notes=[].slice.call(art.querySelectorAll('.mn-note'));
+  function layout(){
+    var wide=window.matchMedia('(min-width:1280px)').matches;
+    var base=art.getBoundingClientRect().top, prev=-1e9;
+    notes.forEach(function(n){ n.style.top=''; });
+    if(!wide) return;
+    notes.forEach(function(n){
+      var mk=n.parentNode.getBoundingClientRect().top-base;
+      var top=Math.max(mk, prev+10); n.style.top=top+'px'; prev=top+n.offsetHeight;
+    });
+  }
+  art.addEventListener('click',function(ev){
+    if(window.matchMedia('(min-width:1280px)').matches) return;
+    var m=ev.target.closest('.mn'); if(!m) return;
+    var open=m.classList.contains('open');
+    [].forEach.call(art.querySelectorAll('.mn.open'),function(x){x.classList.remove('open')});
+    if(!open) m.classList.add('open');
+  });
+  [].forEach.call(art.querySelectorAll('.mn'),function(m){
+    m.addEventListener('mouseenter',function(){m.querySelector('.mn-note').classList.add('hl')});
+    m.addEventListener('mouseleave',function(){m.querySelector('.mn-note').classList.remove('hl')});
+  });
+  window.addEventListener('load',layout); window.addEventListener('resize',layout); layout();
+})();
+</script>
+</main>
+<section class="call">
+  <p>请致电或通过 Telegram、MAX 联系此号码，工程师将为您解答。</p>
+  <a class="call-phone" href="tel:+79217727177"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+7 921 772-71-77</span></a>
+  <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
+  <div class="call-info">
+    <div><span>营业时间</span><b>9:00–18:00</b><small>我们经常外出作业，请提前致电</small></div>
+    <div><span>维修车间</span><b>“海洋立面”港</b><small>克鲁森施滕大街18号 · <a href="https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">地图位置</a></small></div>
+    <div><span>服务范围</span><b>圣彼得堡及州内</b><small>经协商——其他地区和国家</small></div>
+  </div>
+  <p class="call-links"><a href="/zh/ceny/">价格</a><a href="https://yandex.com/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Yandex 地图评价</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2GIS</a></p>
+  <p class="call-clients">我们为个人和法人服务，参与 44-FZ 和 223-FZ 采购，包括 AST GOZ 平台。</p>
+</section>
+<style>
+footer.sf{position:relative!important;z-index:2;background:#0d1119!important;padding:30px 60px 26px!important;margin:0!important;border:0!important;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif!important;color:#fff;line-height:1.4;letter-spacing:0;text-align:left}
+footer.sf::before,footer.sf::after{display:none!important}
+footer.sf *{box-sizing:border-box;margin:0;letter-spacing:inherit;word-spacing:normal}footer.sf{font-size:16px!important;line-height:1.4!important;font-weight:400!important}footer.sf .sf-top,footer.sf .sf-top *{line-height:1.4!important}footer.sf .sf-brands a,footer.sf .sf-legal a{padding:0!important;font-size:inherit!important;letter-spacing:0!important;font-weight:400!important}footer.sf .sf-brands,footer.sf .sf-legal{line-height:1.8!important;font-size:13px!important}
+footer.sf .sf-brands{margin-top:22px!important}footer.sf .sf-legal{margin-top:8px!important}footer.sf .sf-logo span{margin-top:10px!important}
+.sf-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.sf-logo b{display:block;font-weight:900;font-size:24px;letter-spacing:4px;line-height:1;color:#fff}
+.sf-logo span{display:block;font-weight:700;font-size:12px;letter-spacing:5px;margin-top:10px;color:#fff}
+.sf-links{display:flex;gap:30px;flex-wrap:wrap;align-items:center}
+.sf-links a,.sf-links button{background:none;border:0;padding:0;cursor:pointer;font:400 15px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
+.sf-links a:hover,.sf-links button:hover{color:#f0a060}
+.sf-brands{margin-top:22px;text-align:center;font-size:13px;color:rgba(255,255,255,.6);line-height:1.8}
+.sf-brands a{color:rgba(255,255,255,.8);text-decoration:underline}
+.sf-legal{margin-top:8px;text-align:center;font-size:13px;color:rgba(255,255,255,.3);line-height:1.8}
+.sf-legal a{color:rgba(255,255,255,.6);text-decoration:underline}
+@media(max-width:760px){footer.sf{padding:26px 20px!important}.sf-top{flex-direction:column;align-items:center;text-align:center}.sf-links{justify-content:center;gap:14px 22px}}
+</style>
+<footer class="sf">
+  <div class="sf-top">
+    <div class="sf-logo"><b>船舶维修</b><span>remontkaterov.ru</span></div>
+    <div class="sf-links" role="group" aria-label="关于我们">
+      <button type="button" onclick="openModal('about')">关于我们</button>
+      <button type="button" onclick="openModal('career')">招聘</button>
+      <a href="/zh/politika/">个人数据处理政策</a>
+      <button type="button" onclick="openModal('requisites')">公司信息</button>
+    </div>
+  </div>
+  <div class="sf-brands">维修与保养：<a href="/zh/marki/mercury.html">Mercury</a> · <a href="/zh/marki/volvo-penta.html">Volvo Penta</a> · <a href="/zh/marki/yamaha.html">Yamaha</a> · <a href="/zh/marki/suzuki.html">Suzuki</a> · <a href="/zh/marki/tohatsu.html">Tohatsu</a> · <a href="/zh/marki/honda.html">Honda</a> · <a href="/zh/marki/parsun.html">Parsun</a> · <a href="/zh/marki/yanmar.html">Yanmar</a> · <a href="/zh/marki/nanni.html">Nanni</a> · <a href="/zh/marki/man.html">MAN</a></div>
+  <div class="sf-legal">Manyana Management 有限责任公司 · 税号 7814833438 · 注册号 1247800002890 · 圣彼得堡 · <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
+</footer>
+<div class="partners-bar">
+  <span class="partners-bar-label">合作伙伴</span>
+  <div class="partners-bar-logos">
+    <a href="https://www.yacht-club-spb.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="圣彼得堡游艇俱乐部——我们为俱乐部船只服务">
+      <img loading="lazy" src="/spbyc.svg" alt="圣彼得堡游艇俱乐部">
+    </a>
+    <a href="https://www.portspb.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="“海洋立面”客运港——我们的维修车间所在地">
+      <img loading="lazy" src="/Порт.png" alt="圣彼得堡客运港">
+    </a>
+    <a href="https://portsmolenka.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="“斯摩棱卡”游艇港——我们在此吊装和保养船只">
+      <img loading="lazy" src="/logo_site.png" alt="“斯摩棱卡”游艇港">
+    </a>
+  </div>
+</div>
+
+
+
+<div class="modal-overlay" id="modal-about" onclick="closeModalOutside(event, 'about')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">关于我们</div>
+        <h3 class="modal-title">Manyana Management 有限责任公司</h3>
+        <div class="modal-sub">快艇与游艇服务和维修 · 圣彼得堡</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('about')" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">remontkaterov.ru 是专业的小型船舶服务中心，保养和维修快艇、游艇、小艇和摩托艇。</p>
+
+      <div class="modal-section-title">我们的业务</div>
+      <p>我们承担小型船舶的全部保养与维修工作：从诊断、定期保养到船体、发动机及所有船上系统的大修。内置发动机和舷外机均可维修，涵盖世界主要品牌。</p>
+
+      <div class="modal-section-title">我们的优势</div>
+      <p><strong>经验丰富的团队。</strong>拥有多年造船和修船实践经验的机械师、焊工、船舶电工和船体工。</p>
+      <p><strong>现代化设备。</strong>专业工具和诊断设备可准确找出故障并迅速排除。</p>
+      <p><strong>价格透明。</strong>开工前您会收到详细预算。没有隐性收费，只按约定价格结算。</p>
+      <p><strong>保修。</strong>所有完成的工作和安装的零件均有保修。</p>
+
+      <div class="modal-section-title">联系方式</div>
+      <p>维修车间与存放场地：圣彼得堡克鲁森施滕大街18号，“海洋立面”客运港——<a href="https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener" style="color:var(--accent2)">查看地图</a>。<br>营业时间 9:00 至 18:00。我们经常外出作业，请提前致电。</p>
+      <p><a href="tel:+79217727177" style="color:var(--accent2);text-decoration:none;">+7 (921) 772-71-77</a></p>
+      <a href="mailto:info@mmgmt.ru" class="modal-email-btn">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>
+        info@mmgmt.ru
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-career" onclick="closeModalOutside(event, 'career')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">职业机会</div>
+        <h3 class="modal-title">加入 remontkaterov.ru</h3>
+        <div class="modal-sub">招聘职位 · 圣彼得堡</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('career')" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">我们正在组建一支重视工作的专业团队。如果您热爱机械和大海，您会喜欢这里。</p>
+
+      <div class="modal-section-title">⚙️ 船舶机械师</div>
+      <p>内置发动机和舷外机的保养与维修（Volvo Penta、Yamaha、Mercury、Honda 等）。故障诊断、更换耗材和部件、附属设备拆装，冷却、燃油和机油系统作业。有船舶或汽车维修经验者优先。</p>
+
+      <div class="modal-section-title">⚡ 船舶电工</div>
+      <p>快艇和游艇电气设备的安装、诊断和维修：导航设备、自动化、照明、充电器、逆变器。敷设电缆、识读电路图。必须有 12/24 V 系统经验，熟悉船舶电气者优先。</p>
+
+      <div class="modal-section-title">🎨 船艇油漆工</div>
+      <p>表面处理（打磨、底漆、腻子），喷涂双组分涂料和防污漆。胶衣抛光、船体损伤修复。有船舶或汽车喷漆经验者优先。</p>
+
+      <div class="modal-section-title">🔥 焊工</div>
+      <p>铝、不锈钢和碳钢焊接：船体构件、拱架、框架、支架的维修与制造。氩弧焊和半自动焊。必须有铝合金焊接经验。</p>
+
+      <div class="modal-section-title">如何应聘</div>
+      <p>请发送简历并注明应聘职位。我们将在两个工作日内与您联系。</p>
+      <a href="mailto:info@mmgmt.ru" class="modal-email-btn">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>
+        info@mmgmt.ru
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-requisites" onclick="closeModalOutside(event, 'requisites')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">文件</div>
+        <h3 class="modal-title">公司信息</h3>
+        <div class="modal-sub">Manyana Management 有限责任公司</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('requisites')" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" style="font-size:13px;line-height:2;">
+      <div class="modal-section-title">基本信息</div>
+      <p><strong>全称：</strong>Manyana Management 有限责任公司（ООО «Маньяна Менеджмент»）</p>
+      <p><strong>简称：</strong>MM 有限责任公司（ООО «ММ»）</p>
+      <p><strong>注册地址：</strong>Apt. 26, Bldg 1, 10 Ivanovskaya St, Lisiy Nos, St Petersburg 197755, Russia</p>
+      <p><strong>实际地址：</strong>圣彼得堡克鲁森施滕大街18号（“海洋立面”港）</p>
+      <p><strong>税号 (INN)：</strong>7814833438</p>
+      <p><strong>注册号 (OGRN)：</strong>1247800002890</p>
+      <p><strong>KPP：</strong>781401001</p>
+      <p><strong>总经理：</strong>Denis Olegovich Pilipenko，依据公司章程行事</p>
+
+      <div class="modal-section-title">银行信息</div>
+      <p><strong>银行：</strong>TBank JSC</p>
+      <p><strong>俄罗斯银行代码 (BIK)：</strong>044525974</p>
+      <p><strong>结算账号：</strong>40702810010001550082</p>
+      <p><strong>代理账户：</strong>30101810145250000974</p>
+      <p><strong>银行地址：</strong>Bldg 26, 38A 2nd Khutorskaya St, Moscow 127287</p>
+      <p><strong>银行税号：</strong>7710140679</p>
+
+      <div class="modal-section-title">联系方式</div>
+      <p><strong>电话：</strong> <a href="tel:+79217727177" style="color:var(--accent2);text-decoration:none;">+7 (921) 772-71-77</a></p>
+      <p><strong>邮箱：</strong> <a href="mailto:info@mmgmt.ru" style="color:var(--accent2);text-decoration:none;">info@mmgmt.ru</a></p>
+    </div>
+  </div>
+</div>
+<script src="/assets/zh/site.js?v=5efa52"></script>
+<script src="/assets/zh/lead.js?v=b46629" defer></script>
+</body>
+</html>
