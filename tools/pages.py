@@ -105,7 +105,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/pages.css?v=42">
+<link rel="stylesheet" href="/assets/pages.css?v=43">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -1210,12 +1210,13 @@ RASH_MODELS = sum(b["n"] for b in RASH["brands"])
 rash_opts = "".join(f'<option value="{b["f"]}">{e(b["b"])} — {b["n"]} мод.</option>' for b in RASH["brands"])
 RASH_BLOCK = f"""  <div class="rash-ctl">
     <label>Марка<select id="rB"><option value="">— выберите —</option>{rash_opts}</select></label>
-    <label>Модель или серийный номер<input id="rQ" type="search" placeholder="например DF140, F150, 4.3 MPI" disabled></label>
+    <label>Поиск модели<input id="rQ" type="search" placeholder="DF140, F150, D4…" disabled></label>
+    <label>Модель<select id="rM" disabled></select></label>
+    <label>Какое ТО<select id="rH" disabled><option>—</option></select></label>
   </div>
-  <div id="rList" class="rash-list"></div>
   <div id="rRes"></div>
-  <p class="muted">Данные — по каталогам производителей и дилеров на {RASH["upd"]}. Перед заказом номер сверяем по серийному номеру мотора: у одной модели разных лет детали могут отличаться. Цена и наличие — по запросу.</p>
-  <div id="order" class="lead-form" data-type="parts_db" data-topic="Подбор расходников" data-title="Заказать расходники" data-no-vessel="1" data-motor-label="Модель и серийный номер мотора" data-placeholder="Отметьте позиции выше — они появятся здесь"></div>
+  <p class="muted rs-foot">Данные — по каталогам и руководствам производителей на {RASH["upd"]}. Номер сверяйте по серийному номеру мотора: у одной модели разных лет детали могут отличаться.</p>
+  <div id="order" class="lead-form" data-type="parts_db" data-topic="Подбор расходников" data-title="Отправить список мастеру" data-no-vessel="1" data-motor-label="Модель и серийный номер мотора" data-placeholder="Отметьте позиции выше — они появятся здесь"></div>
 """
 RASH_JS = f'<script>window.RASH_V="{RASH_V}"</script><script src="/assets/rashodniki/shop.js?v={RASH_V}" defer></script>'
 
@@ -1251,7 +1252,7 @@ open("magazin/podbor-rashodnikov.html", "w", encoding="utf-8").write(f"""<!DOCTY
 # ═══ 4h. Подбор расходников по модели мотора ═══
 nav, cl = crumbs([("Магазин", "/magazin/"), ("Подбор расходников", None)])
 body = f"""{nav}
-<article class="text rash">
+<article class="text wide rash">
   <h1>Подбор <em>расходников</em></h1>
   <p class="lead">Номера фильтров, крыльчаток, свечей, анодов, ремней, термостатов и комплектов ТО для {RASH_MODELS} моделей подвесных и стационарных моторов — {RASH_TOTAL:,} позиций по каталогам производителей. Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник и страницу. Выберите марку и модель, отметьте нужное и отправьте заявку — назовём цену и срок.</p>
 {RASH_BLOCK}  <p>Нужна работа, а не только детали? <a href="/obsluzhivanie-lodochnyh-motorov/">ТО под ключ</a> · <a href="/magazin/komplekty-to.html">комплекты для ТО</a> · <a href="/ceny/">цены</a>.</p>

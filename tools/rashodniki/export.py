@@ -417,22 +417,28 @@ def write_shop(con, snapshot):
         mkey = re.sub(r"\s+", "", r["model"].upper())
         if mkey.startswith(b.upper()):
             mkey = mkey[len(b):]
-        have = {re.sub(r"-000$", "", x[1]) for x in P}
+        nk = lambda n_: re.sub(r"[^0-9A-Z]", "", n_.upper()).rstrip("0")
+        have = {(nk(x[1]), x[10]) for x in P}
         for blk in EXTRA["blocks"]:
             if blk["brand"] != b or not any(re.fullmatch(m_, mkey) for m_ in blk["models"]):
                 continue
             sk = "x:" + blk["src"]
             if sk not in bd["si"]:
                 bd["si"][sk] = len(bd["src"]); bd["src"].append(EXTRA["sources"][blk["src"]])
-            kit_note = "входит в комплект ТО " + blk["kit"]
-            rows_ = [["Комплект ТО", blk["kit"], b, "Комплект для планового ТО", blk["note"], "", "", "", bd["si"][sk], 0, "", ""]]
+            kit_note = ("входит в комплект ТО " + blk["kit"]) if blk.get("kit") and blk["brand"] == "Suzuki" else ""
+            rows_ = []
+            if blk.get("kit"):
+                kdesc = "Комплект для планового ТО" if blk["brand"] == "Suzuki" else "Сервисный комплект на 100 ч: крыльчатка, термостат, анод, топливный фильтр, свечи, прокладки"
+                rows_.append(["Комплект ТО", blk["kit"], b, kdesc, blk["note"], "", "", "", bd["si"][sk], 0, "", ""])
+                if blk["brand"] == "Yamaha":
+                    for cat_, typ_ in (("Комплект крыльчатки", "impeller"), ("Анод", "anode"), ("Термостат", "thermostat"), ("Топливный фильтр", "fuel")):
+                        rows_.append([cat_, blk["kit"], b, "в составе сервисного комплекта на 100 ч", blk["note"], "", "", "", bd["si"][sk], 0, typ_, ""])
             for cat_, num_, typ_, desc_ in blk["parts"]:
                 rows_.append([cat_, num_, b, "; ".join(x for x in (desc_, kit_note) if x), blk["note"], "", "", "", bd["si"][sk], 0, typ_, ""])
             for row_ in rows_:
-                k_ = re.sub(r"-000$", "", row_[1])
+                k_ = (nk(row_[1]), row_[10])
                 if k_ not in have:
                     have.add(k_); P.append(row_); stats["extra"] += 1
-            break
         R, seen = [], set()
         for x, an in rule_rows:
             row = [x["service_type"], x["operation"], x["phase"], x["hours_from"] or 0, x["hours_to"] or 0,
