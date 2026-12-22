@@ -300,3 +300,14 @@ body.gen .text .toc-box li{margin:0 0 6px;font-size:15px;break-inside:avoid}
 .rash-cat td{background:#0d1b2a;color:#fff;font-weight:700;letter-spacing:.3px}
 .rash-num{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;white-space:nowrap}.rash-num small{display:block;font-family:inherit;font-weight:400;color:#5a6a7e}
 @media(max-width:760px){.rash-ctl{grid-template-columns:1fr}.rash-num{white-space:normal}}
+/* блок контактов внизу страниц */
+.call-info{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;max-width:900px;margin:28px auto 0;background:rgba(255,255,255,.08);text-align:left}
+.call-info div{background:var(--navy);padding:16px 20px;display:flex;flex-direction:column;gap:3px}
+.call-info span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f0a060}
+.call-info b{color:#fff;font-size:17px}
+.call-info small{color:#9fb0c2;font-size:13px}.call-info small a{color:#c4cdd8}
+.call-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0!important}
+.call-links a{color:#fff!important;text-decoration:none;border:1px solid rgba(255,255,255,.25);padding:7px 14px;font-size:14px}
+.call-links a:hover{border-color:var(--orange);background:var(--orange)}
+.call .call-clients{max-width:760px;margin:20px auto 0;font-size:13px;color:#9fb0c2}
+@media(max-width:760px){.call-info{grid-template-columns:1fr}}
