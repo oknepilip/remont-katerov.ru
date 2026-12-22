@@ -337,7 +337,7 @@ main:has(.rash){max-width:1560px}.rash .lead{max-width:none}
 @media(max-width:760px){.call-info{grid-template-columns:1fr}}
 
 /* Проверка в конце статьи */
-.text h2[id],.quiz{scroll-margin-top:110px}
+.text h2[id],.quiz,.svc-cta[id]{scroll-margin-top:110px}
 .quiz{background:#fff;border:1px solid var(--line);border-top:4px solid var(--orange);padding:26px 28px;margin:44px 0 36px}
 body.gen .text .quiz h2{margin-top:0}
 .qz-q{border:0;border-top:1px solid var(--line);margin:0;padding:22px 0 20px;min-width:0}
@@ -368,3 +368,4 @@ body.gen .text .qz-result li{margin:0 0 6px}.qz-result a{color:#ffb27d}
 body.gen .text .qz-result ul{margin:0 0 14px}
 .qz-line{grid-column:1/-1;height:6px;background:#33435a;margin-top:6px}.qz-line i{display:block;height:100%;background:var(--orange)}
 @media(max-width:600px){.quiz{padding:20px 18px}.qz-result{grid-template-columns:1fr;padding:20px 18px 22px}.qz-m{flex-basis:100%;padding-left:32px}.qz-bar button{width:100%}}
+body.gen .text .svc-cta h2{color:#fff;margin:0 0 10px}

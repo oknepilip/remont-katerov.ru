@@ -134,7 +134,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/pages.css?v=45">
+<link rel="stylesheet" href="/assets/pages.css?v=46">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -403,7 +403,7 @@ def quiz_block(slug):
             f'<div class="qz-bar" hidden><button type="button" class="qz-go">Показать результат</button><button type="button" class="qz-again" hidden>Пройти ещё раз</button><span class="qz-n" aria-live="polite"></span></div></section>')
 def art_cta(m):
     if "cta" not in m: return ART_CTA
-    return (f'<div class="svc-cta"><h2>{e(m["cta"][0])}</h2><p>{e(m["cta"][1])}</p>'
+    return (f'<div class="svc-cta" id="pomoshch"><h2>{e(m["cta"][0])}</h2><p>{e(m["cta"][1])}</p>'
             f'<p><a class="svc-btn" href="tel:{PHONE}">{PHONE_TXT}</a> <a class="svc-link" href="/ceny/">Все цены →</a></p></div>')
 def art_sources(m):
     if "sources" not in m: return ""
@@ -433,7 +433,7 @@ for slug, m in META.items():
   {quiz_block(slug)}
   {art_sources(m)}
   {art_cta(m)}
-  <div class="lead-form" data-type="article" data-topic="Статья: {e(m['title'])}" data-title="{e(m.get('form_title', 'Нужна помощь с этой неисправностью?'))}"></div>
+  <div class="lead-form" data-type="article" data-topic="Статья: {e(m['title'])}" data-title="{e(m.get('form_title', 'Нужна помощь с этой неисправностью?'))}"{f' data-placeholder="{e(m["form_placeholder"])}"' if "form_placeholder" in m else ""}></div>
   {related(slug, m)}
   <p class="note">{e(m.get('note', ART_NOTE))}</p>
 </article>{MN_JS if has_notes else ''}{QUIZ_JS if os.path.exists(f'tools/articles/{slug}.quiz.json') else ''}"""
