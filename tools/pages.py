@@ -11,6 +11,7 @@ import hashlib
 import os, re, json, html, sys, datetime, collections, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brands_content as B
+import works_text as WT
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://remontkaterov.ru"
@@ -27,7 +28,8 @@ ORG_ID = SITE + "/#business"   # то же описание, что на гла�
 ORG = {"@type": "LocalBusiness", "@id": ORG_ID, "name": "Маньяна Менеджмент", "alternateName": "remontkaterov.ru",
        "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "logo": SITE + "/logo.jpg", "image": SITE + "/hero-photo.png",
        "telephone": PHONE_TXT, "email": "info@mmgmt.ru",
-       "address": {"@type": "PostalAddress", "streetAddress": "Васильевский остров, пассажирский порт «Морской фасад»", "addressLocality": "Санкт-Петербург", "addressRegion": "Санкт-Петербург", "addressCountry": "RU"}}
+       "address": {"@type": "PostalAddress", "streetAddress": "проспект Крузенштерна, 18, пассажирский порт «Морской фасад»", "addressLocality": "Санкт-Петербург", "addressRegion": "Санкт-Петербург", "addressCountry": "RU"},
+       "geo": {"@type": "GeoCoordinates", "latitude": 59.944534, "longitude": 30.178689}, "hasMap": "https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map"}
 
 SITEMAP = []  # (path, priority)
 
@@ -148,7 +150,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
   <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
   <div class="call-info">
     <div><span>Часы работы</span><b>9:00–18:00</b><small>Мы часто на выездах — звоните заранее</small></div>
-    <div><span>Мастерская</span><b>Порт «Морской фасад»</b><small><a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Открыть на карте</a></small></div>
+    <div><span>Мастерская</span><b>Порт «Морской фасад»</b><small>пр. Крузенштерна, 18 · <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Точка на карте</a></small></div>
     <div><span>География</span><b>СПб и Ленобласть</b><small>По договорённости — другие регионы и страны</small></div>
   </div>
   <p class="call-links"><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a><a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>
@@ -247,6 +249,18 @@ for p in projects:
 json.dump(projects, open("projects.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 open("projects.json", "a").write("\n")
 
+def work_text(p):
+    """описание работы из tools/works_text.py → (html, разметка вопросов)"""
+    t = WT.W.get(p["slug"])
+    if not t: return "", []
+    see = next((q for q in projects if q["slug"] == WT.SEE.get(p["slug"])), None)
+    h = "<h2>Что сделали</h2><ul style=\"padding-left:22px;margin-bottom:14px\">" + "".join(f"<li>{e(x)}</li>" for x in t["did"]) + "</ul>"
+    if see: h += f'<p>По теме: <a href="/raboty/{see["slug"]}.html">{e(see["title"])}</a>.</p>'
+    h += f'<h2>Когда это нужно</h2><p>{e(t["when"])}</p><h2>Как делаем и что проверяем</h2><p>{e(t["how"])}</p>'
+    h += "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p>" for q, a in t["qa"])
+    faq = [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["qa"]]}] if t["qa"] else []
+    return h, faq
+
 def brand_of(text):
     t = text.lower()
     for slug, b in B.BRANDS.items():
@@ -280,6 +294,7 @@ for p in projects:
   <p class="lead">{e(p['sub'])}</p>
   {facts(p)}
   <div class="gallery">{''.join(gallery)}</div>
+  {work_text(p)[0]}
   <div class="lead-form" data-type="work" data-topic="Похожая работа: {e(title_txt)}" data-title="Нужна похожая работа?"></div>
   <p>Работу выполнили инженеры remontkaterov.ru в Санкт-Петербурге. Похожие задачи решаем в мастерской и с выездом на борт: <a href="{svc_url}">{svc_name.lower()}</a>.</p>
   {brand_link}
@@ -289,7 +304,7 @@ for p in projects:
     pics = [SITE + "/" + m["dataUrl"] for m in p["media"] if not VIDEO.search(m["dataUrl"])]
     work_ld = {"@type": "Article", "headline": title_txt, "description": p["sub"], "inLanguage": "ru", "author": ORG, "publisher": ORG,
                "mainEntityOfPage": SITE + path, "about": {"@type": "Service", "name": svc_name, "url": SITE + svc_url, "areaServed": "Санкт-Петербург"}, **({"image": pics} if pics else {})}
-    page(path, full_title, desc, body, [crumbs_ld, work_ld], image=img, priority="0.6")
+    page(path, full_title, desc, body, [crumbs_ld, work_ld] + work_text(p)[1], image=img, priority="0.6")
 
 
 # ═══ 2. Статьи базы знаний ═══
@@ -846,7 +861,7 @@ CALC = ('<div class="calc" id="calc"><h2>Калькулятор хранения
 REV = ('<p class="reviews-links">Отзывы о нас: <a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Яндекс Карты</a> · '
        '<a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>')
 HOURS = 'Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее.'
-ADDR = 'Санкт-Петербург, Васильевский остров, пассажирский порт «Морской фасад»'
+ADDR = 'Санкт-Петербург, проспект Крузенштерна, 18, пассажирский порт «Морской фасад»'
 MAP_URL = 'https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map'
 MAP_FRAME = '<div class="map-wrap"><iframe src="https://yandex.ru/map-widget/v1/?ll=30.178689%2C59.944534&z=16&pt=30.178689%2C59.944534%2Cpm2rdm" loading="lazy" title="Мастерская и хранение на карте" allowfullscreen></iframe></div>'
 PRICES = [("Нормо-час работы механика", "от 3 000 ₽"), ("Диагностика двигателя и систем судна", "от 10 000 ₽"),

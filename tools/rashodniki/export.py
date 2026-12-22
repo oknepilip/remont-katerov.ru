@@ -295,8 +295,20 @@ def write_shop(con, snapshot):
     own_parts = {}
     for f in fit.values():
         own_parts.setdefault(f["engine_id"], []).append(f["id"])
+    # Точка в названии значима: DF2.5 и DF25 — разные моторы, но в базе их ключи совпадают (DF25),
+    # и детали DF25 попадали к DF2.5. Такие привязки пропускаем.
+    def names_of(e_):
+        cut = eng[e_]["brand"].upper()
+        return [re.sub(r"[^0-9A-ZА-Я.]", "", n_.upper().removeprefix(cut)) for n_ in [eng[e_]["model"], *aliases.get(e_, [])]]
+    def dot_clash(to_, from_):
+        if to_ == from_:
+            return False
+        A, B_ = set(names_of(to_)), set(names_of(from_))
+        return not (A & B_) and bool({x.replace(".", "") for x in A} & {x.replace(".", "") for x in B_})
     for r in q("SELECT engine_id, fitment_id FROM model_maintenance_fitments"):
         lst = own_parts.setdefault(r["engine_id"], [])
+        if dot_clash(r["engine_id"], fit[r["fitment_id"]]["engine_id"]):
+            continue
         if r["fitment_id"] not in lst:
             lst.append(r["fitment_id"])
     # Групповые записи («DF250AP/300AP/250SS») раскладываем по моделям: их номера добавляем каждой модели
