@@ -1,0 +1,806 @@
+комплект то¦service kit¦保养套件
+деталь комплекта то¦service kit part¦保养套件零件
+комплекты для то¦service kits¦保养套件
+комплект замены масла¦oil change kit¦换油套件
+моторное масло и масляный фильтр¦engine oil and oil filter¦机油和机油滤清器
+моторное масло и масляные фильтры¦engine oil and oil filters¦机油和机油滤清器
+моторное масло и фильтр¦engine oil and filter¦机油和滤清器
+моторное масло¦engine oil¦机油
+моторного масла¦engine oil¦机油
+масляный фильтр двигателя¦engine oil filter¦发动机机油滤清器
+фильтр моторного масла¦engine oil filter¦机油滤清器
+картридж масляного фильтра¦oil filter cartridge¦机油滤芯
+масляный фильтр вставка¦oil filter insert¦机油滤芯
+масляный фильтр¦oil filter¦机油滤清器
+масляного фильтра¦oil filter¦机油滤清器
+масляные фильтры¦oil filters¦机油滤清器
+масляные и топливные фильтры¦oil and fuel filters¦机油和燃油滤清器
+масляных и топливных фильтров¦oil and fuel filters¦机油和燃油滤清器
+прокладка сливной пробки моторного масла¦engine oil drain plug gasket¦机油放油塞垫片
+прокладка сливной пробки¦drain plug gasket¦放油塞垫片
+топливный фильтр низкого давления¦low-pressure fuel filter¦低压燃油滤清器
+топливный фильтр высокого давления¦high-pressure fuel filter¦高压燃油滤清器
+топливный фильтр двигателя¦engine fuel filter¦发动机燃油滤清器
+топливный фильтр пароотделителя¦vapour separator fuel filter¦油气分离器燃油滤清器
+топливный фильтр в сборе¦fuel filter assembly¦燃油滤清器总成
+топливный фильтр навинчиваемый¦spin-on fuel filter¦旋装式燃油滤清器
+топливный фильтр и фильтр грубой очистки¦fuel filter and primary filter¦燃油滤清器和粗滤器
+топливный фильтр и водоотделитель¦fuel filter and water separator¦燃油滤清器和油水分离器
+топливный фильтр¦fuel filter¦燃油滤清器
+топливного фильтра¦fuel filter¦燃油滤清器
+топливных фильтров¦fuel filters¦燃油滤清器
+топливные фильтры¦fuel filters¦燃油滤清器
+основной топливный фильтр¦main fuel filter¦主燃油滤清器
+разборный топливный фильтр¦serviceable fuel filter¦可拆式燃油滤清器
+одноразовый топливный фильтр¦disposable fuel filter¦一次性燃油滤清器
+одноразовый фильтр¦disposable filter¦一次性滤清器
+вставка топливного фильтра¦fuel filter insert¦燃油滤芯
+вставка сепаратора¦separator insert¦分离器滤芯
+вставка опционального предфильтра с отстойником¦insert of the optional pre-filter with sediment bowl¦选装带沉淀杯预滤器滤芯
+опциональный топливный предфильтр с отстойником¦optional fuel pre-filter with sediment bowl¦选装带沉淀杯燃油预滤器
+водоотделяющий топливный фильтр¦water-separating fuel filter¦油水分离燃油滤清器
+комплект топливного фильтра-водоотделителя¦water-separating fuel filter kit¦油水分离燃油滤清器套件
+комплект фильтра-водоотделителя¦water-separating filter kit¦油水分离滤清器套件
+комплекты топливного фильтра¦fuel filter kits¦燃油滤清器套件
+фильтр-водоотделитель¦water-separating filter¦油水分离滤清器
+фильтр-сепаратор¦separator filter¦分离滤清器
+фильтр низкого давления¦low-pressure filter¦低压滤清器
+фильтр высокого давления¦high-pressure filter¦高压滤清器
+фильтр в пароотделителе¦filter in the vapour separator¦油气分离器内滤清器
+фильтр топлива¦fuel filter¦燃油滤清器
+фильтр грубой очистки¦primary filter¦粗滤器
+фильтры грубой и тонкой очистки топлива¦primary and secondary fuel filters¦燃油粗滤器和细滤器
+фильтра тонкой очистки топлива¦secondary fuel filter¦燃油细滤器
+фильтр встроенного бака¦built-in tank filter¦内置油箱滤清器
+встроенный в бак фильтр¦filter built into the tank¦油箱内置滤清器
+встроенный бак¦built-in tank¦内置油箱
+проверка и очистка фильтра по состоянию¦check and clean the filter as needed¦视情况检查和清洗滤清器
+фильтр вентиляции картера¦crankcase ventilation filter¦曲轴箱通风滤清器
+фильтра вентиляции картера¦crankcase ventilation filter¦曲轴箱通风滤清器
+фильтр в картере¦filter in the crankcase¦曲轴箱内滤清器
+воздушный фильтр¦air filter¦空气滤清器
+пламегаситель¦flame arrester¦阻火器
+свечей зажигания¦spark plugs¦火花塞
+свеча зажигания¦spark plug¦火花塞
+свечи зажигания¦spark plugs¦火花塞
+свеча накаливания¦glow plug¦预热塞
+свечи¦spark plugs¦火花塞
+свечей¦spark plugs¦火花塞
+провода зажигания¦ignition leads¦点火线
+комплект высоковольтных проводов¦high-voltage lead set¦高压线套件
+высоковольтные провода¦high-voltage leads¦高压线
+крышка распределителя зажигания¦distributor cap¦分电器盖
+крышка распределителя¦distributor cap¦分电器盖
+бегунок распределителя зажигания¦distributor rotor¦分火头
+бегунок распределителя¦distributor rotor¦分火头
+корпус распределителя и бегунок¦distributor housing and rotor¦分电器壳体和分火头
+противозадирный состав для резьбы свечей¦anti-seize compound for plug threads¦火花塞螺纹防咬剂
+комплект крыльчатки¦impeller kit¦叶轮套件
+крыльчатка водяного насоса¦water pump impeller¦水泵叶轮
+крыльчатка водяной помпы¦water pump impeller¦水泵叶轮
+крыльчатка насоса забортной воды¦raw-water pump impeller¦海水泵叶轮
+крыльчатки насоса забортной воды¦raw-water pump impeller¦海水泵叶轮
+крыльчатки помпы забортной воды¦raw-water pump impeller¦海水泵叶轮
+крыльчатка помпы¦pump impeller¦水泵叶轮
+крыльчатка и корпус водяного насоса¦water pump impeller and housing¦水泵叶轮和壳体
+крыльчатка и корпус водяной помпы¦water pump impeller and housing¦水泵叶轮和壳体
+крыльчатка и корпус помпы¦pump impeller and housing¦水泵叶轮和壳体
+крыльчатки / корпуса водяной помпы¦water pump impeller / housing¦水泵叶轮／壳体
+крыльчатки / корпуса помпы¦pump impeller / housing¦水泵叶轮／壳体
+крыльчатка¦impeller¦叶轮
+крыльчатки¦impeller¦叶轮
+крыльчаткой¦impeller¦叶轮
+комплект водяного насоса¦water pump kit¦水泵套件
+комплект для помпы забортной воды¦raw-water pump kit¦海水泵套件
+комплект помпы¦pump kit¦水泵套件
+ремкомплект насоса¦pump repair kit¦泵维修包
+ремкомплект помпы¦pump repair kit¦水泵维修包
+ремкомплект¦repair kit¦维修包
+прокладка крышки насоса забортной воды¦raw-water pump cover gasket¦海水泵盖垫片
+насоса забортной воды¦raw-water pump¦海水泵
+вода насос картридж¦water pump cartridge¦水泵组件
+насос охлаждения¦cooling pump¦冷却泵
+зубчатый ремень грм¦toothed timing belt¦正时齿形带
+ремень грм¦timing belt¦正时皮带
+ремня грм¦timing belt¦正时皮带
+ремнём грм¦timing belt¦正时皮带
+приводной ремень генератора¦alternator drive belt¦发电机驱动皮带
+ремень генератора¦alternator belt¦发电机皮带
+ремень и натяжитель¦belt and tensioner¦皮带和张紧器
+приводной ремень¦drive belt¦传动皮带
+приводные ремни¦drive belts¦传动皮带
+ремень привода¦drive belt¦传动皮带
+ремни циркуляционного насоса и компрессора¦circulation pump and compressor belts¦循环泵和压缩机皮带
+поликлиновый ремень¦poly-V belt¦多楔带
+поликлиновой ремень¦poly-V belt¦多楔带
+клиновой ремень¦V-belt¦三角皮带
+ремень¦belt¦皮带
+ремня¦belt¦皮带
+ремни¦belts¦皮带
+ремней¦belts¦皮带
+ремнём¦belt¦皮带
+термостат уплотнительное кольцо¦thermostat O-ring¦节温器 O 形圈
+комплект термостата¦thermostat kit¦节温器套件
+прокладка термостата¦thermostat gasket¦节温器垫片
+крышки термостата¦thermostat cover¦节温器盖
+термостат¦thermostat¦节温器
+термостата¦thermostat¦节温器
+термостаты¦thermostats¦节温器
+термостатов¦thermostats¦节温器
+охлаждающая жидкость¦coolant¦冷却液
+замкнутый контур охлаждения¦closed cooling circuit¦闭式冷却回路
+антифриз¦antifreeze¦防冻液
+трансмиссионное масло¦gear oil¦齿轮油
+гур и¦power steering and¦动力转向和
+гур¦power steering¦动力转向
+гидроусилитель¦power steering¦动力转向
+цинковый анод двигателя¦engine zinc anode¦发动机锌阳极
+цинковые аноды¦zinc anodes¦锌阳极
+цинковый¦zinc¦锌
+протекторный анод¦sacrificial anode¦牺牲阳极
+протекторных анодов¦sacrificial anodes¦牺牲阳极
+наружный анод и анод крышки термостата¦external anode and thermostat cover anode¦外部阳极和节温器盖阳极
+наружные аноды и аноды крышки термостата / головки¦external anodes and thermostat cover / head anodes¦外部阳极和节温器盖／缸盖阳极
+только аноды крышки выхлопа, крышки водяного канала и крышки регулятора-выпрямителя¦only the anodes of the exhaust cover, water passage cover and regulator-rectifier cover¦仅排气盖、水道盖和稳压整流器盖的阳极
+только аноды крышки выхлопа¦only exhaust cover anodes¦仅排气盖阳极
+крышки водяного канала и крышки регулятора-выпрямителя¦water passage cover and regulator-rectifier cover¦水道盖和稳压整流器盖
+наружные аноды¦external anodes¦外部阳极
+наружный анод¦external anode¦外部阳极
+аноды вне двигателя¦anodes outside the engine¦发动机外阳极
+аноды двигателя¦engine anodes¦发动机阳极
+аноды охладителя наддува¦charge air cooler anodes¦中冷器阳极
+анодов теплообменника и охладителя¦heat exchanger and cooler anodes¦热交换器和冷却器阳极
+анод под ремнём грм¦anode under the timing belt¦正时皮带下阳极
+анод выпускного коллектора¦exhaust manifold anode¦排气歧管阳极
+аноды и провода уравнивания потенциалов¦anodes and bonding wires¦阳极和等电位连接线
+уплотнение анода¦anode seal¦阳极密封
+расположение анода указано в сноске таблицы¦the anode location is given in the table footnote¦阳极位置见表格脚注
+анод¦anode¦阳极
+аноды¦anodes¦阳极
+анодов¦anodes¦阳极
+анода¦anode¦阳极
+комплект прокладок силовой головки¦powerhead gasket set¦动力头垫片套件
+прокладка¦gasket¦垫片
+уплотнительное кольцо¦O-ring¦O 形圈
+уплотнительным кольцом¦O-ring¦O 形圈
+уплотнение¦seal¦密封
+сопутствующая деталь или инструмент¦related part or tool¦相关零件或工具
+инструмент¦tool¦工具
+проверка, регулировка, замена¦check, adjust, replace¦检查、调整、更换
+проверка, замена¦check, replace¦检查、更换
+проверка, регулировка¦check, adjust¦检查、调整
+проверка и регулировка¦check and adjust¦检查和调整
+проверка и очистка¦check and clean¦检查和清洗
+осмотр и очистка¦inspect and clean¦检查和清洗
+осмотр, замена по состоянию¦inspect, replace as needed¦检查，视情况更换
+осмотр и замена по состоянию¦inspect and replace as needed¦检查并视情况更换
+проверка опция деталь¦check (optional part)¦检查（选装件）
+опция деталь¦optional part¦选装件
+замена при необходимости¦replace if necessary¦必要时更换
+заменить при необходимости¦replace if necessary¦必要时更换
+замена при повреждении согласно¦replace if damaged as per¦损坏时按要求更换
+заменить по состоянию¦replace as needed¦视情况更换
+замена по состоянию¦replace as needed¦视情况更换
+по состоянию¦as needed¦视情况
+осмотр на коррозию¦inspect for corrosion¦检查腐蚀
+осмотр термостата на коррозию, состояние пружины и закрытие¦inspect the thermostat for corrosion, spring condition and closing¦检查节温器腐蚀、弹簧状态和关闭情况
+осмотр пружины, проверка на коррозию и закрытие¦inspect the spring, check for corrosion and closing¦检查弹簧、腐蚀和关闭情况
+коррозия, пружина, закрытие при комнатной температуре¦corrosion, spring, closing at room temperature¦腐蚀、弹簧、室温下关闭情况
+осмотр крыльчатки¦impeller inspection¦叶轮检查
+осмотр свечей¦spark plug inspection¦火花塞检查
+осмотр¦inspect¦检查
+очистить и продуть топливный фильтр¦clean and blow out the fuel filter¦清洗并吹净燃油滤清器
+очистить свечи и проверить состояние¦clean the plugs and check their condition¦清洗火花塞并检查状态
+осмотреть и очистить свечи¦inspect and clean the plugs¦检查并清洗火花塞
+осмотреть приводной ремень и проверить натяжение¦inspect the drive belt and check tension¦检查传动皮带及张力
+осмотреть аноды¦inspect the anodes¦检查阳极
+проверить износ и¦check wear and¦检查磨损并
+проверить, очистить, отрегулировать и¦check, clean, adjust and¦检查、清洗、调整并
+проверить¦check¦检查
+очистка, регулировка и¦clean, adjust and¦清洗、调整并
+очистка¦clean¦清洗
+очистить¦clean¦清洗
+отрегулировать и¦adjust and¦调整并
+регулировка и¦adjust and¦调整并
+регулировка¦adjust¦调整
+проверка топливного фильтра на загрязнение¦check the fuel filter for dirt¦检查燃油滤清器污染情况
+проверка состояния крыльчатки¦impeller condition check¦检查叶轮状态
+проверка состояния ремня¦belt condition check¦检查皮带状态
+проверка¦check¦检查
+обслуживание крыльчатки¦service the impeller of the¦保养叶轮
+замена¦replace¦更换
+заменить масляный фильтр при смене моторного масла¦replace the oil filter when changing the engine oil¦更换机油时更换机油滤清器
+заменить¦replace¦更换
+слив воды из фильтра и предфильтра¦drain water from the filter and pre-filter¦排出滤清器和预滤器中的水
+слив воды¦drain water¦排水
+первая замена¦first replacement¦首次更换
+после первой замены¦after the first replacement¦首次更换后
+после первого обслуживания¦after the first service¦首次保养后
+в агрессивной воде проверять чаще¦check more often in aggressive water¦腐蚀性水域中应更频繁检查
+в солёной воде проверять чаще¦check more often in salt water¦盐水中应更频繁检查
+чаще в солёной воде¦more often in salt water¦盐水中应更频繁
+в солёной воде¦in salt water¦盐水中
+раньше при перегреве или снижении давления воды¦earlier if overheating or water pressure drops¦过热或水压下降时提前更换
+при перегреве или снижении давления воды заменять раньше¦replace earlier if overheating or water pressure drops¦过热或水压下降时提前更换
+раньше по указанию изготовителя фильтра¦earlier if the filter maker says so¦按滤清器厂家要求可提前
+при потере мощности заменить раньше¦replace earlier if power drops¦功率下降时提前更换
+также проверить при потере мощности¦also check if power drops¦功率下降时也应检查
+при загрязнённом топливе менять раньше¦change earlier with dirty fuel¦燃油污染时提前更换
+при тяжёлой эксплуатации чаще менять масло¦change the oil more often in hard use¦重负荷使用时更频繁换油
+при падении мощности фильтр меняют раньше срока¦if power drops, the filter is changed early¦功率下降时提前更换滤清器
+только тяжёлые условия эксплуатации¦heavy-duty use only¦仅限重负荷工况
+также при подготовке к межсезонью¦also when preparing for lay-up¦季间封存准备时同样进行
+та же операция при подготовке к межсезонью¦the same job when preparing for lay-up¦季间封存准备时进行同样操作
+производитель также рекомендует замену при ежегодной зимней консервации¦the maker also recommends replacement at the yearly winterising¦厂家还建议每年冬季封存时更换
+по необходимости¦as necessary¦按需
+первое то через¦first service at¦首次保养：
+первое то¦first service¦首次保养
+обкатка¦running-in¦磨合
+порядок замены на¦replacement procedure on¦更换步骤见
+два проточных фильтра в масловозвратных линиях воздушного компрессора¦two in-line filters in the oil return lines of the air compressor¦空压机回油管路中的两个直通滤清器
+моторный фильтр низкого давления и установленный на лодке водоотделитель, при наличии¦engine low-pressure filter and the boat-mounted water separator, if fitted¦发动机低压滤清器及船上油水分离器（如有）
+при наличии¦if fitted¦如有
+между насосом низкого давления и пароотделителем¦between the low-pressure pump and the vapour separator¦低压泵与油气分离器之间
+противокоррозионная система¦anti-corrosion system¦防腐系统
+защита от коррозии¦corrosion protection¦防腐
+календарный срок расходится¦the calendar intervals differ¦日历间隔不一致
+год в заголовке таблицы¦year in the table heading¦年（表头）
+года в описании операции¦years in the job description¦年（操作说明）
+отметка¦mark¦标记
+в графе¦in the column¦列
+натяжение ремня¦belt tension¦皮带张力
+натяжение ремней¦belt tension¦皮带张力
+износ и натяжение¦wear and tension of the¦磨损和张力：
+натяжение¦tension¦张力
+состояние¦condition¦状态
+по табличке¦on the plate¦（铭牌）
+об/мин¦rpm¦转/分
+график на¦chart on¦图表见
+сетка работ на¦job chart on¦工作表见
+применяется более ранний срок¦the earlier limit applies¦以较早期限为准
+судовой¦marine¦船用
+сменный патрон¦replaceable cartridge of the¦可更换滤芯：
+топливного предфильтра¦fuel pre-filter¦燃油预滤器
+очистка предфильтра по пункту¦clean the pre-filter as per item¦按条目清洗预滤器：
+предфильтра¦pre-filter¦预滤器
+предфильтр¦pre-filter¦预滤器
+первичный фильтр¦primary filter¦初级滤清器
+элемент первичного фильтра¦primary filter element¦初级滤芯
+элемент модуля¦module element¦模块滤芯
+для двигателей с корпусом¦for engines with the housing of the¦适用于带有以下壳体的发动机：
+на судовых двигателях комплектацию фильтра сверяем¦on marine engines we check the filter version¦船用发动机须核对滤清器配置
+ставится с апреля¦fitted from April¦自 4 月起安装，
+судовых дизелей¦marine diesels¦船用柴油机
+дилер¦dealer¦经销商
+учитывать указанные поколения и суффиксы¦mind the generations and suffixes listed¦注意所列代次和后缀
+и поколение из заголовка таблицы¦and generation from the table heading¦及表头中的代次
+применимость по списку производителя¦applicability as per the maker’s list¦适用性按厂家清单
+применимость из перечня¦applicability from the list of¦适用性依据清单：
+точную модификацию сверить по номеру двигателя¦check the exact version by engine number¦按发动机编号核对确切型号
+историческая редакция¦historical edition¦历史版本
+для крыльчатки и ремня сверить вариант и примечание к позиции¦for the impeller and belt check the variant and the note to the item¦叶轮和皮带请核对型式及条目备注
+серия по перечню¦series as per the list¦系列按清单
+сверить точный индекс двигателя¦check the exact engine index¦核对发动机确切代号
+серия по каталогу¦series as per the catalogue¦系列按目录
+сверить модификацию и исполнение узла¦check the version and unit design¦核对型号和部件规格
+сверить исполнение узла¦check the unit design¦核对部件规格
+опция по каталогу¦option as per the catalogue¦目录选装件
+исполнение по руководству¦version as per the manual¦规格按手册
+строка все в каталоге¦“all” row in the catalogue¦目录“全部”行
+номер по каталогу импортёра¦number from the importer’s catalogue¦进口商目录编号
+для этой мощности и серии¦for this power and series¦适用于该功率和系列
+сверить исполнение и снятую деталь¦check the version and the removed part¦核对规格和拆下的零件
+сверить серийный номер¦check the serial number¦核对序列号
+количество сверить по точной версии двигателя¦check the quantity for the exact engine version¦数量按发动机确切版本核对
+исполнение с картриджным фильтром¦version with a cartridge filter¦带滤芯式滤清器的规格
+исполнение с ремнём¦version with belt¦带皮带的规格
+исполнение с¦version with¦规格，带
+исполнение¦version¦规格
+исполнения¦version¦规格
+по таблице¦as per the table¦按表
+первая строка таблицы для¦first table row for¦表格首行，适用于
+вторая строка таблицы для¦second table row for¦表格第二行，适用于
+граница двух диапазонов в таблице совпадает¦the boundary of the two ranges in the table coincides¦表中两个范围的边界重合
+помета¦note¦备注
+только в приложении¦only in the appendix¦仅在附录中
+область применимости¦scope of application¦适用范围
+навинчиваемый корпус¦spin-on housing¦旋装式壳体
+проточный корпус¦in-line housing¦直通式壳体
+навинчиваемый¦spin-on¦旋装式
+проточный фильтр¦in-line filter¦直通滤清器
+пластиковый корпус фильтра¦plastic filter housing¦塑料滤清器壳体
+металлический корпус фильтра¦metal filter housing¦金属滤清器壳体
+с выносным креплением¦with remote mount¦分体安装
+прямая передача¦direct drive¦直接传动
+или основная коробка¦or main gearbox¦或主齿轮箱
+редуктор¦gearbox¦齿轮箱
+поперечный штифт в сквозном отверстии¦cross pin in a through hole¦通孔横销
+крышка пластина с¦cover plate with¦盖板，带
+винтами¦screws¦颗螺钉
+с прорезью в валу или¦with a slot in the shaft or¦轴上带槽或
+по каталогу¦as per the catalogue¦按目录
+ранние модели¦early models¦早期型号
+поздние¦late¦后期
+ранние¦early¦早期
+все стационарные¦all inboard¦所有内置
+пресная вода/забортная вода¦fresh water / raw water¦淡水／海水
+пресная/забортная вода¦fresh / raw water¦淡水／海水
+солоноватая и морская вода¦brackish and sea water¦半咸水和海水
+пресная вода¦fresh water¦淡水
+забортная вода¦raw water¦海水
+забортной воды¦raw water¦海水
+в таблице указан¦the table states¦表中标明
+в таблице¦in the table¦见表
+официальная таблица комплектов то¦official service kit table¦官方保养套件表
+сервисные комплекты на¦service kits for¦保养套件：
+состав комплектов¦kit contents¦套件内容
+каталог расходников¦consumables catalogue¦耗材目录
+все указанные годы¦all years listed¦所有列出年份
+без ограничения серийного номера¦no serial number limit¦无序列号限制
+все модели¦all models¦所有型号
+модельного года¦model year¦年款
+модельный год¦model year¦年款
+серийные номера¦serial numbers¦序列号
+серийный номер от¦serial number from¦序列号自
+серийный номер до¦serial number up to¦序列号至
+серийный номер¦serial number¦序列号
+серийный группа¦serial group¦序列组
+от серийного номера¦from serial number¦自序列号
+до серийного номера¦up to serial number¦至序列号
+с серийного номера¦from serial number¦自序列号
+серийного номера¦serial number¦序列号
+включительно¦inclusive¦（含）
+с/н¦s/n¦序列号
+и ниже¦and below¦及以下
+и выше¦and above¦及以上
+и новее¦and newer¦及更新
+начиная с¦starting from¦自
+по декларации руководства¦as stated in the manual¦（手册声明）
+ограничивает карбюраторную серию сверху номером¦limits the carburettor series to number¦将化油器系列上限定为编号
+карбюраторный¦carburettor¦化油器式
+карбюратор двигатели с¦carburettor engines with¦化油器发动机，带
+карбюратор двигатели¦carburettor engines¦化油器发动机
+двигатели с топливный фильтр¦engines with a fuel filter¦带燃油滤清器的发动机
+двигатели с¦engines with¦发动机，带
+двигатели¦engines¦发动机
+выносной масло¦remote oil¦分体机油滤
+охлаждение топливо¦cooling, fuel¦冷却，燃油
+охлаждение¦cooling¦冷却
+кроме¦except¦除外
+веб-каталог¦web catalogue¦网络目录
+источник производителя¦maker’s source¦厂家来源
+не все схемы¦not all diagrams¦非全部图
+впускной коллектор и топливный насос¦intake manifold and fuel pump¦进气歧管和燃油泵
+впускные и выпускные клапаны¦intake and exhaust valves¦进排气门
+впуск/выпуск клапаны¦intake/exhaust valves¦进/排气门
+впуск и выпуск клапаны¦intake and exhaust valves¦进排气门
+выпуск крышки¦exhaust covers¦排气盖
+блок цилиндров/коленвал/поршень¦cylinder block/crankshaft/piston¦缸体/曲轴/活塞
+блок цилиндров и крышки¦cylinder block and covers¦缸体和端盖
+блок цилиндров и картер¦cylinder block and crankcase¦缸体和曲轴箱
+блок цилиндров и торцевая крышка¦cylinder block and end cap¦缸体和端盖
+блок цилиндров и кронштейн катушек¦cylinder block and coil bracket¦缸体和线圈支架
+блок цилиндров и термостат¦cylinder block and thermostat¦缸体和节温器
+правый блок цилиндров / маслоохладитель¦starboard cylinder block / oil cooler¦右侧缸体／机油冷却器
+правого блока цилиндров¦starboard cylinder block¦右侧缸体
+блок цилиндров / головка¦cylinder block / head¦缸体／缸盖
+блок цилиндров¦cylinder block¦缸体
+головка блока цилиндров/блок¦cylinder head/block¦缸盖/缸体
+крышка-распредвал и головка блока цилиндров¦camshaft cover and cylinder head¦凸轮轴盖和缸盖
+головка блока и распредвал¦cylinder head and camshaft¦缸盖和凸轮轴
+головка блока цилиндров¦cylinder head¦缸盖
+лепестковый клапан и головка блока¦reed valve and cylinder head¦簧片阀和缸盖
+у цилиндра и головки¦at the cylinder and head¦气缸和缸盖处
+корпус редуктора детали¦gearcase parts¦齿轮箱零件
+корпус редуктора в сборе¦gearcase assembly¦齿轮箱总成
+корпус редуктора привод¦gearcase, drive¦齿轮箱，传动
+корпус редуктора¦gearcase¦齿轮箱
+ведущий вал корпус¦driveshaft housing¦传动轴壳体
+ведущий вал гайка¦driveshaft nut¦传动轴螺母
+ведущий вал¦driveshaft¦传动轴
+привод вал и цапфа держатель¦driveshaft and bearing carrier¦传动轴和轴承座
+привод вал¦driveshaft¦传动轴
+гребной вал¦propeller shaft¦螺旋桨轴
+передаточное число¦gear ratio¦传动比
+зубьев шестерня шестерня¦-tooth gear¦齿齿轮
+обратное вращение¦counter rotation¦反向旋转
+стандартное вращение¦standard rotation¦标准旋转
+стандарт/обратное вращение¦standard/counter rotation¦标准/反向旋转
+левое вращение¦left-hand rotation¦左旋
+короткий¦short¦短
+длинный¦long¦长
+обратное¦counter¦反向
+карбюратор и топливо система¦carburettor and fuel system¦化油器和燃油系统
+топливная система детали¦fuel system parts¦燃油系统零件
+топливо система детали¦fuel system parts¦燃油系统零件
+топливо подача система¦fuel supply system¦供油系统
+топливная система¦fuel system¦燃油系统
+топливоподача¦fuel supply¦供油
+топливо бак в сборе¦fuel tank assembly¦油箱总成
+топливо бак¦fuel tank¦油箱
+топливо шланг разводка¦fuel hose routing¦燃油管布置
+топливопроводы и карбюратор¦fuel lines and carburettor¦燃油管路和化油器
+топливопроводы¦fuel lines¦燃油管路
+топливный насос и топливопроводы¦fuel pump and fuel lines¦燃油泵和燃油管路
+топливный насос и топливопровод¦fuel pump and fuel line¦燃油泵和燃油管路
+топливный насос и топливный фильтр¦fuel pump and fuel filter¦燃油泵和燃油滤清器
+топливный насос и карбюратор¦fuel pump and carburettor¦燃油泵和化油器
+топливный насос в сборе¦fuel pump assembly¦燃油泵总成
+топливный насос¦fuel pump¦燃油泵
+шланги топливного модуля¦fuel module hoses¦燃油模块软管
+шланги и модуль¦hoses and module¦软管和模块
+разводка шлангов¦hose routing¦软管布置
+сепаратор паров шланг разводка¦vapour separator hose routing¦油气分离器软管布置
+детали сепаратора паров¦vapour separator parts¦油气分离器零件
+сепаратор паров¦vapour separator¦油气分离器
+карбюраторы¦carburettors¦化油器
+карбюратор¦carburettor¦化油器
+тнвд¦injection pump¦高压油泵
+распредвал и масляный насос¦camshaft and oil pump¦凸轮轴和机油泵
+распредвал / масляный насос¦camshaft / oil pump¦凸轮轴／机油泵
+масляный насос / распредвал¦oil pump / camshaft¦机油泵／凸轮轴
+система смазки¦lubrication system¦润滑系统
+гидроподъём / цилиндр рулевого¦power trim / steering cylinder¦液压起翘／转向油缸
+гидроподъём / транцевый узел¦power trim / transom unit¦液压起翘／艉板组件
+гидроподъём в сборе¦power trim assembly¦液压起翘总成
+детали гидроподъёма¦power trim parts¦液压起翘零件
+гидроподъём и¦power trim and¦液压起翘和
+гидроподъём¦power trim¦液压起翘
+ручной подъём¦manual tilt¦手动起翘
+помощь¦assist¦助力
+струбцины¦clamp brackets¦夹持支架
+струбцина¦clamp bracket¦夹持支架
+транцевый кронштейн¦transom bracket¦艉板支架
+транец кронштейны¦transom brackets¦艉板支架
+аксессуары¦accessories¦附件
+прочие детали и¦other parts and¦其他零件和
+водомётный блок¦jet unit¦喷水推进单元
+водомётный узел¦jet unit¦喷水推进单元
+выносной управление¦remote control¦远程操控
+ручной стартер стартер¦manual starter¦手拉启动器
+стартер / масляный фильтр / датчики¦starter / oil filter / sensors¦起动机／机油滤清器／传感器
+стартер с маркировкой¦starter marked¦起动机，标记
+стартер и катушки зажигания¦starter and ignition coils¦起动机和点火线圈
+стартер¦starter¦起动机
+зажигание и электрооборудование¦ignition and electrics¦点火和电气
+электрооборудование¦electrics¦电气
+электрический¦electric¦电动
+выключатель¦switch¦开关
+и зажигание катушка¦and ignition coil¦和点火线圈
+зажигание¦ignition¦点火
+узел управления зажиганием¦ignition control unit¦点火控制单元
+катушка зажигания / регулятор напряжения¦ignition coil / voltage regulator¦点火线圈／电压调节器
+катушка зажигания и блок коммутации¦ignition coil and switch box¦点火线圈和点火模块
+статор и катушка зажигания¦stator and ignition coil¦定子和点火线圈
+маховик и катушка зажигания¦flywheel and ignition coil¦飞轮和点火线圈
+маховик¦flywheel¦飞轮
+плита катушек в сборе¦coil plate assembly¦线圈板总成
+плита катушек¦coil plate¦线圈板
+плита статора в сборе¦stator plate assembly¦定子板总成
+адаптерная плита¦adapter plate¦转接板
+адаптер магнето в сборе¦magneto adapter assembly¦磁电机转接件总成
+магнето в сборе¦magneto assembly¦磁电机总成
+распределитель адаптер и направляющая в сборе¦distributor adapter and guide assembly¦分电器转接件和导向件总成
+адаптер распределителя и вертикальная тяга¦distributor adapter and vertical link¦分电器转接件和垂直拉杆
+распределитель в сборе¦distributor assembly¦分电器总成
+в сборе¦assembly¦总成
+крепление генератора и натяжителя ремня¦alternator and belt tensioner mount¦发电机和皮带张紧器支架
+генератор и детали¦alternator and parts of the¦发电机及零件：
+генератор¦alternator¦发电机
+клапан давления / крепление термостата¦pressure valve / thermostat mount¦压力阀／节温器座
+крепление¦mount¦支架
+нижний блок прокладка комплект детали¦lower unit gasket kit parts¦下部总成垫片套件零件
+старое исполнение¦old version¦旧款
+литой насос корпус¦cast pump housing¦铸造泵壳
+съёмный насос корпус¦removable pump housing¦可拆泵壳
+датчик¦sensor¦传感器
+отливка¦casting¦铸件
+бельгия¦Belgium¦比利时
+галлона¦gallon¦加仑
+морской¦marine¦船用
+деталировка¦breakdown¦分解图
+каждые¦every¦每
+раз в¦once every¦每
+однократно, на¦once, at¦一次，在
+на отметке¦at¦在
+мч¦h¦小时
+мес¦months¦个月
+дн¦days¦天
+часов¦hours¦小时
+ч¦h¦小时
+года¦years¦年
+год¦year¦年
+годы¦years¦年份
+лет¦years¦年
+гг¦¦年
+г¦¦年
+поз¦item¦位置
+стр¦p¦页
+гл¦ch¦章
+шт¦pcs¦件
+упаковка¦pack¦包装
+комплект¦kit¦套件
+комплекта¦kit¦套件
+малый¦small¦小
+большой¦large¦大
+нижняя¦lower¦下部
+кольцо¦ring¦圈
+наружные¦external¦外部
+внутренние¦internal¦内部
+внутри двигателя¦inside the engine¦发动机内
+сторона низкого давления¦low-pressure side¦低压侧
+сторона высокого давления¦high-pressure side¦高压侧
+теплообменника¦heat exchanger¦热交换器
+выхлопа и привода¦exhaust and drive¦排气和尾机
+реверс-редуктора¦reversing gearbox¦倒顺车齿轮箱
+сепаратор¦separator¦分离器
+насос¦pump¦泵
+привод¦drive¦传动
+для¦for¦适用于
+только¦only¦仅
+без¦without¦无
+с¦with¦带
+со¦with¦带
+от¦from¦自
+до¦up to¦至
+и¦and¦和
+или¦or¦或
+по¦as per¦按
+на¦on¦在
+в¦in¦在
+из¦from¦来自
+к¦to¦至
+при¦when¦时
+то¦service¦保养
+все¦all¦所有
+и ещё¦and¦及另外
+и другие¦and others¦等
+других¦others¦其他
+модели¦models¦型号
+модель¦model¦型号
+опция¦option¦选装
+серия¦series¦系列
+каталог¦catalogue¦目录
+каталога¦catalogue¦目录
+каталоге¦catalogue¦目录
+руководство по эксплуатации двигателей¦operating manual for engines¦发动机使用手册
+руководство по эксплуатации¦operating manual¦使用手册
+документация базового двигателя¦base engine documentation¦基础发动机资料
+инструкция¦manual¦说明书
+узел на схеме¦unit on the diagram¦图中部件
+узел¦unit¦部件
+редакция¦edition¦版本
+версия¦version¦版本
+позиция¦item¦位置
+см³¦cc¦cc
+см¦see¦见
+мм¦mm¦毫米
+мкм¦µm¦微米
+искровой промежуток¦spark gap¦火花塞间隙
+зазор¦gap¦间隙
+тактный¦-stroke¦冲程
+карб¦carb¦化油器
+расходники¦consumables¦耗材
+корпус¦housing¦壳体
+корпуса¦housing¦壳体
+одинаковый¦same¦相同
+заднее расположение¦rear location¦后置
+переднее¦front¦前置
+альтернативный¦alternative¦替代
+оригинальный¦original¦原厂
+стандартный¦standard¦标准
+стандартная¦standard¦标准
+круглый¦round¦圆形
+квадратный¦square¦方形
+основной¦main¦主
+защитный¦protective¦防护
+немецкий¦German¦德国
+правое¦right¦右
+левое¦left¦左
+первичный¦primary¦初级
+элемент¦element¦滤芯
+артикул¦part number¦零件号
+артикулы¦part numbers¦零件号
+предыдущие¦previous¦旧
+байпасный¦bypass¦旁通
+выносной¦remote¦分体
+дизельного¦diesel¦柴油
+транца¦transom¦艉板
+триммера¦trim¦起翘
+нагнетателя¦supercharger¦增压器
+вентиляции¦ventilation¦通风
+картера¦crankcase¦曲轴箱
+выпуск¦output¦生产
+начало выпуска¦production start¦开始生产
+заводской¦factory¦出厂
+диапазон¦range¦范围
+группа¦group¦组
+деталь¦part¦零件
+детали¦parts¦零件
+деталей¦parts¦零件
+двигателя¦engine¦发动机
+двигатель¦engine¦发动机
+сверить¦check¦核对
+сверять¦check¦核对
+уточняется¦to be confirmed¦待确认
+также¦also¦另
+указан¦stated¦标明
+указанной¦stated¦标明的
+сменный¦replaceable¦可更换
+редуктора¦gearbox¦齿轮箱
+масла¦oil¦机油
+масляного¦oil¦机油
+топлива¦fuel¦燃油
+топливный¦fuel¦燃油
+фильтра¦filter¦滤清器
+фильтр¦filter¦滤清器
+насоса¦pump¦泵
+водяного¦water¦水
+водяной¦water¦水
+воды¦water¦水
+цилиндров¦cylinders¦缸
+вставка¦insert¦滤芯
+водоотделителя¦water separator¦油水分离器
+водоотделитель¦water separator¦油水分离器
+пароотделителя¦vapour separator¦油气分离器
+свечи в комплекте¦plugs in the kit¦套件内火花塞
+в комплекте¦in the kit¦套件内
+набор платиновых¦set of platinum¦铂金套装：
+условия¦conditions¦条件
+работ¦jobs¦作业
+технические данные¦technical data¦技术数据
+технических характеристик¦specifications¦技术参数
+спецификации¦specification¦规格
+спецификация¦specification¦规格
+комплектация¦configuration¦配置
+ведомости¦list¦清单
+раздел¦section¦章节
+разделу¦section¦章节
+страница¦page¦页
+странице¦page¦页
+таблица¦table¦表
+таблице¦table¦表
+таблицы¦table¦表
+списку¦list¦清单
+перечню¦list¦清单
+указанного¦stated¦标明的
+здесь¦here¦此处
+более¦more¦更
+май¦May¦5 月
+апреля¦April¦4 月
+место установки¦place of fitting¦安装位置
+конструкции¦design¦结构
+устанавливается¦is fitted¦安装
+установленный¦fitted¦已安装
+лодке¦boat¦船
+судна¦vessel¦船舶
+оснащение¦equipment¦装备
+тип¦type¦类型
+системой¦system¦系统
+системы¦system¦系统
+топливной¦fuel¦燃油
+топливном¦fuel¦燃油
+модуле¦module¦模块
+модуля¦module¦模块
+конфигурацию¦configuration¦配置
+схема¦diagram¦图
+схеме¦diagram¦图
+форму¦shape¦形状
+допускается¦allowed¦允许
+фильтрующий¦filter¦过滤
+пользователя¦user¦用户
+сервисная книжка¦service book¦保养手册
+смесь пропиленгликоля и дистиллированной воды¦mix of propylene glycol and distilled water¦丙二醇与蒸馏水混合液
+пропиленгликоля¦propylene glycol¦丙二醇
+дистиллированной¦distilled¦蒸馏
+в тексте¦in the text¦文中
+опечатка¦misprint¦印刷错误
+точной¦exact¦确切
+указания¦note¦说明
+данного¦this¦该
+клапанной¦valve¦气门
+прежние¦former¦旧
+навесных агрегатов¦ancillaries¦附件
+агрегатов¦ancillaries¦附件
+под капотом¦under the cowl¦罩壳下
+капотом¦cowl¦罩壳
+ливны¦Livny¦Livny
+автоагрегат¦Avtoagregat¦Avtoagregat
+дифа¦DIFA¦DIFA
+лдкя¦LDKYa¦LDKYa
+фт¦FT¦FT
+рэ¦manual¦手册
+ямз¦YaMZ¦YaMZ
+не¦NE¦NE
+бе¦BE¦BE
+де¦DE¦DE
+бв¦BV¦BV
+бл¦BL¦BL
+бк¦BK¦BK
+дк¦DK¦DK
+ди¦DI¦DI
+нд¦ND¦ND
+д¦D¦D
+н¦N¦N
+м¦M¦M
+б¦B¦B
+а¦A¦A
+л¦L¦L
+у¦at¦处
+указанные¦stated¦标明的
+поз.¦item¦第
+стр.¦p.¦页
+гл.¦ch.¦章
+мес.¦months¦个月
+дн.¦days¦天
+шт.¦pcs¦件
+г.¦¦年
+гг.¦¦年
+моточасов¦running hours¦运行小时
+редакции¦edition¦版本
+свеча¦spark plug¦火花塞
+свечи¦spark plug¦火花塞
+помпы¦pump¦水泵
+количество на двигатель¦quantity per engine¦每台发动机数量
+количество¦quantity¦数量
+проточный¦in-line¦直通式
+по заводской табличке¦on the factory plate¦（出厂铭牌）
+табличке¦plate¦铭牌
+обозначение изготовителя свечи¦plug maker’s designation¦火花塞厂家型号
+характеристик¦specifications¦参数
+номер двигателя и снятой детали¦engine number and the removed part¦发动机编号和拆下的零件
+номер¦number¦编号
+номера¦numbers¦编号
+пробки¦plug¦螺塞
+картридж¦cartridge¦滤芯
+комплект ремонта¦repair kit¦维修包
+ремонта¦repair¦维修
+прокладка клапанной крышки¦valve cover gasket¦气门室盖垫片
+прокладка корпуса термостата¦thermostat housing gasket¦节温器壳体垫片
+крышки¦cover¦盖
+теплообменник¦heat exchanger¦热交换器
+расположение¦location¦位置
+переднее расположение¦front location¦前置
+вращение¦rotation¦旋转
+правое вращение¦right-hand rotation¦右旋
+защитный анод блока¦block protective anode¦缸体防护阳极
+блока¦block¦缸体
+схема цилиндров¦cylinder diagram¦气缸图
+комплект обслуживания дизельного двигателя¦diesel engine service kit¦柴油机保养套件
+обслуживания¦service¦保养
+сменный элемент первичного топливного фильтра с водоотделителем, при наличии данного фильтра¦replaceable element of the primary fuel filter with water separator, if this filter is fitted¦初级燃油滤清器（带油水分离器）滤芯，如装有该滤清器
+набор¦set¦套件
+приложении¦appendix¦附录
+термостат пресноводного контура¦fresh-water circuit thermostat¦淡水回路节温器
+строка¦row¦行
+комплект расходных деталей¦consumables kit¦耗材套件
+привод и серийный диапазон по таблице¦drive and serial range as per the table¦驱动和序列范围按表
+серийный¦serial¦序列
+термостат в сборе с корпусом¦thermostat assembly with housing¦节温器总成（含壳体）
+руководство по эксплуатации базовых двигателей¦base engine operating manual¦基础发动机使用手册
+перечень деталей¦parts list¦零件清单
+на двигателе¦on the engine¦发动机上
+обозначения и прежние номера из источников. проверять ограничения перед заказом¦designations and former numbers from the sources. check restrictions before ordering¦型号和旧编号来自资料来源。订购前请核对限制
+инструкция по эксплуатации лодочного мотора¦outboard operating manual¦舷外机使用说明书
+руководство пользователя¦owner’s manual¦用户手册
+исполнение с первичным¦version with primary¦规格，带初级
+руководство¦manual¦手册
+руководства¦manual¦手册
+фильтр в узле топливного насоса, см. схему и комплектацию¦filter in the fuel pump unit, see diagram and configuration¦燃油泵部件内滤清器，见图和配置
+комплект алюминиевых анодов транца и редуктора¦set of aluminium transom and gearcase anodes¦铝制艉板和齿轮箱阳极套件
+поликлиновый ремень привода агрегатов¦poly-V ancillary drive belt¦附件驱动多楔带
+группа из руководства¦group from the manual¦手册分组
+артикул пробки¦plug part number¦螺塞零件号
+свеча по спецификации¦spark plug as per¦火花塞，按规格
+деталь комплекта¦part of kit¦套件零件
+для указанного здесь¦for the one stated here,¦对于此处所列
+источник¦source¦来源
+модели группы¦models in the group¦组内型号
+все модели группы¦all models in the group¦组内所有型号
+периодичность по руководству¦interval as per the manual¦手册周期
+номер детали¦part number¦零件编号
+каждые¦every¦每
+в таблице модели¦in the model table¦见型号表
+мод.¦models¦个型号
+мод¦models¦个型号
+новее¦newer¦更新

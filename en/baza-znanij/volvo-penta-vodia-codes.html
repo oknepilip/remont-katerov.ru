@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read Volvo Penta VODIA fault codes — remontkaterov.ru library</title>
+<!--i18n--><link rel="alternate" hreflang="ru" href="https://remontkaterov.ru/baza-znanij/volvo-penta-vodia-codes.html"><link rel="alternate" hreflang="en" href="https://remontkaterov.ru/en/baza-znanij/volvo-penta-vodia-codes.html"><link rel="alternate" hreflang="zh-CN" href="https://remontkaterov.ru/zh/baza-znanij/volvo-penta-vodia-codes.html"><link rel="alternate" hreflang="x-default" href="https://remontkaterov.ru/baza-znanij/volvo-penta-vodia-codes.html"><!--/i18n-->
+<meta name="description" content="VODIA is Volvo Penta’s official diagnostic tool. Without it the fault codes of D4, D6, D8, IPS and EVC engines cannot be interpreted correctly. This article gives a…">
+<link rel="canonical" href="https://remontkaterov.ru/en/baza-znanij/volvo-penta-vodia-codes.html">
+
+<meta property="og:type" content="website"><meta property="og:title" content="How to read Volvo Penta VODIA fault codes — remontkaterov.ru library"><meta property="og:description" content="VODIA is Volvo Penta’s official diagnostic tool. Without it the fault codes of D4, D6, D8, IPS and EVC engines cannot be interpreted correctly. This article gives a…"><meta property="og:url" content="https://remontkaterov.ru/en/baza-znanij/volvo-penta-vodia-codes.html">
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=48">
+<link rel="stylesheet" href="/assets/lang.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://remontkaterov.ru/en/"},{"@type":"ListItem","position":2,"name":"Library","item":"https://remontkaterov.ru/en/biblioteka/"},{"@type":"ListItem","position":3,"name":"How to read Volvo Penta VODIA fault codes"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to read Volvo Penta VODIA fault codes","description":"VODIA is Volvo Penta’s official diagnostic tool. Without it the fault codes of D4, D6, D8, IPS and EVC engines cannot be interpreted correctly. This article gives a practical procedure, from connecting to decoding the result.","inLanguage":"en","author":{"@type":"LocalBusiness","@id":"https://remontkaterov.ru/en/#business","name":"Manyana Management","alternateName":"remontkaterov.ru","legalName":"Manyana Management LLC","url":"https://remontkaterov.ru/en/","logo":"https://remontkaterov.ru/logo.jpg","image":"https://remontkaterov.ru/hero-photo.png","telephone":"+7 921 772-71-77","email":"info@mmgmt.ru","address":{"@type":"PostalAddress","streetAddress":"18 Kruzenshterna Avenue, Marine Facade passenger port","addressLocality":"St Petersburg","addressRegion":"St Petersburg","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":59.944534,"longitude":30.178689},"hasMap":"https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map"},"publisher":{"@type":"LocalBusiness","@id":"https://remontkaterov.ru/en/#business","name":"Manyana Management","alternateName":"remontkaterov.ru","legalName":"Manyana Management LLC","url":"https://remontkaterov.ru/en/","logo":"https://remontkaterov.ru/logo.jpg","image":"https://remontkaterov.ru/hero-photo.png","telephone":"+7 921 772-71-77","email":"info@mmgmt.ru","address":{"@type":"PostalAddress","streetAddress":"18 Kruzenshterna Avenue, Marine Facade passenger port","addressLocality":"St Petersburg","addressRegion":"St Petersburg","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":59.944534,"longitude":30.178689},"hasMap":"https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map"},"mainEntityOfPage":"https://remontkaterov.ru/en/baza-znanij/volvo-penta-vodia-codes.html","datePublished":"2026-12-03","dateModified":"2026-12-13"}</script>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109135905','ym');ym(109135905,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/109135905" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<link rel="stylesheet" href="/assets/i18n.css?v=1"></head>
+<body class="gen">
+<nav id="mainNav">
+  <a href="/en/" class="logo">
+    <div class="logo-icon"><img src="/logo-128.webp" alt="remontkaterov.ru"></div>
+    <div style="display:flex;flex-direction:column;">
+      <div class="logo-name">REMONTKATEROV.RU</div>
+      <div class="logo-sub">Professional ship repair</div>
+    </div>
+  </a>
+  <div class="nav-phone-center"><a class="npc-tel" href="tel:+79217727177" aria-label="Call: +7 921 772-71-77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+7 921 772-71-77</a><a class="npc-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
+
+  <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/en/works.html">Our work</a></li>
+    <li><a href="/en/biblioteka/" class="active">Library</a></li>
+    <li><a href="/en/magazin/">Shop</a></li>
+    <li><a href="/en/ceny/">Prices</a></li>
+    <li><a href="/en/boty/">Tools</a></li>
+    <li class="nav-services-li" id="navServicesLi">
+      <button class="nav-services-trigger" id="navServicesTrigger" aria-expanded="false" aria-haspopup="true"> Services <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <ul class="nav-services-drop" id="navServicesDrop" role="menu">
+        <li role="none"><a href="/en/service-diagnostika.html" role="menuitem">Diagnostics</a></li>
+        <li role="none"><a href="/en/service-mechanika.html" role="menuitem">Mechanics</a></li>
+        <li role="none"><a href="/en/remont-lodochnyh-motorov/" role="menuitem">Outboard engine repair</a></li>
+        <li role="none"><a href="/en/obsluzhivanie-lodochnyh-motorov/" role="menuitem">Engine maintenance</a></li>
+        <li role="none"><a href="/en/service-elektrika.html" role="menuitem">Electrics</a></li>
+        <li role="none"><a href="/en/service-korpus.html" role="menuitem">Hull work</a></li>
+        <li role="none"><a href="/en/service-interer.html" role="menuitem">Interior</a></li>
+        <li role="none"><a href="/en/service-proektirovanie.html" role="menuitem">Design</a></li>
+        <li role="none"><a href="/en/service-upravlenie.html" role="menuitem">Project management</a></li>
+        <li role="none"><a href="/en/service-zapchasti.html" role="menuitem">Equipment and supply</a></li>
+        <li role="none"><a href="/en/hranenie/" role="menuitem">Storage</a></li>
+        <li role="none"><a href="/en/termousadochnaya-plenka/" role="menuitem">Shrink wrapping</a></li>
+        <li role="none"><a href="/en/organizaciyam/" role="menuitem">For companies</a></li>
+      </ul>
+    </li>
+    <li class="nav-cta-li"><a href="/en/#zayavka">Request</a></li>
+  </ul>
+  <div class="lang-sw" role="group" aria-label="Site language">
+    <a href="/baza-znanij/volvo-penta-vodia-codes.html" lang="ru" hreflang="ru" aria-label="Русский" title="Русский"><img src="/assets/flags/ru.svg" width="24" height="16" alt=""></a>
+    <a href="/en/baza-znanij/volvo-penta-vodia-codes.html" class="on" aria-current="true" lang="en" hreflang="en" aria-label="English" title="English"><img src="/assets/flags/en.svg" width="24" height="16" alt=""></a>
+    <a href="/zh/baza-znanij/volvo-penta-vodia-codes.html" lang="zh-CN" hreflang="zh-CN" aria-label="中文" title="中文"><img src="/assets/flags/zh.svg" width="24" height="16" alt=""></a>
+  </div>
+</nav>
+<div class="page-hero gen-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="page-hero-left">
+      <div class="page-eyebrow">Library · Diagnostics</div>
+      <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:clamp(34px,4.4vw,66px);line-height:0.98;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.3s 0.175s both;">How to read Volvo Penta VODIA fault codes</h1>
+      <p class="page-hero-desc">VODIA is Volvo Penta’s official diagnostic tool. Without it the fault codes of D4, D6, D8, IPS and EVC engines cannot be interpreted correctly. This article gives a practical procedure, from connecting to decoding the result.</p>
+      <a href="#main" class="hero-scroll-cta"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Read the article</a>
+    </div>
+  </div>
+  <div class="page-hero-waterline"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,7 C100,2 200,12 300,7 C400,2 500,12 600,7 C700,2 800,12 900,7 C1000,2 1100,12 1200,7" stroke="rgba(212,90,0,0.45)" stroke-width="1.5" fill="none"/></svg></div>
+</div>
+<main id="main">
+<div class="crumbs" role="navigation" aria-label="Navigation"><a href="/en/">Home</a> <span>›</span> <a href="/en/biblioteka/">Library</a> <span>›</span> <span>How to read Volvo Penta VODIA fault codes</span></div>
+<article class="text">
+  
+  
+  
+  <p class="updated muted">remontkaterov.ru workshop library · Updated 13.12.2026</p>
+  <h2>What VODIA is and when it is needed</h2>
+<p>VODIA is a Windows software package that connects to the engine through an interface adapter on the CAN/J1939 bus. It lets you:</p>
+<ul>
+<li>read and clear active and stored fault codes (DTC)</li>
+<li>view live parameters (rpm, temperatures, pressures, fuel consumption)</li>
+<li>keep an event log tied to running hours</li>
+<li>make adjustments and calibrations (injection timing, injector balancing)</li>
+<li>update the ECU firmware</li>
+</ul>
+<p>Third-party OBD scanners do not fully support the Volvo Penta protocol: they can read some parameters but give no access to the event log or factory tests.</p>
+<h2>Equipment for connection</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Component</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Laptop with Windows 10/11</td><td>At least 4 GB of RAM, USB 2.0</td></tr><tr><td>VODIA 4 or VODIA 5 interface</td><td>Genuine Volvo Penta adapter (part no. 88890074 / 88890020)</td></tr><tr><td>CAN bus cable</td><td>Supplied with the adapter, 9-pin Deutsch connector</td></tr><tr><td>VODIA licence</td><td>Yearly subscription through the VSST portal</td></tr><tr><td>12 / 24 V supply</td><td>From the vessel’s electrical system, ignition on</td></tr></tbody></table></div>
+<h2>Connection procedure</h2>
+<ol>
+<li>Switch on the vessel’s power without starting the engine.</li>
+<li>Plug the VODIA adapter into the diagnostic connector: it is on the ECU harness, usually by the engine bulkhead or under the dashboard.</li>
+<li>Plug the USB end of the adapter into the laptop and start VODIA.</li>
+<li>Select the engine type and serial number (EVC shows it automatically).</li>
+<li>Go to the fault code tab: the system polls all ECUs on the bus (engine control unit, EVC, AMS).</li>
+</ol>
+<p><strong>Important:</strong> never connect or disconnect the adapter with the engine running: injection parameters may be reset.</p>
+<h2>Structure of a DTC</h2>
+<p>Every DTC in VODIA consists of several fields:</p>
+<div class="tbl"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>SPN (parameter number)</td><td>Parameter number under J1939, e.g. SPN 110 = coolant temperature</td></tr><tr><td>FMI (failure mode)</td><td>Failure mode: 0 = above normal, 1 = below normal, 3 = open circuit, 4 = short to earth…</td></tr><tr><td>OC (occurrence count)</td><td>How many times recorded in the current ignition cycle</td></tr><tr><td>Status</td><td>active (present now) / stored (was present, now gone)</td></tr></tbody></table></div>
+<h2>Reading the event log</h2>
+<p>The event log is a chronological record accurate to the second and tied to running hours. It is the main tool for looking back at a fault.</p>
+<h3>How to open it</h3>
+<p>In the reports menu open the event log, choose a range of dates or running hours and export it to CSV.</p>
+<h3>What to look for</h3>
+<ul>
+<li>Repeated events of growing frequency are a sign of a developing fault.</li>
+<li>Links between events: for example, first “low oil pressure” (SPN 100 FMI 1), then 2 s later “engine stop” means the protection worked correctly.</li>
+<li>Overspeed events: abnormal operation that may explain mechanical damage.</li>
+</ul>
+<h2>Typical codes and their causes</h2>
+<div class="tbl"><table><thead><tr><th scope="col">DTC</th><th scope="col">Likely cause</th></tr></thead><tbody><tr><td>SPN 110 FMI 0 — high coolant temperature</td><td>Blocked heat exchanger, faulty thermostat, weak water flow</td></tr><tr><td>SPN 100 FMI 1 — low oil pressure</td><td>Low oil level, worn oil pump, blocked pick-up</td></tr><tr><td>SPN 190 FMI 0 — overspeed</td><td>Wrong propeller pitch, cavitation, injection pump governor failure</td></tr><tr><td>SPN 1569 FMI 31 — power derating</td><td>Overheat or overload protection is active — a consequence of another DTC</td></tr><tr><td>SPN 3563 FMI 0 — boost pressure above normal</td><td>Faulty turbocharger wastegate</td></tr><tr><td>SPN 629 FMI 12 — ECU error</td><td>Hardware failure of the unit; check the ECU supply and earth</td></tr></tbody></table></div>
+<h2>Clearing codes and documentation</h2>
+<p><strong>When to clear:</strong> only after the cause has been removed. Clearing without repair hides the problem and speeds up the damage.</p>
+<p>Before clearing, always export the event log (CSV or PDF) and save a screenshot of the active DTCs. You will need this documentation for insurance and warranty claims.</p>
+<ol start="6">
+<li>In VODIA, on the fault code tab, select all codes and erase them.</li>
+<li>Start the engine and check whether the codes have returned.</li>
+<li>Do a 15–20 minute test run under load while monitoring live parameters.</li>
+</ol>
+<h2>Typical mistakes when using VODIA</h2>
+<ul>
+<li>Diagnosing a cold engine: some sensors give wrong values until working temperature is reached.</li>
+<li>Ignoring stored codes: a “past” fault points to an intermittent problem.</li>
+<li>Clearing codes without saving the event log: the history that could point to the root cause is lost.</li>
+<li>Taking derating (SPN 1569) for a fault in itself: it is always a consequence.</li>
+</ul>
+
+  
+  
+  <div class="svc-cta"><h2>We can do it for you</h2><p>Diagnostics from 10 000 ₽, maintenance from 15 000 ₽, labour from 3 000 ₽ per hour. The workshop is in St Petersburg; we come to vessels in the city and the Leningrad Region, and by arrangement in other regions and abroad.</p><p><a class="svc-btn" href="tel:+79217727177">+7 921 772-71-77</a> <a class="svc-link" href="/en/ceny/">All prices →</a></p></div>
+  <div class="lead-form" data-type="article" data-topic="Article: How to read Volvo Penta VODIA fault codes" data-title="Need help with this fault?"></div>
+  <div class="box"><h2>Read also</h2><ul><li><a href="/baza-znanij/mozgi-morskih-dvigatelej.html">The brains of marine engines: control systems and protocols</a></li></ul><p><a href="/en/biblioteka/">All library articles →</a></p></div>
+  <p class="note">This article is for reference. See the manufacturer’s manual for the intervals and settings of your engine.</p>
+</article>
+</main>
+<section class="call">
+  <p>Call or message this number on Telegram or MAX — an engineer will answer and advise you.</p>
+  <a class="call-phone" href="tel:+79217727177"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+7 921 772-71-77</span></a>
+  <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
+  <div class="call-info">
+    <div><span>Opening hours</span><b>9:00–18:00</b><small>We are often out on call — phone ahead</small></div>
+    <div><span>Workshop</span><b>Marine Facade port</b><small>18 Kruzenshterna Ave · <a href="https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Point on the map</a></small></div>
+    <div><span>Service area</span><b>St Petersburg and region</b><small>By arrangement — other regions and countries</small></div>
+  </div>
+  <p class="call-links"><a href="/en/ceny/">Prices</a><a href="https://yandex.com/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Reviews on Yandex Maps</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2GIS</a></p>
+  <p class="call-clients">We work with individuals and legal entities. We take part in public procurement under 44-FZ and 223-FZ, including on the AST GOZ platform.</p>
+</section>
+<style>
+footer.sf{position:relative!important;z-index:2;background:#0d1119!important;padding:30px 60px 26px!important;margin:0!important;border:0!important;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif!important;color:#fff;line-height:1.4;letter-spacing:0;text-align:left}
+footer.sf::before,footer.sf::after{display:none!important}
+footer.sf *{box-sizing:border-box;margin:0;letter-spacing:inherit;word-spacing:normal}footer.sf{font-size:16px!important;line-height:1.4!important;font-weight:400!important}footer.sf .sf-top,footer.sf .sf-top *{line-height:1.4!important}footer.sf .sf-brands a,footer.sf .sf-legal a{padding:0!important;font-size:inherit!important;letter-spacing:0!important;font-weight:400!important}footer.sf .sf-brands,footer.sf .sf-legal{line-height:1.8!important;font-size:13px!important}
+footer.sf .sf-brands{margin-top:22px!important}footer.sf .sf-legal{margin-top:8px!important}footer.sf .sf-logo span{margin-top:10px!important}
+.sf-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.sf-logo b{display:block;font-weight:900;font-size:24px;letter-spacing:4px;line-height:1;color:#fff}
+.sf-logo span{display:block;font-weight:700;font-size:12px;letter-spacing:5px;margin-top:10px;color:#fff}
+.sf-links{display:flex;gap:30px;flex-wrap:wrap;align-items:center}
+.sf-links a,.sf-links button{background:none;border:0;padding:0;cursor:pointer;font:400 15px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
+.sf-links a:hover,.sf-links button:hover{color:#f0a060}
+.sf-brands{margin-top:22px;text-align:center;font-size:13px;color:rgba(255,255,255,.6);line-height:1.8}
+.sf-brands a{color:rgba(255,255,255,.8);text-decoration:underline}
+.sf-legal{margin-top:8px;text-align:center;font-size:13px;color:rgba(255,255,255,.3);line-height:1.8}
+.sf-legal a{color:rgba(255,255,255,.6);text-decoration:underline}
+@media(max-width:760px){footer.sf{padding:26px 20px!important}.sf-top{flex-direction:column;align-items:center;text-align:center}.sf-links{justify-content:center;gap:14px 22px}}
+</style>
+<footer class="sf">
+  <div class="sf-top">
+    <div class="sf-logo"><b>SHIP REPAIR</b><span>remontkaterov.ru</span></div>
+    <div class="sf-links" role="group" aria-label="About us">
+      <button type="button" onclick="openModal('about')">About us</button>
+      <button type="button" onclick="openModal('career')">Jobs</button>
+      <a href="/en/politika/">Personal data processing policy</a>
+      <button type="button" onclick="openModal('requisites')">Company details</button>
+    </div>
+  </div>
+  <div class="sf-brands">Repair and maintenance: <a href="/en/marki/mercury.html">Mercury</a> · <a href="/en/marki/volvo-penta.html">Volvo Penta</a> · <a href="/en/marki/yamaha.html">Yamaha</a> · <a href="/en/marki/suzuki.html">Suzuki</a> · <a href="/en/marki/tohatsu.html">Tohatsu</a> · <a href="/en/marki/honda.html">Honda</a> · <a href="/en/marki/parsun.html">Parsun</a> · <a href="/en/marki/yanmar.html">Yanmar</a> · <a href="/en/marki/nanni.html">Nanni</a> · <a href="/en/marki/man.html">MAN</a></div>
+  <div class="sf-legal">Manyana Management LLC · INN 7814833438 · OGRN 1247800002890 · St Petersburg · <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
+</footer>
+<div class="partners-bar">
+  <span class="partners-bar-label">Partners</span>
+  <div class="partners-bar-logos">
+    <a href="https://www.yacht-club-spb.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="St Petersburg Yacht Club — we work with the club’s boats">
+      <img loading="lazy" src="/spbyc.svg" alt="St Petersburg Yacht Club">
+    </a>
+    <a href="https://www.portspb.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="Marine Facade passenger port — our workshop is here">
+      <img loading="lazy" src="/Порт.png" alt="Passenger Port of St Petersburg">
+    </a>
+    <a href="https://portsmolenka.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="Smolenka yacht port — we lift and service boats here">
+      <img loading="lazy" src="/logo_site.png" alt="Smolenka yacht port">
+    </a>
+  </div>
+</div>
+
+
+
+<div class="modal-overlay" id="modal-about" onclick="closeModalOutside(event, 'about')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">About us</div>
+        <h3 class="modal-title">Manyana Management LLC</h3>
+        <div class="modal-sub">Boat and yacht service and repair · St Petersburg</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('about')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">remontkaterov.ru is a professional centre for the service and repair of small craft: motor boats, yachts, dinghies and personal watercraft.</p>
+
+      <div class="modal-section-title">What we do</div>
+      <p>We carry out the full range of maintenance and repair of small craft: from diagnostics and scheduled service to major overhaul of the hull, engine and all onboard systems. We work with both inboard and outboard engines from leading manufacturers.</p>
+
+      <div class="modal-section-title">Why choose us</div>
+      <p><strong>Experienced team.</strong> Our staff includes mechanics, welders, marine electricians and hull workers with many years of practical experience in shipbuilding and repair.</p>
+      <p><strong>Modern equipment.</strong> Professional tools and diagnostic equipment let us find the fault accurately and fix it quickly.</p>
+      <p><strong>Transparency.</strong> You receive a detailed estimate before work starts. No hidden charges — only the agreed cost.</p>
+      <p><strong>Guarantee.</strong> All work performed and parts installed are guaranteed.</p>
+
+      <div class="modal-section-title">Contacts</div>
+      <p>Workshop and storage: 18 Kruzenshterna Avenue, Marine Facade passenger port, St Petersburg — <a href="https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener" style="color:var(--accent2)">on the map</a>.<br>We are open from 9:00 to 18:00. We are often out on call, so please phone ahead.</p>
+      <p><a href="tel:+79217727177" style="color:var(--accent2);text-decoration:none;">+7 (921) 772-71-77</a></p>
+      <a href="mailto:info@mmgmt.ru" class="modal-email-btn">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>
+        info@mmgmt.ru
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-career" onclick="closeModalOutside(event, 'career')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">Careers</div>
+        <h3 class="modal-title">Work at remontkaterov.ru</h3>
+        <div class="modal-sub">Open positions · St Petersburg</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('career')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">We are building a team of professionals who care about their work. If you love machinery and the sea, you will like it here.</p>
+
+      <div class="modal-section-title">⚙️ Marine mechanic</div>
+      <p>Service and repair of inboard and outboard engines (Volvo Penta, Yamaha, Mercury, Honda and others). Fault finding, replacement of consumables and assemblies, fitting and removal of ancillary equipment. Work with cooling, fuel and oil systems. Experience in marine or car service is welcome.</p>
+
+      <div class="modal-section-title">⚡ Marine electrician</div>
+      <p>Installation, diagnostics and repair of onboard electrics: navigation equipment, automation, lighting, chargers, inverters. Cable routing and work with diagrams. Experience with 12/24 V systems is required; knowledge of marine electrics is a plus.</p>
+
+      <div class="modal-section-title">🎨 Boat painter</div>
+      <p>Surface preparation (sanding, priming, filling), application of two-component coatings and antifouling paint. Gelcoat polishing, repair of hull damage. Painting experience in ship or car repair is an advantage.</p>
+
+      <div class="modal-section-title">🔥 Welder</div>
+      <p>Welding of aluminium, stainless and mild steel: repair and fabrication of hull parts, arches, frames and brackets. TIG and MIG/MAG welding. Experience with aluminium alloys is required.</p>
+
+      <div class="modal-section-title">How to apply</div>
+      <p>Send your CV and state the position. We will contact you within two working days.</p>
+      <a href="mailto:info@mmgmt.ru" class="modal-email-btn">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>
+        info@mmgmt.ru
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-requisites" onclick="closeModalOutside(event, 'requisites')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">Document</div>
+        <h3 class="modal-title">Company details</h3>
+        <div class="modal-sub">Manyana Management LLC</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('requisites')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" style="font-size:13px;line-height:2;">
+      <div class="modal-section-title">General information</div>
+      <p><strong>Full name:</strong> Manyana Management Limited Liability Company (ООО «Маньяна Менеджмент»)</p>
+      <p><strong>Short name:</strong> MM LLC (ООО «ММ»)</p>
+      <p><strong>Registered address:</strong> Apt. 26, Bldg 1, 10 Ivanovskaya St, Lisiy Nos, St Petersburg 197755, Russia</p>
+      <p><strong>Actual address:</strong> 18 Kruzenshterna Avenue, St Petersburg (Marine Facade port)</p>
+      <p><strong>INN (tax ID):</strong> 7814833438</p>
+      <p><strong>OGRN (registration no.):</strong> 1247800002890</p>
+      <p><strong>KPP:</strong> 781401001</p>
+      <p><strong>General Director:</strong> Denis Olegovich Pilipenko, acting under the Articles of Association</p>
+
+      <div class="modal-section-title">Bank details</div>
+      <p><strong>Bank:</strong> TBank JSC</p>
+      <p><strong>BIC (Russia):</strong> 044525974</p>
+      <p><strong>Account:</strong> 40702810010001550082</p>
+      <p><strong>Correspondent account:</strong> 30101810145250000974</p>
+      <p><strong>Bank address:</strong> Bldg 26, 38A 2nd Khutorskaya St, Moscow 127287</p>
+      <p><strong>Bank INN:</strong> 7710140679</p>
+
+      <div class="modal-section-title">Contacts</div>
+      <p><strong>Phone:</strong> <a href="tel:+79217727177" style="color:var(--accent2);text-decoration:none;">+7 (921) 772-71-77</a></p>
+      <p><strong>Email:</strong> <a href="mailto:info@mmgmt.ru" style="color:var(--accent2);text-decoration:none;">info@mmgmt.ru</a></p>
+    </div>
+  </div>
+</div>
+<script src="/assets/en/site.js?v=1c47f2"></script>
+<script src="/assets/en/lead.js?v=19ec8e" defer></script>
+</body>
+</html>

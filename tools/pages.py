@@ -134,8 +134,8 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=5">
-<link rel="stylesheet" href="/assets/pages.css?v=46">
-<link rel="stylesheet" href="/assets/lang.css?v=1">
+<link rel="stylesheet" href="/assets/pages.css?v=48">
+<link rel="stylesheet" href="/assets/lang.css?v=2">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -1484,7 +1484,7 @@ body = f"""{nav}
 page("/magazin/rashodniki/index.html", "Подбор расходников для лодочных моторов по модели — фильтры, крыльчатки, свечи, аноды", f"Номера расходников для {RASH_MODELS} моделей лодочных моторов Suzuki, Yamaha, Mercury, Tohatsu, Honda, Volvo Penta и других: фильтры, крыльчатки, свечи, аноды, ремни, комплекты ТО. Заказ в Санкт-Петербурге.", body, [cl], priority="0.8")
 SITEMAP[-1] = ("/magazin/rashodniki/", "0.8")
 
-# ═══ 4i. Разметка страниц, которые правятся вручную (услуги, «Наши работы», en, zh) ═══
+# ═══ 4i. Разметка страниц, которые правятся вручную (услуги, «Наши работы») ═══
 def inject_ld(f, *objs):
     t = open(f, encoding="utf-8").read()
     t = re.sub(r"<!-- ld:auto -->.*?<!-- /ld:auto -->\n?", "", t, flags=re.S)
@@ -1506,8 +1506,6 @@ open("works.html", "w", encoding="utf-8").write(_w)
 inject_ld("works.html", crumbs([("Наши работы", None)])[1],
           {"@type": "CollectionPage", "name": head_of("works.html")[0], "url": SITE + "/works.html", "inLanguage": "ru",
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": SITE + f"/raboty/{p['slug']}.html"} for i, p in enumerate(projects)]}})
-for lang in ("en", "zh"):
-    inject_ld(f"{lang}/index.html", dict(ORG, name="Manyana Management", description=head_of(f"{lang}/index.html")[1]))
 
 # ═══ 4j. Страница 404 ═══
 page("/404.html", "Страница не найдена — remontkaterov.ru", "Такой страницы нет. Перейдите к услугам, ценам или выполненным работам.", """<article class="text">
@@ -1517,7 +1515,7 @@ page("/404.html", "Страница не найдена — remontkaterov.ru", "
 </article>""", noindex=True)
 
 # ═══ 5. sitemap.xml ═══
-STATIC = [("/", "1.0"), ("/works.html", "0.8"), ("/biblioteka/", "0.8"), ("/en/", "0.5"), ("/zh/", "0.5")] + [(f"/{f}", "0.9") for f in sorted(os.listdir(".")) if f.startswith("service-") and f.endswith(".html")]
+STATIC = [("/", "1.0"), ("/works.html", "0.8"), ("/biblioteka/", "0.8")] + [(f"/{f}", "0.9") for f in sorted(os.listdir(".")) if f.startswith("service-") and f.endswith(".html")]
 def lastmod(p):
     f = p.lstrip("/") or "index.html"
     if f.endswith("/"): f += "index.html"
@@ -1531,3 +1529,7 @@ open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="
 print("pages:", len(SITEMAP), "| works:", len(projects), "| articles:", len(ARTICLES), "| doc pages:", len(DOC_PAGES), "| sitemap urls:", len(urls))
 live = {p for p, _ in STATIC + SITEMAP}
 json.dump({k: DATES[k] for k in sorted(DATES) if k in live}, open(DATES_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+
+# ═══ 6. Английская и китайская копии (/en/, /zh/) — словарь и правила в tools/i18n ═══
+import subprocess, sys
+subprocess.run([sys.executable, "-B", "tools/i18n/build.py"], check=True)

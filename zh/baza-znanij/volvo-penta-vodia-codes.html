@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何读取 Volvo Penta VODIA 故障码 — remontkaterov.ru 资料库</title>
+<!--i18n--><link rel="alternate" hreflang="ru" href="https://remontkaterov.ru/baza-znanij/volvo-penta-vodia-codes.html"><link rel="alternate" hreflang="en" href="https://remontkaterov.ru/en/baza-znanij/volvo-penta-vodia-codes.html"><link rel="alternate" hreflang="zh-CN" href="https://remontkaterov.ru/zh/baza-znanij/volvo-penta-vodia-codes.html"><link rel="alternate" hreflang="x-default" href="https://remontkaterov.ru/baza-znanij/volvo-penta-vodia-codes.html"><!--/i18n-->
+<meta name="description" content="VODIA 是 Volvo Penta 的官方诊断工具。没有它就无法正确解读 D4、D6、D8、IPS 和 EVC 系列发动机的故障…">
+<link rel="canonical" href="https://remontkaterov.ru/zh/baza-znanij/volvo-penta-vodia-codes.html">
+
+<meta property="og:type" content="website"><meta property="og:title" content="如何读取 Volvo Penta VODIA 故障码 — remontkaterov.ru 资料库"><meta property="og:description" content="VODIA 是 Volvo Penta 的官方诊断工具。没有它就无法正确解读 D4、D6、D8、IPS 和 EVC 系列发动机的故障…"><meta property="og:url" content="https://remontkaterov.ru/zh/baza-znanij/volvo-penta-vodia-codes.html">
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=48">
+<link rel="stylesheet" href="/assets/lang.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://remontkaterov.ru/zh/"},{"@type":"ListItem","position":2,"name":"资料库","item":"https://remontkaterov.ru/zh/biblioteka/"},{"@type":"ListItem","position":3,"name":"如何读取 Volvo Penta VODIA 故障码"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何读取 Volvo Penta VODIA 故障码","description":"VODIA 是 Volvo Penta 的官方诊断工具。没有它就无法正确解读 D4、D6、D8、IPS 和 EVC 系列发动机的故障码。本文介绍从连接到解读结果的实际操作流程。","inLanguage":"zh-CN","author":{"@type":"LocalBusiness","@id":"https://remontkaterov.ru/zh/#business","name":"Manyana Management","alternateName":"remontkaterov.ru","legalName":"Manyana Management 有限责任公司","url":"https://remontkaterov.ru/zh/","logo":"https://remontkaterov.ru/logo.jpg","image":"https://remontkaterov.ru/hero-photo.png","telephone":"+7 921 772-71-77","email":"info@mmgmt.ru","address":{"@type":"PostalAddress","streetAddress":"克鲁森施滕大街18号，“海洋立面”客运港","addressLocality":"圣彼得堡","addressRegion":"圣彼得堡","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":59.944534,"longitude":30.178689},"hasMap":"https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map"},"publisher":{"@type":"LocalBusiness","@id":"https://remontkaterov.ru/zh/#business","name":"Manyana Management","alternateName":"remontkaterov.ru","legalName":"Manyana Management 有限责任公司","url":"https://remontkaterov.ru/zh/","logo":"https://remontkaterov.ru/logo.jpg","image":"https://remontkaterov.ru/hero-photo.png","telephone":"+7 921 772-71-77","email":"info@mmgmt.ru","address":{"@type":"PostalAddress","streetAddress":"克鲁森施滕大街18号，“海洋立面”客运港","addressLocality":"圣彼得堡","addressRegion":"圣彼得堡","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":59.944534,"longitude":30.178689},"hasMap":"https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map"},"mainEntityOfPage":"https://remontkaterov.ru/zh/baza-znanij/volvo-penta-vodia-codes.html","datePublished":"2026-12-03","dateModified":"2026-12-13"}</script>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109135905','ym');ym(109135905,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/109135905" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<link rel="stylesheet" href="/assets/i18n.css?v=1"></head>
+<body class="gen">
+<nav id="mainNav">
+  <a href="/zh/" class="logo">
+    <div class="logo-icon"><img src="/logo-128.webp" alt="remontkaterov.ru"></div>
+    <div style="display:flex;flex-direction:column;">
+      <div class="logo-name">REMONTKATEROV.RU</div>
+      <div class="logo-sub">专业船舶维修</div>
+    </div>
+  </a>
+  <div class="nav-phone-center"><a class="npc-tel" href="tel:+79217727177" aria-label="致电：+7 921 772-71-77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+7 921 772-71-77</a><a class="npc-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
+
+  <button class="nav-burger" id="burger" aria-label="菜单" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/zh/works.html">维修案例</a></li>
+    <li><a href="/zh/biblioteka/" class="active">资料库</a></li>
+    <li><a href="/zh/magazin/">商店</a></li>
+    <li><a href="/zh/ceny/">价格</a></li>
+    <li><a href="/zh/boty/">工具</a></li>
+    <li class="nav-services-li" id="navServicesLi">
+      <button class="nav-services-trigger" id="navServicesTrigger" aria-expanded="false" aria-haspopup="true"> 服务 <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <ul class="nav-services-drop" id="navServicesDrop" role="menu">
+        <li role="none"><a href="/zh/service-diagnostika.html" role="menuitem">诊断</a></li>
+        <li role="none"><a href="/zh/service-mechanika.html" role="menuitem">机械</a></li>
+        <li role="none"><a href="/zh/remont-lodochnyh-motorov/" role="menuitem">舷外机维修</a></li>
+        <li role="none"><a href="/zh/obsluzhivanie-lodochnyh-motorov/" role="menuitem">发动机保养</a></li>
+        <li role="none"><a href="/zh/service-elektrika.html" role="menuitem">电气</a></li>
+        <li role="none"><a href="/zh/service-korpus.html" role="menuitem">船体工程</a></li>
+        <li role="none"><a href="/zh/service-interer.html" role="menuitem">内装</a></li>
+        <li role="none"><a href="/zh/service-proektirovanie.html" role="menuitem">设计</a></li>
+        <li role="none"><a href="/zh/service-upravlenie.html" role="menuitem">项目管理</a></li>
+        <li role="none"><a href="/zh/service-zapchasti.html" role="menuitem">设备与供应</a></li>
+        <li role="none"><a href="/zh/hranenie/" role="menuitem">存放</a></li>
+        <li role="none"><a href="/zh/termousadochnaya-plenka/" role="menuitem">热缩膜包装</a></li>
+        <li role="none"><a href="/zh/organizaciyam/" role="menuitem">企业客户</a></li>
+      </ul>
+    </li>
+    <li class="nav-cta-li"><a href="/zh/#zayavka">咨询</a></li>
+  </ul>
+  <div class="lang-sw" role="group" aria-label="网站语言">
+    <a href="/baza-znanij/volvo-penta-vodia-codes.html" lang="ru" hreflang="ru" aria-label="Русский" title="Русский"><img src="/assets/flags/ru.svg" width="24" height="16" alt=""></a>
+    <a href="/en/baza-znanij/volvo-penta-vodia-codes.html" lang="en" hreflang="en" aria-label="English" title="English"><img src="/assets/flags/en.svg" width="24" height="16" alt=""></a>
+    <a href="/zh/baza-znanij/volvo-penta-vodia-codes.html" class="on" aria-current="true" lang="zh-CN" hreflang="zh-CN" aria-label="中文" title="中文"><img src="/assets/flags/zh.svg" width="24" height="16" alt=""></a>
+  </div>
+</nav>
+<div class="page-hero gen-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="page-hero-left">
+      <div class="page-eyebrow">资料库 · 诊断</div>
+      <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:clamp(34px,4.4vw,66px);line-height:0.98;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.3s 0.175s both;">如何读取 Volvo Penta VODIA 故障码</h1>
+      <p class="page-hero-desc">VODIA 是 Volvo Penta 的官方诊断工具。没有它就无法正确解读 D4、D6、D8、IPS 和 EVC 系列发动机的故障码。本文介绍从连接到解读结果的实际操作流程。</p>
+      <a href="#main" class="hero-scroll-cta"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>阅读文章</a>
+    </div>
+  </div>
+  <div class="page-hero-waterline"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,7 C100,2 200,12 300,7 C400,2 500,12 600,7 C700,2 800,12 900,7 C1000,2 1100,12 1200,7" stroke="rgba(212,90,0,0.45)" stroke-width="1.5" fill="none"/></svg></div>
+</div>
+<main id="main">
+<div class="crumbs" role="navigation" aria-label="导航"><a href="/zh/">首页</a> <span>›</span> <a href="/zh/biblioteka/">资料库</a> <span>›</span> <span>如何读取 Volvo Penta VODIA 故障码</span></div>
+<article class="text">
+  
+  
+  
+  <p class="updated muted">remontkaterov.ru 维修车间资料库 · 更新于 13.12.2026</p>
+  <h2>VODIA 是什么，何时需要</h2>
+<p>VODIA 是运行于 Windows 的软件系统，通过接口适配器经 CAN/J1939 总线与发动机连接。可以：</p>
+<ul>
+<li>读取和清除当前及历史故障码 (DTC)</li>
+<li>查看实时参数（转速、温度、压力、油耗）</li>
+<li>按工作小时记录事件日志</li>
+<li>进行调整和标定（喷油正时、喷油器平衡）</li>
+<li>更新 ECU 固件</li>
+</ul>
+<p>其他 OBD 诊断仪不完全支持 Volvo Penta 协议——可读取部分参数，但无法访问事件日志和厂家测试。</p>
+<h2>连接所需设备</h2>
+<div class="tbl"><table><thead><tr><th scope="col">组件</th><th scope="col">备注</th></tr></thead><tbody><tr><td>装有 Windows 10/11 的笔记本电脑</td><td>至少 4 GB 内存，USB 2.0</td></tr><tr><td>VODIA 4 或 VODIA 5 接口</td><td>Volvo Penta 原厂适配器（零件号 88890074 / 88890020）</td></tr><tr><td>CAN 总线电缆</td><td>随适配器提供，9 针 Deutsch 接头</td></tr><tr><td>VODIA 许可证</td><td>通过 VSST 门户按年订阅</td></tr><tr><td>12 / 24 V 供电</td><td>来自船上电网，发动机处于“点火开关接通”状态</td></tr></tbody></table></div>
+<h2>连接步骤</h2>
+<ol>
+<li>接通船上电源，不启动发动机。</li>
+<li>将 VODIA 适配器接到诊断接口——位于 ECU 线束上，通常在机舱隔板处或仪表板下方。</li>
+<li>将适配器 USB 端插入笔记本，启动 VODIA。</li>
+<li>选择发动机类型和序列号（EVC 会自动显示）。</li>
+<li>进入故障码页面——系统会查询总线上所有 ECU（发动机控制单元、EVC、AMS）。</li>
+</ol>
+<p><strong>重要：</strong>发动机运转时切勿插拔适配器，可能导致喷油参数重置。</p>
+<h2>故障码 DTC 的结构</h2>
+<p>VODIA 中的每个 DTC 由若干字段组成：</p>
+<div class="tbl"><table><thead><tr><th scope="col">字段</th><th scope="col">含义</th></tr></thead><tbody><tr><td>SPN（参数编号）</td><td>J1939 标准参数编号，例如 SPN 110 = 冷却液温度</td></tr><tr><td>FMI（故障模式）</td><td>故障类型：0 = 高于正常，1 = 低于正常，3 = 断路，4 = 对地短路……</td></tr><tr><td>OC（发生次数）</td><td>当前点火周期内记录的次数</td></tr><tr><td>状态</td><td>当前（正在发生）／历史（曾发生，现已消失）</td></tr></tbody></table></div>
+<h2>读取事件日志</h2>
+<p>事件日志是精确到秒并关联工作小时的时间记录，是回溯诊断的主要工具。</p>
+<h3>如何打开</h3>
+<p>在报告菜单中打开事件日志，选择日期或工作小时范围，导出为 CSV。</p>
+<h3>注意事项</h3>
+<ul>
+<li>重复且频率增加的事件——故障正在发展。</li>
+<li>事件之间的联系：例如先出现“机油压力低”(SPN 100 FMI 1)，2 秒后“发动机停机”，说明保护动作正确。</li>
+<li>超速——异常工况，可能解释机械损伤。</li>
+</ul>
+<h2>典型故障码与原因</h2>
+<div class="tbl"><table><thead><tr><th scope="col">DTC</th><th scope="col">可能原因</th></tr></thead><tbody><tr><td>SPN 110 FMI 0——冷却液温度高</td><td>热交换器堵塞、节温器故障、水流弱</td></tr><tr><td>SPN 100 FMI 1——机油压力低</td><td>机油液位低、机油泵磨损、集滤器堵塞</td></tr><tr><td>SPN 190 FMI 0——超速</td><td>螺距不当、空泡、高压油泵调速器故障</td></tr><tr><td>SPN 1569 FMI 31——功率限制</td><td>过热或过载保护已启动——由其他 DTC 引起</td></tr><tr><td>SPN 3563 FMI 0——增压压力高于正常</td><td>涡轮增压器废气旁通阀故障</td></tr><tr><td>SPN 629 FMI 12——ECU 错误</td><td>控制单元硬件故障，检查 ECU 供电和搭铁</td></tr></tbody></table></div>
+<h2>清除故障码与记录</h2>
+<p><strong>何时清除：</strong>仅在排除故障原因之后。不维修就清除会掩盖问题并加速损坏。</p>
+<p>清除前务必导出事件日志（CSV 或 PDF）并保存当前 DTC 截图。保险和保修索赔需要这些资料。</p>
+<ol start="6">
+<li>在 VODIA 故障码页面选中所有故障码并清除。</li>
+<li>启动发动机，检查故障码是否再次出现。</li>
+<li>带载试运行 15–20 分钟并监控实时参数。</li>
+</ol>
+<h2>使用 VODIA 的常见错误</h2>
+<ul>
+<li>未暖机就诊断——部分传感器在达到工作温度前数值不准。</li>
+<li>忽视历史故障码——“过去的”故障提示间歇性问题。</li>
+<li>未保存事件日志就清除——丢失可能指向根本原因的历史。</li>
+<li>把功率限制 (SPN 1569) 误认为独立故障——它始终是结果。</li>
+</ul>
+
+  
+  
+  <div class="svc-cta"><h2>交给我们来做</h2><p>诊断 10 000 ₽ 起，保养 15 000 ₽ 起，工时 3 000 ₽ 起。维修车间位于圣彼得堡，可在市内及列宁格勒州上门服务，经协商可前往其他地区及国外。</p><p><a class="svc-btn" href="tel:+79217727177">+7 921 772-71-77</a> <a class="svc-link" href="/zh/ceny/">全部价格 →</a></p></div>
+  <div class="lead-form" data-type="article" data-topic="文章：如何读取 Volvo Penta VODIA 故障码" data-title="需要帮助解决此故障？"></div>
+  <div class="box"><h2>延伸阅读</h2><ul><li><a href="/baza-znanij/mozgi-morskih-dvigatelej.html">船用发动机的大脑：控制系统与协议</a></li></ul><p><a href="/zh/biblioteka/">资料库全部文章 →</a></p></div>
+  <p class="note">本文仅供参考。具体发动机的保养周期和参数请参阅厂家手册。</p>
+</article>
+</main>
+<section class="call">
+  <p>请致电或通过 Telegram、MAX 联系此号码，工程师将为您解答。</p>
+  <a class="call-phone" href="tel:+79217727177"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+7 921 772-71-77</span></a>
+  <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
+  <div class="call-info">
+    <div><span>营业时间</span><b>9:00–18:00</b><small>我们经常外出作业，请提前致电</small></div>
+    <div><span>维修车间</span><b>“海洋立面”港</b><small>克鲁森施滕大街18号 · <a href="https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">地图位置</a></small></div>
+    <div><span>服务范围</span><b>圣彼得堡及州内</b><small>经协商——其他地区和国家</small></div>
+  </div>
+  <p class="call-links"><a href="/zh/ceny/">价格</a><a href="https://yandex.com/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Yandex 地图评价</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2GIS</a></p>
+  <p class="call-clients">我们为个人和法人服务，参与 44-FZ 和 223-FZ 采购，包括 AST GOZ 平台。</p>
+</section>
+<style>
+footer.sf{position:relative!important;z-index:2;background:#0d1119!important;padding:30px 60px 26px!important;margin:0!important;border:0!important;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif!important;color:#fff;line-height:1.4;letter-spacing:0;text-align:left}
+footer.sf::before,footer.sf::after{display:none!important}
+footer.sf *{box-sizing:border-box;margin:0;letter-spacing:inherit;word-spacing:normal}footer.sf{font-size:16px!important;line-height:1.4!important;font-weight:400!important}footer.sf .sf-top,footer.sf .sf-top *{line-height:1.4!important}footer.sf .sf-brands a,footer.sf .sf-legal a{padding:0!important;font-size:inherit!important;letter-spacing:0!important;font-weight:400!important}footer.sf .sf-brands,footer.sf .sf-legal{line-height:1.8!important;font-size:13px!important}
+footer.sf .sf-brands{margin-top:22px!important}footer.sf .sf-legal{margin-top:8px!important}footer.sf .sf-logo span{margin-top:10px!important}
+.sf-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.sf-logo b{display:block;font-weight:900;font-size:24px;letter-spacing:4px;line-height:1;color:#fff}
+.sf-logo span{display:block;font-weight:700;font-size:12px;letter-spacing:5px;margin-top:10px;color:#fff}
+.sf-links{display:flex;gap:30px;flex-wrap:wrap;align-items:center}
+.sf-links a,.sf-links button{background:none;border:0;padding:0;cursor:pointer;font:400 15px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
+.sf-links a:hover,.sf-links button:hover{color:#f0a060}
+.sf-brands{margin-top:22px;text-align:center;font-size:13px;color:rgba(255,255,255,.6);line-height:1.8}
+.sf-brands a{color:rgba(255,255,255,.8);text-decoration:underline}
+.sf-legal{margin-top:8px;text-align:center;font-size:13px;color:rgba(255,255,255,.3);line-height:1.8}
+.sf-legal a{color:rgba(255,255,255,.6);text-decoration:underline}
+@media(max-width:760px){footer.sf{padding:26px 20px!important}.sf-top{flex-direction:column;align-items:center;text-align:center}.sf-links{justify-content:center;gap:14px 22px}}
+</style>
+<footer class="sf">
+  <div class="sf-top">
+    <div class="sf-logo"><b>船舶维修</b><span>remontkaterov.ru</span></div>
+    <div class="sf-links" role="group" aria-label="关于我们">
+      <button type="button" onclick="openModal('about')">关于我们</button>
+      <button type="button" onclick="openModal('career')">招聘</button>
+      <a href="/zh/politika/">个人数据处理政策</a>
+      <button type="button" onclick="openModal('requisites')">公司信息</button>
+    </div>
+  </div>
+  <div class="sf-brands">维修与保养：<a href="/zh/marki/mercury.html">Mercury</a> · <a href="/zh/marki/volvo-penta.html">Volvo Penta</a> · <a href="/zh/marki/yamaha.html">Yamaha</a> · <a href="/zh/marki/suzuki.html">Suzuki</a> · <a href="/zh/marki/tohatsu.html">Tohatsu</a> · <a href="/zh/marki/honda.html">Honda</a> · <a href="/zh/marki/parsun.html">Parsun</a> · <a href="/zh/marki/yanmar.html">Yanmar</a> · <a href="/zh/marki/nanni.html">Nanni</a> · <a href="/zh/marki/man.html">MAN</a></div>
+  <div class="sf-legal">Manyana Management 有限责任公司 · 税号 7814833438 · 注册号 1247800002890 · 圣彼得堡 · <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
+</footer>
+<div class="partners-bar">
+  <span class="partners-bar-label">合作伙伴</span>
+  <div class="partners-bar-logos">
+    <a href="https://www.yacht-club-spb.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="圣彼得堡游艇俱乐部——我们为俱乐部船只服务">
+      <img loading="lazy" src="/spbyc.svg" alt="圣彼得堡游艇俱乐部">
+    </a>
+    <a href="https://www.portspb.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="“海洋立面”客运港——我们的维修车间所在地">
+      <img loading="lazy" src="/Порт.png" alt="圣彼得堡客运港">
+    </a>
+    <a href="https://portsmolenka.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="“斯摩棱卡”游艇港——我们在此吊装和保养船只">
+      <img loading="lazy" src="/logo_site.png" alt="“斯摩棱卡”游艇港">
+    </a>
+  </div>
+</div>
+
+
+
+<div class="modal-overlay" id="modal-about" onclick="closeModalOutside(event, 'about')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">关于我们</div>
+        <h3 class="modal-title">Manyana Management 有限责任公司</h3>
+        <div class="modal-sub">快艇与游艇服务和维修 · 圣彼得堡</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('about')" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">remontkaterov.ru 是专业的小型船舶服务中心，保养和维修快艇、游艇、小艇和摩托艇。</p>
+
+      <div class="modal-section-title">我们的业务</div>
+      <p>我们承担小型船舶的全部保养与维修工作：从诊断、定期保养到船体、发动机及所有船上系统的大修。内置发动机和舷外机均可维修，涵盖世界主要品牌。</p>
+
+      <div class="modal-section-title">我们的优势</div>
+      <p><strong>经验丰富的团队。</strong>拥有多年造船和修船实践经验的机械师、焊工、船舶电工和船体工。</p>
+      <p><strong>现代化设备。</strong>专业工具和诊断设备可准确找出故障并迅速排除。</p>
+      <p><strong>价格透明。</strong>开工前您会收到详细预算。没有隐性收费，只按约定价格结算。</p>
+      <p><strong>保修。</strong>所有完成的工作和安装的零件均有保修。</p>
+
+      <div class="modal-section-title">联系方式</div>
+      <p>维修车间与存放场地：圣彼得堡克鲁森施滕大街18号，“海洋立面”客运港——<a href="https://yandex.com/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener" style="color:var(--accent2)">查看地图</a>。<br>营业时间 9:00 至 18:00。我们经常外出作业，请提前致电。</p>
+      <p><a href="tel:+79217727177" style="color:var(--accent2);text-decoration:none;">+7 (921) 772-71-77</a></p>
+      <a href="mailto:info@mmgmt.ru" class="modal-email-btn">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>
+        info@mmgmt.ru
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-career" onclick="closeModalOutside(event, 'career')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">职业机会</div>
+        <h3 class="modal-title">加入 remontkaterov.ru</h3>
+        <div class="modal-sub">招聘职位 · 圣彼得堡</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('career')" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead">我们正在组建一支重视工作的专业团队。如果您热爱机械和大海，您会喜欢这里。</p>
+
+      <div class="modal-section-title">⚙️ 船舶机械师</div>
+      <p>内置发动机和舷外机的保养与维修（Volvo Penta、Yamaha、Mercury、Honda 等）。故障诊断、更换耗材和部件、附属设备拆装，冷却、燃油和机油系统作业。有船舶或汽车维修经验者优先。</p>
+
+      <div class="modal-section-title">⚡ 船舶电工</div>
+      <p>快艇和游艇电气设备的安装、诊断和维修：导航设备、自动化、照明、充电器、逆变器。敷设电缆、识读电路图。必须有 12/24 V 系统经验，熟悉船舶电气者优先。</p>
+
+      <div class="modal-section-title">🎨 船艇油漆工</div>
+      <p>表面处理（打磨、底漆、腻子），喷涂双组分涂料和防污漆。胶衣抛光、船体损伤修复。有船舶或汽车喷漆经验者优先。</p>
+
+      <div class="modal-section-title">🔥 焊工</div>
+      <p>铝、不锈钢和碳钢焊接：船体构件、拱架、框架、支架的维修与制造。氩弧焊和半自动焊。必须有铝合金焊接经验。</p>
+
+      <div class="modal-section-title">如何应聘</div>
+      <p>请发送简历并注明应聘职位。我们将在两个工作日内与您联系。</p>
+      <a href="mailto:info@mmgmt.ru" class="modal-email-btn">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>
+        info@mmgmt.ru
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-requisites" onclick="closeModalOutside(event, 'requisites')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag">文件</div>
+        <h3 class="modal-title">公司信息</h3>
+        <div class="modal-sub">Manyana Management 有限责任公司</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('requisites')" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" style="font-size:13px;line-height:2;">
+      <div class="modal-section-title">基本信息</div>
+      <p><strong>全称：</strong>Manyana Management 有限责任公司（ООО «Маньяна Менеджмент»）</p>
+      <p><strong>简称：</strong>MM 有限责任公司（ООО «ММ»）</p>
+      <p><strong>注册地址：</strong>Apt. 26, Bldg 1, 10 Ivanovskaya St, Lisiy Nos, St Petersburg 197755, Russia</p>
+      <p><strong>实际地址：</strong>圣彼得堡克鲁森施滕大街18号（“海洋立面”港）</p>
+      <p><strong>税号 (INN)：</strong>7814833438</p>
+      <p><strong>注册号 (OGRN)：</strong>1247800002890</p>
+      <p><strong>KPP：</strong>781401001</p>
+      <p><strong>总经理：</strong>Denis Olegovich Pilipenko，依据公司章程行事</p>
+
+      <div class="modal-section-title">银行信息</div>
+      <p><strong>银行：</strong>TBank JSC</p>
+      <p><strong>俄罗斯银行代码 (BIK)：</strong>044525974</p>
+      <p><strong>结算账号：</strong>40702810010001550082</p>
+      <p><strong>代理账户：</strong>30101810145250000974</p>
+      <p><strong>银行地址：</strong>Bldg 26, 38A 2nd Khutorskaya St, Moscow 127287</p>
+      <p><strong>银行税号：</strong>7710140679</p>
+
+      <div class="modal-section-title">联系方式</div>
+      <p><strong>电话：</strong> <a href="tel:+79217727177" style="color:var(--accent2);text-decoration:none;">+7 (921) 772-71-77</a></p>
+      <p><strong>邮箱：</strong> <a href="mailto:info@mmgmt.ru" style="color:var(--accent2);text-decoration:none;">info@mmgmt.ru</a></p>
+    </div>
+  </div>
+</div>
+<script src="/assets/zh/site.js?v=5efa52"></script>
+<script src="/assets/zh/lead.js?v=b46629" defer></script>
+</body>
+</html>

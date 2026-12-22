@@ -24,3 +24,4 @@
 @media(max-width:420px){nav#mainNav{padding:0 12px}#mainNav .logo{gap:8px}#mainNav .logo-icon,#mainNav .logo-icon img{width:40px;height:40px}#mainNav .logo-name{font-size:14px;letter-spacing:1px}}
 @media(max-width:385px){#mainNav .logo-name{font-size:12px;letter-spacing:.4px}.lang-sw a{padding:12px 4px}}
 @media(max-width:345px){#mainNav .logo-name{display:none}}
+body.has-cbar .mobile-phone-bar{display:none}

@@ -1,0 +1,3 @@
+/* Английская и китайская версии: шрифт и переносы */
+:lang(zh-CN) body,html[lang="zh-CN"] body{font-family:'Helvetica Neue',Helvetica,'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif}
+html[lang="zh-CN"] #mainNav .nav-links>li>a,html[lang="zh-CN"] #mainNav .nav-services-trigger{letter-spacing:.5px}

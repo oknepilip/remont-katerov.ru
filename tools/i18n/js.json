@@ -1,0 +1,754 @@
+{
+"📬 *Новая заявка с сайта*": [
+"📬 *New request from the site (EN)*",
+"📬 *New request from the site (ZH)*"
+],
+"📬 *Заявка с сайта*": [
+"📬 *Request from the site (EN)*",
+"📬 *Request from the site (ZH)*"
+],
+"📞 Телефон:": [
+"📞 Phone:",
+"📞 Phone:"
+],
+"💬 Проблема:": [
+"💬 Problem:",
+"💬 Problem:"
+],
+"Отправляем…": [
+"Sending…",
+"正在发送…"
+],
+"Заявка отправлена ✓": [
+"Request sent ✓",
+"申请已发送 ✓"
+],
+"Отправить заявку →": [
+"Send request →",
+"发送申请 →"
+],
+"Ошибка — попробуйте ещё раз": [
+"Error — please try again",
+"出错——请重试"
+],
+"Смотреть →": [
+"View →",
+"查看 →"
+],
+"projects.json не загружен:": [
+"projects.json not loaded:",
+"projects.json not loaded:"
+],
+"Карточка": [
+"Card",
+"卡片"
+],
+"Загрузка...": [
+"Loading...",
+"加载中..."
+],
+"▶ Смотреть": [
+"▶ View",
+"▶ 查看"
+],
+"Фото": [
+"Photo",
+"照片"
+],
+"е": [
+"е",
+"е"
+],
+"Руководства, каталоги деталей и бюллетени по модели — около": [
+"Manuals, parts catalogues and bulletins for the model — about",
+"该型号的手册、零件目录和通报——约"
+],
+"док.": [
+"docs",
+"份"
+],
+"В библиотеке мастерской —": [
+"The workshop library holds",
+"车间资料库共有"
+],
+"документов: руководства по эксплуатации и ремонту, каталоги деталей.": [
+"documents: owner’s and repair manuals, parts catalogues.",
+"份文件：使用和维修手册、零件目录。"
+],
+"Открыть →": [
+"Open →",
+"打开 →"
+],
+"Все модели": [
+"All models",
+"所有型号"
+],
+"Укажите номер телефона": [
+"Please enter a phone number",
+"请输入电话号码"
+],
+"Подтвердите согласие на обработку данных": [
+"Please confirm consent to data processing",
+"请确认同意处理数据"
+],
+"Ошибка — позвоните +7 921 772-71-77": [
+"Error — please call +7 921 772-71-77",
+"出错——请致电 +7 921 772-71-77"
+],
+"Найдено:": [
+"Found:",
+"找到："
+],
+"(показаны первые 100)": [
+"(first 100 shown)",
+"（显示前 100 条）"
+],
+"Здравствуйте!": [
+"Hello!",
+"您好！"
+],
+"Тема:": [
+"Topic:",
+"主题："
+],
+"Со страницы:": [
+"From page:",
+"来自页面："
+],
+"Судно:": [
+"Vessel:",
+"船型："
+],
+"Мотор:": [
+"Engine:",
+"发动机："
+],
+"Заявка с сайта": [
+"Request from the site",
+"网站申请"
+],
+"Почта": [
+"Email",
+"邮件"
+],
+"Позвонить": [
+"Call",
+"致电"
+],
+"Марка и мощность мотора": [
+"Engine make and power",
+"发动机品牌和功率"
+],
+"тип судна": [
+"type of vessel",
+"船型"
+],
+"модель мотора": [
+"engine model",
+"发动机型号"
+],
+"Интересует": [
+"Interested in",
+"感兴趣"
+],
+"что случилось или что нужно сделать": [
+"what happened or what needs doing",
+"发生了什么或需要做什么"
+],
+"Что нужно:": [
+"What is needed:",
+"需要："
+],
+"Напишите нам в удобном приложении:": [
+"Message us in the app you prefer:",
+"请用您方便的应用联系我们："
+],
+"Что указать:": [
+"What to mention:",
+"请说明："
+],
+". Фото и видео прикрепите в чате. Отвечаем в рабочее время, 9:00–18:00, телефон": [
+". Attach photos and videos in the chat. We reply in working hours, 9:00–18:00 Moscow time, phone",
+"。照片和视频请在聊天中发送。工作时间（莫斯科时间 9:00–18:00）答复，电话"
+],
+". Фото и видео прикрепите в чате. Отвечаем в рабочее время, 9:00–18:00, телефон <a href=\"tel:": [
+". Attach photos and videos in the chat. We reply in working hours, 9:00–18:00 Moscow time, phone <a href=\"tel:",
+"。照片和视频请在聊天中发送。工作时间（莫斯科时间 9:00–18:00）答复，电话 <a href=\"tel:"
+],
+"Звоним…": [
+"Calling…",
+"正在拨号…"
+],
+"Открываем почту — допишите письмо и отправьте.": [
+"Opening email — finish the letter and send it.",
+"正在打开邮件——请补充内容后发送。"
+],
+"Открываем MAX. Начало сообщения скопировано — вставьте его в чат и допишите.": [
+"Opening MAX. The start of the message is copied: paste it into the chat and finish it.",
+"正在打开 MAX。消息开头已复制——请粘贴到聊天中并补充。"
+],
+"Открываем": [
+"Opening",
+"正在打开"
+],
+"— допишите сообщение и отправьте.": [
+"— finish the message and send it.",
+"——请补充消息后发送。"
+],
+"Отвечено:": [
+"Answered:",
+"已答："
+],
+"из": [
+"of",
+"/"
+],
+"Без ответа:": [
+"Unanswered:",
+"未答："
+],
+". Ответьте или нажмите ещё раз, чтобы увидеть результат.": [
+". Answer them or press again to see the result.",
+"。请作答，或再次点击查看结果。"
+],
+"✓ верно": [
+"✓ correct",
+"✓ 正确"
+],
+"верный ответ, не отмечен": [
+"correct answer, not ticked",
+"正确答案，未勾选"
+],
+"✕ неверно": [
+"✕ wrong",
+"✕ 错误"
+],
+"Верно.": [
+"Correct.",
+"正确。"
+],
+"Верно частично.": [
+"Partly correct.",
+"部分正确。"
+],
+"Неверно.": [
+"Wrong.",
+"错误。"
+],
+"Всё верно": [
+"All correct",
+"全部正确"
+],
+"Вы усвоили статью полностью.": [
+"You have taken in the whole article.",
+"您已完全掌握文章内容。"
+],
+"Материал усвоен": [
+"Well understood",
+"已掌握"
+],
+"Остались мелочи, их видно в ответах ниже.": [
+"Only details are left; see the answers below.",
+"仅剩细节，见下方答案。"
+],
+"Основное понятно, но есть пробелы": [
+"The basics are clear, but there are gaps",
+"基本理解，但有遗漏"
+],
+"Вернитесь к разделам из списка и пройдите проверку ещё раз.": [
+"Go back to the sections listed and take the test again.",
+"请重读列出的章节后再测一次。"
+],
+"Стоит перечитать статью": [
+"Worth rereading the article",
+"建议重读文章"
+],
+"Начните с разделов из списка, на них пришлись ошибки.": [
+"Start with the sections listed: that is where the mistakes were.",
+"请从列出的章节开始，错误出现在这些部分。"
+],
+"Верных ответов:": [
+"Correct answers:",
+"正确答案："
+],
+", ещё": [
+", plus",
+"，另有"
+],
+"верный": [
+"",
+""
+],
+"верны": [
+"",
+""
+],
+"верных": [
+"",
+""
+],
+"частично": [
+"partly correct",
+"部分正确"
+],
+"Что перечитать:": [
+"What to reread:",
+"建议重读："
+],
+"Загружаю базу…": [
+"Loading the database…",
+"正在加载数据库…"
+],
+"Не удалось загрузить базу. Обновите страницу или позвоните — подберём по телефону.": [
+"Could not load the database. Refresh the page or call us and we will look it up by phone.",
+"数据库加载失败。请刷新页面或致电，我们电话协助查询。"
+],
+"Марка мотора": [
+"Engine make",
+"发动机品牌"
+],
+"Выберите марку": [
+"Choose a make",
+"选择品牌"
+],
+"Сначала выберите марку": [
+"Choose a make first",
+"请先选择品牌"
+],
+"Модель": [
+"Model",
+"型号"
+],
+"Выберите модель (": [
+"Choose a model (",
+"选择型号 ("
+],
+"Ничего не найдено": [
+"Nothing found",
+"未找到"
+],
+"серийные №": [
+"serial Nos.",
+"序列号"
+],
+"серийные № от": [
+"serial Nos. from",
+"序列号自"
+],
+"серийные № до": [
+"serial Nos. up to",
+"序列号至"
+],
+", стр.": [
+", p.",
+"，页"
+],
+"мч": [
+"h",
+"小时"
+],
+"мес.": [
+"months",
+"个月"
+],
+"дн.": [
+"days",
+"天"
+],
+"или": [
+"or",
+"或"
+],
+"первое ТО:": [
+"first service:",
+"首次保养："
+],
+"однократно, на": [
+"once, at",
+"一次，在"
+],
+"каждые": [
+"every",
+"每"
+],
+"Редакция регламента": [
+"Schedule edition",
+"规程版本"
+],
+"без указания": [
+"not stated",
+"未注明"
+],
+"Регламент ТО: операции и периодичность": [
+"Service schedule: jobs and intervals",
+"保养规程：项目与周期"
+],
+"Операция": [
+"Job",
+"项目"
+],
+"Периодичность": [
+"Interval",
+"周期"
+],
+"Источник": [
+"Source",
+"来源"
+],
+"позиция": [
+"item",
+"项"
+],
+"позиции": [
+"items",
+"项"
+],
+"позиций": [
+"items",
+"项"
+],
+"и новее": [
+"and newer",
+"及更新"
+],
+"годы:": [
+"years:",
+"年份："
+],
+"заменяет:": [
+"replaces:",
+"替代："
+],
+"\\\" title=\\\"Скопировать номер\\\">": [
+"\\\" title=\\\"Copy the number\\\">",
+"\\\" title=\\\"复制编号\\\">"
+],
+"стационарный": [
+"inboard",
+"内置"
+],
+"подвесной": [
+"outboard",
+"舷外"
+],
+"также:": [
+"also:",
+"亦称："
+],
+"регламент ТО": [
+"service schedule",
+"保养规程"
+],
+"Расходники": [
+"Consumables",
+"耗材"
+],
+"Номер": [
+"Number",
+"编号"
+],
+"Деталь и применимость": [
+"Part and applicability",
+"零件及适用性"
+],
+"Сверяйте применимость и серийный номер мотора. Нажмите на номер, чтобы скопировать.": [
+"Check applicability and the engine’s serial number. Press a number to copy it.",
+"请核对适用性和发动机序列号。点击编号即可复制。"
+],
+"Номеров деталей для этой модели в базе пока нет — ниже регламент обслуживания.": [
+"There are no part numbers for this model in the database yet; the service schedule is below.",
+"数据库中暂无该型号的零件编号——保养规程见下。"
+],
+"RAW:/судн|катер/i": [
+"/vessel|boat/i",
+"/船|艇/"
+],
+"RAW:!== 'Главная'": [
+"!== 'Home'",
+"!== '首页'"
+],
+"Свечи накаливания": [
+"Glow plugs",
+"预热塞"
+],
+"Заменить": [
+"Replace",
+"更换"
+],
+"Проверить": [
+"Check",
+"检查"
+],
+"Проверить, при износе заменить": [
+"Check, replace if worn",
+"检查，磨损则更换"
+],
+"Проверить и отрегулировать": [
+"Check and adjust",
+"检查并调整"
+],
+"Слить воду": [
+"Drain water",
+"排水"
+],
+"Очистить": [
+"Clean",
+"清洗"
+],
+"Масляный фильтр": [
+"Oil filter",
+"机油滤清器"
+],
+"Топливный фильтр": [
+"Fuel filter",
+"燃油滤清器"
+],
+"Вставка топливного фильтра": [
+"Fuel filter insert",
+"燃油滤芯"
+],
+"Фильтр-сепаратор": [
+"Separator filter",
+"分离滤清器"
+],
+"Вставка сепаратора": [
+"Separator insert",
+"分离器滤芯"
+],
+"Свечи зажигания": [
+"Spark plugs",
+"火花塞"
+],
+"Крыльчатка помпы": [
+"Pump impeller",
+"水泵叶轮"
+],
+"Ремень": [
+"Belt",
+"皮带"
+],
+"Термостат": [
+"Thermostat",
+"节温器"
+],
+"Аноды": [
+"Anodes",
+"阳极"
+],
+"· стр.": [
+"· p.",
+"· 页"
+],
+"стр.": [
+"p.",
+"页"
+],
+"источник": [
+"source",
+"来源"
+],
+"на": [
+"at",
+"于"
+],
+"не найдено — напишите модель мастеру": [
+"not found — send us the model",
+"未找到——请告诉我们型号"
+],
+"Первое ТО —": [
+"First service —",
+"首次保养——"
+],
+"ТО": [
+"Service",
+"保养"
+],
+"мч</option>": [
+"h</option>",
+"小时</option>"
+],
+"Все узлы и интервалы": [
+"All units and intervals",
+"所有部件和周期"
+],
+"все узлы": [
+"all units",
+"所有部件"
+],
+"мч —": [
+"h —",
+"小时——"
+],
+"узел": [
+"unit",
+"个部件"
+],
+"узла": [
+"units",
+"个部件"
+],
+"узлов": [
+"units",
+"个部件"
+],
+"с/н": [
+"s/n",
+"序列号"
+],
+"· с/н": [
+"· s/n",
+"· 序列号"
+],
+", с/н": [
+", s/n",
+"，序列号"
+],
+"Узел": [
+"Unit",
+"部件"
+],
+"Что сделать": [
+"What to do",
+"操作"
+],
+"Номер детали": [
+"Part number",
+"零件编号"
+],
+"по аналогии с": [
+"by analogy with",
+"参照"
+],
+"подберём по серийному номеру": [
+"we will find it by serial number",
+"我们按序列号查找"
+],
+"На этом интервале по руководству ничего не меняют — выберите другой.": [
+"The manual changes nothing at this interval — choose another.",
+"手册中此周期无更换项目——请选择其他周期。"
+],
+"Регламента для этой модели в базе пока нет — номера ниже, интервалы уточнит мастер.": [
+"There is no schedule for this model in the database yet — numbers are below, a technician will confirm the intervals.",
+"数据库中暂无该型号规程——编号见下，周期由技师确认。"
+],
+"Скачать PDF": [
+"Download PDF",
+"下载 PDF"
+],
+"Отправить нам:": [
+"Send to us:",
+"发送给我们："
+],
+"В PDF попадут отмеченные строки. ≈ — по аналогии с моделью того же семейства, номер сверяем по серийному номеру. Если указаны часы и месяцы — что наступит раньше.": [
+"The PDF will contain the ticked rows. ≈ means by analogy with a model of the same family; we check the number by serial number. If both hours and months are given, whichever comes first.",
+"PDF 包含已勾选的行。≈ 表示参照同系列型号，编号按序列号核对。如同时标明小时和月份，以先到者为准。"
+],
+"прежние номера:": [
+"former numbers:",
+"旧编号："
+],
+"подобрать": [
+"to be selected",
+"待选配"
+],
+"подобрать по с/н": [
+"to be selected by s/n",
+"按序列号选配"
+],
+"Расходники и периодичность обслуживания": [
+"Consumables and service intervals",
+"耗材与保养周期"
+],
+"План ТО на": [
+"Service plan for",
+"保养计划："
+],
+"моточасов": [
+"running hours",
+"运行小时"
+],
+"ТО-": [
+"Service-",
+"保养-"
+],
+"СУДОРЕМОНТ": [
+"SHIP REPAIR",
+"船舶维修"
+],
+"№": [
+"No.",
+"序号"
+],
+"Кол-во": [
+"Qty",
+"数量"
+],
+"Отм.": [
+"Done",
+"完成"
+],
+"Комплекты и прочее:": [
+"Kits and other parts:",
+"套件及其他："
+],
+"Серийный номер мотора: ____________________ Моточасы: __________ Дата: __________": [
+"Engine serial number: ____________________   Running hours: __________   Date: __________",
+"发动机序列号：____________________   运行小时：__________   日期：__________"
+],
+"Если указаны и моточасы, и месяцы — обслуживание по тому пределу, который наступит раньше. «≈» — номер по аналогии с моделью того же семейства. Номера сверяйте по серийному номеру мотора. Справочные данные из каталогов и руководств производителей:": [
+"If both running hours and months are given, service is due at whichever comes first. “≈” means the number is by analogy with a model of the same family. Check numbers against the engine serial number. Reference data from makers’ catalogues and manuals:",
+"如同时标明运行小时和月份，以先到者为准。“≈”表示编号参照同系列型号。请按发动机序列号核对编号。参考数据来自厂家目录和手册："
+],
+". Список во вложении (PDF). Прошу назвать цену и срок.": [
+". The list is attached (PDF). Please quote the price and lead time.",
+"。清单见附件 (PDF)。请告知价格和交货期。"
+],
+"Выберите": [
+"Choose",
+"请选择"
+],
+"Почту": [
+"Email",
+"邮件"
+],
+"почту": [
+"email",
+"邮件"
+],
+"и наш контакт:": [
+"and our contact:",
+"和我们的联系人："
+],
+"Ремонт катеров": [
+"Ремонт катеров",
+"Ремонт катеров"
+],
+"— файл уже приложен.": [
+"— the file is already attached.",
+"——文件已附上。"
+],
+"PDF «": [
+"PDF “",
+"PDF “"
+],
+"» скачан. Открываем": [
+"” is downloaded. Opening",
+"”已下载。正在打开"
+],
+"— прикрепите файл к сообщению": [
+"— attach the file to the message",
+"——请将文件附加到消息中"
+],
+"(текст скопирован, вставьте его)": [
+"(the text is copied, paste it)",
+"（文本已复制，请粘贴）"
+],
+"RAW:по аналогии с '": [
+"by analogy with '",
+"参照 '"
+],
+"RAW:function words(t){return (t.toLowerCase().replace(/ё/g,'е').match(/[a-zа-я0-9]+/g)||[]).map(function(w){return w.length<5?w:w.replace(/(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|ии|ия|ию|ие|ов|ев|ей|ой|ий|ый|ая|яя|ое|ее|ые|ых|их|ую|ам|ям|ах|ях|ом|ем|а|я|ы|и|о|е|у|ю|ь)$/,'')})}": [
+"function words(t){return (t.toLowerCase().match(/[a-z0-9]+/g)||[]).map(function(w){return w.length<5?w:w.replace(/(ing|ies|ed|s)$/,'')})}",
+"function words(t){return t.toLowerCase().match(/[a-z0-9]+|[\\u4e00-\\u9fff]+/g)||[]}"
+]
+}
