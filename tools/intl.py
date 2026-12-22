@@ -75,6 +75,7 @@ main{{max-width:1100px;margin:0 auto;padding:40px 5vw}}h2{{font-size:28px;margin
 .i-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}}
 .i-card{{background:#fff;border-left:4px solid var(--orange);padding:6px 20px 12px}}.i-card h3{{margin:12px 0 6px}}.i-card p{{margin:0;color:var(--muted)}}
 table{{border-collapse:collapse;width:100%;background:#fff}}td{{border:1px solid #dde3ea;padding:10px 12px}}td:last-child{{text-align:right;white-space:nowrap}}
+@media(max-width:600px){{.i-langs{{display:flex;flex-wrap:wrap;gap:6px 14px;width:100%}}.i-langs a{{margin-left:0!important;white-space:nowrap}}}}
 .i-call{{background:var(--navy);color:#fff;text-align:center;padding:48px 16px}}.i-call p{{color:#c4cdd8}}
 footer{{text-align:center;font-size:13px;color:var(--muted);padding:20px}}
 @media(max-width:600px){{td,th{{white-space:normal!important;font-size:13px}}}}
