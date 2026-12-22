@@ -979,7 +979,7 @@ def film_page():
     pics = "".join(f'<figure><img src="/images/plenka/plenka-{i}.webp" alt="Катер на трейлере, упакованный в термоусадочную плёнку — фото {i}" loading="{"eager" if i == 1 else "lazy"}" width="1400" height="1050"></figure>' for i in range(1, 5))
     body = f"""{nav}
 <article class="text">
-  <h1>Упаковка катера <em>в плёнку</em></h1>
+  <h1>Упаковка <span style="hyphens:none">катера</span> <em>в плёнку</em></h1>
   <p class="lead">Упаковываем катера и лодки в термоусадочную плёнку на зиму. Она плотно облегает судно и защищает его от снега, дождя и грязи до весны.</p>
   <h2>Наша работа</h2>
   <p>Катер на трейлере после упаковки: плёнка закрывает палубу, рубку и борта.</p>
