@@ -20,6 +20,9 @@ import re
 import sqlite3
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ru import ru  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT_DATA = os.path.join(ROOT, "assets", "rashodniki", "data.json")
 OUT_META = os.path.join(ROOT, "tools", "rashodniki", "meta.json")
@@ -39,8 +42,26 @@ SCOPE = {"outboard": 0, "inboard": 1}
 CJK = re.compile(r"[\u3000-\u9fff\uff00-\uffef]")
 
 
+# Служебные пометки базы, которые на сайте читаются неверно, — переписываем по-человечески.
+_YAMZ = re.compile(r"Базовый двигатель с корпусом тонкой очистки (\S+?)\.\s*Проверить комплектацию судового двигателя\.\s*"
+                   r"(?:Корпус введён с ([^.]+)\.\s*)?(При потере мощности заменить досрочно\.?)?")
+
+
+def humanize(t):
+    def yamz(m):
+        out = "Для двигателей с корпусом фильтра тонкой очистки топлива " + m.group(1)
+        if m.group(2):
+            out += " (ставится с " + m.group(2) + ")"
+        out += ". На судовых двигателях комплектацию фильтра сверяем."
+        if m.group(3):
+            out += " При падении мощности фильтр меняют раньше срока."
+        return out
+    return _YAMZ.sub(yamz, t or "").strip()
+
+
 def clean_qualifier(q):
     """Пояснение к правилу регламента: убираем японский текст таблиц и служебные значки (○, *)."""
+    q = humanize(q)
     out = []
     for seg in (q or "").split(" · "):
         seg = re.sub(r"^[ŻZ]\s*\*\s*", "", seg.strip())
@@ -133,7 +154,7 @@ def main(db_path):
         prev = list(dict.fromkeys(rf["previous"]))
         fit_out.append([
             e_pos[r["engine_id"]], p_pos[r["part_id"]], c_idx[r["category"]],
-            r["description"] or "", r["restrictions"] or "",
+            r["description"] or "", humanize(r["restrictions"]),
             r["published_number"] if r["published_number"] != parts[p_pos[r["part_id"]]][1] else "",
             r["model_year_from"] or 0, r["model_year_to"] or 0,
             r["supersedes_as_printed"] or "", s_pos[r["source_id"]], r["source_page"] or 0,
@@ -360,13 +381,13 @@ def write_shop(con, snapshot):
             seen.add(k_)
             yf, yt = f["model_year_from"], f["model_year_to"]
             years = f"{yf}–{yt}" if yf and yt else (f"с {yf}" if yf else (f"до {yt}" if yt else ""))
-            P.append([f["category"], f["part_number"], f["catalogue_issuer"], f["description"] or "", f["restrictions"] or "",
+            P.append([f["category"], f["part_number"], f["catalogue_issuer"], ru(f["description"] or ""), ru(humanize(f["restrictions"])),
                       years, ", ".join(dict.fromkeys(refs.get(fid, []))), f["supersedes_as_printed"] or "",
                       sref(f["source_id"]), f["source_page"] or 0, ftype.get(fid) or "", an])
         R, seen = [], set()
         for x, an in rule_rows:
             row = [x["service_type"], x["operation"], x["phase"], x["hours_from"] or 0, x["hours_to"] or 0,
-                   x["months"] or 0, x["days"] or 0, clean_qualifier(x["qualifier"]), re.sub(r"_web$", "", x["edition"] or ""),
+                   x["months"] or 0, x["days"] or 0, ru(clean_qualifier(x["qualifier"])), re.sub(r"_web$", "", x["edition"] or ""),
                    sref(x["source_id"]), x["source_page"] or 0, an]
             k_ = tuple(row[:9]) + (an,)
             if k_ in seen:
