@@ -66,7 +66,7 @@
   const wavyEl = document.getElementById('wavyFooter');
   if (wavyEl) { 'СУДОРЕМОНТ'.split('').forEach(ch => { const s = document.createElement('span'); s.textContent = ch; wavyEl.appendChild(s); }); }
   const wavyEl2 = document.getElementById('wavyFooter2');
-  if (wavyEl2) { 'remont-katerov.ru'.split('').forEach(ch => { const s = document.createElement('span'); s.textContent = ch; wavyEl2.appendChild(s); }); }
+  if (wavyEl2) { 'remontkaterov.ru'.split('').forEach(ch => { const s = document.createElement('span'); s.textContent = ch; wavyEl2.appendChild(s); }); }
 
   // ─── MODALS ───
   function openModal(id) {

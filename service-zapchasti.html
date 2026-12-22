@@ -177,6 +177,50 @@
 </style>
 
 <style id="foot-fix"> .footer-bottom>div:first-child{gap:12px!important;padding-top:8px} .gen-foot-links{line-height:1.9} @media(max-width:860px){   footer{padding:30px 20px 26px!important}   .footer-bottom{display:flex!important;flex-direction:column;align-items:center;gap:26px!important}   .footer-bottom>div:last-child{flex-direction:column;gap:14px!important}   .footer-modal-btn{font-size:13px;line-height:1.4}   .gen-foot-links{margin-top:26px}   .gen-foot-legal{margin-top:12px;line-height:1.7} } </style>
+<style>
+.partners-bar {
+    background: #ffffff;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 20px 60px;
+    flex-wrap: wrap;
+  }
+.partners-bar-label {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #8a9ab5;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+.partners-bar-logos {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+.partners-bar-link {
+    display: block;
+    opacity: 1;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+.partners-bar-link:hover {
+    transform: scale(1.05);
+  }
+.partners-bar-link img {
+    height: 44px;
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+    display: block;
+  }
+@media (max-width: 600px) {.partners-bar { padding: 20px; gap: 24px; }.partners-bar-logos { gap: 24px; }}
+</style>
 </head>
 <body>
 <a href="tel:+79217727177" class="mobile-phone-bar" aria-label="Позвонить нам">
@@ -260,20 +304,38 @@
 
 </div>
 <style>.rv{background:#fff;padding:60px 24px}.rv-in{max-width:1100px;margin:0 auto}.rv h2{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:clamp(26px,3.5vw,40px);text-transform:uppercase;color:#0d1b2a;margin:0 0 6px}.rv-sum{color:#5a6a7e;margin:0 0 22px}.rv-sum a{color:#d45a00}.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.rv-card{background:#f4f6f8;border-top:3px solid #d45a00;padding:18px}.rv-card p{margin:8px 0 12px;color:#1a2535;line-height:1.55}.rv-stars{color:#d45a00;letter-spacing:2px}.rv-who{font-size:13px;color:#5a6a7e}</style><section class="rv"><div class="rv-in"><h2>Отзывы клиентов</h2><p class="rv-sum">Рейтинг 4,2 на Яндекс Карты, 8 оценок. <a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Все отзывы и оставить свой →</a></p><div class="rv-grid"><div class="rv-card"><div class="rv-stars">★★★★★</div><p>Заказывали установку нового оборудования на катер. Всё аккуратно смонтировано, кабели уложены грамотно, ничего не болтается. Рекомендую.</p><div class="rv-who"><b>Евгений Зайцев</b> · Яндекс Карты</div></div><div class="rv-card"><div class="rv-stars">★★★★★</div><p>Делали установку музыки и доп.оборудования + прокладка электрики. Выглядит аккуратно, работает стабильно.</p><div class="rv-who"><b>Никита М.</b> · Яндекс Карты</div></div><div class="rv-card"><div class="rv-stars">★★★★★</div><p>Заказывали комплекс работ: корпус, двигатель, необрастайка. Удобно, что всё можно сделать в одном месте.</p><div class="rv-who"><b>Ольга Маслова</b> · Яндекс Карты</div></div><div class="rv-card"><div class="rv-stars">★★★★★</div><p>Всё вовремя, адекватная цена</p><div class="rv-who"><b>Ольга С.</b> · Яндекс Карты</div></div></div></div></section>
-<footer style="position:relative;z-index:2;background:rgba(4,8,16,0.92);padding:20px 60px;">
-  <div class="footer-bottom" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+<footer style="position:relative;z-index:2;background:rgba(4,8,16,0.85);padding:20px 60px;">
+  <div class="footer-bottom">
     <div style="display:flex;flex-direction:column;gap:2px;">
-      <div style="font-family:'Helvetica Neue',sans-serif;font-weight:900;font-size:20px;letter-spacing:4px;color:#fff;"><span class="wavy-text" id="wavyFooter"></span></div>
-      <div style="font-family:'Helvetica Neue',sans-serif;font-size:12px;letter-spacing:5px;color:#fff;"><span class="wavy-text" id="wavyFooter2"></span></div>
+      <div class="footer-logo-name" style="font-size:20px;"><span class="wavy-text" id="wavyFooter"></span></div>
+      <div class="footer-logo-name" style="font-size:12px;letter-spacing:5px;"><span class="wavy-text" id="wavyFooter2"></span></div>
     </div>
-    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+    <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;">
       <button onclick="openModal('about')" class="footer-modal-btn">О нас</button>
       <button onclick="openModal('career')" class="footer-modal-btn">Вакансии</button>
       <a href="/politika/" target="_blank" class="footer-modal-btn">Политика обработки персональных данных</a>
       <button onclick="openModal('requisites')" class="footer-modal-btn">Реквизиты</button>
     </div>
   </div>
+  <div style="margin-top:12px;text-align:center;font-size:11px;color:rgba(255,255,255,0.22);line-height:1.8;">
+    <div style="margin-bottom:6px;color:rgba(255,255,255,0.55);">Ремонт и ТО: <a style="color:rgba(255,255,255,0.7)" href="/marki/mercury.html">Mercury</a> · <a style="color:rgba(255,255,255,0.7)" href="/marki/volvo-penta.html">Volvo Penta</a> · <a style="color:rgba(255,255,255,0.7)" href="/marki/yamaha.html">Yamaha</a> · <a style="color:rgba(255,255,255,0.7)" href="/marki/suzuki.html">Suzuki</a> · <a style="color:rgba(255,255,255,0.7)" href="/marki/tohatsu.html">Tohatsu</a> · <a style="color:rgba(255,255,255,0.7)" href="/marki/honda.html">Honda</a> · <a style="color:rgba(255,255,255,0.7)" href="/marki/parsun.html">Parsun</a> · <a style="color:rgba(255,255,255,0.7)" href="/marki/yanmar.html">Yanmar</a> · <a style="color:rgba(255,255,255,0.7)" href="/marki/nanni.html">Nanni</a> · <a style="color:rgba(255,255,255,0.7)" href="/marki/man.html">MAN</a></div>
+    ООО «Маньяна Менеджмент» · ИНН 7814833438 · ОГРН 1247800002890 · Санкт-Петербург · <a href="mailto:info@mmgmt.ru" style="color:rgba(255,255,255,0.45)">info@mmgmt.ru</a>
+  </div>
 </footer>
+<div class="partners-bar">
+  <span class="partners-bar-label">Партнёры</span>
+  <div class="partners-bar-logos">
+    <a href="https://www.yacht-club-spb.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="Яхт-клуб Санкт-Петербурга — работаем с судами клуба">
+      <img loading="lazy" src="/spbyc.svg" alt="Яхт-клуб Санкт-Петербурга">
+    </a>
+    <a href="https://www.portspb.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="Пассажирский порт «Морской фасад» — здесь наша мастерская">
+      <img loading="lazy" src="/Порт.png" alt="Пассажирский порт Санкт-Петербург">
+    </a>
+    <a href="https://portsmolenka.ru/" target="_blank" rel="noopener" class="partners-bar-link" title="Яхтенный порт «Смоленка» — поднимаем и обслуживаем лодки">
+      <img loading="lazy" src="/logo_site.png" alt="Яхтенный порт Смоленка">
+    </a>
+  </div>
+</div>
 
 <div class="modal-overlay" id="modal-about" onclick="closeModalOutside(event,'about')"><div class="modal-box"><div class="modal-header"><div><div class="modal-tag">О компании</div><h3 class="modal-title">ООО «Маньяна Менеджмент»</h3><div class="modal-sub">Сервис и ремонт катеров и яхт · Санкт-Петербург</div></div><button class="modal-close" onclick="closeModal('about')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="modal-body"><p class="modal-lead">remontkaterov.ru — профессиональный сервисный центр по обслуживанию и ремонту маломерных судов.</p><div class="modal-section-title">Контакты</div><p>Санкт-Петербург, пр. Крузенштерна, 18 · <a href="tel:+79217727177" style="color:var(--accent2);text-decoration:none;">+7 (921) 772-71-77</a></p><a href="mailto:info@mmgmt.ru" class="modal-email-btn"><svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>info@mmgmt.ru</a></div></div></div>
 <div class="modal-overlay" id="modal-career" onclick="closeModalOutside(event,'career')"><div class="modal-box"><div class="modal-header"><div><div class="modal-tag">Карьера</div><h3 class="modal-title">Работа в remontkaterov.ru</h3><div class="modal-sub">Открытые вакансии · Санкт-Петербург</div></div><button class="modal-close" onclick="closeModal('career')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="modal-body"><p class="modal-lead">Мы строим команду профессионалов, которым важна своя работа.</p><div class="modal-section-title">Вакансии</div><p>Механик судовой, электрик, маляр, сварщик. Отправьте резюме на почту:</p><a href="mailto:info@mmgmt.ru" class="modal-email-btn"><svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="1" y="1" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3L9 8L17 3" stroke="currentColor" stroke-width="1.5"/></svg>info@mmgmt.ru</a></div></div></div>

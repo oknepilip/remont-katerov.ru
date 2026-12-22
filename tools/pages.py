@@ -42,6 +42,7 @@ def crumbs(items):
 
 
 SITE_NAV = open("tools/site_nav.html", encoding="utf-8").read()
+SITE_FOOTER = open('tools/site_footer.html', encoding='utf-8').read()
 SITE_MODALS = open("tools/site_modals.html", encoding="utf-8").read()
 SECTIONS = [("/boty/", "Боты", "/boty/"), ("/raboty/", "Наши работы", "/works.html"), ("/biblioteka/", "Библиотека", "/biblioteka/"), ("/baza-znanij/", "Библиотека", "/biblioteka/"),
             ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None), ("/remont-lodochnyh-motorov/", "Услуги", None), ("/obsluzhivanie-lodochnyh-motorov/", "Услуги", None), ("/svarka-alyuminievyh-katerov/", "Услуги", None), ("/pokraska-alyuminievyh-katerov/", "Услуги", None), ("/peskostruj-korpusa/", "Услуги", None)]
@@ -125,24 +126,9 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
   <p class="call-links"><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a><a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>
   <p class="call-clients">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
 </section>
-<footer style="position:relative;z-index:2;background:rgba(4,8,16,0.85);padding:20px 60px;">
-  <div class="footer-bottom">
-    <div style="display:flex;flex-direction:column;gap:2px;">
-      <div class="footer-logo-name" style="font-size:20px;"><span class="wavy-text" id="wavyFooter"></span></div>
-      <div class="footer-logo-name" style="font-size:12px;letter-spacing:5px;"><span class="wavy-text" id="wavyFooter2"></span></div>
-    </div>
-    <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;">
-      <button onclick="openModal('about')" class="footer-modal-btn">О нас</button>
-      <button onclick="openModal('career')" class="footer-modal-btn">Вакансии</button>
-      <a href="/politika/" class="footer-modal-btn">Политика обработки персональных данных</a>
-      <button onclick="openModal('requisites')" class="footer-modal-btn">Реквизиты</button>
-    </div>
-  </div>
-  <div class="gen-foot-links">Ремонт и ТО: <a href="/marki/mercury.html">Mercury</a> · <a href="/marki/volvo-penta.html">Volvo Penta</a> · <a href="/marki/yamaha.html">Yamaha</a> · <a href="/marki/suzuki.html">Suzuki</a> · <a href="/marki/tohatsu.html">Tohatsu</a> · <a href="/marki/honda.html">Honda</a> · <a href="/marki/parsun.html">Parsun</a> · <a href="/marki/yanmar.html">Yanmar</a> · <a href="/marki/nanni.html">Nanni</a> · <a href="/marki/man.html">MAN</a> · <a href="/en/" hreflang="en">English</a> · <a href="/zh/" hreflang="zh-CN">中文</a></div>
-  <div class="gen-foot-legal">ООО «Маньяна Менеджмент» · ИНН 7814833438 · ОГРН 1247800002890 · Санкт-Петербург · <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></div>
-</footer>
+{SITE_FOOTER}
 {SITE_MODALS}
-<script src="/assets/site.js?v=1"></script>
+<script src="/assets/site.js?v=2"></script>
 <script src="/assets/lead.js?v=6" defer></script>
 </body>
 </html>
