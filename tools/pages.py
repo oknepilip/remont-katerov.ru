@@ -23,11 +23,38 @@ METRIKA = """<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i]
 
 PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
 
-ORG = {"@type": "LocalBusiness", "@id": SITE + "/#org", "name": "Ремонт катеров — remontkaterov.ru",
-       "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "telephone": PHONE_TXT, "email": "info@mmgmt.ru",
-       "address": {"@type": "PostalAddress", "streetAddress": "пр. Крузенштерна, 18", "addressLocality": "Санкт-Петербург", "postalCode": "199155", "addressCountry": "RU"}}
+ORG_ID = SITE + "/#business"   # то же описание, что на главной (index.html)
+ORG = {"@type": "LocalBusiness", "@id": ORG_ID, "name": "Маньяна Менеджмент", "alternateName": "remontkaterov.ru",
+       "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "logo": SITE + "/logo.jpg", "image": SITE + "/hero-photo.png",
+       "telephone": PHONE_TXT, "email": "info@mmgmt.ru",
+       "address": {"@type": "PostalAddress", "streetAddress": "Васильевский остров, пассажирский порт «Морской фасад»", "addressLocality": "Санкт-Петербург", "addressRegion": "Санкт-Петербург", "addressCountry": "RU"}}
 
 SITEMAP = []  # (path, priority)
+
+
+# ─── Даты страниц ───
+# tools/dates.json: адрес → [отпечаток текста, дата создания, дата последнего изменения текста].
+# Дата меняется, только когда меняется сам текст, а не шапка, подвал или версии стилей.
+DATES_FILE = "tools/dates.json"
+DATES = json.load(open(DATES_FILE, encoding="utf-8")) if os.path.exists(DATES_FILE) else {}
+def text_print(doc):
+    m = re.search(r"<main.*?</main>", doc, re.S)
+    t = m.group(0) if m else doc[doc.find("<body"):]
+    h = re.search(r"<h1.*?</h1>", doc, re.S)
+    t = (h.group(0) if h else "") + t
+    t = re.sub(r"<(script|style|noscript|nav|footer)\b.*?</\1>", " ", t, flags=re.S)
+    t = re.sub(r'<p class="updated[^"]*">.*?</p>', " ", t, flags=re.S)
+    return hashlib.md5(re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", t)).encode()).hexdigest()[:12]
+def touch(path, doc):
+    path = re.sub(r"index\.html$", "", path)
+    fp, old = text_print(doc), DATES.get(path)
+    if not old: DATES[path] = [fp, TODAY, TODAY]
+    elif old[0] != fp: DATES[path] = [fp, old[1], TODAY]
+    return DATES[path]
+def art_dates(path):
+    d = DATES.get(path, [None, TODAY, TODAY])
+    return {"datePublished": d[1], "dateModified": d[2]}
+def ru_date(iso): return datetime.date.fromisoformat(iso).strftime("%d.%m.%Y")
 
 
 def ld(*objs):
@@ -74,7 +101,7 @@ CTA_LABELS = [("/boty/", "Открыть подбор"), ("/magazin/index.html",
 def cta_label(path):
     return next((l for pre, l in CTA_LABELS if path.startswith(pre)), "Смотреть подробнее")
 def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority="0.6"):
-    canon = SITE + path
+    canon = SITE + re.sub(r"index\.html$", "", path)   # адрес раздела — без index.html, как в sitemap и ссылках
     og = f'<meta property="og:image" content="{SITE}/{image}">' if image else ''
     sec = next((x for x in SECTIONS if path.startswith(x[0])), ("", "remontkaterov.ru", None))
     navh = SITE_NAV
@@ -134,6 +161,11 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 </body>
 </html>
 """
+    if not noindex:
+        was = DATES.get(re.sub(r"index\.html$", "", path), [None, TODAY, TODAY])[1:]
+        now = touch(path, doc)[1:]
+        if was != now:   # текст изменился — обновляем даты и в самой странице
+            doc = doc.replace(f'"dateModified": "{was[1]}"', f'"dateModified": "{now[1]}"').replace(f"Обновлено {ru_date(was[1])}", f"Обновлено {ru_date(now[1])}")
     out = path.lstrip("/")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     open(out, "w", encoding="utf-8").write(doc)
@@ -254,7 +286,10 @@ for p in projects:
 </article>
 <section class="related"><h2>Другие работы</h2><div class="cards">{rel}</div><p><a href="/works.html">Все выполненные работы →</a></p></section>{LB_JS}"""
     img = None if VIDEO.search(p["cover"]) else p["cover"]
-    page(path, full_title, desc, body, [crumbs_ld], image=img, priority="0.6")
+    pics = [SITE + "/" + m["dataUrl"] for m in p["media"] if not VIDEO.search(m["dataUrl"])]
+    work_ld = {"@type": "Article", "headline": title_txt, "description": p["sub"], "inLanguage": "ru", "author": ORG, "publisher": ORG,
+               "mainEntityOfPage": SITE + path, "about": {"@type": "Service", "name": svc_name, "url": SITE + svc_url, "areaServed": "Санкт-Петербург"}, **({"image": pics} if pics else {})}
+    page(path, full_title, desc, body, [crumbs_ld, work_ld], image=img, priority="0.6")
 
 
 # ═══ 2. Статьи базы знаний ═══
@@ -341,12 +376,13 @@ for slug, m in META.items():
         content = margin_notes(content, json.load(open(gp, encoding="utf-8")))
     cat = m.get("cat", "").split("·")[0].strip().capitalize()
     nav, crumbs_ld = crumbs([("Библиотека", "/biblioteka/"), (m["title"], None)])
-    art_ld = {"@type": "Article", "headline": m["title"], "description": m.get("lead", ""), "inLanguage": "ru", "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": SITE + f"/baza-znanij/{slug}.html"}
+    art_ld = {"@type": "Article", "headline": m["title"], "description": m.get("lead", ""), "inLanguage": "ru", "author": ORG, "publisher": ORG, "mainEntityOfPage": SITE + f"/baza-znanij/{slug}.html", **art_dates(f"/baza-znanij/{slug}.html")}
     body = f"""{nav}
 <article class="text{' has-notes' if has_notes else ''}">
   <span class="tag">{e(cat)}</span>
   <h1>{e(m['title'])}</h1>
   <p class="lead">{e(m.get('lead', ''))}</p>
+  <p class="updated muted">Библиотека мастерской remontkaterov.ru · Обновлено {ru_date(art_dates(f"/baza-znanij/{slug}.html")["dateModified"])}</p>
   {content}
   {ART_CTA}
   <div class="lead-form" data-type="article" data-topic="Статья: {e(m['title'])}" data-title="Нужна помощь с этой неисправностью?"></div>
@@ -490,6 +526,8 @@ for slug, b in B.BRANDS.items():
     dk = next((p for k, n, c, p in DOC_PAGES if k == b["doc_brand"]), None)
     dcount = next((c for k, n, c, p in DOC_PAGES if k == b["doc_brand"]), 0)
     docs_html = f'<div class="box"><h2>Документация {e(b["name"])}</h2><p>В библиотеке мастерской — {dcount} документов по {e(b["name"])}: руководства по эксплуатации и ремонту, каталоги деталей. <a href="{dk}">Найти документ по модели →</a></p></div>' if dk else ""
+    if os.path.exists(f"boty/rashodniki-{slug}.html"):
+        docs_html += f'<div class="box"><h2>Расходники {e(b["name"])}</h2><p>Номера фильтров, свечей и других деталей для ТО по каталогам производителя. <a href="/boty/rashodniki-{slug}.html">Таблица по моделям →</a></p></div>'
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in b["faq"])
     other = " · ".join(f'<a href="/marki/{s}.html">{e(x["name"])}</a>' for s, x in B.BRANDS.items() if s != slug)
     nav, cl = crumbs([("Марки", None), (b["name"], None)])
@@ -783,7 +821,7 @@ for o in SHOP["items"]:
   {relh}
 </article>"""
     prod = {"@type": "Product", "name": o["title"], "sku": o["code"], "brand": {"@type": "Brand", "name": "Suzuki"}, "image": SITE + o["img"],
-            "offers": {"@type": "Offer", "price": o["price"], "priceCurrency": "RUB", "availability": "https://schema.org/PreOrder", "url": SITE + f"/magazin/{o['slug']}.html", "seller": {"@id": SITE + "/#org"}, "warranty": {"@type": "WarrantyPromise", "durationOfWarranty": {"@type": "QuantitativeValue", "value": 12, "unitCode": "MON"}}}}
+            "offers": {"@type": "Offer", "price": o["price"], "priceCurrency": "RUB", "availability": "https://schema.org/PreOrder", "url": SITE + f"/magazin/{o['slug']}.html", "seller": ORG, "warranty": {"@type": "WarrantyPromise", "durationOfWarranty": {"@type": "QuantitativeValue", "value": 12, "unitCode": "MON"}}}}
     page(f"/magazin/{o['slug']}.html", f"{o['title']} — купить в Санкт-Петербурге, цена", desc, body, [cl, prod], priority="0.6")
 
 
@@ -981,7 +1019,7 @@ def faq_block(items):
     ld_ = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in items]}
     return h, ld_
 def svc_ld(name, url):
-    return {"@type": "Service", "name": name, "serviceType": name, "provider": {"@id": SITE + "/#org"}, "url": SITE + url,
+    return {"@type": "Service", "name": name, "serviceType": name, "provider": ORG, "url": SITE + url,
             "areaServed": [{"@type": "City", "name": "Санкт-Петербург"}, {"@type": "AdministrativeArea", "name": "Ленинградская область"}]}
 def work_links(slugs):
     byslug = {p["slug"]: p for p in projects}
@@ -1220,6 +1258,88 @@ RASH_BLOCK = f"""  <div class="rash-ctl">
 """
 RASH_JS = f'<script>window.RASH_V="{RASH_V}"</script><script src="/assets/rashodniki/shop.js?v={RASH_V}" defer></script>'
 
+# ═══ Таблицы расходников по маркам — тот же подбор текстом, чтобы его видели поисковики и ИИ ═══
+# Источник тот же, что у интерактивного подбора (assets/rashodniki/<марка>.json). Строки «по аналогии» сюда не берём.
+RD_TYPES = [("oil", "Масляный фильтр"), ("fuel", "Топливный фильтр"), ("fuel_element", "Вставка топливного фильтра"), ("separator", "Фильтр-сепаратор"), ("separator_element", "Вставка сепаратора"),
+            ("spark", "Свеча зажигания"), ("glow", "Свеча накаливания"), ("impeller", "Крыльчатка"), ("belt", "Ремень"), ("thermostat", "Термостат"), ("anode", "Анод")]
+RD_OPS = {"replace": "замена", "inspect": "осмотр", "inspect_condition": "осмотр, замена по состоянию", "inspect_adjust": "проверка и регулировка", "drain": "слив воды", "clean": "очистка"}
+RD_TN = dict(RD_TYPES)
+def rd_uniq(xs): return list(dict.fromkeys(x for x in xs if x))
+def natkey(x): return [int(c) if c.isdigit() else c.lower() for c in re.split(r"(\d+)", x)]
+def rd_model(b, m): return m[len(b) + 1:] if m.upper().startswith(b.upper() + " ") else m
+def rd_period(r):
+    t = " или ".join(x for x in [(f"{r[3]}–" if r[3] and r[3] != r[4] else "") + f"{r[4]} мч" if r[4] else "", f"{r[5]} мес." if r[5] else "", f"{r[6]} дн." if r[6] else ""] if x)
+    return {"initial": "первое ТО через ", "milestone": "на отметке "}.get(r[2], "каждые ") + t if t else ""
+def rd_years(y, lim):
+    y = re.sub(r"^(\d{4})–\1$", r"\1", str(y or ""))
+    return "" if not y or all(c in lim for c in re.findall(r"\d{4}", y)) else f"годы: {y}"
+def rd_rows(m):
+    """узел → (номера с применимостью, периодичность из последней редакции); только прямые данные источников"""
+    parts, rules, newest = collections.OrderedDict(), collections.OrderedDict(), {}
+    for p in m["p"]:
+        if p[11]: continue
+        lim = p[4] if p[4] and not p[4].startswith("Редакция ") else ""
+        k = (RD_TN.get(p[10]) or p[0], p[1], p[2])
+        parts.setdefault(k, []).append("; ".join(rd_uniq([lim, rd_years(p[5], lim)])))
+    direct = [r for r in m["r"] if not r[11]]
+    for r in direct:
+        if r[8] and r[8] > newest.get(r[0], ""): newest[r[0]] = r[8]
+    for r in direct:
+        if (r[8] and r[8] != newest[r[0]]) or not rd_period(r): continue
+        note = f" ({r[7]})" if r[7] and re.search("[а-яё]", r[7]) and len(r[7]) < 90 and r[7].lower().rstrip("ы") != RD_TN.get(r[0], "").lower() else ""
+        rules.setdefault(RD_TN.get(r[0], r[0]), []).append(f"{RD_OPS.get(r[1], r[1])}{note} — {rd_period(r)}")
+    order = [n for _, n in RD_TYPES]
+    nodes = sorted({k[0] for k in parts} | set(rules), key=lambda n: (order.index(n) if n in order else 99, n))
+    return tuple((n, tuple((k[1], k[2], "; ".join(rd_uniq(v)[:3])) for k, v in parts.items() if k[0] == n), tuple(rd_uniq(rules.get(n, [])))) for n in nodes)
+RD_PAGES = []
+RD_MIN = 9   # марки с меньшим числом моделей остаются только в интерактивном подборе
+for br in RASH["brands"]:
+    bname, bslug = br["b"], br["f"]
+    data = json.load(open(f"assets/rashodniki/{bslug}.json", encoding="utf-8"))
+    groups, nmod = collections.OrderedDict(), 0
+    for m in sorted(data["e"], key=lambda m: natkey(rd_model(bname, m["m"]))):
+        rows = rd_rows(m)
+        if not any(r[1] for r in rows): continue   # без подтверждённых номеров таблица не нужна
+        nmod += 1
+        groups.setdefault(rows, []).append(m)
+    if nmod < RD_MIN: continue
+    secs, toc, ids, ncat = [], [], set(), collections.Counter()
+    for rows, ms in groups.items():
+        names = rd_uniq([rd_model(bname, m["m"]) + (f" (№ {m['sn']})" if m["sn"] else "") for m in ms])
+        aid = base = slugify(names[0]) or "m"
+        n = 2
+        while aid in ids: aid, n = f"{base}-{n}", n + 1
+        ids.add(aid)
+        head = ", ".join(names[:6]) + (f" и ещё {len(names) - 6}" if len(names) > 6 else "")
+        toc.append(f'<a href="#{aid}">{e(names[0])}{f" +{len(names)-1}" if len(names) > 1 else ""}</a>')
+        srcs = rd_uniq([data["src"][p[8]][0] for m in ms for p in m["p"] if not p[11] and p[8] is not None and p[8] >= 0])
+        for r in rows:
+            if r[1]: ncat[r[0]] += len(ms)
+        tr = "".join(f"<tr><td>{e(nd)}</td><td>" + ("<br>".join(f"<b>{e(num)}</b> {e(mk)}" + (f' <span class="muted">— {e(lim)}</span>' if lim else "") for num, mk, lim in ps) or "—")
+                     + "</td><td>" + ("<br>".join(e(x) for x in rl) or "—") + "</td></tr>" for nd, ps, rl in rows)
+        secs.append(f'<section id="{aid}"><h2 style="overflow-wrap:anywhere">{e(bname)} {e(head)}</h2>'
+                    + (f'<p class="muted">Все модели группы: {e(", ".join(names))}.</p>' if len(names) > 6 else "")
+                    + f'<div class="tbl"><table><tr><th>Узел</th><th>Номер детали</th><th>Периодичность по руководству</th></tr>{tr}</table></div>'
+                    + (f'<p class="muted">Источник: {e("; ".join(srcs[:3]))}{" и другие" if len(srcs) > 3 else ""}.</p>' if srcs else "") + "</section>")
+    path = f"/boty/rashodniki-{bslug}.html"
+    what = ", ".join(c.lower() for c, _ in ncat.most_common(5))
+    nav, cl = crumbs([("Боты", "/boty/"), (f"Расходники {bname}", None)])
+    mk_link = f' Ремонт и обслуживание — на странице <a href="/marki/{bslug}.html">{e(bname)}</a>.' if bslug in B.BRANDS else ""
+    body = f"""{nav}
+<article class="text wide">
+  <h1>Расходники <em>{e(bname)}</em></h1>
+  <p class="lead">Номера деталей для ТО и периодичность обслуживания, моделей в таблицах: {nmod}. Узлы: {e(what)}. По каталогам и руководствам производителей, база от {RASH["upd"]}.</p>
+  <p>Модели с одинаковым набором деталей собраны в одну таблицу. Ссылки на страницы источников и другие модели — в <a href="/boty/">интерактивном подборе</a>.{mk_link}</p>
+  <details><summary>Модели ({nmod})</summary><p>{" · ".join(toc)}</p></details>
+  {"".join(secs)}
+  <p class="muted">Если указаны и моточасы, и календарный срок, обслуживание выполняют по тому пределу, который наступит первым.</p>
+  <p class="bot-disclaimer"><b>Сведения справочные.</b> У одной модели разных лет и исполнений детали могут отличаться. Перед покупкой и установкой сверяйте номер по серийному номеру мотора с механиком, который выполняет работы. ООО «Маньяна Менеджмент» не несёт ответственности за последствия использования этих данных.</p>
+</article>"""
+    page(path, f"Расходники {bname} для ТО: номера деталей по моделям", f"Номера расходников {bname} по моделям и периодичность ТО: {what}. По каталогам и руководствам производителей.", body, [cl], priority="0.7")
+    RD_PAGES.append((bname, path, nmod, len(groups)))
+RD_LINKS = " · ".join(f'<a href="{p_}">{e(n)}</a>' for n, p_, _, _ in RD_PAGES)
+print("расходники:", [(n, m, g, os.path.getsize(p_.lstrip("/")) // 1024) for n, p_, m, g in RD_PAGES])
+
 # ═══ 4b. Боты: подбор расходников (данные: tools/rashodniki/export.py → assets/rashodniki/data.json) ═══
 RM = json.load(open("tools/rashodniki/meta.json", encoding="utf-8"))
 RV = f'{RM["snapshot"]}-{RM["fits"]}-{RM.get("rules", 0)}-ui4'
@@ -1233,6 +1353,7 @@ body = f"""{nav}
     <h2>Подбор расходников</h2>
     <p class="bot-lead">Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник. Фильтры, свечи, крыльчатки, аноды, ремни, термостаты и комплекты ТО — {RASH_MODELS} моделей.</p>
 {RASH_BLOCK}  </section>
+  <p class="muted">Таблицы по маркам: {RD_LINKS}</p>
   <p class="bot-disclaimer"><b>Сервис носит справочный характер.</b> Номера и интервалы обслуживания собраны из каталогов и руководств производителей и дилеров и могут содержать неточности или устареть; у одной модели разных лет и исполнений детали могут отличаться. Перед покупкой и установкой сверяйте детали по серийному номеру мотора с механиком, который выполняет работы. ООО «Маньяна Менеджмент» не несёт ответственности за последствия использования этих данных.</p>
 </article>
 {RASH_JS}"""
@@ -1261,18 +1382,40 @@ body = f"""{nav}
 page("/magazin/rashodniki/index.html", "Подбор расходников для лодочных моторов по модели — фильтры, крыльчатки, свечи, аноды", f"Номера расходников для {RASH_MODELS} моделей лодочных моторов Suzuki, Yamaha, Mercury, Tohatsu, Honda, Volvo Penta и других: фильтры, крыльчатки, свечи, аноды, ремни, комплекты ТО. Заказ в Санкт-Петербурге.", body, [cl], priority="0.8")
 SITEMAP[-1] = ("/magazin/rashodniki/", "0.8")
 
+# ═══ 4i. Разметка страниц, которые правятся вручную (услуги, «Наши работы», en, zh) ═══
+def inject_ld(f, *objs):
+    t = open(f, encoding="utf-8").read()
+    t = re.sub(r"<!-- ld:auto -->.*?<!-- /ld:auto -->\n?", "", t, flags=re.S)
+    t = t.replace("</head>", f"<!-- ld:auto -->{ld(*objs)}<!-- /ld:auto -->\n</head>", 1)
+    open(f, "w", encoding="utf-8").write(t)
+def head_of(f):
+    t = open(f, encoding="utf-8").read()
+    return tuple(html.unescape(re.search(r, t).group(1)) for r in (r"<title>([^<]*)</title>", r'<meta name="description" content="([^"]*)"'))
+SERVICES = {"service-diagnostika.html": "Диагностика катеров и яхт", "service-mechanika.html": "Ремонт лодочных моторов и судовых двигателей",
+            "service-elektrika.html": "Ремонт судовой электрики", "service-korpus.html": "Ремонт корпуса катеров и яхт",
+            "service-interer.html": "Ремонт интерьера катеров и яхт", "service-proektirovanie.html": "Проектирование и документация для судов",
+            "service-upravlenie.html": "Управление проектом ремонта судна", "service-zapchasti.html": "Подбор и поставка запчастей и оборудования"}
+for f, name in SERVICES.items():
+    inject_ld(f, crumbs([(name, None)])[1], dict(svc_ld(name, "/" + f), description=head_of(f)[1]))
+inject_ld("works.html", crumbs([("Наши работы", None)])[1],
+          {"@type": "CollectionPage", "name": head_of("works.html")[0], "url": SITE + "/works.html", "inLanguage": "ru",
+           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": SITE + f"/raboty/{p['slug']}.html"} for i, p in enumerate(projects)]}})
+for lang in ("en", "zh"):
+    inject_ld(f"{lang}/index.html", dict(ORG, name="Manyana Management", description=head_of(f"{lang}/index.html")[1]))
+
+# ═══ 4j. Страница 404 ═══
+page("/404.html", "Страница не найдена — remontkaterov.ru", "Такой страницы нет. Перейдите к услугам, ценам или выполненным работам.", """<article class="text">
+  <h1>Страница <em>не найдена</em></h1>
+  <p class="lead">Адрес изменился или в нём опечатка. Вот основные разделы сайта.</p>
+  <ul><li><a href="/">Главная</a></li><li><a href="/remont-lodochnyh-motorov/">Ремонт лодочных моторов</a></li><li><a href="/obsluzhivanie-lodochnyh-motorov/">Обслуживание и консервация</a></li><li><a href="/ceny/">Цены</a></li><li><a href="/works.html">Наши работы</a></li><li><a href="/biblioteka/">Библиотека</a></li><li><a href="/boty/">Подбор расходников</a></li></ul>
+</article>""", noindex=True)
+
 # ═══ 5. sitemap.xml ═══
 STATIC = [("/", "1.0"), ("/works.html", "0.8"), ("/biblioteka/", "0.8"), ("/en/", "0.5"), ("/zh/", "0.5")] + [(f"/{f}", "0.9") for f in sorted(os.listdir(".")) if f.startswith("service-") and f.endswith(".html")]
-import subprocess
 def lastmod(p):
     f = p.lstrip("/") or "index.html"
     if f.endswith("/"): f += "index.html"
-    try:
-        if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", f]).returncode != 0: return TODAY
-        d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", f], capture_output=True, text=True).stdout.strip()
-        return d or TODAY
-    except Exception:
-        return TODAY
+    return touch(p, open(f, encoding="utf-8").read())[2]
 seen, urls = set(), []
 for p, pr in STATIC + SITEMAP:
     if p in seen: continue
@@ -1280,3 +1423,5 @@ for p, pr in STATIC + SITEMAP:
     urls.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{pr}</priority></url>")
 open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 print("pages:", len(SITEMAP), "| works:", len(projects), "| articles:", len(ARTICLES), "| doc pages:", len(DOC_PAGES), "| sitemap urls:", len(urls))
+live = {p for p, _ in STATIC + SITEMAP}
+json.dump({k: DATES[k] for k in sorted(DATES) if k in live}, open(DATES_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)

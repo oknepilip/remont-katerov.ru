@@ -310,10 +310,13 @@ def write_shop(con, snapshot):
         targets = []
         for a_ in als:
             key_ = re.sub(r"[^0-9A-ZА-Я]", "", a_.upper())
-            t_ = [x for x in by_name.get((eng[e_]["brand"], key_), []) if x != e_]
+            # точка в названии значима: DF2.5 и DF25 — разные моторы
+            dotted = lambda n_: re.sub(r"[^0-9A-ZА-Я.]", "", n_.upper())
+            same = lambda x: dotted(eng[x]["model"].upper().removeprefix(eng[x]["brand"].upper())) == dotted(a_.upper().removeprefix(eng[e_]["brand"].upper()))
+            t_ = [x for x in by_name.get((eng[e_]["brand"], key_), []) if x != e_ and same(x)]
             if not t_:
                 t_ = [x for x in eng if x != e_ and eng[x]["brand"] == eng[e_]["brand"]
-                      and re.sub(r"[^0-9A-ZА-Я]", "", eng[x]["model"].upper()) == key_]
+                      and re.sub(r"[^0-9A-ZА-Я]", "", eng[x]["model"].upper()) == key_ and same(x)]
             targets.append(t_)
             for x in t_:
                 group_of.setdefault(x, []).append(e_)
