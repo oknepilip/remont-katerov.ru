@@ -75,7 +75,7 @@ SITE_NAV = open("tools/site_nav.html", encoding="utf-8").read()
 SITE_FOOTER = open('tools/site_footer.html', encoding='utf-8').read()
 SITE_MODALS = open("tools/site_modals.html", encoding="utf-8").read()
 SECTIONS = [("/boty/", "Боты", "/boty/"), ("/raboty/", "Наши работы", "/works.html"), ("/biblioteka/", "Библиотека", "/biblioteka/"), ("/baza-znanij/", "Библиотека", "/biblioteka/"),
-            ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None), ("/remont-lodochnyh-motorov/", "Услуги", None), ("/obsluzhivanie-lodochnyh-motorov/", "Услуги", None), ("/svarka-alyuminievyh-katerov/", "Услуги", None), ("/pokraska-alyuminievyh-katerov/", "Услуги", None), ("/peskostruj-korpusa/", "Услуги", None)]
+            ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/termousadochnaya-plenka/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None), ("/remont-lodochnyh-motorov/", "Услуги", None), ("/obsluzhivanie-lodochnyh-motorov/", "Услуги", None), ("/svarka-alyuminievyh-katerov/", "Услуги", None), ("/pokraska-alyuminievyh-katerov/", "Услуги", None), ("/peskostruj-korpusa/", "Услуги", None)]
 def hero_split(body):
     m = re.search(r"<h1>(.*?)</h1>", body, re.S)
     if not m: return None, None, None, body
@@ -98,7 +98,7 @@ def h1_size(h):
 CTA_LABELS = [("/boty/", "Открыть подбор"), ("/magazin/index.html", "Смотреть предложения"), ("/magazin/usloviya", "Смотреть условия"), ("/magazin/pod-zakaz", "Смотреть условия"), ("/magazin/komplekty", "Смотреть комплекты"), ("/magazin/rashodniki", "Подобрать расходники"), ("/magazin/", "Смотреть характеристики"),
               ("/biblioteka/", "Смотреть материалы"), ("/baza-znanij/", "Читать статью"), ("/raboty/", "Смотреть работу"),
               ("/dokumenty/", "Смотреть документы"), ("/marki/", "Смотреть регламенты"), ("/ceny/", "Смотреть цены"),
-              ("/hranenie/", "Смотреть условия"), ("/organizaciyam/", "Смотреть условия"), ("/politika/", "Читать документ"),
+              ("/hranenie/", "Смотреть условия"), ("/termousadochnaya-plenka/", "Смотреть услугу"), ("/organizaciyam/", "Смотреть условия"), ("/politika/", "Читать документ"),
               ("/soglasie/", "Читать документ"), ("/remont-lodochnyh-motorov/", "Смотреть услуги"), ("/obsluzhivanie-lodochnyh-motorov/", "Смотреть услуги"), ("/svarka-", "Смотреть услуги"), ("/pokraska-", "Смотреть услуги"), ("/peskostruj-", "Смотреть услуги")]
 def cta_label(path):
     return next((l for pre, l in CTA_LABELS if path.startswith(pre)), "Смотреть подробнее")
@@ -957,6 +957,7 @@ body = f"""{nav}
     <li>Стоимость считается по площади, которую занимает судно вместе с прицепом, за каждый месяц хранения. Пример: судно с прицепом 7 × 2,5 м = 17,5 м² — 10 500 ₽ в месяц.</li>
     <li><b>Сезон под ключ:</b> консервация осенью, хранение, расконсервация и ТО весной одним заказом — сумма по прайсу, считается в калькуляторе выше.</li>
     <li>Пока судно стоит у нас, можно сделать консервацию, ремонт и обслуживание — без перевозок между стоянкой и мастерской.</li>
+    <li>На зиму судно можно <a href="/termousadochnaya-plenka/">упаковать в термоусадочную плёнку</a>.</li>
   </ul>
   <h2>Что сделать перед хранением</h2>
   <p>Мотор и системы судна нужно законсервировать: заменить масла, обработать цилиндры, слить воду из систем охлаждения и пресной воды, обслужить аккумуляторы. Подробно — в статье <a href="/baza-znanij/konservaciya-lodochnogo-motora.html">консервация лодочного мотора</a>. Мы можем сделать это сами, см. <a href="/ceny/">цены</a>.</p>
@@ -965,6 +966,46 @@ body = f"""{nav}
 </article>"""
 page("/hranenie/index.html", "Хранение катеров и лодок на берегу в Санкт-Петербурге — 600 ₽/м² в месяц", "Хранение катеров и лодок на охраняемой территории рядом с мастерской: 600 ₽ за м² в месяц, доставка на прицепе. Консервация и обслуживание на месте.", body, [cl], priority="0.8")
 SITEMAP[-1] = ("/hranenie/", "0.8")
+
+# ═══ Упаковка в термоусадочную плёнку ═══
+def film_page():
+    nav, cl = crumbs([("Услуги", None), ("Упаковка в плёнку", None)])
+    fq_html, fq_ld = faq_block([
+      ("Сколько стоит упаковка катера в плёнку?", "Стоимость зависит от длины, ширины и высоты судна: от них зависит расход плёнки и время работы. Пришлите модель катера и фото в чат — посчитаем."),
+      ("Не появится ли под плёнкой конденсат?", "Влага появляется, если закрыть мокрое судно наглухо. Поэтому катер сначала просушивают, а под плёнкой оставляют вентиляцию."),
+      ("Можно ли использовать плёнку повторно?", "Нет. Весной плёнку разрезают и снимают, на следующий сезон судно упаковывают заново."),
+      ("Чем плёнка отличается от тента?", "Тент многоразовый, но его нужно подгонять и следить за креплением. Плёнка после нагрева садится по форме судна и не хлопает на ветру, зато служит один сезон."),
+    ])
+    pics = "".join(f'<figure><img src="/images/plenka/plenka-{i}.webp" alt="Катер на трейлере, упакованный в термоусадочную плёнку — фото {i}" loading="{"eager" if i == 1 else "lazy"}" width="1400" height="1050"></figure>' for i in range(1, 5))
+    body = f"""{nav}
+<article class="text">
+  <h1>Упаковка катера <em>в плёнку</em></h1>
+  <p class="lead">Упаковываем катера и лодки в термоусадочную плёнку на зиму. Она плотно облегает судно и защищает его от снега, дождя и грязи до весны.</p>
+  <h2>Наша работа</h2>
+  <p>Катер на трейлере после упаковки: плёнка закрывает палубу, рубку и борта.</p>
+  <div class="gallery">{pics}</div>
+  <h2>Что это даёт</h2>
+  <ul>
+    <li>Снег и вода не попадают в кокпит и каюту.</li>
+    <li>Плёнка натянута по форме судна, поэтому не хлопает на ветру и не трёт борта, как плохо закреплённый тент.</li>
+    <li>Палуба, остекление и обивка меньше пачкаются за зиму, весной проще готовить катер к спуску.</li>
+  </ul>
+  <h2>Как проходит упаковка</h2>
+  <ol>
+    <li>Осматриваем судно, убираем или закрываем мягким материалом всё, что может проколоть плёнку: леера, антенны, крепления.</li>
+    <li>Ставим опоры, чтобы на плёнке не собирались снег и вода.</li>
+    <li>Накрываем судно, закрепляем плёнку по корпусу и прогреваем: она садится и натягивается.</li>
+    <li>Проверяем швы и оставляем вентиляцию.</li>
+  </ol>
+  <h2>Что сделать до упаковки</h2>
+  <p>Мотор и системы нужно законсервировать заранее: после упаковки доступа к ним не будет. Слить воду, снять аккумуляторы, убрать вещи и просушить каюту. Подробнее — в статье <a href="/baza-znanij/konservaciya-lodochnogo-motora.html">консервация лодочного мотора</a>. Консервацию можем сделать сами, а судно поставить на <a href="/hranenie/">хранение рядом с мастерской</a>.</p>
+  {fq_html}
+  <div class="lead-form" data-type="film" data-topic="Упаковка в термоусадочную плёнку" data-title="Узнать стоимость упаковки" data-motor-label="Модель, длина и ширина катера" data-placeholder="Где стоит судно и когда нужна упаковка"></div>
+  {CONTACT_BOX}
+</article>"""
+    page("/termousadochnaya-plenka/index.html", "Упаковка катера в термоусадочную плёнку на зиму в Санкт-Петербурге", "Упаковываем катера и лодки в термоусадочную плёнку для зимнего хранения в Санкт-Петербурге. Фото работы, порядок упаковки, что подготовить, ответы на вопросы.", body, [cl, svc_ld("Упаковка катеров в термоусадочную плёнку", "/termousadochnaya-plenka/"), fq_ld], image="images/plenka/plenka-1.webp", priority="0.8")
+    SITEMAP[-1] = ("/termousadochnaya-plenka/", "0.8")
+FILM_PAGE = film_page   # вызывается ниже, когда определены faq_block и svc_ld
 
 nav, cl = crumbs([("Организациям", None)])
 body = f"""{nav}
@@ -1158,6 +1199,7 @@ body = f"""{nav}
     <li><b>Консервация осенью</b> — подготовка мотора к зимнему хранению. <a href="/baza-znanij/konservaciya-lodochnogo-motora.html">Как мы это делаем</a>.</li>
     <li><b>Расконсервация весной</b> — подготовка к сезону и пробный запуск. <a href="/baza-znanij/raskonservaciya-lodochnogo-motora.html">Подробнее</a>.</li>
     <li><b>Хранение</b> — на охраняемой территории рядом с мастерской. <a href="/hranenie/">Условия и цены</a>.</li>
+    <li><b>Упаковка на зиму</b> — в термоусадочную плёнку. <a href="/termousadochnaya-plenka/">Подробнее</a>.</li>
   </ul>
   <h2>Регламенты по маркам</h2>
   <p><a href="/marki/yamaha.html">Yamaha</a>, <a href="/marki/mercury.html">Mercury</a>, <a href="/marki/suzuki.html">Suzuki</a>, <a href="/marki/volvo-penta.html">Volvo Penta</a>. Если мотор уже неисправен — см. <a href="/remont-lodochnyh-motorov/">ремонт лодочных моторов</a>.</p>
@@ -1172,6 +1214,8 @@ page("/obsluzhivanie-lodochnyh-motorov/index.html", "Обслуживание л
 SITEMAP[-1] = ("/obsluzhivanie-lodochnyh-motorov/", "0.9")
 
 # ═══ 4f. Посадочные по алюминию ═══
+FILM_PAGE()
+
 def landing(slug, crumb, h1, lead, prices, sections, works, arts, faq, title, desc, topic):
     nav, cl = crumbs([("Услуги", "/service-korpus.html"), (crumb, None)])
     fq_html, fq_ld = faq_block(faq)

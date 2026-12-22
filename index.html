@@ -81,7 +81,8 @@
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Корпусные работы и покраска", "url": "https://remontkaterov.ru/service-korpus.html"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ремонт интерьера яхт и катеров", "url": "https://remontkaterov.ru/service-interer.html"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Проектирование и модернизация судов", "url": "https://remontkaterov.ru/service-proektirovanie.html"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Поставка судовых запчастей", "url": "https://remontkaterov.ru/service-zapchasti.html"}}
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Поставка судовых запчастей", "url": "https://remontkaterov.ru/service-zapchasti.html"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Упаковка катеров в термоусадочную плёнку", "url": "https://remontkaterov.ru/termousadochnaya-plenka/"}}
       ]
     },
     "sameAs": [
@@ -566,7 +567,7 @@
     .services-header .section-tag { margin-bottom: 8px; }
     .services-header .section-title { margin-bottom: 0; }
     .services-header .section-desc { font-size: 13px; line-height: 1.6; color: var(--text2); font-weight: 400; max-width: 280px; }
-    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .service-card {
       position: relative; background: var(--surface);
       border: 1px solid rgba(26,37,53,0.08);
@@ -592,6 +593,8 @@
     .service-card:hover .service-arrow { opacity: 1; transform: translateY(0); }
     .service-arrow svg { transition: transform 0.3s; }
     .service-arrow:hover svg { transform: translateX(3px); }
+
+    @media (min-width: 601px) and (max-width: 860px) { .service-title { font-size: 15px; letter-spacing: 0.4px; } }
 
     /* ─── ABOUT STRIP ─── */
     .about-strip { display: grid; grid-template-columns: 1fr 1fr; min-height: 480px; }
@@ -1047,6 +1050,7 @@
     .service-card:nth-child(6) { transition-delay: 0.15s; }
     .service-card:nth-child(7) { transition-delay: 0.18s; }
     .service-card:nth-child(8) { transition-delay: 0.21s; }
+    .service-card:nth-child(9) { transition-delay: 0.24s; }
 
     /* ─── ANIMATIONS ─── */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
@@ -1917,6 +1921,7 @@
         <li role="none"><a href="service-upravlenie.html" role="menuitem">Управление проектом</a></li>
         <li role="none"><a href="service-zapchasti.html" role="menuitem">Оборудование и поставки</a></li>
         <li role="none"><a href="/hranenie/" role="menuitem">Хранение</a></li>
+        <li role="none"><a href="/termousadochnaya-plenka/" role="menuitem">Упаковка в плёнку</a></li>
         <li role="none"><a href="/organizaciyam/" role="menuitem">Организациям</a></li>
       </ul>
     </li>
@@ -2014,6 +2019,12 @@
       <div class="service-number">08</div>
       <div class="service-title">ОБОРУДОВАНИЕ И ПОСТАВКИ</div>
       <div class="service-desc">Поставка оригинальных и аналоговых запчастей и агрегатов для катеров, яхт и судов.</div>
+      
+    </a><a href="/termousadochnaya-plenka/" class="service-card">
+      <div class="card-icon-wrap"><svg viewBox="0 0 26 26" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16 C6 7 12 5 16 6 C20 7 22 12 23 16"/><path d="M3 16 L23 16 L20 21 L6 21 Z"/><path d="M8 16 C9 12 10 10 12 8.5"/><path d="M15 16 C15.5 13 16 11 17 9"/></svg></div>
+      <div class="service-number">09</div>
+      <div class="service-title">УПАКОВКА В ПЛЁНКУ</div>
+      <div class="service-desc">Упаковка катеров и лодок в термоусадочную плёнку для зимнего хранения: защита от снега, дождя и грязи.</div>
       
     </a></div></section>
 
