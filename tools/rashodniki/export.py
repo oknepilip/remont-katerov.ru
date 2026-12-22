@@ -202,7 +202,7 @@ def main(db_path):
     with open(OUT_META, "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
 
-    write_shop(data, meta_rows.get("source_snapshot", ""))
+    write_shop(con, meta_rows.get("source_snapshot", ""))
     size = os.path.getsize(OUT_DATA)
     print(f"База от {data['v']}: моделей с расходниками {len(engines)} из {meta['models_total']}, "
           f"номеров {len(parts)}, привязок {len(fit_out)}, правил ТО {len(rules)}, источников {len(sources)}. "
@@ -211,42 +211,189 @@ def main(db_path):
         print("  ВНИМАНИЕ:", p)
 
 
-def write_shop(data, snapshot):
-    """Файлы подбора в магазине: index.json и по файлу на марку (формат страницы /magazin/rashodniki/)."""
+# Марки с кодовыми названиями моделей, где буква поколения стоит сразу после мощности.
+FAMILY_BRANDS = {"Yamaha", "Suzuki", "Honda", "Tohatsu", "Parsun", "Hidea", "Volvo Penta", "Yanmar", "Selva"}
+
+
+def family_key(brand, model):
+    """Ключ семейства для моделей с кодовым названием (F115BETL → F115B, DF140AZ → DF140A, MD2030C → MD2030C).
+    Длинные названия с пробелами и скобками в семейства не объединяем."""
+    if brand not in FAMILY_BRANDS:
+        return None
+    m = model.upper().strip()
+    if m.startswith(brand.upper() + " "):
+        m = m[len(brand) + 1:]
+    if not re.fullmatch(r"[A-Z0-9.\-]+", m):
+        return None
+    if m.startswith("FL"):
+        m = "F" + m[2:]
+    elif re.match(r"L[A-Z]", m):
+        m = m[1:]
+    r = re.match(r"^([A-Z]*)(\d+(?:\.\d+)?)([A-Z]?)", m)
+    if not r or not r.group(2):
+        return None
+    return (brand, r.group(1) + r.group(2) + r.group(3))
+
+
+def common_prefix(a, b):
+    n = 0
+    for x, y in zip(a.upper(), b.upper()):
+        if x != y:
+            break
+        n += 1
+    return n
+
+
+def write_shop(con, snapshot):
+    """Файлы подбора в магазине (/magazin/rashodniki/): index.json и по файлу на марку.
+
+    Для каждой модели: номера расходников с источником и страницей и регламент ТО (операция, периодичность,
+    источник). Если у модели нет данных по какому-то узлу, берём их у соседней модели:
+      1) регламент — у модели, описанной в том же руководстве (общий источник);
+      2) номера и регламент — у модели того же семейства (F115BETL ← F115BETX), ближайшей по названию.
+    Такие строки помечены «по аналогии с …» — перед заказом сверяем по серийному номеру.
+    """
     out_dir = os.path.dirname(OUT_DATA)
+    q = lambda s_, a=(): con.execute(s_, a).fetchall()
+    eng = {r["id"]: dict(r) for r in q("SELECT * FROM engine_applications")}
+    aliases = {}
+    for r in q("SELECT engine_id, alias FROM engine_aliases"):
+        aliases.setdefault(r["engine_id"], []).append(r["alias"])
+    src_all = {r["id"]: r for r in q("SELECT * FROM sources")}
+    eng_src = {}
+    for r in q("SELECT engine_id, source_id FROM engine_sources"):
+        eng_src.setdefault(r["engine_id"], set()).add(r["source_id"])
+    refs = {}
+    for r in q("SELECT fitment_id, reference_kind, number FROM number_references WHERE reference_kind='previous'"):
+        refs.setdefault(r["fitment_id"], []).append(r["number"])
+    ftype = {r["fitment_id"]: r["service_type"] for r in q("SELECT fitment_id, service_type FROM fitment_audit")}
+    fit = {r["id"]: dict(r) for r in q("SELECT f.*, p.part_number, p.catalogue_issuer FROM fitments f JOIN parts p ON p.id=f.part_id")}
+
+    # Номера по моделям: собственные привязки + привязки, общие для синонимов модели (из базы).
+    own_parts = {}
+    for f in fit.values():
+        own_parts.setdefault(f["engine_id"], []).append(f["id"])
+    for r in q("SELECT engine_id, fitment_id FROM model_maintenance_fitments"):
+        lst = own_parts.setdefault(r["engine_id"], [])
+        if r["fitment_id"] not in lst:
+            lst.append(r["fitment_id"])
+    rules_by = {}
+    for r in q("SELECT * FROM maintenance_schedule ORDER BY engine_id, service_type, edition, phase, hours_to, months, id"):
+        rules_by.setdefault(r["engine_id"], []).append(dict(r))
+    TYPES = [r["code"] for r in q("SELECT code FROM maintenance_types")]
+
+    def ptypes(e):
+        return {ftype.get(fid) for fid in own_parts.get(e, [])} - {None}
+
+    def rtypes(e):
+        return {r["service_type"] for r in rules_by.get(e, [])}
+
+    fam = {}
+    for e, r in eng.items():
+        k = family_key(r["brand"], r["model"])
+        if k:
+            fam.setdefault((k, r["scope"]), []).append(e)
+
+    def pick(e, cands):
+        m = eng[e]["model"]
+        return max(cands, key=lambda d: (common_prefix(m, eng[d]["model"]), -abs(len(eng[d]["model"]) - len(m)), -d))
+
+    # Доноры по общему руководству: источник → модели, у которых по нему есть правила регламента.
+    rule_src = {}
+    for e, rs in rules_by.items():
+        for r in rs:
+            rule_src.setdefault((r["source_id"], r["service_type"]), set()).add(e)
+
+    stats = {"own_p": 0, "own_r": 0, "fam_p": 0, "fam_r": 0, "man_r": 0}
     by_brand = {}
-    for ei, en in enumerate(data["engines"]):
-        sf, sl, rule = en[4], en[5], en[6]
-        sn = {"range": f"{sf} – {sl}", "from": f"с {sf}", "through": f"до {sl or sf}"}.get(rule, "") if sf or sl else ""
-        by_brand.setdefault(data["brands"][en[0]], []).append(
-            {"m": en[2], "s": "inboard" if en[1] else "outboard", "a": en[7], "sn": sn, "p": [], "_i": ei})
-    rows = {}
-    for f in data["fits"]:
-        yf, yt = f[6], f[7]
-        years = f"{yf}–{yt}" if yf and yt else (f"с {yf}" if yf else (f"до {yt}" if yt else ""))
-        issuer, number = data["parts"][f[1]]
-        rows.setdefault(f[0], []).append([data["cats"][f[2]], number, issuer, f[3], f[4], years,
-                                          ", ".join(f[11]), f[8]])
-    index = []
-    keep = {"index.json", "data.json"}
-    for b in sorted(by_brand, key=str.lower):
-        engs = by_brand[b]
-        for e_ in engs:
-            e_["p"] = rows.get(e_.pop("_i"), [])
-        engs = [e_ for e_ in engs if e_["p"]]   # в магазине — только модели с номерами
-        if not engs:
+    for e, r in sorted(eng.items(), key=lambda x: (x[1]["brand"].lower(), x[1]["model"])):
+        pt, rt = ptypes(e), rtypes(e)
+        parts_rows = [(fid, "") for fid in own_parts.get(e, [])]
+        rule_rows = [(x, "") for x in rules_by.get(e, [])]
+        stats["own_p"] += len(pt); stats["own_r"] += len(rt)
+        key = family_key(r["brand"], r["model"])
+        sibs = [d for d in fam.get((key, r["scope"]), []) if d != e] if key else []
+        for t in TYPES:
+            if t not in rt:
+                # 1) то же руководство
+                donors = set()
+                for sid in eng_src.get(e, ()):
+                    donors |= rule_src.get((sid, t), set())
+                donors.discard(e)
+                donors = [d for d in donors if eng[d]["scope"] == r["scope"]]
+                if donors:
+                    d = pick(e, donors)
+                    shared = eng_src.get(e, set())
+                    rule_rows += [(x, eng[d]["model"]) for x in rules_by[d] if x["service_type"] == t and x["source_id"] in shared]
+                    stats["man_r"] += 1
+                else:
+                    ds = [d for d in sibs if t in rtypes(d)]
+                    if ds:
+                        d = pick(e, ds)
+                        rule_rows += [(x, eng[d]["model"]) for x in rules_by[d] if x["service_type"] == t]
+                        stats["fam_r"] += 1
+            if t not in pt:
+                ds = [d for d in sibs if t in ptypes(d)]
+                if ds:
+                    d = pick(e, ds)
+                    parts_rows += [(fid, eng[d]["model"]) for fid in own_parts[d] if ftype.get(fid) == t]
+                    stats["fam_p"] += 1
+        if not parts_rows and not rule_rows:
             continue
+        b = r["brand"]
+        bd = by_brand.setdefault(b, {"src": [], "si": {}, "e": []})
+
+        def sref(sid):
+            if sid not in bd["si"]:
+                s_ = src_all[sid]
+                url = s_["url"] if (s_["url"] or "").startswith("http") else ""
+                bd["si"][sid] = len(bd["src"])
+                bd["src"].append([clean_source_title(s_["title"] or os.path.basename(s_["library_path"])), url])
+            return bd["si"][sid]
+
+        P, seen = [], set()
+        for fid, an in parts_rows:
+            f = fit[fid]
+            k_ = (f["category"], f["part_number"], f["restrictions"], an)
+            if k_ in seen:
+                continue
+            seen.add(k_)
+            yf, yt = f["model_year_from"], f["model_year_to"]
+            years = f"{yf}–{yt}" if yf and yt else (f"с {yf}" if yf else (f"до {yt}" if yt else ""))
+            P.append([f["category"], f["part_number"], f["catalogue_issuer"], f["description"] or "", f["restrictions"] or "",
+                      years, ", ".join(dict.fromkeys(refs.get(fid, []))), f["supersedes_as_printed"] or "",
+                      sref(f["source_id"]), f["source_page"] or 0, ftype.get(fid) or "", an])
+        R, seen = [], set()
+        for x, an in rule_rows:
+            row = [x["service_type"], x["operation"], x["phase"], x["hours_from"] or 0, x["hours_to"] or 0,
+                   x["months"] or 0, x["days"] or 0, clean_qualifier(x["qualifier"]), re.sub(r"_web$", "", x["edition"] or ""),
+                   sref(x["source_id"]), x["source_page"] or 0, an]
+            k_ = tuple(row[:9]) + (an,)
+            if k_ in seen:
+                continue
+            seen.add(k_)
+            R.append(row)
+        sf, sl, rule = r["serial_first"], r["serial_last"], r["serial_rule"]
+        sn = {"range": f"{sf} – {sl}", "from": f"с {sf}", "through": f"до {sl or sf}"}.get(rule, "") if sf or sl else ""
+        bd["e"].append({"m": r["model"], "s": r["scope"], "a": aliases.get(e, []), "sn": sn, "p": P, "r": R})
+
+    index, keep = [], {"index.json", "data.json"}
+    for b in sorted(by_brand, key=str.lower):
+        bd = by_brand[b]
         slug = SLUG.get(b) or re.sub(r"[^a-z0-9]+", "-", b.lower()).strip("-")
         keep.add(slug + ".json")
         with open(os.path.join(out_dir, slug + ".json"), "w", encoding="utf-8") as fh:
-            json.dump(engs, fh, ensure_ascii=False, separators=(",", ":"))
-        index.append({"b": b, "f": slug, "n": len(engs), "k": sum(len(e_["p"]) for e_ in engs),
-                      "sc": sorted({e_["s"] for e_ in engs})})
+            json.dump({"src": bd["src"], "e": bd["e"]}, fh, ensure_ascii=False, separators=(",", ":"))
+        index.append({"b": b, "f": slug, "n": len(bd["e"]), "k": sum(len(x["p"]) for x in bd["e"]),
+                      "sc": sorted({x["s"] for x in bd["e"]})})
     with open(os.path.join(out_dir, "index.json"), "w", encoding="utf-8") as fh:
         json.dump({"upd": snapshot, "brands": index}, fh, ensure_ascii=False, separators=(",", ":"))
-    for fn in os.listdir(out_dir):   # марки, которых больше нет в базе
+    for fn in os.listdir(out_dir):
         if fn.endswith(".json") and fn not in keep:
             os.remove(os.path.join(out_dir, fn))
+    n = sum(len(bd["e"]) for bd in by_brand.values())
+    print(f"Магазин: моделей {n} из {len(eng)}; узлов своих — номера {stats['own_p']}, регламент {stats['own_r']}; "
+          f"дополнено: регламент по общему руководству {stats['man_r']}, по семейству — регламент {stats['fam_r']}, номера {stats['fam_p']}")
 
 
 if __name__ == "__main__":

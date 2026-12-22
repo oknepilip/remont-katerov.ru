@@ -7,6 +7,7 @@
   sitemap.xml
 Запуск из корня репозитория:  python3 tools/pages.py
 """
+import hashlib
 import os, re, json, html, sys, datetime, collections, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brands_content as B
@@ -104,7 +105,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/pages.css?v=41">
+<link rel="stylesheet" href="/assets/pages.css?v=42">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -1232,6 +1233,7 @@ open("magazin/podbor-rashodnikov.html", "w", encoding="utf-8").write(f"""<!DOCTY
 
 # ═══ 4h. Подбор расходников по модели мотора ═══
 RASH = json.load(open("assets/rashodniki/index.json", encoding="utf-8"))
+RASH_V = hashlib.md5(open("assets/rashodniki/index.json", "rb").read() + open("assets/rashodniki/shop.js", "rb").read()).hexdigest()[:8]
 RASH_ORDER = ["Suzuki", "Yamaha", "Mercury", "Tohatsu", "Honda", "Parsun", "Volvo Penta", "MerCruiser", "Yanmar"]
 RASH["brands"].sort(key=lambda b: (RASH_ORDER.index(b["b"]) if b["b"] in RASH_ORDER else 99, b["b"]))
 RASH_TOTAL = sum(b["k"] for b in RASH["brands"])
@@ -1241,7 +1243,7 @@ nav, cl = crumbs([("Магазин", "/magazin/"), ("Подбор расходн
 body = f"""{nav}
 <article class="text rash">
   <h1>Подбор <em>расходников</em></h1>
-  <p class="lead">Номера фильтров, крыльчаток, свечей, анодов, ремней, термостатов и комплектов ТО для {RASH_MODELS} моделей подвесных и стационарных моторов — {RASH_TOTAL:,} позиций по каталогам производителей. Выберите марку и модель, отметьте нужное и отправьте заявку — назовём цену и срок.</p>
+  <p class="lead">Номера фильтров, крыльчаток, свечей, анодов, ремней, термостатов и комплектов ТО для {RASH_MODELS} моделей подвесных и стационарных моторов — {RASH_TOTAL:,} позиций по каталогам производителей. Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник и страницу. Выберите марку и модель, отметьте нужное и отправьте заявку — назовём цену и срок.</p>
   <div class="rash-ctl">
     <label>Марка<select id="rB"><option value="">— выберите —</option>{rash_opts}</select></label>
     <label>Модель или серийный номер<input id="rQ" type="search" placeholder="например DF140, F150, 4.3 MPI" disabled></label>
@@ -1252,42 +1254,7 @@ body = f"""{nav}
   <div id="order" class="lead-form" data-type="parts_db" data-topic="Подбор расходников" data-title="Заказать расходники" data-no-vessel="1" data-motor-label="Модель и серийный номер мотора" data-placeholder="Отметьте позиции выше — они появятся здесь"></div>
   <p>Нужна работа, а не только детали? <a href="/obsluzhivanie-lodochnyh-motorov/">ТО под ключ</a> · <a href="/magazin/komplekty-to.html">комплекты для ТО</a> · <a href="/ceny/">цены</a>.</p>
 </article>
-<script>
-(function(){{
-  var B=document.getElementById('rB'),Q=document.getElementById('rQ'),L=document.getElementById('rList'),R=document.getElementById('rRes'),data=[],cur=null,picked={{}};
-  var CAT=['Комплект ТО','Масляный фильтр','Топливный фильтр','Воздушный фильтр','Крыльчатка','Комплект крыльчатки','Комплект помпы','Ремкомплект насоса','Свеча зажигания','Свеча накаливания','Анод','Термостат','Ремень'];
-  function esc(s){{return String(s).replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}}
-  function norm(s){{return String(s).toUpperCase().replace(/[^A-Z0-9А-Я]/g,'')}}
-  B.onchange=function(){{ R.innerHTML=''; L.innerHTML=''; Q.value=''; if(!B.value){{Q.disabled=true;return}}
-    L.innerHTML='<p class="muted">Загружаем…</p>';
-    fetch('/assets/rashodniki/'+B.value+'.json').then(function(r){{return r.json()}}).then(function(d){{data=d;Q.disabled=false;list();Q.focus()}}); }};
-  Q.oninput=list;
-  function list(){{
-    var q=norm(Q.value), out=data.map(function(e,i){{return [e,i]}}).filter(function(x){{ if(!q) return true; var e=x[0]; return norm(e.m+' '+e.a.join(' ')+' '+e.sn).indexOf(q)>-1; }});
-    L.innerHTML=out.slice(0,60).map(function(x){{var e=x[0];return '<button type="button" data-i="'+x[1]+'"'+(cur===x[1]?' class="on"':'')+'>'+esc(e.m)+(e.sn?' <small>'+esc(e.sn)+'</small>':'')+' <span>'+e.p.length+'</span></button>'}}).join('')+(out.length>60?'<p class="muted">Показаны 60 из '+out.length+' — уточните запрос.</p>':'')+(out.length?'':'<p class="muted">Ничего не найдено. Напишите модель в заявке — подберём вручную.</p>');
-    [].forEach.call(L.querySelectorAll('button'),function(b){{b.onclick=function(){{cur=+b.dataset.i;show();list()}}}});
-    if(out.length===1&&cur!==out[0][1]){{cur=out[0][1];show();}}
-  }}
-  function show(){{
-    var e=data[cur]; if(!e) return; var g={{}};
-    e.p.forEach(function(p){{(g[p[0]]=g[p[0]]||[]).push(p)}});
-    var cats=Object.keys(g).sort(function(a,b){{var ia=CAT.indexOf(a),ib=CAT.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b)}});
-    var brand=B.options[B.selectedIndex].text.split(' — ')[0]; var title=e.m.toUpperCase().indexOf(brand.toUpperCase())===0?e.m:brand+' '+e.m;
-    var h='<h2>'+esc(title)+'</h2>'+(e.sn?'<p class="muted">Серийные номера: '+esc(e.sn)+'</p>':'')+(e.a.length?'<p class="muted">Также: '+esc(e.a.join(', '))+'</p>':'');
-    h+='<div class="tbl"><table class="rash-tbl"><tr><th></th><th>Номер</th><th>Примечание</th></tr>';
-    cats.forEach(function(c){{ h+='<tr class="rash-cat"><td colspan="3">'+esc(c)+'</td></tr>';
-      g[c].forEach(function(p){{ var key=title+': '+c+' '+p[1];
-        var note=[p[3],p[4],p[5]?'годы: '+p[5]:'',p[6]?'прежние номера: '+p[6]:'',p[7]?'заменяет: '+p[7]:''].filter(Boolean).join('; ');
-        h+='<tr><td><input type="checkbox" data-k="'+esc(key)+'"'+(picked[key]?' checked':'')+'></td><td class="rash-num">'+esc(p[1])+'<small>'+esc(p[2])+'</small></td><td>'+esc(note)+'</td></tr>'; }}); }});
-    h+='</table></div><p><a class="shop-order-btn" href="#order">Заказать отмеченное</a></p>';
-    R.innerHTML=h;
-    [].forEach.call(R.querySelectorAll('input[type=checkbox]'),function(x){{x.onchange=function(){{ if(x.checked) picked[x.dataset.k]=1; else delete picked[x.dataset.k]; fill(); }}}});
-    var m=document.querySelector('#order [name=motor]'); if(m) m.value=title;
-    if(window.leadGoal) leadGoal('parts_db_model');
-  }}
-  function fill(){{ var t=document.querySelector('#order [name=message]'); if(t) t.value=Object.keys(picked).join('\\n'); }}
-}})();
-</script>"""
+<script>window.RASH_V="{RASH_V}"</script><script src="/assets/rashodniki/shop.js?v={RASH_V}" defer></script>"""
 page("/magazin/rashodniki/index.html", "Подбор расходников для лодочных моторов по модели — фильтры, крыльчатки, свечи, аноды", f"Номера расходников для {RASH_MODELS} моделей лодочных моторов Suzuki, Yamaha, Mercury, Tohatsu, Honda, Volvo Penta и других: фильтры, крыльчатки, свечи, аноды, ремни, комплекты ТО. Заказ в Санкт-Петербурге.", body, [cl], priority="0.8")
 SITEMAP[-1] = ("/magazin/rashodniki/", "0.8")
 
