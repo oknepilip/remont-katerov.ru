@@ -230,14 +230,14 @@
     var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (mobile && file && navigator.canShare && navigator.canShare({ files: [file] })) {
       navigator.share({ files: [file], title: D.head, text: text }).catch(function () {});
-      note('Выберите ' + ({ tg: 'Telegram', wa: 'WhatsApp', mail: 'Почту' })[kind] + ' и наш контакт: ' + ({ tg: '@Remont_katerov', wa: '+7 921 772-71-77', mail: CONTACT.mail })[kind] + ' — файл уже приложен.');
+      note('Выберите ' + ({ tg: 'Telegram', wa: 'WhatsApp', max: 'MAX', mail: 'Почту' })[kind] + ' и наш контакт: ' + ({ tg: '@Remont_katerov', wa: '+7 921 772-71-77', max: 'Ремонт катеров', mail: CONTACT.mail })[kind] + ' — файл уже приложен.');
       return;
     }
     download(blob, D.file);
-    try { navigator.clipboard.writeText(text); } catch (er) {}
-    var url = kind === 'tg' ? CONTACT.tg : kind === 'wa' ? CONTACT.wa + '?text=' + encodeURIComponent(text) :
+    try { navigator.clipboard.writeText(text).catch(function () {}); } catch (er) {}
+    var url = kind === 'tg' ? CONTACT.tg + '?text=' + encodeURIComponent(text) : kind === 'max' ? 'https://max.ru/u/f9LHodD0cOI1N1qFl1Eb7KUrCI3uWOSfiHIY3FNTqloJN3x5KZoaxPAHCyY' : kind === 'wa' ? CONTACT.wa + '?text=' + encodeURIComponent(text) :
       'mailto:' + CONTACT.mail + '?subject=' + encodeURIComponent(D.head + ' — ' + D.title) + '&body=' + encodeURIComponent(text);
-    note('PDF «' + D.file + '» скачан. Открываем ' + ({ tg: 'Telegram', wa: 'WhatsApp', mail: 'почту' })[kind] + ' — прикрепите файл к сообщению' + (kind === 'tg' ? ' (текст скопирован, вставьте его)' : '') + '.');
+    note('PDF «' + D.file + '» скачан. Открываем ' + ({ tg: 'Telegram', wa: 'WhatsApp', max: 'MAX', mail: 'почту' })[kind] + ' — прикрепите файл к сообщению' + (kind === 'max' ? ' (текст скопирован, вставьте его)' : '') + '.');
     setTimeout(function () { if (kind === 'mail') location.href = url; else window.open(url, '_blank', 'noopener'); }, 400);
   }
   function note(t) { var n = document.getElementById('rNote'); if (n) { n.textContent = t; n.hidden = false; } }
