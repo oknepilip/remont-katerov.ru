@@ -1,0 +1,23 @@
+# Сообщает Яндексу и Bing о страницах, текст которых изменился (протокол IndexNow).
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ["tools/dates.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
+      - run: python3 .github/scripts/indexnow.py
+        env:
+          BEFORE: ${{ github.event.before }}

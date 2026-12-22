@@ -255,7 +255,7 @@ def work_text(p):
     if not t: return "", []
     see = next((q for q in projects if q["slug"] == WT.SEE.get(p["slug"])), None)
     h = "<h2>Что сделали</h2><ul style=\"padding-left:22px;margin-bottom:14px\">" + "".join(f"<li>{e(x)}</li>" for x in t["did"]) + "</ul>"
-    if see: h += f'<p>По теме: <a href="/raboty/{see["slug"]}.html">{e(see["title"])}</a>.</p>'
+    if see: h += f'<p>Другая страница об этой технике: <a href="/raboty/{see["slug"]}.html">{e(see["title"])}</a>.</p>'
     h += f'<h2>Когда это нужно</h2><p>{e(t["when"])}</p><h2>Как делаем и что проверяем</h2><p>{e(t["how"])}</p>'
     h += "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p>" for q, a in t["qa"])
     faq = [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["qa"]]}] if t["qa"] else []
@@ -306,6 +306,14 @@ for p in projects:
                "mainEntityOfPage": SITE + path, "about": {"@type": "Service", "name": svc_name, "url": SITE + svc_url, "areaServed": "Санкт-Петербург"}, **({"image": pics} if pics else {})}
     page(path, full_title, desc, body, [crumbs_ld, work_ld] + work_text(p)[1], image=img, priority="0.6")
 
+
+# старые адреса работ → новые
+for old, new in {"remont-startera": "generator-podvesnogo-lodochnogo-motora"}.items():
+    open(f"raboty/{old}.html", "w", encoding="utf-8").write(f"""<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><title>Страница переехала</title><link rel="canonical" href="{SITE}/raboty/{new}.html">
+<meta http-equiv="refresh" content="0; url=/raboty/{new}.html"></head>
+<body><p>Страница переехала: <a href="/raboty/{new}.html">генератор подвесного лодочного мотора</a>.</p></body></html>
+""")
 
 # ═══ 2. Статьи базы знаний ═══
 META = json.load(open("tools/articles/_meta.json", encoding="utf-8"))
@@ -1073,7 +1081,7 @@ body = f"""{nav}
   <h2>Марки</h2>
   <p>Регламенты и типовые неисправности: <a href="/marki/yamaha.html">Yamaha</a>, <a href="/marki/mercury.html">Mercury</a>, <a href="/marki/suzuki.html">Suzuki</a>. Документация производителей — в <a href="/dokumenty/">каталоге документов</a>. Новые моторы Suzuki — в <a href="/magazin/">магазине</a>.</p>
   <h2>Наши работы по моторам</h2>
-  {work_links(["yamaha-300-v6-golovki-bloka", "mercury-verado-i-tohatsu", "mercury-verado-remni-i-generator", "generator-podvesnogo-lodochnogo-motora", "sezonnoe-to-podvesnyh-motorov", "zamer-kompressii", "remont-startera", "elektronnoe-upravlenie-mercury-dts"])}
+  {work_links(["yamaha-300-v6-golovki-bloka", "mercury-verado-i-tohatsu", "mercury-verado-remni-i-generator", "generator-podvesnogo-lodochnogo-motora", "sezonnoe-to-podvesnyh-motorov", "zamer-kompressii", "elektronnoe-upravlenie-mercury-dts"])}
   <h2>Если мотор не работает</h2>
   <p>Статьи о частых неисправностях: <a href="/baza-znanij/motor-ne-zavoditsya.html">мотор не заводится</a>, <a href="/baza-znanij/motor-glohnet.html">мотор глохнет</a>, <a href="/baza-znanij/motor-ne-nabiraet-oboroty.html">не набирает обороты</a>, <a href="/baza-znanij/svechi-lodochnogo-motora.html">свечи</a>.</p>
   {fq_html}
@@ -1411,6 +1419,10 @@ SERVICES = {"service-diagnostika.html": "Диагностика катеров �
             "service-upravlenie.html": "Управление проектом ремонта судна", "service-zapchasti.html": "Подбор и поставка запчастей и оборудования"}
 for f, name in SERVICES.items():
     inject_ld(f, crumbs([(name, None)])[1], dict(svc_ld(name, "/" + f), description=head_of(f)[1]))
+_w = open("works.html", encoding="utf-8").read()   # список всех работ ссылками — всегда по projects.json
+_items = "".join(f'<li><a href="/raboty/{p["slug"]}.html">{e(p["title"])}</a> — {e(p["sub"].rstrip("."))}</li>' for p in projects)
+_w = re.sub(r'(<section class="works-all"[^>]*><h2>[^<]*</h2><ul>).*?(</ul>)', lambda m: m.group(1) + _items + m.group(2), _w, count=1, flags=re.S)
+open("works.html", "w", encoding="utf-8").write(_w)
 inject_ld("works.html", crumbs([("Наши работы", None)])[1],
           {"@type": "CollectionPage", "name": head_of("works.html")[0], "url": SITE + "/works.html", "inLanguage": "ru",
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": SITE + f"/raboty/{p['slug']}.html"} for i, p in enumerate(projects)]}})

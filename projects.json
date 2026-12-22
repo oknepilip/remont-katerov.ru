@@ -49,7 +49,7 @@
   },
   {
     "tag": "МЕХАНИКА",
-    "title": "Капремонт поворотно-откидной колонки",
+    "title": "Капремонт колонки Volvo Penta DPH-C",
     "sub": "Разборка, замена подшипников и уплотнений, регулировка зацепления шестерён по индикатору",
     "cover": "images/raboty/kolonka-1.webp",
     "media": [
@@ -101,7 +101,7 @@
   },
   {
     "tag": "ТО",
-    "title": "ТО судового дизеля",
+    "title": "ТО судового дизеля Nanni Z6.300",
     "sub": "Замена ремня ГРМ и роликов, термостата, крыльчатки насоса забортной воды, чистка теплообменника, проверка форсунок, запуск на стенде",
     "cover": "images/raboty/dizel-to-1.webp",
     "media": [
@@ -329,38 +329,6 @@
     "slug": "elektronnoe-upravlenie-mercury-dts",
     "term": "по сроку поставки",
     "price": "по смете"
-  },
-  {
-    "tag": "ЭЛЕКТРИКА",
-    "title": "Ремонт стартера",
-    "sub": "Разборка, чистка якоря и коллектора, замена щёток и сборка",
-    "cover": "images/raboty/starter-1.webp",
-    "media": [
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/starter-1.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/starter-2.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/starter-3.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/starter-4.webp"
-      },
-      {
-        "type": "img",
-        "dataUrl": "images/raboty/starter-5.webp"
-      }
-    ],
-    "slug": "remont-startera",
-    "thumb": "images/thumbs/starter-1.webp",
-    "term": "1–2 дня",
-    "price": "от 8 000 ₽"
   },
   {
     "tag": "СИСТЕМЫ",
@@ -791,9 +759,9 @@
     "price": "от 80 000 ₽"
   },
   {
-    "tag": "МЕХАНИКА",
+    "tag": "ЭЛЕКТРИКА",
     "title": "Генератор подвесного лодочного мотора",
-    "sub": "Ремонт генератора ПЛМ",
+    "sub": "Ремонт генератора подвесного мотора: разборка, чистка якоря и коллектора, замена щёток и сборка",
     "cover": "images/photo_02.jpg",
     "media": [
       {
@@ -815,6 +783,10 @@
       {
         "type": "img",
         "dataUrl": "images/photo_06.jpg"
+      },
+      {
+        "type": "img",
+        "dataUrl": "images/raboty/starter-4.webp"
       }
     ],
     "thumb": "images/thumbs/photo_02.webp",
@@ -1012,7 +984,7 @@
   },
   {
     "tag": "ЗАПЧАСТИ",
-    "title": "Nanni Z6.300",
+    "title": "Nanni Z6.300: запчасти и ТО 1000 часов",
     "sub": "Поставка запчастей и ТО 1000 часов Nanni Z6.300",
     "cover": "images/photo_26.jpg",
     "media": [
@@ -1040,7 +1012,7 @@
   },
   {
     "tag": "ЗАПЧАСТИ",
-    "title": "Volvo Penta DPH C",
+    "title": "Volvo Penta DPH-C: замена уплотнений",
     "sub": "Замена уплотнений редуктора. Переуплотнение Volvo Penta DPH C",
     "cover": "images/photo_30.jpg",
     "media": [
