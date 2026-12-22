@@ -66,6 +66,7 @@ a{{color:var(--orange)}}
 .i-top{{display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:var(--navy);color:#fff;gap:12px;flex-wrap:wrap}}
 .i-top a{{color:#fff;text-decoration:none}}.i-logo{{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:2px}}.i-logo img{{width:40px;height:40px;border-radius:50%}}
 .i-langs a{{margin-left:14px;font-size:14px;opacity:.85}}.i-langs a.on{{opacity:1;border-bottom:2px solid var(--orange)}}
+.i-langs img{{display:inline-block;width:24px;height:16px;border-radius:2px;vertical-align:-2px;margin-right:7px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}}
 .i-hero{{position:relative;min-height:70svh;display:flex;align-items:center;padding:60px 5vw;color:#fff;background:linear-gradient(90deg,rgba(13,27,42,.92),rgba(13,27,42,.55)),url(/hero-bg.webp) center/cover}}
 .i-hero div{{max-width:760px}}.i-eb{{text-transform:uppercase;letter-spacing:3px;font-size:13px;color:#f0a060}}
 .i-hero h1{{font-size:clamp(36px,6vw,72px);line-height:1;text-transform:uppercase;margin:14px 0 20px;font-weight:900}}.i-hero h1 em{{font-style:normal;color:#ff8a3d}}
@@ -83,7 +84,7 @@ footer{{text-align:center;font-size:13px;color:var(--muted);padding:20px}}
 </head>
 <body>
 <header class="i-top"><a class="i-logo" href="/{k}/"><img src="/logo-128.webp" alt="">REMONTKATEROV.RU</a>
-<nav class="i-langs"><a href="/">{t['ru']}</a><a href="/en/" class="{'on' if k=='en' else ''}">English</a><a href="/zh/" class="{'on' if k=='zh' else ''}">中文</a><a href="tel:+79217727177">{PH}</a></nav></header>
+<nav class="i-langs"><a href="/" lang="ru" hreflang="ru"><img src="/assets/flags/ru.svg" width="24" height="16" alt="">Русский</a><a href="/en/" class="{'on' if k=='en' else ''}" lang="en" hreflang="en"><img src="/assets/flags/en.svg" width="24" height="16" alt="">English</a><a href="/zh/" class="{'on' if k=='zh' else ''}" lang="zh-CN" hreflang="zh-CN"><img src="/assets/flags/zh.svg" width="24" height="16" alt="">中文</a><a href="tel:+79217727177">{PH}</a></nav></header>
 <section class="i-hero"><div><div class="i-eb">{t['eyebrow']}</div><h1>{t['h1']}</h1><p>{t['lead']}</p><a class="i-btn" href="tel:+79217727177">{PH}</a></div></section>
 <main>
 <h2>{t['svc_h']}</h2><div class="i-grid">{svc}</div>

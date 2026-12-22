@@ -135,6 +135,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="stylesheet" href="/assets/pages.css?v=46">
+<link rel="stylesheet" href="/assets/lang.css?v=1">
 {ld(*jsonld)}
 {METRIKA}
 </head>
