@@ -74,15 +74,21 @@
 <article class="text wide">
   
   
-  <link rel="stylesheet" href="/assets/rashodniki/boty.css?v=22.12.2026-9140-18729-ui4">
-  <section class="bot-card" id="podbor-rashodnikov">
+  <section class="bot-card rash" id="podbor-rashodnikov">
     <h2>Подбор расходников</h2>
-    <p class="bot-lead">Фильтры, свечи, крыльчатки, ремкомплекты помпы, аноды и комплекты ТО, а также операции и интервалы обслуживания по руководствам производителей — 1353 моделей Mercury, Yamaha, Volvo Penta, Suzuki, Lombardini Marine, Indmar, Crusader, Hyundai SeasAll, Tohatsu, ЯМЗ, Honda, Hidea, Selva, Parsun, Marine Power, FNM Marine, MerCruiser, PCM, Yanmar, MAN.</p>
-    <div id="podbor" data-src="/assets/rashodniki/data.json?v=22.12.2026-9140-18729-ui4"><noscript>Для подбора включите JavaScript или позвоните: +7 921 772-71-77.</noscript></div>
+    <p class="bot-lead">Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник. Фильтры, свечи, крыльчатки, аноды, ремни, термостаты и комплекты ТО — 1622 моделей.</p>
+  <div class="rash-ctl">
+    <label>Марка<select id="rB"><option value="">— выберите —</option><option value="suzuki">Suzuki — 81 мод.</option><option value="yamaha">Yamaha — 700 мод.</option><option value="mercury">Mercury — 360 мод.</option><option value="tohatsu">Tohatsu — 16 мод.</option><option value="honda">Honda — 109 мод.</option><option value="parsun">Parsun — 10 мод.</option><option value="volvo-penta">Volvo Penta — 167 мод.</option><option value="mercruiser">MerCruiser — 18 мод.</option><option value="yanmar">Yanmar — 12 мод.</option><option value="crusader">Crusader — 27 мод.</option><option value="fnm-marine">FNM Marine — 4 мод.</option><option value="hidea">Hidea — 9 мод.</option><option value="hyundai-seasall">Hyundai SeasAll — 24 мод.</option><option value="indmar">Indmar — 19 мод.</option><option value="lombardini-marine">Lombardini Marine — 20 мод.</option><option value="man">MAN — 3 мод.</option><option value="marine-power">Marine Power — 3 мод.</option><option value="pcm">PCM — 3 мод.</option><option value="selva">Selva — 15 мод.</option><option value="yamz">ЯМЗ — 22 мод.</option></select></label>
+    <label>Модель или серийный номер<input id="rQ" type="search" placeholder="например DF140, F150, 4.3 MPI" disabled></label>
+  </div>
+  <div id="rList" class="rash-list"></div>
+  <div id="rRes"></div>
+  <p class="muted">Данные — по каталогам производителей и дилеров на 22.12.2026. Перед заказом номер сверяем по серийному номеру мотора: у одной модели разных лет детали могут отличаться. Цена и наличие — по запросу.</p>
+  <div id="order" class="lead-form" data-type="parts_db" data-topic="Подбор расходников" data-title="Заказать расходники" data-no-vessel="1" data-motor-label="Модель и серийный номер мотора" data-placeholder="Отметьте позиции выше — они появятся здесь"></div>
   </section>
   <p class="bot-disclaimer"><b>Сервис носит справочный характер.</b> Номера и интервалы обслуживания собраны из каталогов и руководств производителей и дилеров и могут содержать неточности или устареть; у одной модели разных лет и исполнений детали могут отличаться. Перед покупкой и установкой сверяйте детали по серийному номеру мотора с механиком, который выполняет работы. ООО «Маньяна Менеджмент» не несёт ответственности за последствия использования этих данных.</p>
 </article>
-<script src="/assets/rashodniki/boty.js?v=22.12.2026-9140-18729-ui4" defer></script>
+<script>window.RASH_V="b1bde5ef"</script><script src="/assets/rashodniki/shop.js?v=b1bde5ef" defer></script>
 </main>
 <section class="call">
   <p>Позвоните или напишите в Telegram или MAX на этот номер — инженер ответит и проконсультирует.</p>

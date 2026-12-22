@@ -61,8 +61,9 @@
     var brand = B.options[B.selectedIndex].text.split(' — ')[0];
     var title = e.m.toUpperCase().indexOf(brand.toUpperCase()) === 0 ? e.m : brand + ' ' + e.m;
     var eds = []; e.r.forEach(function (r) { if (r[8] && eds.indexOf(r[8]) < 0) eds.push(r[8]); }); eds.sort();
-    if (edition === null) edition = eds.length > 1 ? eds[eds.length - 1] : '';
-    var rules = e.r.filter(function (r) { return !edition || !r[8] || r[8] === edition; });
+    if (edition === null) edition = '';
+    var newest = {}; e.r.forEach(function (r) { if (r[8] && (!newest[r[0]] || r[8] > newest[r[0]])) newest[r[0]] = r[8]; });
+    var rules = e.r.filter(function (r) { return !r[8] || (edition ? r[8] === edition : r[8] === newest[r[0]]); });
     var parts = [], pk = {};
     e.p.forEach(function (p) {
       var ed = p[4].indexOf('Редакция ') === 0 ? p[4].slice(9) : '';
@@ -71,8 +72,8 @@
       if (pk[k]) { if (ed && pk[k][4].indexOf(ed) < 0) pk[k][4] += ', ' + ed; return; }
       pk[k] = p.slice(); parts.push(pk[k]);
     });
-    var h = '<h2>' + esc(title) + '</h2>' + (e.sn ? '<p class="muted">Серийные номера: ' + esc(e.sn) + '</p>' : '') + (e.a.length ? '<p class="muted">Также: ' + esc(e.a.join(', ')) + '</p>' : '');
-    if (eds.length > 1) h += '<p class="rs-ed"><label>Редакция руководства или модельный год <select id="rEd"><option value="">Все редакции</option>' +
+    var h = '<h2>' + esc(title) + '</h2>' + (e.sn ? '<p class="muted">Серийные номера: ' + esc(e.sn) + '</p>' : '') + (function () { var al = e.a.filter(function (x) { return norm(x) !== norm(e.m); }); return al.length ? '<p class="muted">Также: ' + esc(al.join(', ')) + '</p>' : ''; })();
+    if (eds.length > 1) h += '<p class="rs-ed"><label>Редакция руководства или модельный год <select id="rEd"><option value="">Последняя редакция по каждому узлу</option>' +
       eds.map(function (x) { return '<option' + (x === edition ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label></p>';
     h += '<div class="tbl"><table class="rash-tbl rs-tbl"><tr><th>Узел</th><th>Номер</th><th>Операция и периодичность</th></tr>';
     var rows = 0;

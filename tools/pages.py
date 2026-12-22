@@ -1200,6 +1200,25 @@ body = f"""{nav}
 </article>"""
 page("/magazin/komplekty-to.html", "Комплекты для ТО лодочных моторов Suzuki, Yamaha, Mercury, Volvo Penta — СПб", "Комплекты для ТО лодочных моторов на 100 часов: масло, фильтры, крыльчатка, свечи, аноды. Подбор по серийному номеру, ТО под ключ в Санкт-Петербурге.", body, [cl], priority="0.6")
 
+# ═══ Общий блок подбора расходников (магазин и «Боты») ═══
+RASH = json.load(open("assets/rashodniki/index.json", encoding="utf-8"))
+RASH_V = hashlib.md5(open("assets/rashodniki/index.json", "rb").read() + open("assets/rashodniki/shop.js", "rb").read()).hexdigest()[:8]
+RASH_ORDER = ["Suzuki", "Yamaha", "Mercury", "Tohatsu", "Honda", "Parsun", "Volvo Penta", "MerCruiser", "Yanmar"]
+RASH["brands"].sort(key=lambda b: (RASH_ORDER.index(b["b"]) if b["b"] in RASH_ORDER else 99, b["b"]))
+RASH_TOTAL = sum(b["k"] for b in RASH["brands"])
+RASH_MODELS = sum(b["n"] for b in RASH["brands"])
+rash_opts = "".join(f'<option value="{b["f"]}">{e(b["b"])} — {b["n"]} мод.</option>' for b in RASH["brands"])
+RASH_BLOCK = f"""  <div class="rash-ctl">
+    <label>Марка<select id="rB"><option value="">— выберите —</option>{rash_opts}</select></label>
+    <label>Модель или серийный номер<input id="rQ" type="search" placeholder="например DF140, F150, 4.3 MPI" disabled></label>
+  </div>
+  <div id="rList" class="rash-list"></div>
+  <div id="rRes"></div>
+  <p class="muted">Данные — по каталогам производителей и дилеров на {RASH["upd"]}. Перед заказом номер сверяем по серийному номеру мотора: у одной модели разных лет детали могут отличаться. Цена и наличие — по запросу.</p>
+  <div id="order" class="lead-form" data-type="parts_db" data-topic="Подбор расходников" data-title="Заказать расходники" data-no-vessel="1" data-motor-label="Модель и серийный номер мотора" data-placeholder="Отметьте позиции выше — они появятся здесь"></div>
+"""
+RASH_JS = f'<script>window.RASH_V="{RASH_V}"</script><script src="/assets/rashodniki/shop.js?v={RASH_V}" defer></script>'
+
 # ═══ 4b. Боты: подбор расходников (данные: tools/rashodniki/export.py → assets/rashodniki/data.json) ═══
 RM = json.load(open("tools/rashodniki/meta.json", encoding="utf-8"))
 RV = f'{RM["snapshot"]}-{RM["fits"]}-{RM.get("rules", 0)}-ui4'
@@ -1209,15 +1228,13 @@ body = f"""{nav}
 <article class="text wide">
   <h1><em>Боты</em></h1>
   <p class="lead">Помощники мастерской, которые работают сами: выберите марку и модель мотора — бот покажет номера расходников по каталогам производителей и регламент ТО — операции и периодичность.</p>
-  <link rel="stylesheet" href="/assets/rashodniki/boty.css?v={RV}">
-  <section class="bot-card" id="podbor-rashodnikov">
+  <section class="bot-card rash" id="podbor-rashodnikov">
     <h2>Подбор расходников</h2>
-    <p class="bot-lead">Фильтры, свечи, крыльчатки, ремкомплекты помпы, аноды и комплекты ТО, а также операции и интервалы обслуживания по руководствам производителей — {RM["models"]} моделей {e(rm_brands)}.</p>
-    <div id="podbor" data-src="/assets/rashodniki/data.json?v={RV}"><noscript>Для подбора включите JavaScript или позвоните: {PHONE_TXT}.</noscript></div>
-  </section>
+    <p class="bot-lead">Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник. Фильтры, свечи, крыльчатки, аноды, ремни, термостаты и комплекты ТО — {RASH_MODELS} моделей.</p>
+{RASH_BLOCK}  </section>
   <p class="bot-disclaimer"><b>Сервис носит справочный характер.</b> Номера и интервалы обслуживания собраны из каталогов и руководств производителей и дилеров и могут содержать неточности или устареть; у одной модели разных лет и исполнений детали могут отличаться. Перед покупкой и установкой сверяйте детали по серийному номеру мотора с механиком, который выполняет работы. ООО «Маньяна Менеджмент» не несёт ответственности за последствия использования этих данных.</p>
 </article>
-<script src="/assets/rashodniki/boty.js?v={RV}" defer></script>"""
+{RASH_JS}"""
 page("/boty/index.html", "Боты мастерской: подбор расходников для лодочных моторов по марке и модели",
      f"Подбор расходников для лодочных моторов {rm_brands}: номера масляных и топливных фильтров, свечей, крыльчаток, ремкомплектов помпы и анодов, регламент и периодичность ТО по марке и модели.",
      body, [cl], priority="0.7")
@@ -1232,29 +1249,14 @@ open("magazin/podbor-rashodnikov.html", "w", encoding="utf-8").write(f"""<!DOCTY
 """)
 
 # ═══ 4h. Подбор расходников по модели мотора ═══
-RASH = json.load(open("assets/rashodniki/index.json", encoding="utf-8"))
-RASH_V = hashlib.md5(open("assets/rashodniki/index.json", "rb").read() + open("assets/rashodniki/shop.js", "rb").read()).hexdigest()[:8]
-RASH_ORDER = ["Suzuki", "Yamaha", "Mercury", "Tohatsu", "Honda", "Parsun", "Volvo Penta", "MerCruiser", "Yanmar"]
-RASH["brands"].sort(key=lambda b: (RASH_ORDER.index(b["b"]) if b["b"] in RASH_ORDER else 99, b["b"]))
-RASH_TOTAL = sum(b["k"] for b in RASH["brands"])
-RASH_MODELS = sum(b["n"] for b in RASH["brands"])
-rash_opts = "".join(f'<option value="{b["f"]}">{e(b["b"])} — {b["n"]} мод.</option>' for b in RASH["brands"])
 nav, cl = crumbs([("Магазин", "/magazin/"), ("Подбор расходников", None)])
 body = f"""{nav}
 <article class="text rash">
   <h1>Подбор <em>расходников</em></h1>
   <p class="lead">Номера фильтров, крыльчаток, свечей, анодов, ремней, термостатов и комплектов ТО для {RASH_MODELS} моделей подвесных и стационарных моторов — {RASH_TOTAL:,} позиций по каталогам производителей. Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник и страницу. Выберите марку и модель, отметьте нужное и отправьте заявку — назовём цену и срок.</p>
-  <div class="rash-ctl">
-    <label>Марка<select id="rB"><option value="">— выберите —</option>{rash_opts}</select></label>
-    <label>Модель или серийный номер<input id="rQ" type="search" placeholder="например DF140, F150, 4.3 MPI" disabled></label>
-  </div>
-  <div id="rList" class="rash-list"></div>
-  <div id="rRes"></div>
-  <p class="muted">Данные — по каталогам производителей и дилеров на {RASH["upd"]}. Перед заказом номер сверяем по серийному номеру мотора: у одной модели разных лет детали могут отличаться. Цена и наличие — по запросу.</p>
-  <div id="order" class="lead-form" data-type="parts_db" data-topic="Подбор расходников" data-title="Заказать расходники" data-no-vessel="1" data-motor-label="Модель и серийный номер мотора" data-placeholder="Отметьте позиции выше — они появятся здесь"></div>
-  <p>Нужна работа, а не только детали? <a href="/obsluzhivanie-lodochnyh-motorov/">ТО под ключ</a> · <a href="/magazin/komplekty-to.html">комплекты для ТО</a> · <a href="/ceny/">цены</a>.</p>
+{RASH_BLOCK}  <p>Нужна работа, а не только детали? <a href="/obsluzhivanie-lodochnyh-motorov/">ТО под ключ</a> · <a href="/magazin/komplekty-to.html">комплекты для ТО</a> · <a href="/ceny/">цены</a>.</p>
 </article>
-<script>window.RASH_V="{RASH_V}"</script><script src="/assets/rashodniki/shop.js?v={RASH_V}" defer></script>"""
+{RASH_JS}"""
 page("/magazin/rashodniki/index.html", "Подбор расходников для лодочных моторов по модели — фильтры, крыльчатки, свечи, аноды", f"Номера расходников для {RASH_MODELS} моделей лодочных моторов Suzuki, Yamaha, Mercury, Tohatsu, Honda, Volvo Penta и других: фильтры, крыльчатки, свечи, аноды, ремни, комплекты ТО. Заказ в Санкт-Петербурге.", body, [cl], priority="0.8")
 SITEMAP[-1] = ("/magazin/rashodniki/", "0.8")
 

@@ -26,6 +26,7 @@ from ru import ru  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT_DATA = os.path.join(ROOT, "assets", "rashodniki", "data.json")
 OUT_META = os.path.join(ROOT, "tools", "rashodniki", "meta.json")
+EXTRA = json.load(open(os.path.join(ROOT, "tools", "rashodniki", "extra_parts.json"), encoding="utf-8"))
 
 # Порядок разделов в карточке мотора: сначала то, что меняют на каждом ТО.
 CAT_ORDER = ["Комплект ТО", "Деталь комплекта ТО", "Комплект замены масла", "Моторное масло", "Масляный фильтр",
@@ -298,6 +299,32 @@ def write_shop(con, snapshot):
         lst = own_parts.setdefault(r["engine_id"], [])
         if r["fitment_id"] not in lst:
             lst.append(r["fitment_id"])
+    # Групповые записи («DF250AP/300AP/250SS») раскладываем по моделям: их номера добавляем каждой модели
+    # из списка синонимов, у которой есть своя запись. Групповую запись потом не показываем,
+    # если все её модели есть отдельно.
+    by_name = {}
+    for e_, r_ in eng.items():
+        by_name.setdefault((r_["brand"], r_["model_key"]), []).append(e_)
+    group_of, hide = {}, set()
+    for e_, als in aliases.items():
+        targets = []
+        for a_ in als:
+            key_ = re.sub(r"[^0-9A-ZА-Я]", "", a_.upper())
+            t_ = [x for x in by_name.get((eng[e_]["brand"], key_), []) if x != e_]
+            if not t_:
+                t_ = [x for x in eng if x != e_ and eng[x]["brand"] == eng[e_]["brand"]
+                      and re.sub(r"[^0-9A-ZА-Я]", "", eng[x]["model"].upper()) == key_]
+            targets.append(t_)
+            for x in t_:
+                group_of.setdefault(x, []).append(e_)
+        if als and all(targets):
+            hide.add(e_)
+    for x, groups in group_of.items():
+        lst = own_parts.setdefault(x, [])
+        for g in groups:
+            for fid in own_parts.get(g, []):
+                if fid not in lst:
+                    lst.append(fid)
     rules_by = {}
     for r in q("SELECT * FROM maintenance_schedule ORDER BY engine_id, service_type, edition, phase, hours_to, months, id"):
         rules_by.setdefault(r["engine_id"], []).append(dict(r))
@@ -325,7 +352,7 @@ def write_shop(con, snapshot):
         for r in rs:
             rule_src.setdefault((r["source_id"], r["service_type"]), set()).add(e)
 
-    stats = {"own_p": 0, "own_r": 0, "fam_p": 0, "fam_r": 0, "man_r": 0}
+    stats = {"extra": 0, "own_p": 0, "own_r": 0, "fam_p": 0, "fam_r": 0, "man_r": 0}
     by_brand = {}
     for e, r in sorted(eng.items(), key=lambda x: (x[1]["brand"].lower(), x[1]["model"])):
         pt, rt = ptypes(e), rtypes(e)
@@ -361,6 +388,8 @@ def write_shop(con, snapshot):
                     stats["fam_p"] += 1
         if not parts_rows and not rule_rows:
             continue
+        if e in hide and not rules_by.get(e):
+            continue
         b = r["brand"]
         bd = by_brand.setdefault(b, {"src": [], "si": {}, "e": []})
 
@@ -384,6 +413,26 @@ def write_shop(con, snapshot):
             P.append([f["category"], f["part_number"], f["catalogue_issuer"], ru(f["description"] or ""), ru(humanize(f["restrictions"])),
                       years, ", ".join(dict.fromkeys(refs.get(fid, []))), f["supersedes_as_printed"] or "",
                       sref(f["source_id"]), f["source_page"] or 0, ftype.get(fid) or "", an])
+        # Номера из официальных таблиц производителя (tools/rashodniki/extra_parts.json)
+        mkey = re.sub(r"\s+", "", r["model"].upper())
+        if mkey.startswith(b.upper()):
+            mkey = mkey[len(b):]
+        have = {re.sub(r"-000$", "", x[1]) for x in P}
+        for blk in EXTRA["blocks"]:
+            if blk["brand"] != b or not any(re.fullmatch(m_, mkey) for m_ in blk["models"]):
+                continue
+            sk = "x:" + blk["src"]
+            if sk not in bd["si"]:
+                bd["si"][sk] = len(bd["src"]); bd["src"].append(EXTRA["sources"][blk["src"]])
+            kit_note = "входит в комплект ТО " + blk["kit"]
+            rows_ = [["Комплект ТО", blk["kit"], b, "Комплект для планового ТО", blk["note"], "", "", "", bd["si"][sk], 0, "", ""]]
+            for cat_, num_, typ_, desc_ in blk["parts"]:
+                rows_.append([cat_, num_, b, "; ".join(x for x in (desc_, kit_note) if x), blk["note"], "", "", "", bd["si"][sk], 0, typ_, ""])
+            for row_ in rows_:
+                k_ = re.sub(r"-000$", "", row_[1])
+                if k_ not in have:
+                    have.add(k_); P.append(row_); stats["extra"] += 1
+            break
         R, seen = [], set()
         for x, an in rule_rows:
             row = [x["service_type"], x["operation"], x["phase"], x["hours_from"] or 0, x["hours_to"] or 0,
@@ -414,7 +463,7 @@ def write_shop(con, snapshot):
             os.remove(os.path.join(out_dir, fn))
     n = sum(len(bd["e"]) for bd in by_brand.values())
     print(f"Магазин: моделей {n} из {len(eng)}; узлов своих — номера {stats['own_p']}, регламент {stats['own_r']}; "
-          f"дополнено: регламент по общему руководству {stats['man_r']}, по семейству — регламент {stats['fam_r']}, номера {stats['fam_p']}")
+          f"из официальных таблиц {stats['extra']} номеров; дополнено: регламент по общему руководству {stats['man_r']}, по семейству — регламент {stats['fam_r']}, номера {stats['fam_p']}")
 
 
 if __name__ == "__main__":
