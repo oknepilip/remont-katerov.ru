@@ -642,11 +642,14 @@ for k in big:
     MOTORS[K] = {"cat": cat, "docs": len(rows_), "page": f"/dokumenty/{bslug(k)}.html" if k in big else "/dokumenty/prochie.html", "marki": f"/marki/{mk}.html" if mk else "", "models": models}
 
 # ═══ 4b. Библиотека (хаб) ═══
-SECS = [("НЕИСПРАВНОСТИ", "Неисправности"), ("ОБСЛУЖИВАНИЕ", "Обслуживание"), ("МЕХАНИКА", "Механика"), ("ДИАГНОСТИКА", "Диагностика"), ("ЭЛЕКТРИКА", "Электрика"), ("КОРПУС", "Корпус"), ("РЕГИСТРАЦИЯ", "Регистрация судов"), ("ДОКУМЕНТАЦИЯ", "Документация"), ("МАРКИ", "Марки")]
+SECS = [("НЕИСПРАВНОСТИ", "Неисправности"), ("ОБСЛУЖИВАНИЕ", "Обслуживание"), ("МЕХАНИКА", "Механика"), ("ДИАГНОСТИКА", "Диагностика"), ("ЭЛЕКТРИКА", "Электрика"), ("КОРПУС", "Корпус"), ("РЕГИСТРАЦИЯ", "Регистрация и надзор"), ("ДОКУМЕНТАЦИЯ", "Документация"), ("МАРКИ", "Марки")]
 SEC_ORDER = {k: i for i, (k, _) in enumerate(SECS)}
 TOPICS = [("outboard", "Подвесные моторы"), ("inboard", "Стационарные двигатели"), ("season", "Сезонные работы"), ("welding", "Сварка"),
-          ("painting", "Покраска и покрытия"), ("inspect", "Осмотр и контроль"), ("electric", "Электрика и генераторы")]
+          ("painting", "Покраска и покрытия"), ("inspect", "Осмотр и контроль"), ("electric", "Электрика и генераторы"),
+          ("reg", "Регистрация судна"), ("class", "Морской регистр и РКО")]
 TOPIC_MAP = {
+    "reg": ["reestry-sudov-rossii", "registraciya-katera-v-gims", "registraciya-sudna-v-portu"],
+    "class": ["morskoj-registr-sudohodstva", "rossijskoe-klassifikacionnoe-obshchestvo-rko", "reestry-sudov-rossii", "registraciya-sudna-v-portu", "zamena-listov-obshivki"],
     "outboard": ["mozgi-morskih-dvigatelej", "motor-ne-zavoditsya", "motor-glohnet", "motor-ne-nabiraet-oboroty", "peregrev-lodochnogo-motora", "voda-v-reduktore", "maslo-v-reduktor", "svechi-lodochnogo-motora", "konservaciya-lodochnogo-motora", "raskonservaciya-lodochnogo-motora", "impeller-replacement"],
     "inboard": ["mozgi-morskih-dvigatelej", "impeller-replacement", "oil-analysis", "shaft-alignment", "volvo-penta-vodia-codes"],
     "season": ["winterization-checklist", "konservaciya-lodochnogo-motora", "raskonservaciya-lodochnogo-motora", "maslo-v-reduktor"],
@@ -659,14 +662,19 @@ def topics_of(slug): return " ".join(t for t, lst in TOPIC_MAP.items() if slug i
 ART_BRANDS = {"maslo-v-reduktor": ["Yamaha", "Tohatsu", "Honda", "Mercury", "Suzuki"], "volvo-penta-vodia-codes": ["Volvo Penta"], "shaft-alignment": ["Volvo Penta", "MAN"]}
 MARKI_BRAND = {s_: next((M for M in MOTORS if M.lower() == b_["doc_brand"]), b_["name"]) for s_, b_ in B.BRANDS.items()}
 SEC_NAME = dict(SECS)
-def lib_card(href, sec, title, lead, topics="", extra="", brands=""):
-    q = e((title + " " + lead + " " + SEC_NAME.get(sec, "")).lower())
+def q_words(s):   # строка для поиска: без разметки и знаков, ё → е, без повторов
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s)).lower().replace("ё", "е")
+    return " ".join(dict.fromkeys(re.findall(r"[a-zа-я0-9]+", s)))
+def art_keys(slug, m):   # поиск видит и подзаголовки статьи, и ключевые слова из _meta.json
+    return m.get("keys", "") + " " + " ".join(re.findall(r"<h[23][^>]*>(.*?)</h[23]>", open(f"tools/articles/{slug}.html", encoding="utf-8").read(), re.S))
+def lib_card(href, sec, title, lead, topics="", extra="", brands="", keys=""):
+    q = e(q_words(" ".join([title, lead, SEC_NAME.get(sec, ""), " ".join(n for k, n in TOPICS if k in topics.split()), keys])))
     return (f'<a class="lc{extra}" href="{href}" data-sec="{sec}" data-topics="{topics}" data-brands="{e(brands)}" data-q="{q}" data-order="{SEC_ORDER.get(sec, 99)}" data-title="{e(title.lower())}">'
             f'<span class="lc-sec">{e(SEC_NAME.get(sec, sec))}</span><b>{e(title)}</b><span class="lc-lead">{e(lead)}</span><span class="lc-go">Читать →</span></a>')
 cards = []
 for s, m in sorted(ARTICLES, key=lambda x: SEC_ORDER.get(x[1].get("cat", "").split("·")[0].strip(), 99)):
     sec = m.get("cat", "").split("·")[0].strip()
-    cards.append(lib_card(f"/baza-znanij/{s}.html", sec, m["title"], m.get("lead", ""), topics_of(s), brands="|".join(ART_BRANDS.get(s, []))))
+    cards.append(lib_card(f"/baza-znanij/{s}.html", sec, m["title"], m.get("lead", ""), topics_of(s), brands="|".join(ART_BRANDS.get(s, [])), keys=art_keys(s, m)))
 cards.append(lib_card("/dokumenty/", "ДОКУМЕНТАЦИЯ", f"Каталог документации — {len(docs)} документов", "Руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Поиск по модели.", "outboard inboard", " lc-dark lc-catalog").replace("Читать →", "Открыть каталог →"))
 for s, b in B.BRANDS.items():
     cards.append(lib_card(f"/marki/{s}.html", "МАРКИ", f'{b["name"]}: ремонт и ТО', "Что делаем с моторами марки, регламент обслуживания, оригинальные и неоригинальные запчасти.", ("inboard" if s in ("yanmar", "nanni", "man") else "outboard inboard" if s == "volvo-penta" else "outboard"), brands=MARKI_BRAND[s]))
@@ -687,11 +695,13 @@ script = r"""<script>
   var M=__MOTORS__,fb=document.getElementById('fBrand'),fm=document.getElementById('fModel'),dyn=null;
   var f=document.getElementById('filters'),grid=document.getElementById('grid'),cards=[].slice.call(grid.children),cnt=document.getElementById('cnt'),q=document.getElementById('fQ'),sort=document.getElementById('sort'),empty=document.getElementById('empty');
   function vals(n){return [].slice.call(f.querySelectorAll('input[name='+n+']:checked')).map(function(i){return i.value})}
+  // слова запроса без окончаний: «документов» находит «документы»; ищем с начала слова
+  function words(t){return (t.toLowerCase().replace(/ё/g,'е').match(/[a-zа-я0-9]+/g)||[]).map(function(w){return w.length<5?w:w.replace(/(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|ии|ия|ию|ие|ов|ев|ей|ой|ий|ый|ая|яя|ое|ее|ые|ых|их|ую|ам|ям|ах|ях|ом|ем|а|я|ы|и|о|е|у|ю|ь)$/,'')})}
   function apply(){
-    var sc=vals('sec'),tp=vals('topic'),s=q.value.trim().toLowerCase(),n=0,b=fb.value,mb=b?M[b]:null;
+    var sc=vals('sec'),tp=vals('topic'),s=words(q.value),n=0,b=fb.value,mb=b?M[b]:null;
     cards.forEach(function(el){var d=el.dataset,t=d.topics.split(' '),br=d.brands?d.brands.split('|'):[];
       var okb=!b||(br.length?br.indexOf(b)>=0:(el.classList.contains('lc-catalog')?false:(mb&&t.indexOf(mb.cat)>=0&&d.sec!=='МАРКИ')));
-      var ok=okb&&(!sc.length||sc.indexOf(d.sec)>=0)&&(!tp.length||tp.some(function(x){return t.indexOf(x)>=0}))&&(!s||d.q.indexOf(s)>=0);el.hidden=!ok;if(ok)n++});
+      var ok=okb&&(!sc.length||sc.indexOf(d.sec)>=0)&&(!tp.length||tp.some(function(x){return t.indexOf(x)>=0}))&&s.every(function(w){return (' '+d.q).indexOf(' '+w)>=0});el.hidden=!ok;if(ok)n++});
     if(dyn){dyn.remove();dyn=null}
     if(mb){var mv=fm.value,mm=null;mb.models.forEach(function(x){if(x[0]===mv)mm=x});
       dyn=document.createElement('a');dyn.className='lc lc-dark lc-dyn';dyn.dataset.order='-1';dyn.dataset.title='';
@@ -719,7 +729,7 @@ nav, cl = crumbs([("Библиотека", None)])
 body = f"""{nav}
 <article class="text wide">
   <h1>Библиотека <em>механика</em></h1>
-  <p class="lead">Статьи инженеров мастерской о неисправностях и обслуживании лодочных моторов и судовых двигателей, сварке и покраске корпусов, о регистрации судов, каталог технической документации и материалы по маркам.</p>
+  <p class="lead">Статьи инженеров мастерской о неисправностях и обслуживании лодочных моторов и судовых двигателей, сварке и покраске корпусов, о регистрации судов, Морском регистре и РКО, каталог технической документации и материалы по маркам.</p>
   <div class="shop-layout lib-layout">
     {filters}
     <div class="shop-main">
