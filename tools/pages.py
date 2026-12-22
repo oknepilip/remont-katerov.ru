@@ -132,7 +132,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/pages.css?v=43">
+<link rel="stylesheet" href="/assets/pages.css?v=44">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -1254,7 +1254,6 @@ RASH_BLOCK = f"""  <div class="rash-ctl">
   </div>
   <div id="rRes"></div>
   <p class="muted rs-foot">Данные — по каталогам и руководствам производителей на {RASH["upd"]}. Номер сверяйте по серийному номеру мотора: у одной модели разных лет детали могут отличаться.</p>
-  <div id="order" class="lead-form" data-type="parts_db" data-topic="Подбор расходников" data-title="Отправить список мастеру" data-no-vessel="1" data-motor-label="Модель и серийный номер мотора" data-placeholder="Отметьте позиции выше — они появятся здесь"></div>
 """
 RASH_JS = f'<script>window.RASH_V="{RASH_V}"</script><script src="/assets/rashodniki/shop.js?v={RASH_V}" defer></script>'
 

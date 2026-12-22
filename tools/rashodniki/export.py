@@ -417,7 +417,7 @@ def write_shop(con, snapshot):
                       years, ", ".join(dict.fromkeys(refs.get(fid, []))), f["supersedes_as_printed"] or "",
                       sref(f["source_id"]), f["source_page"] or 0, ftype.get(fid) or "", an])
         # Номера из официальных таблиц производителя (tools/rashodniki/extra_parts.json)
-        mkey = re.sub(r"\s+", "", r["model"].upper())
+        mkey = re.sub(r"\s+", "", r["model"].upper()).replace("–", "-")
         if mkey.startswith(b.upper()):
             mkey = mkey[len(b):]
         nk = lambda n_: re.sub(r"[^0-9A-Z]", "", n_.upper()).rstrip("0")
@@ -452,6 +452,17 @@ def write_shop(con, snapshot):
                 continue
             seen.add(k_)
             R.append(row)
+        # Регламент из руководств, которых нет в базе (extra_parts.json → rules), — только для узлов без своего регламента
+        have_r = {x[0] for x in R}
+        for blk in EXTRA["blocks"]:
+            if blk["brand"] != b or not blk.get("rules") or not any(re.fullmatch(m_, mkey) for m_ in blk["models"]):
+                continue
+            sk = "x:" + blk["src"]
+            if sk not in bd["si"]:
+                bd["si"][sk] = len(bd["src"]); bd["src"].append(EXTRA["sources"][blk["src"]])
+            for t_, op_, ph_, hf_, ht_, mo_, dy_, q_, ed_, pg_ in blk["rules"]:
+                if t_ not in have_r:
+                    R.append([t_, op_, ph_, hf_, ht_, mo_, dy_, q_, ed_, bd["si"][sk], pg_, ""]); stats["extra_r"] = stats.get("extra_r", 0) + 1
         sf, sl, rule = r["serial_first"], r["serial_last"], r["serial_rule"]
         sn = {"range": f"{sf} – {sl}", "from": f"с {sf}", "through": f"до {sl or sf}"}.get(rule, "") if sf or sl else ""
         bd["e"].append({"m": r["model"], "s": r["scope"], "a": aliases.get(e, []), "sn": sn, "p": P, "r": R})
@@ -472,7 +483,7 @@ def write_shop(con, snapshot):
             os.remove(os.path.join(out_dir, fn))
     n = sum(len(bd["e"]) for bd in by_brand.values())
     print(f"Магазин: моделей {n} из {len(eng)}; узлов своих — номера {stats['own_p']}, регламент {stats['own_r']}; "
-          f"из официальных таблиц {stats['extra']} номеров; дополнено: регламент по общему руководству {stats['man_r']}, по семейству — регламент {stats['fam_r']}, номера {stats['fam_p']}")
+          f"из официальных таблиц {stats['extra']} номеров, {stats.get('extra_r', 0)} правил регламента; дополнено: регламент по общему руководству {stats['man_r']}, по семейству — регламент {stats['fam_r']}, номера {stats['fam_p']}")
 
 
 if __name__ == "__main__":

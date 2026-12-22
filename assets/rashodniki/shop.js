@@ -113,12 +113,12 @@
       t += '<div class="rs-kits">' + Object.keys(g).sort(function (a, b) { var ia = CAT.indexOf(a), ib = CAT.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b); })
         .map(function (c) { return '<div><b>' + esc(c) + ':</b> ' + g[c].map(partHtml).join('') + '</div>'; }).join('') + '</div>';
     }
-    t += '<div class="rs-acts"><button type="button" class="shop-order-btn" id="rPdf">Скачать PDF</button>' +
-      '<a href="#order">Отправить список мастеру</a><span class="muted">Отмеченные строки попадут в PDF. ≈ — по аналогии с моделью того же семейства, номер сверяем по серийному номеру. Часы или месяцы — что наступит раньше.</span></div>';
+    t += '<div class="rs-acts"><button type="button" class="rs-btn rs-main" data-k="pdf">Скачать PDF</button><span class="rs-sendlbl">Отправить нам:</span>' +
+      '<button type="button" class="rs-btn rs-tg" data-k="tg">Telegram</button><button type="button" class="rs-btn rs-wa" data-k="wa">WhatsApp</button><button type="button" class="rs-btn rs-mail" data-k="mail">Почта</button></div>' +
+      '<p class="rs-note" id="rNote" hidden></p><p class="muted rs-hint">В PDF попадут отмеченные строки. ≈ — по аналогии с моделью того же семейства, номер сверяем по серийному номеру. Если указаны часы и месяцы — что наступит раньше.</p>';
     R.innerHTML = t;
-    [].forEach.call(R.querySelectorAll('input[type=checkbox]'), function (c) { c.onchange = function () { picked[rows[+c.dataset.i].key] = c.checked; fill(title); }; });
-    document.getElementById('rPdf').onclick = function () { pdf(title, e, all, h, kits); if (window.leadGoal) leadGoal('rash_pdf'); };
-    fill(title);
+    [].forEach.call(R.querySelectorAll('input[type=checkbox]'), function (c) { c.onchange = function () { picked[rows[+c.dataset.i].key] = c.checked; }; });
+    [].forEach.call(R.querySelectorAll('.rs-btn'), function (bt) { bt.onclick = function () { act(bt.dataset.k, title, e, all, h, kits); }; });
   }
   function partHtml(p) {
     var note = [p[3], p[4], p[5] ? 'годы: ' + p[5] : '', p[6] ? 'прежние номера: ' + p[6] : '', p[7] ? 'заменяет: ' + p[7] : ''].filter(Boolean).join('; ');
@@ -133,34 +133,112 @@
       return r.name + (r.op ? ' — ' + r.op.toLowerCase() : '') + ': ' + (r.parts.length ? r.parts.map(function (p) { return p[1]; }).join(', ') : 'подобрать');
     }).join('\n');
   }
-  function pdf(title, e, all, h, kits) {
+  // ---- PDF: страница рисуется на canvas (кириллица — системным шрифтом) и упаковывается в PDF с картинками JPEG ----
+  function planData(title, e, all, h, kits) {
     var list = chosen(); if (!list.length) list = rows;
     var d = new Date(), date = ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear();
-    var head = all ? 'Расходники и периодичность обслуживания' : 'План ТО на ' + h + ' моточасов';
     var srcs = {};
-    var body = list.map(function (r, i) {
-      r.rules.forEach(function (x) { srcs[x[9]] = 1; }); r.parts.forEach(function (x) { srcs[x[8]] = 1; });
-      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(r.name) + '</b></td><td>' + esc(r.op || '') +
-        (r.rules.length ? '<div class="s">' + r.rules.map(function (x) { return esc((all ? (OPS[x[1]] || '') + ' ' : '') + interval(x)); }).join('; ') + '</div>' : '') + '</td><td>' +
-        (r.parts.length ? r.parts.map(function (p) { return '<div><b>' + esc(p[1]) + '</b> ' + esc(p[2] || '') + (p[11] ? ' ≈' : '') + '</div>'; }).join('') : 'подобрать по с/н') +
-        '</td><td class="q"></td><td class="q"></td></tr>';
-    }).join('');
+    list.forEach(function (r) { r.rules.forEach(function (x) { srcs[x[9]] = 1; }); r.parts.forEach(function (x) { srcs[x[8]] = 1; }); });
     kits.forEach(function (p) { srcs[p[8]] = 1; });
-    var kit = kits.length ? '<p><b>Комплекты и прочее:</b> ' + kits.map(function (p) { return esc(p[0] + ' ' + p[1]); }).join('; ') + '</p>' : '';
-    var srcList = Object.keys(srcs).filter(function (i) { return src[i]; }).map(function (i) { return '<li>' + esc(src[i][0]) + (src[i][1] ? ' — ' + esc(src[i][1]) : '') + '</li>'; }).join('');
-    var html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>' + esc(head + ' — ' + title) + '</title><style>' +
-      '@page{size:A4;margin:14mm}body{font:12px/1.4 Arial,Helvetica,sans-serif;color:#111;margin:0}h1{font-size:18px;margin:0 0 2px}' +
-      '.top{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:10px}.brand{font-weight:900;letter-spacing:2px}' +
-      'table{width:100%;border-collapse:collapse;font-size:12px}th,td{font-size:12px;border:1px solid #999;padding:4px 6px;vertical-align:top;text-align:left}th{background:#eee;font-size:11px}' +
-      '.s{color:#555;font-size:10.5px}.q{width:46px}.n{color:#555;font-size:9.5px;margin-top:10px;word-break:break-all}ol{margin:4px 0 0 16px;padding:0}</style></head><body>' +
-      '<div class="top"><div><h1>' + esc(head) + '</h1><div>' + esc(title) + (e.sn ? ' · с/н ' + esc(e.sn) : '') + ' · ' + date + '</div></div>' +
-      '<div style="text-align:right"><div class="brand">СУДОРЕМОНТ</div>remontkaterov.ru<br>+7 (921) 772-71-77</div></div>' +
-      '<table><thead><tr><th>№</th><th>Узел</th><th>Что сделать</th><th>Номер детали</th><th>Кол-во</th><th>Отметка</th></tr></thead><tbody>' + body + '</tbody></table>' + kit +
-      '<p>Серийный номер мотора: ____________________ &nbsp; Моточасы: __________ &nbsp; Дата: __________</p>' +
-      '<div class="n">Если указаны и моточасы, и месяцы — обслуживание по тому пределу, который наступит раньше. «≈» — номер по аналогии с моделью того же семейства. ' +
-      'Номера сверяйте по серийному номеру мотора. Справочные данные из каталогов и руководств производителей:<ol>' + srcList + '</ol></div></body></html>';
-    var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-    document.body.appendChild(f); var w = f.contentWindow; w.document.open(); w.document.write(html); w.document.close();
-    setTimeout(function () { w.focus(); w.print(); setTimeout(function () { f.remove(); }, 60000); }, 300);
+    return {
+      head: all ? 'Расходники и периодичность обслуживания' : 'План ТО на ' + h + ' моточасов', title: title, sn: e.sn, date: date,
+      rows: list.map(function (r) {
+        return [r.name, (r.op || '') + (r.rules.length ? '\n' + r.rules.map(function (x) { return (all ? (OPS[x[1]] || '') + ' ' : '') + interval(x); }).join('; ') : ''),
+          r.parts.length ? r.parts.map(function (p) { return p[1] + (p[2] ? ' ' + p[2] : '') + (p[11] ? ' ≈' : ''); }).join('\n') : 'подобрать по с/н'];
+      }),
+      kits: kits.map(function (p) { return p[0] + ' ' + p[1]; }),
+      srcs: Object.keys(srcs).filter(function (i) { return src[i]; }).map(function (i) { return src[i][0]; }),
+      file: (all ? 'Расходники' : 'ТО-' + h + 'мч') + ' ' + title.replace(/[\\/:*?"<>|]+/g, '-') + '.pdf'
+    };
   }
+  function makePdf(D) {
+    var W = 1240, Hh = 1754, M = 70, pages = [], c, x, y;
+    var cols = [44, 230, 360, 346, 60, 60], F = 'Arial, Helvetica, sans-serif';
+    function page() { c = document.createElement('canvas'); c.width = W; c.height = Hh; x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, Hh); x.fillStyle = '#111'; x.textBaseline = 'top'; pages.push(c); y = M; }
+    function wrap(t, w, font) {
+      x.font = font; var out = [];
+      String(t).split('\n').forEach(function (par) {
+        var words = par.split(' '), line = '';
+        words.forEach(function (wd) { var tst = line ? line + ' ' + wd : wd; if (x.measureText(tst).width > w && line) { out.push(line); line = wd; } else line = tst; });
+        out.push(line);
+      });
+      return out;
+    }
+    function text(t, X, Y, font, color) { x.font = font; x.fillStyle = color || '#111'; x.fillText(t, X, Y); x.fillStyle = '#111'; }
+    function header() {
+      text(D.head, M, y, 'bold 34px ' + F); text('СУДОРЕМОНТ', W - M - 220, y, 'bold 24px ' + F);
+      text(D.title + (D.sn ? ' · с/н ' + D.sn : '') + ' · ' + D.date, M, y + 46, '22px ' + F); text('remontkaterov.ru', W - M - 220, y + 32, '19px ' + F); text('+7 (921) 772-71-77', W - M - 220, y + 56, '19px ' + F);
+      y += 92; x.fillRect(M, y, W - 2 * M, 3); y += 16;
+    }
+    function thead() {
+      var X = M, hd = ['№', 'Узел', 'Что сделать', 'Номер детали', 'Кол-во', 'Отм.'];
+      x.fillStyle = '#eee'; x.fillRect(M, y, W - 2 * M, 34); x.fillStyle = '#111';
+      hd.forEach(function (t, i) { text(t, X + 6, y + 8, 'bold 17px ' + F); X += cols[i]; }); y += 34;
+    }
+    page(); header(); thead();
+    D.rows.forEach(function (r, i) {
+      var cells = [[String(i + 1)], wrap(r[0], cols[1] - 12, 'bold 19px ' + F), wrap(r[1], cols[2] - 12, '18px ' + F), wrap(r[2], cols[3] - 12, '18px ' + F)];
+      var hgt = Math.max.apply(null, cells.map(function (l) { return l.length; })) * 24 + 14;
+      if (y + hgt > Hh - M - 40) { page(); thead(); }
+      var X = M; x.strokeStyle = '#999'; x.lineWidth = 1;
+      cols.forEach(function (w, ci) {
+        x.strokeRect(X, y, w, hgt);
+        (cells[ci] || []).forEach(function (ln, li) {
+          var f = ci === 1 ? 'bold 19px ' : (ci === 2 && li > 0 ? '15px ' : '18px ');
+          text(ln, X + 6, y + 7 + li * 24, f + F, ci === 2 && li > 0 ? '#555' : '#111');
+        });
+        X += w;
+      });
+      y += hgt;
+    });
+    y += 18;
+    function para(t, font, color, lh) { wrap(t, W - 2 * M, font).forEach(function (ln) { if (y > Hh - M) page(); text(ln, M, y, font, color); y += lh; }); }
+    if (D.kits.length) para('Комплекты и прочее: ' + D.kits.join('; '), '18px ' + F, '#111', 24);
+    y += 8; para('Серийный номер мотора: ____________________   Моточасы: __________   Дата: __________', '18px ' + F, '#111', 30);
+    para('Если указаны и моточасы, и месяцы — обслуживание по тому пределу, который наступит раньше. «≈» — номер по аналогии с моделью того же семейства. Номера сверяйте по серийному номеру мотора. Справочные данные из каталогов и руководств производителей:', '15px ' + F, '#555', 20);
+    D.srcs.forEach(function (s, i) { para((i + 1) + '. ' + s, '14px ' + F, '#555', 19); });
+    // сборка PDF
+    var enc = new TextEncoder(), parts = [], off = 0, xref = [];
+    function push(b) { if (typeof b === 'string') b = enc.encode(b); parts.push(b); off += b.length; }
+    function obj(n, body, stream) { xref[n] = off; push(n + ' 0 obj\n' + body); if (stream) { push('stream\n'); push(stream); push('\nendstream'); } push('\nendobj\n'); }
+    push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'.replace(/[\u0080-\u00ff]/g, ''));
+    var n = pages.length, kids = [];
+    for (var i = 0; i < n; i++) kids.push((3 + i * 3) + ' 0 R');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Count ' + n + ' /Kids [' + kids.join(' ') + '] >>');
+    pages.forEach(function (cv, i) {
+      var b64 = cv.toDataURL('image/jpeg', 0.9).split(',')[1], bin = atob(b64), img = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) img[k] = bin.charCodeAt(k);
+      var p = 3 + i * 3, content = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+      obj(p, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ' + (p + 2) + ' 0 R >> >> /Contents ' + (p + 1) + ' 0 R >>');
+      obj(p + 1, '<< /Length ' + content.length + ' >>\n', enc.encode(content));
+      obj(p + 2, '<< /Type /XObject /Subtype /Image /Width ' + W + ' /Height ' + Hh + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + img.length + ' >>\n', img);
+    });
+    var total = 3 + n * 3, xo = off, xr = 'xref\n0 ' + total + '\n0000000000 65535 f \n';
+    for (var j = 1; j < total; j++) xr += ('000000000' + xref[j]).slice(-10) + ' 00000 n \n';
+    push(xr + 'trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xo + '\n%%EOF');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+  var CONTACT = { tg: 'https://t.me/Remont_katerov', wa: 'https://wa.me/79217727177', mail: 'info@mmgmt.ru' };
+  function msgText(D) { return 'Здравствуйте! ' + D.head + ': ' + D.title + (D.sn ? ', с/н ' + D.sn : '') + '. Список во вложении (PDF). Прошу назвать цену и срок.'; }
+  function download(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+  function act(kind, title, e, all, h, kits) {
+    var D = planData(title, e, all, h, kits), blob = makePdf(D), text = msgText(D), file;
+    try { file = new File([blob], D.file, { type: 'application/pdf' }); } catch (er) { file = null; }
+    if (window.leadGoal) leadGoal(kind === 'pdf' ? 'rash_pdf' : 'rash_send_' + kind);
+    if (kind === 'pdf') { download(blob, D.file); return; }
+    var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (mobile && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: D.head, text: text }).catch(function () {});
+      note('Выберите ' + ({ tg: 'Telegram', wa: 'WhatsApp', mail: 'Почту' })[kind] + ' и наш контакт: ' + ({ tg: '@Remont_katerov', wa: '+7 921 772-71-77', mail: CONTACT.mail })[kind] + ' — файл уже приложен.');
+      return;
+    }
+    download(blob, D.file);
+    try { navigator.clipboard.writeText(text); } catch (er) {}
+    var url = kind === 'tg' ? CONTACT.tg : kind === 'wa' ? CONTACT.wa + '?text=' + encodeURIComponent(text) :
+      'mailto:' + CONTACT.mail + '?subject=' + encodeURIComponent(D.head + ' — ' + D.title) + '&body=' + encodeURIComponent(text);
+    note('PDF «' + D.file + '» скачан. Открываем ' + ({ tg: 'Telegram', wa: 'WhatsApp', mail: 'почту' })[kind] + ' — прикрепите файл к сообщению' + (kind === 'tg' ? ' (текст скопирован, вставьте его)' : '') + '.');
+    setTimeout(function () { if (kind === 'mail') location.href = url; else window.open(url, '_blank', 'noopener'); }, 400);
+  }
+  function note(t) { var n = document.getElementById('rNote'); if (n) { n.textContent = t; n.hidden = false; } }
 })();
