@@ -134,7 +134,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/pages.css?v=44">
+<link rel="stylesheet" href="/assets/pages.css?v=45">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -387,6 +387,29 @@ def margin_notes(html, gloss):
 ART_CTA = ('<div class="svc-cta"><h2>Сделаем за вас</h2><p>Диагностика — от 10&nbsp;000&nbsp;₽, техническое обслуживание — от 15&nbsp;000&nbsp;₽, нормо-час — от 3&nbsp;000&nbsp;₽. '
            'Мастерская в Санкт-Петербурге, выезд к судну по городу и Ленинградской области, по договорённости — в других регионах и за рубежом.</p>'
            f'<p><a class="svc-btn" href="tel:{PHONE}">{PHONE_TXT}</a> <a class="svc-link" href="/ceny/">Все цены →</a></p></div>')
+def quiz_block(slug):
+    """Проверка в конце статьи: вопросы из tools/articles/<slug>.quiz.json, логика в assets/quiz.js."""
+    qp = f"tools/articles/{slug}.quiz.json"
+    if not os.path.exists(qp): return ""
+    qs = json.load(open(qp, encoding="utf-8"))
+    items = []
+    for i, q in enumerate(qs, 1):
+        opts = "".join(f'<label class="qz-o" data-ok="{int(o["ok"])}"><input type="checkbox"><span>{e(o["t"])}</span><em class="qz-m"></em></label>' for o in q["options"])
+        items.append(f'<fieldset class="qz-q" id="vopros-{i}" data-ref="{q["ref"]}" data-title="{e(q["ref_title"])}"><legend><i>{i}</i>{e(q["q"])}</legend>{opts}'
+                     f'<div class="qz-why" hidden><b class="qz-v"></b> {e(q["why"])} <a href="#{q["ref"]}">Раздел «{e(q["ref_title"])}»</a></div></fieldset>')
+    return (f'<section class="quiz" id="test"><h2>Проверьте себя</h2><p>Отметьте галочками все ответы, которые считаете верными: их может быть один или несколько. В конце увидите результат и разделы, к которым стоит вернуться.</p>'
+            f'<noscript><p>Чтобы увидеть результат, включите JavaScript.</p></noscript>'
+            f'<div class="qz-result" tabindex="-1" hidden></div>{"".join(items)}'
+            f'<div class="qz-bar" hidden><button type="button" class="qz-go">Показать результат</button><button type="button" class="qz-again" hidden>Пройти ещё раз</button><span class="qz-n" aria-live="polite"></span></div></section>')
+def art_cta(m):
+    if "cta" not in m: return ART_CTA
+    return (f'<div class="svc-cta"><h2>{e(m["cta"][0])}</h2><p>{e(m["cta"][1])}</p>'
+            f'<p><a class="svc-btn" href="tel:{PHONE}">{PHONE_TXT}</a> <a class="svc-link" href="/ceny/">Все цены →</a></p></div>')
+def art_sources(m):
+    if "sources" not in m: return ""
+    return '<h2>Источники</h2><ul>' + "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in m["sources"]) + '</ul>'
+QUIZ_JS = '<script src="/assets/quiz.js?v=1" defer></script>'
+ART_NOTE = "Статья носит справочный характер. Интервалы и параметры для конкретного двигателя смотрите в руководстве производителя."
 ARTICLES = []
 for slug, m in META.items():
     src = f"tools/articles/{slug}.html"
@@ -407,11 +430,13 @@ for slug, m in META.items():
   <p class="lead">{e(m.get('lead', ''))}</p>
   <p class="updated muted">Библиотека мастерской remontkaterov.ru · Обновлено {ru_date(art_dates(f"/baza-znanij/{slug}.html")["dateModified"])}</p>
   {content}
-  {ART_CTA}
-  <div class="lead-form" data-type="article" data-topic="Статья: {e(m['title'])}" data-title="Нужна помощь с этой неисправностью?"></div>
+  {quiz_block(slug)}
+  {art_sources(m)}
+  {art_cta(m)}
+  <div class="lead-form" data-type="article" data-topic="Статья: {e(m['title'])}" data-title="{e(m.get('form_title', 'Нужна помощь с этой неисправностью?'))}"></div>
   {related(slug, m)}
-  <p class="note">Статья носит справочный характер. Интервалы и параметры для конкретного двигателя смотрите в руководстве производителя.</p>
-</article>{MN_JS if has_notes else ''}"""
+  <p class="note">{e(m.get('note', ART_NOTE))}</p>
+</article>{MN_JS if has_notes else ''}{QUIZ_JS if os.path.exists(f'tools/articles/{slug}.quiz.json') else ''}"""
     page(f"/baza-znanij/{slug}.html", f"{m['title']} — библиотека remontkaterov.ru", (m.get("lead") or m["title"])[:200], body, [crumbs_ld, art_ld], priority="0.6")
     ARTICLES.append((slug, m))
 
@@ -617,7 +642,7 @@ for k in big:
     MOTORS[K] = {"cat": cat, "docs": len(rows_), "page": f"/dokumenty/{bslug(k)}.html" if k in big else "/dokumenty/prochie.html", "marki": f"/marki/{mk}.html" if mk else "", "models": models}
 
 # ═══ 4b. Библиотека (хаб) ═══
-SECS = [("НЕИСПРАВНОСТИ", "Неисправности"), ("ОБСЛУЖИВАНИЕ", "Обслуживание"), ("МЕХАНИКА", "Механика"), ("ДИАГНОСТИКА", "Диагностика"), ("ЭЛЕКТРИКА", "Электрика"), ("КОРПУС", "Корпус"), ("ДОКУМЕНТАЦИЯ", "Документация"), ("МАРКИ", "Марки")]
+SECS = [("НЕИСПРАВНОСТИ", "Неисправности"), ("ОБСЛУЖИВАНИЕ", "Обслуживание"), ("МЕХАНИКА", "Механика"), ("ДИАГНОСТИКА", "Диагностика"), ("ЭЛЕКТРИКА", "Электрика"), ("КОРПУС", "Корпус"), ("РЕГИСТРАЦИЯ", "Регистрация судов"), ("ДОКУМЕНТАЦИЯ", "Документация"), ("МАРКИ", "Марки")]
 SEC_ORDER = {k: i for i, (k, _) in enumerate(SECS)}
 TOPICS = [("outboard", "Подвесные моторы"), ("inboard", "Стационарные двигатели"), ("season", "Сезонные работы"), ("welding", "Сварка"),
           ("painting", "Покраска и покрытия"), ("inspect", "Осмотр и контроль"), ("electric", "Электрика и генераторы")]
@@ -635,7 +660,7 @@ ART_BRANDS = {"maslo-v-reduktor": ["Yamaha", "Tohatsu", "Honda", "Mercury", "Suz
 MARKI_BRAND = {s_: next((M for M in MOTORS if M.lower() == b_["doc_brand"]), b_["name"]) for s_, b_ in B.BRANDS.items()}
 SEC_NAME = dict(SECS)
 def lib_card(href, sec, title, lead, topics="", extra="", brands=""):
-    q = e((title + " " + lead).lower())
+    q = e((title + " " + lead + " " + SEC_NAME.get(sec, "")).lower())
     return (f'<a class="lc{extra}" href="{href}" data-sec="{sec}" data-topics="{topics}" data-brands="{e(brands)}" data-q="{q}" data-order="{SEC_ORDER.get(sec, 99)}" data-title="{e(title.lower())}">'
             f'<span class="lc-sec">{e(SEC_NAME.get(sec, sec))}</span><b>{e(title)}</b><span class="lc-lead">{e(lead)}</span><span class="lc-go">Читать →</span></a>')
 cards = []
@@ -694,7 +719,7 @@ nav, cl = crumbs([("Библиотека", None)])
 body = f"""{nav}
 <article class="text wide">
   <h1>Библиотека <em>механика</em></h1>
-  <p class="lead">Статьи инженеров мастерской о неисправностях и обслуживании лодочных моторов и судовых двигателей, сварке и покраске корпусов, каталог технической документации и материалы по маркам.</p>
+  <p class="lead">Статьи инженеров мастерской о неисправностях и обслуживании лодочных моторов и судовых двигателей, сварке и покраске корпусов, о регистрации судов, каталог технической документации и материалы по маркам.</p>
   <div class="shop-layout lib-layout">
     {filters}
     <div class="shop-main">
