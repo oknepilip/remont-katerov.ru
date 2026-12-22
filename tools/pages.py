@@ -160,7 +160,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 {SITE_FOOTER}
 {SITE_MODALS}
 <script src="/assets/site.js?v=2"></script>
-<script src="/assets/lead.js?v=7" defer></script>
+<script src="/assets/lead.js?v=8" defer></script>
 </body>
 </html>
 """
@@ -960,7 +960,7 @@ body = f"""{nav}
   </ul>
   <h2>Что сделать перед хранением</h2>
   <p>Мотор и системы судна нужно законсервировать: заменить масла, обработать цилиндры, слить воду из систем охлаждения и пресной воды, обслужить аккумуляторы. Подробно — в статье <a href="/baza-znanij/konservaciya-lodochnogo-motora.html">консервация лодочного мотора</a>. Мы можем сделать это сами, см. <a href="/ceny/">цены</a>.</p>
-  <div class="lead-form" data-type="storage" data-topic="Хранение" data-title="Забронировать место на хранение" data-placeholder="Длина и ширина судна на прицепе, с какого месяца и на сколько"></div>
+  <div class="lead-form" data-type="storage" data-topic="Хранение" data-title="Забронировать место на хранение" data-motor-label="Длина и ширина судна на прицепе" data-placeholder="С какого месяца и на сколько"></div>
   {CONTACT_BOX}
 </article>"""
 page("/hranenie/index.html", "Хранение катеров и лодок на берегу в Санкт-Петербурге — 600 ₽/м² в месяц", "Хранение катеров и лодок на охраняемой территории рядом с мастерской: 600 ₽ за м² в месяц, доставка на прицепе. Консервация и обслуживание на месте.", body, [cl], priority="0.8")
@@ -1187,7 +1187,7 @@ def landing(slug, crumb, h1, lead, prices, sections, works, arts, faq, title, de
   {work_links(works)}
   <p>Подробнее в библиотеке: {arts_html}.</p>
   {fq_html}
-  <div class="lead-form" data-type="hull" data-topic="{topic}" data-title="Оценить работы по корпусу" data-motor-label="Модель и длина катера" data-placeholder="Что нужно сделать; фото пришлите в Telegram или MAX"></div>
+  <div class="lead-form" data-type="hull" data-topic="{topic}" data-title="Оценить работы по корпусу" data-motor-label="Модель и длина катера" data-placeholder="Что нужно сделать"></div>
   {CONTACT_BOX}
 </article>"""
     page(f"/{slug}/index.html", title, desc, body, [cl, svc_ld(crumb, f"/{slug}/"), fq_ld], priority="0.8")
