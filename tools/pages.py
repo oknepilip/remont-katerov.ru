@@ -154,7 +154,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
     <div><span>Мастерская</span><b>Порт «Морской фасад»</b><small>пр. Крузенштерна, 18 · <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Точка на карте</a></small></div>
     <div><span>География</span><b>СПб и Ленобласть</b><small>По договорённости — другие регионы и страны</small></div>
   </div>
-  <p class="call-links"><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a><a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>
+  <p class="call-links"><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2ГИС</a></p>
   <p class="call-clients">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
 </section>
 {SITE_FOOTER}
@@ -903,7 +903,7 @@ CALC = ('<div class="calc" id="calc"><h2>Калькулятор хранения
 
 # ═══ 4d. Информационные страницы: цены, хранение, организациям, документы ═══
 REV = ('<p class="reviews-links">Отзывы о нас: <a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Яндекс Карты</a> · '
-       '<a href="https://2gis.ru/spb/search/Remont-katerov.ru" target="_blank" rel="noopener">2ГИС</a></p>')
+       '<a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2ГИС</a></p>')
 HOURS = 'Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее.'
 ADDR = 'Санкт-Петербург, проспект Крузенштерна, 18, пассажирский порт «Морской фасад»'
 MAP_URL = 'https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map'
