@@ -17418,5 +17418,41 @@
 "{0}Посёлок Лисий Нос, Приморское шоссе, 140, лит. АХ{1} — вторая площадка: хранение судов и весь комплекс работ.": [
 "{0}140 Primorskoe Highway, bldg. AKh, Lisy Nos{1} — our second site: boat storage and the full range of work.",
 "{0}Lisy Nos 镇滨海公路（Primorskoe shosse）140号 AKh 栋{1}——第二场地：船只存放及全套服务。"
+],
+"Хранение судов, подъём краном с причальной стенки и весь комплекс работ: диагностика, ремонт и обслуживание катеров, яхт и лодочных моторов.": [
+"Boat storage, crane lifting from the quay wall and the full range of work: diagnostics, repair and maintenance of motor boats, yachts and outboard engines.",
+"船只存放、码头岸壁吊机吊装及全套服务：快艇、游艇和舷外机的诊断、维修与保养。"
+],
+"Хранение на берегу в порту «Морской фасад», на охраняемой территории (площадь с прицепом)": [
+"Shore storage in the Marine Facade port, in a guarded area (area including the trailer)",
+"“海洋立面”港岸上看守场地存放（面积含拖车）"
+],
+"Хранение и подъём судна краном в посёлке Лисий Нос": [
+"Storage and crane lifting of the boat in Lisy Nos",
+"Lisy Nos 镇船只存放与吊机吊装"
+],
+"Расчёт для порта «Морской фасад». Площадь считается по габаритам судна вместе с прицепом. Расчёт ориентировочный: цены работ указаны «от», запчасти и масла — отдельно.": [
+"The calculation is for the Marine Facade port. The area is calculated from the overall size of the boat with its trailer. The figure is a guide: labour prices are “from”, parts and oils are extra.",
+"本计算适用于“海洋立面”港。面积按船舶连拖车外形尺寸计算。结果仅供参考：工时价格为“起”价，配件和机油另计。"
+],
+"Хранение катеров и лодок на охраняемой территории рядом с мастерской: 600 ₽ за м² в месяц, доставка на прицепе. В посёлке Лисий Нос — подъём краном с причальной стенки. Консервация и обслуживание на месте.": [
+"Boat storage in a guarded area next to the workshop: 600 ₽ per m² a month, delivery on a trailer. In Lisy Nos, crane lifting from the quay wall. Winterising and service on the spot.",
+"车间旁看守场地存放快艇：每月 600 ₽/㎡，用拖车运送。Lisy Nos 镇可在码头岸壁用吊机吊装。现场封存和保养。"
+],
+"Хранение и подъём судна краном, посёлок Лисий Нос": [
+"Storage and crane lifting of the boat, Lisy Nos",
+"船只存放与吊机吊装，Lisy Nos 镇"
+],
+"{0}Порт «Морской фасад»:{1} судно стоит на берегу, на охраняемой территории рядом с мастерской. Доставка — только на прицепе.": [
+"{0}Marine Facade port:{1} the boat is kept ashore, in a guarded area next to the workshop. Delivery is by trailer only.",
+"{0}“海洋立面”港：{1}船只存放在岸上，位于车间旁的看守场地。仅限拖车运送。"
+],
+"{0}Посёлок Лисий Нос:{1} судно можно поднять из воды краном с причальной стенки. Цена — по договорённости. Адрес: Приморское шоссе, 140, лит. АХ, посёлок Лисий Нос — {2}на карте{3}.": [
+"{0}Lisy Nos:{1} the boat can be lifted out of the water by crane from the quay wall. The price is by arrangement. Address: 140 Primorskoe Highway, bldg. AKh, Lisy Nos — {2}on the map{3}.",
+"{0}Lisy Nos 镇：{1}可在码头岸壁用吊机将船只吊出水面。价格面议。地址：Lisy Nos 镇滨海公路（Primorskoe shosse）140号 AKh 栋——{2}查看地图{3}。"
+],
+"В порту «Морской фасад» стоимость считается по площади, которую занимает судно вместе с прицепом, за каждый месяц хранения. Пример: судно с прицепом 7 × 2,5 м = 17,5 м² — 10 500 ₽ в месяц.": [
+"In the Marine Facade port the price is based on the area taken up by the boat with its trailer, for each month of storage. Example: a boat with a trailer 7 × 2.5 m = 17.5 m² — 10 500 ₽ a month.",
+"在“海洋立面”港，费用按船舶连拖车占地面积、按月计算。示例：船舶连拖车 7 × 2.5 米 = 17.5 ㎡——每月 10 500 ₽。"
 ]
 }
