@@ -48,6 +48,11 @@ h1,h2,h3{text-wrap:balance}
 .nav-burger .c{display:none}.nav-burger.open .c{display:inline}.nav-burger.open .o{display:none}
 .home #mainNav:not(.scrolled){position:absolute;left:0;right:0;background:transparent;border:0}
 .home #mainNav.scrolled{position:fixed;left:0;right:0}
+/* при прокрутке: тёмная полупрозрачная плашка с размытием */
+#mainNav{transition:background-color .3s,color .3s,border-color .3s}
+#mainNav.scrolled{background:rgba(6,12,30,.66);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-bottom-color:rgba(255,255,255,.12)}
+#mainNav.scrolled .logo img{background:#fff}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#mainNav.scrolled{background:rgba(6,12,30,.9)}}
 @media(max-width:1240px){#mainNav{gap:20px}.nav-links{gap:20px}.nav-links>li>a,.nav-services-trigger{font-size:15px}}
 @media(max-width:1080px){
  .nav-burger{display:inline-flex;order:4}.nav-tel{display:none}
@@ -60,6 +65,7 @@ h1,h2,h3{text-wrap:balance}
  .nav-services-drop a{padding:10px 0}
  .nav-cta-li{display:block}
  .home #mainNav:has(.nav-links.open){background:#fff}
+ #mainNav.scrolled:has(.nav-links.open){background:var(--navy)}
 }
 @media(max-width:400px){#mainNav .logo span{font-size:15px}#mainNav .logo img{width:38px;height:38px}.lang-sw a{min-width:26px;font-size:15px}.nav-burger{padding:0 13px}}
 
@@ -206,3 +212,4 @@ main>.wt{margin-top:22px}.eq i{font-style:normal}
  .hero picture{inset:auto 0 var(--sea) 0;height:66.8vw}.hero picture img{inset:auto;left:-11.6%;bottom:0;width:112%;max-width:none;height:auto;object-fit:fill;-webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);mask-image:linear-gradient(180deg,transparent,#000 34%)}
  .hero::after{height:190px;background:linear-gradient(180deg,rgba(10,20,44,0),#0a142c 50%)}}
 @media(max-width:600px){.hero{min-height:760px;background:linear-gradient(180deg,#b9c3c8 calc(100% - 60vw - 60px),#0a142c calc(100% - 40vw - 60px))}.hero picture{height:72.5vw}.hero picture img{left:0;width:100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%)}}
+@media(max-width:400px){#mainNav:has(.nav-links.open) .lang-sw{display:none}}

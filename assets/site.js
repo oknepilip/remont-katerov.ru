@@ -1,9 +1,9 @@
 /* Шапка, меню, окна, переключатель снимков на главной, фильтр работ */
 (function () {
   var nav = document.getElementById('mainNav'), burger = document.getElementById('burger'), links = document.getElementById('navLinks');
-  if (nav && document.body.classList.contains('home')) {
-    var hero = document.querySelector('.hero');
-    var upd = function () { nav.classList.toggle('scrolled', window.scrollY > (hero ? hero.offsetHeight - 90 : 300)); };
+  if (nav) {
+    var hero = document.body.classList.contains('home') && document.querySelector('.hero');
+    var upd = function () { nav.classList.toggle('scrolled', window.scrollY > (hero ? hero.offsetHeight - 90 : 8)); };
     window.addEventListener('scroll', upd, { passive: true }); upd();
   }
   function menu(open) {
