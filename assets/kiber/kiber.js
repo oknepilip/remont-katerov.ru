@@ -30,10 +30,9 @@
   function save(b, m) { motor = b || m ? { b: b, m: m } : null; keep(); }
   function keep() { try { if (motor) localStorage.setItem(KEY, JSON.stringify(motor)); else localStorage.removeItem(KEY); } catch (e) {} }
 
-  // разделы первого экрана: ветка, название, слово для поиска, подсказка в поле
-  var ROOTS = [['mot', 'Мотор'], ['wb', 'Отопление, Webasto', 'вебасто', 'про отопление'], ['gen', 'Генератор', 'генератор', 'про генератор'], ['ac', 'Кондиционер', 'кондиционер', 'про кондиционер'], ['pw', 'Помпы, вода, туалет', 'помпа', 'про помпы'], ['wl', 'Брашпиль, лебёдки', 'брашпиль', 'про брашпиль'], ['hull', 'Корпус', 'корпус', 'про корпус'], ['pnt', 'Покраска', 'краска', 'про краску']];
+  // разделы первого экрана: ветка, название, подсказка в поле; 1 — открывается из другого раздела, в списках не показываем
+  var ROOTS = [['mot', 'Лодочный мотор'], ['inb', 'Стационарный двигатель, колонка', 'про двигатель'], ['wb', 'Отопление, Webasto', 'про отопление'], ['gen', 'Генератор', 'про генератор'], ['ac', 'Кондиционер, холодильник', 'про кондиционер'], ['pw', 'Помпы, вода, туалет', 'про помпы'], ['elc', 'Электрика, приборы', 'про электрику'], ['str', 'Руль, винт, подруливающее', 'про управление'], ['wl', 'Брашпиль, лебёдки', 'про брашпиль'], ['hull', 'Корпус, покраска', 'про корпус'], ['pnt', 'Покраска', 'про краску', 1]];
   function room(s) { return s && s.root ? ROOTS.filter(function (r) { return r[0] === s.root; })[0] : null; }
-  function section(k) { return Kiber.SYS.filter(function (x) { return x[1] === k; })[0] || ['Корпус и покраска', k, /(?!)/]; }
 
   // ── Экраны
   var stack = [{ v: 'start' }], cur = 0, done = {};
@@ -73,15 +72,16 @@
       if (e.cb) b += '<button type="button" class="kb-b kb-go kb-w" data-t="!codes:' + E(e.cb) + '">Расшифровать код</button>'; else if (/codes$/.test(e.id)) b += '<button type="button" class="kb-b kb-go kb-w" data-v="codes">Расшифровать код</button>';
       b += yesno(fix);
       if (e.u) b += '<p class="kb-more"><a href="' + E(e.u) + '">Подробнее: ' + E(e.ut) + '</a></p>';
-      if (e.src) b += '<p class="kb-n">Источник: ' + e.src.map(function (x) { return x[1] ? '<a target="_blank" rel="noopener" href="' + E(x[1]) + '">' + E(x[0]) + '</a>' : E(x[0]); }).join('; ') + '</p>';
+      if (e.src) b += '<p class="kb-n">' + E(e.sl || 'Источник') + ': ' + e.src.map(function (x) { return x[1] ? '<a target="_blank" rel="noopener" href="' + E(x[1]) + '">' + E(x[0]) + '</a>' : E(x[0]); }).join('; ') + '</p>';
+      b += '<button type="button" class="kb-l" data-link="' + E(e.id) + '">Скопировать ссылку на ответ</button>';
       if (s.more && s.more.length) b += '<h3>Похожие вопросы</h3><div class="kb-os">' + s.more.map(byId).map(qbtn).join('') + '</div>';
       return b;
     },
     ok: function (s) { return h(s.fix ? 'Отлично, что получилось' : 'Рады, что помогло') + '<p>' + (s.fix ? 'Если неисправность вернётся, откройте кибермеханика снова' + (motor && !s.sys ? ': ваш мотор он запомнил.' : '.') : 'Появится ещё вопрос — спрашивайте.') + '</p><button type="button" class="kb-b" data-v="start">Задать другой вопрос</button>'; },
     ask: function (s) {
-      return (s.hi ? '' : trail(s)) + h(s.hi ? 'Здравствуйте! О чём вопрос?' : s.gap ? 'На этот вопрос ответа пока нет' : 'Уточните, пожалуйста, о чём вопрос') + '<div class="kb-os">' + (s.near || []).map(byId).map(qbtn).join('') +
-        ((s.near || []).length > 1 ? '' : ROOTS.map(function (r) { return opt(r[1], 'data-t="' + r[0] + '"'); }).join('')) + '</div>' +
-        (s.hi ? '' : '<p>Ничего не подходит? Механик ответит сам, ваш вопрос мы ему передадим.</p><button type="button" class="kb-b kb-go kb-w" data-v="hand">Написать механику</button>');
+      return (s.hi ? '' : trail(s)) + h(s.topic ? 'Что именно?' : s.hi ? s.hi > 1 ? 'Что не работает?' : 'Здравствуйте! О чём вопрос?' : s.gap ? 'На этот вопрос ответа пока нет' : 'Уточните, пожалуйста, о чём вопрос') + '<div class="kb-os">' + (s.near || []).map(byId).map(qbtn).join('') +
+        ((s.near || []).length > 1 ? '' : ROOTS.map(function (r) { return r[3] ? '' : opt(r[1], 'data-t="' + r[0] + '"'); }).join('')) + '</div>' +
+        (s.hi ? '' : '<p>' + (s.topic ? 'Нет вашего вопроса' : 'Ничего не подходит') + '? Механик ответит сам, ваш вопрос мы ему передадим.</p><button type="button" class="kb-b kb-go kb-w" data-v="hand">Написать механику</button>');
     },
     spec: function (s) {
       return trail(s) + h({ o: 'Сколько масла в моторе ', g: 'Сколько масла в редукторе ', w: 'Вес ' }[s.want] + s.b) + '<div class="kb-ps">' + s.rows.map(function (r) { return '<div><span><small>' + E(r[0]) + '</small><b>' + E(r[1]) + '</b></span></div>'; }).join('') + '</div><p class="kb-n">' +
@@ -97,17 +97,19 @@
     },
     nomodel: function (s) { return trail(s) + h('Такой модели ' + s.b + ' нет в базе') + '<p>Пришлите фото таблички с серийным номером, механик подберёт детали.</p><button type="button" class="kb-b kb-go kb-w" data-v="hand">Написать механику</button><button type="button" class="kb-l" data-v="motor">Изменить мотор</button>'; },
     codes: function (s) {
+      var grp = CODES.grp.filter(function (g) { return !s.at || g[0] === s.at; }), own = s.c && !s.b ? grp.map(function (g) { return [g[0], g[1].filter(function (b) { var f = Kiber.findcode(CODES, b, s.c); return f && f.b === b; })]; }).filter(function (g) { return g[1].length; }) : [];
+      if (!s.b) return trail(s) + h('Код ошибки или сигнал') + '<p class="kb-s">' + (own.length ? 'Код ' + E(s.c) + ' есть у этих марок. Какая ваша?' : s.c ? 'Кода ' + E(s.c) + ' в базе нет. Выберите марку: покажем её сигналы.' : 'Выберите марку.') + '</p>' + (own.length ? own : grp).map(function (g) {
+        return '<p class="kb-f">' + E(g[0]) + '</p><div class="kb-br" role="group" aria-label="' + E(g[0]) + '">' + g[1].map(function (b) { return '<button type="button" class="kb-b" data-cb="' + E(b) + '">' + E(b) + '</button>'; }).join('') + '</div>'; }).join('') +
+        (s.at || own.length ? '<button type="button" class="kb-l" data-cb="">Показать все марки</button>' : '') + '<p class="kb-n">Нет вашей марки? Напишите механику: марка, код и что происходит.</p>';
       var l = CODES.codes[s.b] || [], g = CODES.sig[s.b] || [];
-      var br = function (eq) { return '<div class="kb-br" role="group" aria-label="' + (eq ? 'Отопление, генераторы, кондиционеры' : 'Моторы') + '">' + Object.keys(CODES.sig).filter(function (b) { return !!CODES.eq[b] === eq; }).map(function (b) { return '<button type="button" class="kb-b" data-cb="' + E(b) + '" aria-pressed="' + (s.b === b) + '">' + E(b) + '</button>'; }).join('') + '</div>'; };
-      return h('Код ошибки или сигнал') + (CODES.eq[s.b] ? br(true) : '<p class="kb-f">Моторы</p>' + br(false) + '<p class="kb-f">Отопление, генераторы, кондиционеры</p>' + br(true)) + (!s.b ? '<p class="kb-n">Выберите марку. Нет вашей — напишите механику: марка, код и что происходит.</p>' :
-        '<p class="kb-n">' + E(CODES.how[s.b]) + '</p>' + (l.length ? '<label class="kb-f" for="kCd">Код</label><div class="kb-in"><input id="kCd" autocomplete="off" maxlength="24" value="' + E(s.c || '') + '" placeholder="Например, ' + E(CODES.ex[s.b]) + '"><button type="button" class="kb-b kb-go" data-v="code">Показать</button></div><p id="kCe" class="kb-bad" role="alert" hidden></p>' : '') +
-        '<h3>' + (l.length ? 'Или выберите сигнал' : 'Какой сигнал?') + '</h3><div class="kb-os">' + g.map(function (x, i) { return opt(x.q, 'data-sg="' + i + '"'); }).join('') + '</div>');
+      return trail(s) + h((l.length ? 'Код ошибки ' : 'Сигналы ') + (OF[s.b] || s.b)) + '<button type="button" class="kb-l kb-oth" data-cb="">Другая марка</button><p class="kb-n">' + E(CODES.how[s.b]) + '</p>' + (l.length ? '<label class="kb-f" for="kCd">Код</label><div class="kb-in"><input id="kCd" autocomplete="off" maxlength="24" value="' + E(s.c || '') + '" placeholder="Например, ' + E(CODES.ex[s.b]) + '"><button type="button" class="kb-b kb-go" data-v="code">Показать</button></div><p id="kCe" class="kb-bad" role="alert"' + (s.nf ? '>' + E(nocode()) : ' hidden>') + '</p>' : '') +
+        (g.length ? '<h3>' + (l.length ? 'Или выберите сигнал' : 'Какой сигнал?') + '</h3><div class="kb-os">' + g.map(function (x, i) { return opt(x.q, 'data-sg="' + i + '"'); }).join('') + '</div>' : '');
     },
     code: function (s) {
       return '<p class="kb-tr">' + E(s.b + (s.c ? ', код ' + s.c : '')) + '</p>' + s.x.map(function (x, n) {
         var l = [].concat.apply([], x.f.split('+').map(function (k) { return CODES.fix[k]; }));
-        return '<div class="kb-cd">' + (n ? '<h3>' + E(x.t) + '</h3>' : h(x.t)) + (x.m ? '<p class="kb-n">' + (CODES.eq[s.b] ? 'Модели: ' : 'Моторы: ') + E(x.m) + '</p>' : '') + (x.d ? '<p>' + T(x.d) + '</p>' : '') + (/hot|oil/.test(x.f) ? bad('Не ходите дальше с этим сигналом: мотор может заклинить.') : '') + (l.length ? checks(l, s.b + x.t) : '') + '<p class="kb-n">Источник: ' + x.s.split(' ').map(function (k) { return E(CODES.src[k]); }).join('; ') + '</p></div>';
-      }).join('') + (s.c ? '<p>Код показывает, где искать. Причину подтверждают замерами.</p>' : '') + yesno(s.x.some(function (x) { return x.f !== 'ok'; }));
+        return '<div class="kb-cd">' + (x.k ? '<p class="kb-f">' + E(x.k) + '</p>' : '') + (n ? '<h3>' + E(x.t) + '</h3>' : h(x.t)) + (x.m ? '<p class="kb-n">' + E(x.m) + '</p>' : '') + (x.d ? '<p>' + T(x.d) + '</p>' : '') + (/hot|oil|cool/.test(x.f) ? bad('Не ходите дальше с этим сигналом: мотор может заклинить.') : '') + (l.length ? checks(l, s.b + x.t) : '') + '<p class="kb-n">Источник: ' + x.s.split(' ').map(function (k) { return E(CODES.src[k]); }).join('; ') + '</p></div>';
+      }).join('') + (s.suf ? '<p>Число после дефиса: ' + E(s.suf) + '.</p>' : '') + (s.c ? '<p>Код показывает, где искать. Причину подтверждают замерами.</p>' : '') + yesno(s.x.some(function (x) { return x.f !== 'ok'; }));
     },
     service: function (s) {
       var r = s.r, it = [], yr = [], N = +s.n || 0, L = Math.min(+s.l || 0, N);
@@ -139,9 +141,9 @@
   };
   function draw(move) {
     var s = S(), v = s.v; box.innerHTML = VIEW[v](s); box.className = 'kb-scr kb-v-' + v;
-    $('kBack').hidden = !cur; $('kName').hidden = !!cur; $('kMot').textContent = mname() || 'Указать мотор'; $('kMot').hidden = !!s.root;
-    $('kForm').hidden = v === 'motor' || v === 'hand' || v === 'ok'; $('kFast').hidden = v !== 'start' && v !== 'step';
-    $('kQ').placeholder = room(s) ? 'Спросите ' + room(s)[3] : v === 'start' || v === 'step' ? 'Или своими словами' : 'Другой вопрос'; $('kSug').hidden = true;
+    $('kBack').hidden = !cur; $('kName').hidden = !!cur; $('kMot').textContent = mname() || 'Указать мотор'; $('kMot').hidden = !!s.root && s.root !== 'inb';
+    $('kForm').hidden = v === 'motor' || v === 'hand' || v === 'ok';
+    $('kQ').placeholder = room(s) ? 'Спросите ' + room(s)[2] : v === 'start' || v === 'step' ? 'Или своими словами' : 'Другой вопрос'; $('kSug').hidden = true;
     if (v === 'motor') models();
     if (!move) return;
     var r = $('chat').getBoundingClientRect(), nav = $('mainNav'), top = nav ? nav.offsetHeight : 0;
@@ -152,7 +154,7 @@
   // ── Что показать
   function byId(i) { return QA.filter(function (x) { return x.id === i; })[0]; }
   function step(k, label, asked, from) {
-    if (k.indexOf('!codes') === 0) return codes(k.slice(7));
+    if (k.indexOf('!codes') === 0) return k.charAt(7) === '@' ? codes('', '', '', k.slice(8)) : codes(k.slice(7));
     var s = S(), n = TREE[k], sy = n && n.k ? n.sys || '' : s.sys || '', rt = n && n.k ? (n.sys ? k : '') : from || s.root || '', path = n && n.k ? [n.k] : (s.path || []).concat(label ? [label] : []);
     if (n && n.k) done = {};
     goal('kiber_step', { step: k });
@@ -171,7 +173,7 @@
   }
   function letter() {
     var s = S(), l = [], c = Object.keys(done).map(function (k) { return done[k]; });
-    l.push('Здравствуйте!'); l.push(s.sys ? s.sys + ', марка и модель: ' : 'Мотор: ' + (mname() || ''));
+    l.push('Здравствуйте!'); l.push(s.root === 'inb' && motor && Kiber.INBR[motor.b] ? 'Двигатель: ' + mname() : s.sys ? s.sys + ', марка и модель: ' : 'Мотор: ' + (mname() || ''));
     if (s.v === 'parts') { var r = s.hits[s.i || 0]; l[1] = 'Мотор: ' + r[0] + ' ' + r[1]; l.push(s.kind && r[2][s.kind] ? 'Нужна деталь: ' + NAME[s.kind].toLowerCase() + ', ' + r[2][s.kind].join(', ') + '.' : 'Нужны детали: ' + Object.keys(r[2]).map(function (k) { return NAME[k].toLowerCase() + ' ' + r[2][k].join(', '); }).join('; ') + '.'); l.push('Подскажите цену и срок.'); return l.join('\n'); }
     if (s.v === 'service') { l[1] = 'Мотор: ' + s.b + ' ' + s.mm + ', ' + s.n + ' мч' + (s.l ? ', последнее ТО на ' + s.l + ' мч' : ''); l.push('Хочу записаться на ТО. Подскажите цену и время.'); return l.join('\n'); }
     if (s.v === 'code') { l[1] = CODES.eq[s.b] ? 'Оборудование: ' + s.b + ', модель: ' : 'Мотор: ' + (motor && motor.b === s.b ? mname() : s.b); l.push(s.c ? 'Код ошибки: ' + s.c + ', ' + s.x.map(function (x) { return x.t.charAt(0).toLowerCase() + x.t.slice(1); }).join(' / ') + '.' : 'Сигнал: ' + s.x[0].q.charAt(0).toLowerCase() + s.x[0].q.slice(1) + '.'); }
@@ -198,19 +200,20 @@
   }
   function best(x, kind) { var w = function (r) { return Object.keys(r[2]).length + (kind && r[2][kind] ? 20 : 0); }, i = 0; x.forEach(function (r, j) { if (w(r) > w(x[i])) i = j; }); return i; }
   // коды и сигналы
-  function eqroot(b) { return { 'Отопление': 'wb', 'Генераторы': 'gen', 'Кондиционеры': 'ac' }[CODES.eq[b]] || ''; }
-  function codes(b, asked) { goal('kiber_codes', { b: b || '' }); b = b || (motor && CODES.sig[motor.b] ? motor.b : ''); go({ v: 'codes', b: b, asked: asked, root: eqroot(b) }); }
-  function CN(s) { return String(s).toUpperCase().replace(/[–—_.,/]/g, '-').replace(/[^A-Z0-9-]/g, '').replace(/^-+|-+$/g, ''); }
-  function code(b, c, asked) { // ищет код; '' — если такого нет
-    if (CODES.eq[b]) c = String(c).toUpperCase().replace(/Ф/g, 'F').replace(/А/g, 'A').replace(/Е/g, 'E');
-    var l = CODES.codes[b] || [], n = CN(c), num = n.replace(/\D/g, '');
-    var x = l.filter(function (r) { return CN(r.c) === n; });
-    if (!x.length && b === 'Suzuki' && /^\d\d$/.test(num)) x = l.filter(function (r) { return r.c.replace('-', '') === num; });
-    if (!x.length && b === 'Volvo Penta') { var k = (n.match(/(PSID|PPID|SID|PID)-?(\d+)/) || []), q = k[2] || n; x = l.filter(function (r) { var z = r.c.split(' '); return z[1] === q && (!k[1] || z[0] === k[1]); }); }
-    if (!x.length && CODES.eq[b]) { var P = /^([A-Z]*)-?0*(\d+)$/, z = n.match(P); if (z) x = l.filter(function (r) { var w = r.c.match(P); return w && +w[2] === +z[2] && (!z[1] || w[1] === z[1]); }); }
-    if (!x.length) return false;
-    done = {}; goal('kiber_code', { b: b, c: n }); go({ v: 'code', b: b, c: x[0].c, x: x, asked: asked, root: eqroot(b) }); return true;
+  var OF = { 'Планар': 'Планара', 'Бинар': 'Бинара', 'Китайская автономка': 'китайской автономки', 'Автохолодильник': 'автохолодильника' }, GR = { wb: 'Отопление', gen: 'Генераторы, кондиционеры, холодильники', ac: 'Генераторы, кондиционеры, холодильники', inb: 'Стационарные двигатели' };
+  function eqroot(b) { return { 'Отопление': 'wb', 'Генераторы': 'gen', 'Кондиционеры': 'ac', 'Холодильники': 'ac' }[CODES.eq[b]] || (CODES.grp[1][1].indexOf(b) > -1 ? 'inb' : ''); }
+  function nocode() { return 'Этого кода в базе нет. Проверьте цифры или напишите механику.'; }
+  function codes(b, asked, c, at) { // at — раздел или группа марок, c — код, который человек уже назвал
+    goal('kiber_codes', { b: b || '' }); at = GR[at] || at || '';
+    if (!b && motor && CODES.sig[motor.b] && !c && (!at || CODES.grp.some(function (g) { return g[0] === at && g[1].indexOf(motor.b) > -1; }))) b = motor.b;
+    if (b && c) stat(b + ' код ' + c);
+    go({ v: 'codes', b: b, c: c, nf: !!(b && c), asked: asked, at: at, root: b ? eqroot(b) : S().root || '' });
   }
+  function code(b, c, asked) { // ищет код; false — если такого нет
+    var f = Kiber.findcode(CODES, b, c); if (!f) return false;
+    found(f, asked); return true;
+  }
+  function found(f, asked) { done = {}; goal('kiber_code', { b: f.b, c: f.c }); go({ v: 'code', b: f.b, c: f.c, x: f.x, suf: f.suf, asked: asked, root: eqroot(f.b) }); }
   // ТО по моточасам
   function service() {
     if (!motor || !motor.b || !K(motor.m)) return go({ v: 'motor', b: motor ? motor.b : '', m: motor ? motor.m : '', then: 'service' });
@@ -230,52 +233,23 @@
       go({ v: 'parts', hits: x, i: best(x, kind), m: m, kind: kind, asked: asked });
     });
   }
-  function ask(q) {
+  function ask(q) { // решает engine.js, здесь только показываем
     q = q.trim(); if (!q) return; $('kSug').hidden = true;
-    if (/^(привет|здрав|добр(ый|ое|ого)|хай|hello|hi|спасибо)[\s!.,а-яё]{0,14}$/i.test(q)) return go({ v: 'ask', hi: true, near: [] });
-    ready.then(function () {
-      var sy = Kiber.sys(q), eq = Kiber.equip(q), at = room(S());
-      if ((sy || eq || at) && !Kiber.brand(q) && /сколько .{0,12}стои|почем|цен[аыу](\s|$|\?)|стоимост|расценк/i.test(q) && byId('price')) return answer(byId('price'), q);
-      if (sy || eq) return system(q, sy, eq);
-      if (at && !Kiber.brand(q) && !/мотор|двигател/i.test(q)) return system(q, section(at[0]), Kiber.eqcode(q) ? { wb: 'Webasto', gen: 'Cummins Onan', ac: 'Webasto BlueCool' }[at[0]] || '' : '', at[2]); // вопрос задан внутри раздела
-      var cb = Kiber.brand(q), cq = q.toLowerCase(), cd = (cq.match(/(?:^|[^\d])(\d{1,2}\s?[-–]\s?\d)(?!\d)/) || cq.match(/(p?s?id\s*\d+)/) || (/код|ошибк|мига|вспыш/.test(cq) ? cq.replace(/[a-zа-я]{1,4}-?\d{2,3}[a-z]*/g, ' ').match(/(?:^|\s)(\d{1,2})(?=\s|$)/) : null) || [])[1];
-      cb = cb && CODES.sig[cb] ? cb : !cb && motor && CODES.sig[motor.b] ? motor.b : '';
-      if (cd && cb && code(cb, cd.replace(/\s/g, ''), q)) return;
-      if (/^чек[\s!?.]*$/.test(cq) || cb && Kiber.brand(q) && /мига/.test(cq)) return codes(cb, q);
-      if (!/гре(е|л)|кип/.test(cq) && (/пищ|зуммер|гуд(о|к)|сирен/.test(cq) || /код|ошибк|чек|check/.test(cq) && (cd || /мига|горит|вспых|check|ошибк/.test(cq)) && !/как |чек[уаи]/.test(cq))) return codes(cb, q);
-      if (/моточас|(^|\s)(пора|что|когда).{0,18}(то|менять)(\s|$|\?)/.test(cq) && /(^|\s)то(\s|$|\?)|моточас/.test(cq) && motor) return service();
-      var mm = Kiber.model(q), sick = Kiber.sick(q), low = q.toLowerCase();
-      if (mm && mm[1] && !motor) save(mm[0], mm[1]);
-      var full = mm || !motor || !/сколько|об[ъь][её]м|(^|\s)вес/.test(low) ? q : q + ' ' + mname(), kd = Kiber.KIND.filter(function (x) { return x[0].test(low); })[0], how = /(^|\s)(как|почему|зачем|когда|чем|можно|нужно|надо|какой|какие|какая)(\s|$)/.test(low);
-      var sp = sick ? null : Kiber.spec(SPEC, full);
-      if (sp) {
-        var g = [], ix = {}; sp.hits.forEach(function (r) { var v = r[2][sp.want]; if (!v) return; if (ix[v] === undefined) { ix[v] = g.length; g.push([[], v]); } g[ix[v]][0].push(r[1]); });
-        if (g.length) { goal('kiber_spec'); return go({ v: 'spec', b: sp.brand, want: sp.want, asked: q, rows: g.slice(0, 4).map(function (x) { return [x[0].slice(0, 3).join(', ') + (x[0].length > 3 ? ' и\u00a0ещё\u00a0' + (x[0].length - 3) : ''), x[1]]; }) }); }
-      }
-      if (mm && !mm[1] && !kd && !sick && low.split(/\s+/).length < 3) return go({ v: 'motor', b: mm[0], m: '', then: 'parts', asked: q });
-      if (!sick && !/масл/.test(low.replace(/масл\S* фильтр|фильтр\S* масл/, ''))) {
-        if (mm && (kd || mm[1]) && !(how && !mm[1])) return showParts(mm[0], mm[1] || (motor && motor.b === mm[0] ? motor.m : ''), kd ? kd[1] : '', q);
-        if (!mm && kd && !how && low.split(/\s+/).length < 5) return showParts(motor ? motor.b : '', motor ? motor.m : '', kd[1], q);
-      }
-      var r = Kiber.search(IX, sick ? Kiber.clean(q) : q);
-      r = r.filter(function (x) { return !Kiber.SYS.some(function (y) { return y[0] === x.e.cat; }) && !/генератор/i.test(x.e.q); });
-      if (sick) r = r.sort(function (a, b) { var f = function (x) { return x.s + (x.e.cat === 'Ремонт и поломки' ? 0.12 : 0); }; return f(b) - f(a); });
-      var good = r[0] && r[0].s >= (sick ? 0.36 : Kiber.OK);
-      if (good) return answer(r[0].e, q, r.slice(1).filter(function (x) { return x.s > 0.45 && x.e.st !== 'gap' && x.e.cat === r[0].e.cat; }).slice(0, 2).map(function (x) { return x.e.id; }));
-      stat(q); goal('kiber_unknown'); go({ v: 'ask', asked: q, near: r.filter(function (x) { return x.s > 0.35 && x.e.st !== 'gap'; }).slice(0, 3).map(function (x) { return x.e.id; }) });
-    }).catch(function () { go({ v: 'fail', asked: q }); });
+    ready.then(function () { return run(Kiber.decide(q, { ix: IX, spec: SPEC, codes: CODES, motor: motor, at: S().root }), q); }).catch(function () { go({ v: 'fail', asked: q }); });
   }
-  // отопитель, генератор, кондиционер, помпы, брашпиль: ищем только в своём разделе
-  function system(q, sy, eq, word) {
-    var ec = eq && Kiber.eqcode(q), cat = sy && sy[0]; goal('kiber_system', { s: cat || eq });
-    if (ec && code(eq, ec, q)) return;
-    if (eq && /код|ошибк/.test(q.toLowerCase()) && !/сброс|сбит|снять|как /.test(q.toLowerCase())) return codes(eq, q);
-    var r = sy ? Kiber.sysfind(IX, q, sy) : [], top = r[0];
-    if (word) { var r2 = Kiber.sysfind(IX, word + ' ' + q, sy); if (r2[0] && (!top || r2[0].s > top.s)) { r = r2; top = r[0]; } }
-    if (word && !(top && top.s >= 0.4)) { var r3 = Kiber.search(IX, q); if (r3[0] && r3[0].s >= Kiber.OK) return answer(r3[0].e, q); stat(q); goal('kiber_unknown'); return go({ v: 'ask', asked: q, near: r.slice(0, 3).map(function (x) { return x.e.id; }), sys: S().sys, root: S().root }); }
-    if (top && top.s >= 0.4) return answer(top.e, q, r.slice(1).filter(function (x) { return x.s > 0.4 && x.e.cat === cat; }).slice(0, 2).map(function (x) { return x.e.id; }));
-    if (sy) { if (q.split(/\s+/).length > 2) stat(q); return step(sy[1], '', q); }
-    codes(eq, q);
+  function run(r, q) {
+    if (r.save) save(r.save[0], r.save[1]);
+    if (r.do === 'hi') return go({ v: 'ask', hi: r.what ? 2 : 1, near: [] });
+    if (r.do === 'topic') { goal('kiber_topic'); return go({ v: 'ask', topic: true, asked: q, near: r.near }); }
+    if (r.do === 'qa') return answer(byId(r.id), q, r.more);
+    if (r.do === 'step') { if (r.log) stat(q); return step(r.id, '', q); }
+    if (r.do === 'code') return found(r, q);
+    if (r.do === 'codes') return codes(r.b, q, r.c, r.at);
+    if (r.do === 'service') return service();
+    if (r.do === 'motor') return go({ v: 'motor', b: r.b, m: '', then: 'parts', asked: q });
+    if (r.do === 'parts') return showParts(r.b, r.m, r.kind, q);
+    if (r.do === 'spec') { goal('kiber_spec'); return go({ v: 'spec', b: r.b, want: r.want, asked: q, rows: r.rows.slice(0, 4).map(function (x) { return [x[0].slice(0, 3).join(', ') + (x[0].length > 3 ? ' и\u00a0ещё\u00a0' + (x[0].length - 3) : ''), x[1]]; }) }); }
+    stat(q); goal('kiber_unknown'); go({ v: 'ask', asked: q, near: r.near, sys: r.sys ? S().sys : '', root: r.sys ? S().root : '' });
   }
   function models() { // подсказки моделей под полем
     var s = S(), v = $('kMd'); if (!v || !s.b || s.b === '—' || s.b === 'Другая') return;
@@ -288,9 +262,14 @@
   // ── События
   ready = fetch('/assets/kiber/qa.json' + V).then(function (r) { return r.json(); }).then(function (d) { QA = d.qa.map(function (x) { x.p = x.p || []; return x; }); SPEC = d.specs; TREE = d.tree; CODES = d.codes; PICS = d.pics || []; IX = Kiber.build(QA); });
   ready.catch(function () {});
+  function typed(v, at) { // слово ещё не дописано: ищем вопросы, где есть начала всех набранных слов
+    var w = v.toLowerCase().replace(/ё/g, 'е').split(/[^a-zа-я0-9]+/).filter(function (x) { return x.length > 2; }).map(function (x) { return x.length > 6 ? x.slice(0, -2) : x; }), c = at && Kiber.section(at[0]);
+    return w.length ? QA.filter(function (e) { if (e.st === 'gap' || c && e.cat !== c[0]) return false; var t = ' ' + [e.q].concat(e.p).join(' ').toLowerCase().replace(/ё/g, 'е'); return w.every(function (x) { return t.indexOf(' ' + x) > -1; }); }).sort(function (a, b) { return (b.n || 0) - (a.n || 0); }) : [];
+  }
   $('kForm').addEventListener('submit', function (ev) { ev.preventDefault(); var v = $('kQ').value; $('kQ').value = ''; $('kQ').blur(); ask(v); });
   $('kQ').addEventListener('input', function () {
-    var v = this.value.trim(), at = room(S()), r = IX && v.length > 3 && !Kiber.brand(v) ? (at && !Kiber.sys(v) ? Kiber.sysfind(IX, at[2] + ' ' + v, section(at[0])) : Kiber.search(IX, v)).filter(function (x) { return x.s > 0.3 && x.e.st !== 'gap'; }).slice(0, 4) : [];
+    var v = this.value.trim(), at = room(S()), r = IX && v.length > 3 && !Kiber.brand(v) ? (at && !Kiber.sys(v) ? Kiber.sysfind(IX, Kiber.WORD[at[0]] + ' ' + v, Kiber.section(at[0])) : Kiber.search(IX, v)).filter(function (x) { return x.s > 0.3 && x.e.st !== 'gap'; }).slice(0, 4) : [];
+    if (IX && r.length < 4 && v.length > 2 && !Kiber.brand(v)) r = r.concat(typed(v, at).filter(function (e) { return !r.some(function (x) { return x.e.id === e.id; }); }).slice(0, 4 - r.length).map(function (e) { return { e: e }; }));
     $('kSug').innerHTML = r.map(function (x) { return '<button type="button" data-id="' + E(x.e.id) + '">' + E(x.e.q) + '</button>'; }).join(''); $('kSug').hidden = !r.length;
   });
   $('kQ').addEventListener('keydown', function (ev) { if (ev.key === 'Escape') $('kSug').hidden = true; });
@@ -311,7 +290,7 @@
     if (v === 'service') return service();
     if (v === 'to') return go({ v: 'hand', msg: letter() });
     if (v === 'count') { var z = S(); if (motor) { motor.n = z.n; motor.l = z.l; keep(); } draw(); if (!z.n) $('kHn').focus(); return; }
-    if (v === 'code') { var w = S(), t = $('kCd').value.trim(); if (t && code(w.b, t, w.asked)) return; if (t) stat(w.b + ' код ' + t); $('kCe').textContent = t ? 'Такого кода ' + w.b + ' в базе нет. Проверьте цифры или напишите механику.' : 'Введите код, например ' + CODES.ex[w.b] + '.'; $('kCe').hidden = false; return; }
+    if (v === 'code') { var w = S(), t = $('kCd').value.trim(); if (t && code(w.b, t, w.asked)) return; if (t) stat(w.b + ' код ' + t); $('kCe').textContent = t ? nocode() : 'Введите код, например ' + CODES.ex[w.b] + '.'; $('kCe').hidden = false; return; }
     if (v === 'forget') { save(); return back(); }
     if (v === 'save') {
       var s = S(), b = s.b === 'Другая' || s.b === '—' ? '' : s.b || '', m = $('kMd').value.trim();
@@ -340,7 +319,8 @@
     if (d.id) { $('kSug').hidden = true; $('kQ').value = ''; ready.then(function () { answer(byId(d.id)); }).catch(function () { go({ v: 'fail' }); }); }
     else if (d.t) ready.then(function () { step(d.t, d.l || b.textContent); }).catch(function () { go({ v: 'fail' }); });
     else if (d.v) act(d.v);
-    else if (d.cb) { S().b = d.cb; S().c = ''; S().root = eqroot(d.cb); draw(); box.querySelector('[data-cb="' + d.cb + '"]').focus(); }
+    else if (d.cb !== undefined) { var cw = S(); if (d.cb && cw.c && !cw.b && code(d.cb, cw.c, cw.asked)) return; if (d.cb) return codes(d.cb, cw.asked, cw.b ? '' : cw.c); go({ v: 'codes', b: '', root: '' }); }
+    else if (d.link) copy(location.origin + location.pathname + '#' + d.link).then(function (ok) { b.textContent = ok ? 'Ссылка скопирована' : 'Не вышло скопировать'; });
     else if (d.sg) { var cs = S(); done = {}; goal('kiber_signal', { b: cs.b }); go({ v: 'code', b: cs.b, x: [CODES.sig[cs.b][+d.sg]], asked: cs.asked, root: eqroot(cs.b) }); }
     else if (d.pic) { $('kPi').src = '/images/kiber/' + d.pic + '.webp'; $('kPi').alt = $('kPt').textContent = PIC[d.pic][1]; $('kPic').showModal(); }
     else if (d.br) { S().b = d.br; draw(); box.querySelector('[data-br="' + d.br + '"]').focus(); }
@@ -353,7 +333,15 @@
       act('hand');
     }
   });
-  function open() { var d = location.hash.length > 1 && $(decodeURIComponent(location.hash.slice(1))); if (d && d.tagName === 'DETAILS') d.open = true; }
-  open(); addEventListener('hashchange', open);
-  draw();
+  // ссылка на ответ: #wb-reset открывает его в помощнике, #r3 — раздел в списке ниже
+  function open() {
+    var id = decodeURIComponent(location.hash.slice(1)), d = id && $(id), p = d;
+    if (!id || id === 'chat') return;
+    ready.then(function () {
+      var e = byId(id); if (e && e.st !== 'gap') return answer(e); if (TREE[id] && TREE[id].k) return step(id);
+      for (; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true; if (d) d.scrollIntoView();
+    }).catch(function () {});
+  }
+  draw(); open(); addEventListener('hashchange', open);
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/boty/kibermehanik/sw.js').catch(function () {}); // работа без связи
 })();

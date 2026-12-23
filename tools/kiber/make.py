@@ -3,7 +3,10 @@
 import glob, hashlib, html, json, os, re
 e = html.escape
 OUT = "assets/kiber"
-CATS = ["Ремонт и поломки", "Обслуживание", "Отопление и Webasto", "Генераторы", "Кондиционеры", "Помпы и вода", "Брашпили и лебёдки", "Корпус и покраска", "Выбор и установка", "Зима", "Документы", "Лодки ПВХ", "Мастерская"]
+CATS = ["Ремонт и поломки", "Обслуживание", "Стационарный двигатель", "Отопление и Webasto", "Генераторы", "Кондиционеры и холодильники", "Помпы и вода", "Электрика и приборы", "Руль и управление", "Брашпили и лебёдки", "Корпус и покраска", "Выбор и установка", "Зима", "Документы", "Лодки ПВХ", "Мастерская"]
+TITLE = {"Ремонт и поломки": "Подвесной мотор: поломки", "Обслуживание": "Подвесной мотор: обслуживание"}   # как раздел называется в списке ответов
+# первый экран: ветка и подпись
+TILES = [("inb", "Стационарный двигатель, колонка"), ("gen", "Генератор"), ("wb", "Отопление, Webasto"), ("ac", "Кондиционер, холодильник"), ("pw", "Помпы, вода, туалет"), ("elc", "Электрика, приборы"), ("str", "Руль, винт, подруливающее"), ("wl", "Брашпиль, лебёдки"), ("hull", "Корпус, покраска")]
 # вопросы со страниц сайта, на которые в базе уже есть свой ответ
 SKIP = ["Как часто нужно обслуживать", "Сколько стоит ТО?", "Что входит в консервацию", "Сколько стоит упаковка", "Сколько стоит ремонт лодочного", "Какое масло заливать в Yamaha",
         "Выезжаете ли вы на судно", "Что показывает масло", "Что делать сразу после подъёма", "Как понять, что виноват не аккумулятор", "Когда пора менять аноды", "Можно ли варить алюминиевый",
@@ -85,17 +88,49 @@ def parts():
         open(f"{OUT}/parts/{n}", "w", encoding="utf-8").write("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in rows) + "\n]\n")
 
 
+def spin(n):
+    return f"{n} вспыш" + ("ка" if n % 10 == 1 and n != 11 else "ки" if 1 < n % 10 < 5 and not 11 < n < 15 else "ек")
+
+
 def codes_html(c):
     """Таблицы кодов и сигналов под помощником: их находят через поиск."""
-    o = '<section id="kody"><h2>Коды ошибок и сигналы</h2>'
+    o = f'<details class="kb-sec" id="kody"><summary><h2>Коды ошибок и сигналы</h2><small>{sum(len(x) for x in c["codes"].values())}</small></summary>'
     for b in c["sig"]:
         cs, ss = c["codes"].get(b, []), c["sig"][b]
         o += f'<details><summary><h3>{e(b)}: {"коды ошибок и сигналы" if cs else "сигналы"}</h3></summary><p>{e(c["how"][b])}</p>'
-        if cs: o += '<div class="kb-tb"><table><thead><tr><th>Код</th><th>Что значит</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(x["c"])}</td><td>{e(x["t"])}{f'<small>{e(x["m"])}</small>' if x["m"] else ""}</td></tr>' for x in cs) + "</tbody></table></div>"
+        def alt(x): return f'<small>{spin(x["b"])}</small>' if x.get("b") else f'<small>или {e(x["h"].replace(" ", ", "))}</small>' if x.get("h") else ""
+        if cs: o += '<div class="kb-tb"><table><thead><tr><th>Код</th><th>Что значит</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(x["c"])}{alt(x)}</td><td>{e(x["t"])}{"<small>" + e(". ".join(y.rstrip(".") for y in (x["m"], x.get("d", "")) if y)) + "</small>" if x["m"] or x.get("d") else ""}</td></tr>' for x in cs) + "</tbody></table></div>"
         o += '<div class="kb-tb"><table><thead><tr><th>Сигнал</th><th>Что значит</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(x["q"])}</td><td>{e((x["t"] + ". " + x["d"]).strip())}</td></tr>' for x in ss) + "</tbody></table></div>"
         src = dict.fromkeys(z for x in cs + ss for z in x["s"].split())
         o += '<p class="kb-src">Источник: ' + "; ".join(e(c["src"][z]) for z in src) + ".</p></details>"
-    return o + "</section>"
+    return o + "</details>"
+
+
+def offline(ver):
+    """Работа без связи: после первого визита страница, база и скрипты лежат в браузере. Сначала сеть, без неё — копия."""
+    v = dict(re.findall(r"(site|pages)\.css\?v=(\d+)", open("tools/pages.py", encoding="utf-8").read())); js = re.search(r"site\.js\?v=(\d+)", open("tools/pages.py", encoding="utf-8").read())[1]
+    core = ["/boty/kibermehanik/", f"/assets/site.css?v={v['site']}", f"/assets/pages.css?v={v['pages']}", f"/assets/site.js?v={js}", "/assets/kiber/meh-orange.webp", "/images/logo-head.webp"] + [f"/assets/kiber/{f}?v={ver}" for f in ("qa.json", "engine.js", "kiber.js", "kiber.css", *sorted("parts/" + os.path.basename(x) for x in glob.glob(f"{OUT}/parts/*.json")))] + ["/assets/fonts/" + f for f in ("golos-text-cyrillic-wght-normal.woff2", "golos-text-latin-wght-normal.woff2", "noto-serif-display-cyrillic-300-normal.woff2", "noto-serif-display-latin-300-normal.woff2")]
+    for f in core[1:]: assert os.path.exists(f.split("?")[0].lstrip("/")), f
+    open("boty/kibermehanik/sw.js", "w", encoding="utf-8").write("""/* Кибермеханик без связи. Файл собирает tools/kiber/make.py, руками не править. */
+var NAME = 'kiber-%s', PAGE = '/boty/kibermehanik/', CORE = %s;
+self.addEventListener('install', function (e) { e.waitUntil(caches.open(NAME).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
+self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('kiber-') === 0 && x !== NAME; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
+function keep(key, r) { if (r.ok && r.type === 'basic') { var c = r.clone(); caches.open(NAME).then(function (x) { x.put(key, c); }); } return r; }
+function page(q) { // связь есть, но слабая: четыре секунды ждём сеть, потом открываем сохранённую копию
+  return new Promise(function (ok, no) {
+    var copy = function (last) { caches.match(PAGE).then(function (h) { if (h) ok(h); else if (last) no(new Error('нет связи')); }); }, t = setTimeout(copy, 4000);
+    fetch(q).then(function (r) { clearTimeout(t); ok(keep(PAGE, r)); }, function () { clearTimeout(t); copy(true); });
+  });
+}
+self.addEventListener('fetch', function (e) {
+  var u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || e.request.headers.get('range')) return;
+  if (e.request.mode === 'navigate') { if (u.pathname === PAGE) e.respondWith(page(e.request)); return; }
+  if (!/^\\/(assets|images)\\//.test(u.pathname)) return;
+  e.respondWith(caches.match(e.request).then(function (h) { return h || fetch(e.request).then(function (r) { return keep(e.request, r); }); }));
+});
+""" % (ver, json.dumps(core)))
+    json.dump({"name": "Кибермеханик", "short_name": "Кибермеханик", "description": "Поломки, коды ошибок и обслуживание судна. Работает без связи.", "start_url": "/boty/kibermehanik/", "scope": "/boty/kibermehanik/", "display": "minimal-ui", "lang": "ru", "theme_color": "#05070d", "background_color": "#ffffff",
+               "icons": [{"src": f"/web-app-manifest-{z}x{z}.png", "sizes": f"{z}x{z}", "type": "image/png", "purpose": "any"} for z in (192, 512)]}, open("boty/kibermehanik/app.webmanifest", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def load():
@@ -119,25 +154,27 @@ def build(site):
     def item(x):
         u = x["u"].replace(site, "")
         src = "".join(f' <a href="{e(l)}" target="_blank" rel="noopener">{e(t)}</a>;' if l else f" {e(t)};" for t, l in x["src"]).rstrip(";")
-        return (f'<details id="{x["id"]}"><summary><h3>{e(x["q"])}</h3></summary><p>{e(x["s"])}</p>' + (f'<p class="kb-bad">{e(x["w"])}</p>' if x["w"] else "")
+        return (f'<details id="a-{x["id"]}"><summary><h3>{e(x["q"])}</h3></summary><p>{e(x["s"])}</p>' + (f'<p class="kb-bad">{e(x["w"])}</p>' if x["w"] else "")
                 + ("<ul>" + "".join(f"<li>{e(l)}</li>" for l in x["l"]) + "</ul>" if x["l"] else "") + (f'<p><b>К мастеру, если:</b> {e(x["m"][0].lower() + x["m"][1:])}</p>' if x["m"] else "")
-                + (f'<p><a href="{e(u)}">Подробнее: {e(x["ut"])}</a></p>' if u else "") + (f'<p class="kb-src">Источник:{src}</p>' if src else "") + "</details>")
-    nav = '<div class="kb-nav" role="group" aria-label="Разделы ответов"><a href="#kody">Коды ошибок</a>' + "".join(f'<a href="#r{i}">{e(c)}</a>' for i, c in enumerate(CATS)) + "</div>"
-    lists = codes_html(codes) + "".join(f'<section id="r{CATS.index(c)}"><h2>{e(c)}</h2>' + "".join(item(x) for x in sorted((y for y in ans if y["cat"] == c), key=lambda y: -(y["n"] or 0))) + "</section>" for c in CATS)
+                + (f'<p><a href="{e(u)}">Подробнее: {e(x["ut"])}</a></p>' if u else "") + (f'<p class="kb-src">{e(x.get("sl", "Источник"))}:{src}</p>' if src else "") + "</details>")
+    offline(ver)
+    of = lambda c: sorted((y for y in ans if y["cat"] == c), key=lambda y: -(y["n"] or 0))
+    lists = codes_html(codes) + "".join(f'<details class="kb-sec" id="r{i}"><summary><h2>{e(TITLE.get(c, c))}</h2><small>{len(of(c))}</small></summary>' + "".join(item(x) for x in of(c)) + "</details>" for i, c in enumerate(CATS))
     assert not {x["cat"] for x in ans} - set(CATS)
-    pop = "".join(f'<button type="button" data-id="{x["id"]}">{e(x["q"])}</button>' for i in ("oil", "gear-oil", "engine-qty", "choose", "carry", "breakin", "stall", "winter", "wb-start", "gen-start") for x in ans if x["id"] == i)
+    pop = "".join(f'<button type="button" data-id="{x["id"]}">{e(x["q"])}</button>' for i in ("oil", "gear-oil", "choose", "breakin", "stall", "winter", "wb-start", "snr-depth", "el-batt", "boat-buy") for x in ans if x["id"] == i)
+    tiles = "".join(f'<button type="button" data-t="{k}"><b>{t}</b></button>' for k, t in TILES)
     page = f"""<link rel="stylesheet" href="/assets/kiber/kiber.css?v={ver}">
 <div class="kb" id="chat">
   <section class="kb-app" aria-label="Кибермеханик">
     <div class="kb-bar"><button type="button" id="kBack" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>Назад</button><span id="kName">Кибермеханик</span><button type="button" id="kMot" data-v="motor">Указать мотор</button></div>
-    <div id="kScr" class="kb-scr"><div class="kb-hi"><h2 tabindex="-1">О&nbsp;чём вопрос?</h2><img src="/assets/kiber/meh-orange.webp" width="60" height="60" alt=""></div><div class="kb-sys"><button type="button" class="kb-big" data-t="mot"><b>Мотор</b><small>Не заводится, глохнет, греется, детали, масло, ТО</small></button><button type="button" data-t="wb"><b>Отопление, Webasto</b></button><button type="button" data-t="gen"><b>Генератор</b></button><button type="button" data-t="ac"><b>Кондиционер</b></button><button type="button" data-t="pw"><b>Помпы, вода, туалет</b></button><button type="button" data-t="wl"><b>Брашпиль, лебёдки</b></button><button type="button" data-t="hull"><b>Корпус</b></button><button type="button" data-t="pnt"><b>Покраска</b></button><button type="button" data-v="codes"><b>Код ошибки</b></button></div></div>
-    <div class="kb-dock"><form id="kForm"><div id="kSug" hidden></div><input id="kQ" autocomplete="off" maxlength="300" enterkeyhint="search" placeholder="Или своими словами" aria-label="Ваш вопрос"><button aria-label="Спросить"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form><button type="button" id="kFast" class="kb-l" data-v="hand">Сразу написать механику</button></div>
+    <div id="kScr" class="kb-scr"><div class="kb-hi"><h2 tabindex="-1">О&nbsp;чём вопрос?</h2><img src="/assets/kiber/meh-orange.webp" width="60" height="60" alt=""></div><div class="kb-sys"><button type="button" class="kb-big" data-t="mot"><b>Лодочный мотор</b><small>Не заводится, глохнет, греется, детали, масло, ТО</small></button>{tiles}<button type="button" data-v="codes"><b>Код ошибки</b></button></div><button type="button" class="kb-l kb-fast" data-v="hand">Сразу написать механику</button></div>
+    <div class="kb-dock"><form id="kForm"><div id="kSug" hidden></div><input id="kQ" autocomplete="off" maxlength="300" enterkeyhint="search" placeholder="Или своими словами" aria-label="Ваш вопрос"><button aria-label="Спросить"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form></div>
   </section>
   <dialog id="kPic"><img id="kPi" alt=""><form method="dialog"><span id="kPt"></span><button class="kb-b">Закрыть</button></form></dialog>
   <aside class="kb-pop"><h2>Чаще всего спрашивают</h2>{pop}</aside>
 </div>
-<p class="muted kb-note">Ответы готовые, из базы мастерской, статей сайта и руководств производителей. Они справочные: перед ремонтом и покупкой деталей сверьтесь с руководством своего мотора. Вопросы, на которые ответа нет, попадают в статистику без имени и контактов, чтобы мы дополнили базу.</p>
-<div class="kb-all"><h2 class="kb-t">Все ответы</h2>{nav}{lists}</div>
+<p class="muted kb-note">Ответы готовые, из базы мастерской, статей сайта и руководств производителей. Они справочные: перед ремонтом и покупкой деталей сверьтесь с руководством своего мотора. Вопросы, на которые ответа нет, попадают в статистику без имени и контактов, чтобы мы дополнили базу. Откройте кибермеханика один раз на берегу, и он будет работать без связи.</p>
+<div class="kb-all"><h2 class="kb-t">Все ответы</h2>{lists}</div>
 <script>window.KIBER_V="{ver}"</script><script src="/assets/kiber/engine.js?v={ver}" defer></script><script src="/assets/kiber/kiber.js?v={ver}" defer></script>"""
-    ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": " ".join([x["s"]] + ([x["w"]] if x["w"] else []) + x["l"])}} for x in ans]}
+    ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": " ".join([x["s"]] + ([x["w"]] if x["w"] else []) + x["l"])}} for x in sorted(ans, key=lambda x: -(x["n"] or 0))[:50]]}   # разметка — для самых частых вопросов: со всеми страница тяжелее на треть
     return page, ld, len(ans), len(pg)
