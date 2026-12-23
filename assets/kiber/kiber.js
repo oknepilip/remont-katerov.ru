@@ -71,7 +71,7 @@
   function showParts(p, q) {
     var what = p.kindName || 'Детали для ТО', val = function (r) { return p.kind ? (r[2][p.kind] || []) : r[2]; };
     goal('kiber_parts');
-    if (!p.asked) return say('green', what + ' ' + p.brand + ': какая модель?', '<p>Допишите модель, например «' + E((p.kindName || 'детали').toLowerCase()) + ' ' + E(p.brand) + ' ' + ({ Yamaha: 'F150', Suzuki: 'DF140', Mercury: '60', Honda: 'BF50', 'Volvo Penta': 'D4' }[p.brand] || '9.9') + '».</p>' + LINK);
+    if (!p.asked) return say('green', what + ' ' + p.brand + ': какая модель?', '<p>Допишите модель, например «' + E((p.kindName || 'детали').toLowerCase()) + ' ' + E(p.brand) + ' ' + ({ Yamaha: 'F150', Suzuki: 'DF140', Mercury: '60', Honda: 'BF50', 'Volvo Penta': 'D4', 'Mercury Diesel': 'QSD 4.2 320' }[p.brand] || '9.9') + '».</p>' + LINK);
     if (!p.hits.length) { stat(q); return say('gray', 'Такой модели ' + p.brand + ' нет в базе', '<p>Пришлите фото таблички с серийным номером, механик подберёт детали.</p>' + contact(q)); }
     var L = group(p.hits, val).filter(function (x) { return p.kind ? val(x.r).length : true; }), S = L.slice(0, 3);
     if (!S.length) { stat(q); return say('gray', what + ' ' + p.brand, '<p>Модель в базе есть, а номера этой детали пока нет.</p>' + contact(q)); }

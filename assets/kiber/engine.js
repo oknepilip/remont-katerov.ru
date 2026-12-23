@@ -49,7 +49,7 @@
     return Object.keys(res).map(function (i) { return { e: ix.qa[i], s: res[i] }; }).sort(function (a, b) { return b.s - a.s || (b.e.n || 0) - (a.e.n || 0); });
   }
   // «свечи Yamaha F150» → номера из каталога
-  var BR = [[/yamah|ямах/, 'Yamaha'], [/suzuk|сузук|судзук/, 'Suzuki'], [/mercruis|меркруз/, 'MerCruiser'], [/mercur|меркур/, 'Mercury'], [/tohats|тохатс|тохатцу/, 'Tohatsu'], [/honda|хонд/, 'Honda'], [/parsun|парсун/, 'Parsun'], [/hidea|хайди|хидеа/, 'Hidea'], [/volvo|вольво|пента/, 'Volvo Penta'], [/yanmar|янмар/, 'Yanmar']];
+  var BR = [[/qsd|кьюэсди|mercur\S* diesel|меркур\S* дизел|дизел\S* (mercur|меркур)/, 'Mercury Diesel'], [/yamah|ямах/, 'Yamaha'], [/suzuk|сузук|судзук/, 'Suzuki'], [/mercruis|меркруз/, 'MerCruiser'], [/mercur|меркур/, 'Mercury'], [/tohats|тохатс|тохатцу/, 'Tohatsu'], [/honda|хонд/, 'Honda'], [/parsun|парсун/, 'Parsun'], [/hidea|хайди|хидеа/, 'Hidea'], [/volvo|вольво|пента/, 'Volvo Penta'], [/yanmar|янмар/, 'Yanmar']];
   var KIND = [[/масл\S* фильтр|фильтр\S* масл/, 'oil', 'Масляный фильтр'], [/топливн\S* фильтр|фильтр\S* топлив/, 'fuel', 'Топливный фильтр'], [/свеч/, 'spark', 'Свечи зажигания'], [/крыльчат|импел|помп/, 'impeller', 'Крыльчатка помпы'], [/анод/, 'anode', 'Аноды'], [/термостат/, 'thermostat', 'Термостат'], [/ремен|ремн/, 'belt', 'Ремень'], [/комплект/, 'kit', 'Комплект ТО'], [/расходник|запчаст|детал|фильтр/, '', '']];
   var LAT = { 'ф': 'f', 'д': 'd', 'б': 'b', 'е': 'e', 'с': 'c', 'а': 'a', 'х': 'x', 'т': 't', 'м': 'm', 'н': 'h', 'в': 'b', 'к': 'k', 'л': 'l', 'р': 'p' };
   var WG = /(^|[^а-я])вес(а|у|ом)?($|[^а-я])|весит|весят|тяжел/;
@@ -65,19 +65,26 @@
     hit = ex.length ? ex.concat(st.filter(function (r) { return ex.indexOf(r) < 0; })) : st.concat(has);
     return { asked: m, hits: hit };
   }
+  // дизели QSD: «QSD 4.2 320», «qsd 2.0 ES 150» — объём, исполнение и мощность ищем по отдельности
+  function diesel(rows, t) {
+    var v = (t.match(/(?:^|[^\d.,])([24])[.,]([028])(?!\d)/) || []).slice(1).join('.'), hp = (t.match(/(?:^|\D)(\d{3})(?!\d)/) || [])[1] || '', k = (t.match(/(?:^|[^a-z])(e[is])(?![a-z])/) || [])[1] || '';
+    if (!v && !hp) return { asked: '', hits: [] };
+    return { asked: 'qsd' + v + hp, hits: rows.filter(function (r) { var m = r[1].toLowerCase(); return (!v || m.indexOf(' ' + v + ' ') > 0) && (!hp || m.slice(-3) === hp) && (!k || m.indexOf(' ' + k + ' ') > 0); }) };
+  }
+  function find(rows, t, b) { return b[1] === 'Mercury Diesel' ? diesel(rows, t) : models(rows, strip(t, b)); }
   function parts(db, text) {
     var t = norm(text), b = BR.filter(function (x) { return x[0].test(t); })[0], k = KIND.filter(function (x) { return x[0].test(t); })[0];
-    if (!b || (/масл/.test(t) && !/фильтр/.test(t)) || WG.test(t)) return null; t = strip(t, b);
-    if (!k && !/\d/.test(t)) return null;
-    var mm = models(db.filter(function (r) { return r[0] === b[1]; }), t), hit = mm.hits, toks = [mm.asked];
-    if (!k && !mm.asked) return null;
+    if (!b || (/масл/.test(t) && !/фильтр/.test(t)) || WG.test(t)) return null; var D = b[1] === 'Mercury Diesel';
+    if (!D && !k && !/\d/.test(strip(t, b))) return null;
+    var mm = find(db.filter(function (r) { return r[0] === b[1]; }), t, b), hit = mm.hits, toks = [mm.asked];
+    if (!D && !k && !mm.asked) return null;
     if (k && k[1]) { var w = hit.filter(function (r) { return r[2][k[1]]; }); if (w.length) hit = w; }
     return { brand: b[1], kind: k ? k[1] : '', kindName: k ? k[2] : '', asked: toks[0] || '', hits: hit };
   }
   // «сколько масла Suzuki DF60», «вес Yamaha F20» → характеристики модели
   function spec(db, text) {
     var t = norm(text), b = BR.filter(function (x) { return x[0].test(t); })[0]; if (!b || !(/масл/.test(t) || WG.test(t)) || /фильтр/.test(t)) return null;
-    var m = models(db.filter(function (r) { return r[0] === b[1]; }), strip(t, b)); if (!m.asked || !m.hits.length) return null;
+    var m = find(db.filter(function (r) { return r[0] === b[1]; }), t, b); if (!m.asked || !m.hits.length) return null;
     return { brand: b[1], hits: m.hits, want: WG.test(t) ? 'w' : /редуктор|ног/.test(t) ? 'g' : 'o' };
   }
   function brand(text) { var t = norm(text), b = BR.filter(function (x) { return x[0].test(t); })[0]; return b ? b[1] : ''; }

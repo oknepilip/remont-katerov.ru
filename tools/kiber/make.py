@@ -46,6 +46,7 @@ def specs():
         seen.add(s["model"]); r.append(["Suzuki", s["model"], {"o": ml(s.get("oil")), "g": ml(s.get("gearoil")), "w": s.get("weight", "")}])
     for m, w in (("F9.9H", "от 51 кг"), ("F15C", ""), ("F20B", "")): r.append(["Yamaha", m, {"o": "1,6 л, с заменой фильтра 1,8 л", "g": "0,25 л", "w": w}])
     for m, g in (("F8", "0,15 л"), ("F15B", "0,25 л"), ("F30A", "0,43 л"), ("40X", "0,43 л"), ("E60", "0,61 л"), ("F115A", "0,76 л, обратного вращения 0,715 л"), ("F150A", "0,98 л"), ("F200G", "0,98 л"), ("F225A", "1,15 л")): r.append(["Yamaha", m, {"g": g}])
+    for x in json.load(open("assets/rashodniki/mercury-diesel.json", encoding="utf-8"))["e"]: r.append(["Mercury Diesel", x["m"], {"o": {"2.0": "6 л", "2.8": "8,9 л", "4.2": "13,8 л"}[x["m"].split()[1]] + ", с заменой фильтра"}])
     for m in ("MFS4", "MFS5", "MFS6"): r.append(["Tohatsu", m, {"g": "0,195 л"}])
     return r
 

@@ -1352,6 +1352,7 @@ body = f"""{nav}
 page("/magazin/komplekty-to.html", "Комплекты для ТО лодочных моторов Suzuki, Yamaha, Mercury, Volvo Penta — СПб", "Комплекты для ТО лодочных моторов на 100 часов: масло, фильтры, крыльчатка, свечи, аноды. Подбор по серийному номеру, ТО под ключ в Санкт-Петербурге.", body, [cl], priority="0.6")
 
 # ═══ Общий блок подбора расходников (магазин и «Инструменты») ═══
+sys.path.insert(0, "tools/rashodniki"); import extra_brands; extra_brands.main()   # марки, которых нет в базе sqlite (Mercury Diesel QSD)
 RASH = json.load(open("assets/rashodniki/index.json", encoding="utf-8"))
 RASH_V = hashlib.md5(open("assets/rashodniki/index.json", "rb").read() + open("assets/rashodniki/shop.js", "rb").read()).hexdigest()[:8]
 RASH_ORDER = ["Suzuki", "Yamaha", "Mercury", "Tohatsu", "Honda", "Parsun", "Volvo Penta", "MerCruiser", "Yanmar"]

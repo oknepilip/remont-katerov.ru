@@ -12603,10 +12603,6 @@
 "{0}For reference only.{1} Parts for one model may differ by year and version. Before buying and fitting, check the number against the engine’s serial number with the mechanic doing the work. Manyana Management LLC is not liable for the consequences of using this data.",
 "{0}信息仅供参考。{1}同一型号不同年份和规格的零件可能不同。购买和安装前，请与施工机械师按发动机序列号核对编号。Manyana Management 有限责任公司对使用这些数据的后果不承担责任。"
 ],
-"Подбор расходников для лодочных моторов Mercury, Yamaha, Volvo Penta, Suzuki, Lombardini Marine, Indmar, Crusader, Hyundai SeasAll, Tohatsu, ЯМЗ, Honda, Hidea, Selva, Parsun, Marine Power, FNM Marine, MerCruiser, PCM, Yanmar, MAN: номера масляных и топливных фильтров, свечей, крыльчаток, ремкомплектов помпы и анодов, регламент и периодичность ТО по марке и модели.": [
-"Consumables finder for Mercury, Yamaha, Volvo Penta, Suzuki, Lombardini Marine, Indmar, Crusader, Hyundai SeasAll, Tohatsu, YaMZ, Honda, Hidea, Selva, Parsun, Marine Power, FNM Marine, MerCruiser, PCM, Yanmar and MAN marine engines: numbers of oil and fuel filters, plugs, impellers, pump kits and anodes, service schedule and intervals by make and model.",
-"Mercury、Yamaha、Volvo Penta、Suzuki、Lombardini Marine、Indmar、Crusader、Hyundai SeasAll、Tohatsu、YaMZ、Honda、Hidea、Selva、Parsun、Marine Power、FNM Marine、MerCruiser、PCM、Yanmar、MAN 船用发动机耗材查询：机油和燃油滤清器、火花塞、叶轮、水泵维修包和阳极编号，按品牌和型号的保养规程及周期。"
-],
 "Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник. Фильтры, свечи, крыльчатки, аноды, ремни, термостаты и комплекты ТО — 1630 моделей.": [
 "For each unit you get the part number and the service interval from the maker’s manual with a link to the source. Filters, plugs, impellers, anodes, belts, thermostats and service kits for 1630 models.",
 "每个部件都有零件编号和厂家手册规定的保养周期，并附来源链接。滤清器、火花塞、叶轮、阳极、皮带、节温器和保养套件——1630 个型号。"
@@ -21334,5 +21330,77 @@
 "Корабль у красного маяка": [
 "A ship passing a red lighthouse",
 "驶过红色灯塔的舰艇"
+],
+"Подбор расходников для лодочных моторов Mercury, Yamaha, Volvo Penta, Suzuki, Lombardini Marine, Indmar, Crusader, Mercury Diesel, Hyundai SeasAll, Tohatsu, ЯМЗ, Honda, Hidea, Selva, Parsun, Marine Power, FNM Marine, MerCruiser, PCM, Yanmar, MAN: номера масляных и топливных фильтров, свечей, крыльчаток, ремкомплектов помпы и анодов, регламент и периодичность ТО по марке и модели.": [
+"Consumables finder for Mercury, Yamaha, Volvo Penta, Suzuki, Lombardini Marine, Indmar, Crusader, Mercury Diesel, Hyundai SeasAll, Tohatsu, YaMZ, Honda, Hidea, Selva, Parsun, Marine Power, FNM Marine, MerCruiser, PCM, Yanmar and MAN marine engines: numbers of oil and fuel filters, plugs, impellers, pump kits and anodes, service schedule and intervals by make and model.",
+"Mercury、Yamaha、Volvo Penta、Suzuki、Lombardini Marine、Indmar、Crusader、Mercury Diesel、Hyundai SeasAll、Tohatsu、YaMZ、Honda、Hidea、Selva、Parsun、Marine Power、FNM Marine、MerCruiser、PCM、Yanmar、MAN 船用发动机耗材查询：机油和燃油滤清器、火花塞、叶轮、水泵维修包和阳极编号，按品牌和型号的保养规程及周期。"
+],
+"{0}895207{1} Mercury {2}— № 88200000–88200999{3}<br>{4}879312041{5} Mercury {6}— с 2008 г.; перед заказом сверить диаметр фильтра{7}": [
+"{0}895207{1} Mercury {2}— No. 88200000–88200999{3}<br>{4}879312041{5} Mercury {6}— from 2008; check the filter diameter before ordering{7}",
+"{0}895207{1} Mercury {2}— 编号 88200000–88200999{3}<br>{4}879312041{5} Mercury {6}— 2008 年起；订购前请核对滤芯直径{7}"
+],
+"{0}895207{1} Mercury {2}— № 88205000–88205098{3}<br>{4}879312041{5} Mercury {6}— с 2008 г.; перед заказом сверить диаметр фильтра{7}": [
+"{0}895207{1} Mercury {2}— No. 88205000–88205098{3}<br>{4}879312041{5} Mercury {6}— from 2008; check the filter diameter before ordering{7}",
+"{0}895207{1} Mercury {2}— 编号 88205000–88205098{3}<br>{4}879312041{5} Mercury {6}— 2008 年起；订购前请核对滤芯直径{7}"
+],
+"{0}895207{1} Mercury {2}— № 88220000–88220298{3}<br>{4}879312041{5} Mercury {6}— с 2008 г.; перед заказом сверить диаметр фильтра{7}": [
+"{0}895207{1} Mercury {2}— No. 88220000–88220298{3}<br>{4}879312041{5} Mercury {6}— from 2008; check the filter diameter before ordering{7}",
+"{0}895207{1} Mercury {2}— 编号 88220000–88220298{3}<br>{4}879312041{5} Mercury {6}— 2008 年起；订购前请核对滤芯直径{7}"
+],
+"{0}895207{1} Mercury {2}— № 88206000–88206398{3}<br>{4}879312041{5} Mercury {6}— с 2008 г.; перед заказом сверить диаметр фильтра{7}": [
+"{0}895207{1} Mercury {2}— No. 88206000–88206398{3}<br>{4}879312041{5} Mercury {6}— from 2008; check the filter diameter before ordering{7}",
+"{0}895207{1} Mercury {2}— 编号 88206000–88206398{3}<br>{4}879312041{5} Mercury {6}— 2008 年起；订购前请核对滤芯直径{7}"
+],
+"{0}895207{1} Mercury {2}— № 88221000–88221798{3}<br>{4}879312041{5} Mercury {6}— с 2008 г.; перед заказом сверить диаметр фильтра{7}": [
+"{0}895207{1} Mercury {2}— No. 88221000–88221798{3}<br>{4}879312041{5} Mercury {6}— from 2008; check the filter diameter before ordering{7}",
+"{0}895207{1} Mercury {2}— 编号 88221000–88221798{3}<br>{4}879312041{5} Mercury {6}— 2008 年起；订购前请核对滤芯直径{7}"
+],
+"{0}879312041{1} Mercury {2}— с 2008 г.; перед заказом сверить диаметр фильтра{3}": [
+"{0}879312041{1} Mercury {2}— from 2008; check the filter diameter before ordering{3}",
+"{0}879312041{1} Mercury {2}— 2008 年起；订购前请核对滤芯直径{3}"
+],
+"замена (Моторное масло и масляный фильтр, после обкатки) — первое ТО через 25–30 мч<br>замена (Моторное масло и масляный фильтр) — каждые 100 мч или 12 мес.": [
+"replacement (engine oil and oil filter, after break-in) — first service at 25–30 h<br>replacement (engine oil and oil filter) — every 100 h or 12 months",
+"更换（机油和机油滤清器，磨合后）— 首次保养 25–30 小时<br>更换（机油和机油滤清器）— 每 100 小时或 12 个月"
+],
+"{0}879312025{1} Mercury {2}— помпа Sherwood{3}<br>{4}896332063{5} Mercury {6}— помпа Jabsco{7}": [
+"{0}879312025{1} Mercury {2}— Sherwood pump{3}<br>{4}896332063{5} Mercury {6}— Jabsco pump{7}",
+"{0}879312025{1} Mercury {2}— Sherwood 水泵{3}<br>{4}896332063{5} Mercury {6}— Jabsco 水泵{7}"
+],
+"осмотр, замена по состоянию (Разобрать помпу забортной воды, изношенные детали заменить) — каждые 100 мч или 12 мес.": [
+"inspection, replacement as needed (dismantle the seawater pump, replace worn parts) — every 100 h or 12 months",
+"检查，视情况更换（拆解海水泵，更换磨损零件）— 每 100 小时或 12 个月"
+],
+"{0}879172120{1} Mercury {2}— приводной ремень навесных агрегатов, не ГРМ{3}": [
+"{0}879172120{1} Mercury {2}— accessory drive belt, not the timing belt{3}",
+"{0}879172120{1} Mercury {2}— 附件驱动皮带，非正时皮带{3}"
+],
+"осмотр (Состояние и натяжение приводных ремней) — каждые 100 мч или 12 мес.": [
+"inspection (condition and tension of drive belts) — every 100 h or 12 months",
+"检查（驱动皮带状况和张紧度）— 每 100 小时或 12 个月"
+],
+"осмотр (Состояние и натяжение приводных ремней) — каждые 100 мч или 12 мес.<br>замена (Ремень ГРМ) — каждые 1000 мч или 48 мес.": [
+"inspection (condition and tension of drive belts) — every 100 h or 12 months<br>replacement (timing belt) — every 1000 h or 48 months",
+"检查（驱动皮带状况和张紧度）— 每 100 小时或 12 个月<br>更换（正时皮带）— 每 1000 小时或 48 个月"
+],
+"осмотр, замена по состоянию (Аноды двигателя: менять при износе 50 %) — каждые 100 мч или 12 мес.": [
+"inspection, replacement as needed (engine anodes: replace at 50% wear) — every 100 h or 12 months",
+"检查，视情况更换（发动机阳极：磨损 50% 时更换）— 每 100 小时或 12 个月"
+],
+"Источник: Mercury MerCruiser — каталог деталей: применяемость масляного фильтра 895207; Quicksilver — масляный фильтр 879312041; Mercury MerCruiser — каталог деталей: применяемость топливного фильтра 879172104 и другие.": [
+"Source: Mercury MerCruiser — parts catalogue: oil filter 895207 applications; Quicksilver — oil filter 879312041; Mercury MerCruiser — parts catalogue: fuel filter 879172104 applications and others.",
+"来源：Mercury MerCruiser — 零件目录：机油滤清器 895207 适用范围；Quicksilver — 机油滤清器 879312041；Mercury MerCruiser — 零件目录：燃油滤清器 879172104 适用范围 等。"
+],
+"Источник: Quicksilver — масляный фильтр 879312041; Mercury MerCruiser — каталог деталей: применяемость топливного фильтра 879172104; Quicksilver — воздушный фильтр 879172143, применяемость и другие.": [
+"Source: Quicksilver — oil filter 879312041; Mercury MerCruiser — parts catalogue: fuel filter 879172104 applications; Quicksilver — air filter 879172143, applications and others.",
+"来源：Quicksilver — 机油滤清器 879312041；Mercury MerCruiser — 零件目录：燃油滤清器 879172104 适用范围；Quicksilver — 空气滤清器 879172143 适用范围 等。"
+],
+"Источник: Mercury MerCruiser — каталог деталей: применяемость масляного фильтра 895207; Mercury MerCruiser — каталог деталей: применяемость топливного фильтра 879172104; Mercury MerCruiser — каталог узлов: крыльчатка 879312025 и другие.": [
+"Source: Mercury MerCruiser — parts catalogue: oil filter 895207 applications; Mercury MerCruiser — parts catalogue: fuel filter 879172104 applications; Mercury MerCruiser — assemblies catalogue: impeller 879312025 and others.",
+"来源：Mercury MerCruiser — 零件目录：机油滤清器 895207 适用范围；Mercury MerCruiser — 零件目录：燃油滤清器 879172104 适用范围；Mercury MerCruiser — 总成目录：叶轮 879312025 等。"
+],
+"Источник: Mercury MerCruiser — каталог деталей: применяемость масляного фильтра 895207; Mercury MerCruiser — каталог деталей: применяемость топливного фильтра 879172104; Mercury MerCruiser — каталог деталей: применяемость крыльчатки 8M0056956 и другие.": [
+"Source: Mercury MerCruiser — parts catalogue: oil filter 895207 applications; Mercury MerCruiser — parts catalogue: fuel filter 879172104 applications; Mercury MerCruiser — parts catalogue: impeller 8M0056956 applications and others.",
+"来源：Mercury MerCruiser — 零件目录：机油滤清器 895207 适用范围；Mercury MerCruiser — 零件目录：燃油滤清器 879172104 适用范围；Mercury MerCruiser — 零件目录：叶轮 8M0056956 适用范围 等。"
 ]
 }
