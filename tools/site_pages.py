@@ -71,7 +71,7 @@ def build(g):
     paint = BY["gruntovka-i-pokraska-alyuminiya"]
     faq = "".join(f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(H["faq"]))
     R = json.load(open("tools/reviews.json", encoding="utf-8"))
-    qs = "".join(f'<figure class="rv-card"><div class="rv-stars">★★★★★</div><blockquote>{e(x["text"])}</blockquote><figcaption><b>{e(x["name"])}</b> · Яндекс Карты</figcaption></figure>' for x in R["items"][::-1][:0] or R["items"])
+    qs = "".join(f'<a class="rv-card" href="{R["url"]}" target="_blank" rel="noopener"><span class="rv-stars">★★★★★</span><span class="rv-q">{e(x["text"])}</span><span class="rv-by"><b>{e(x["name"])}</b> · Яндекс Карты</span></a>' for x in R["items"][::-1][:0] or R["items"])
     st = [("До покраски", "Голый алюминий в пятнах", "Катер до покраски, голый металл в пятнах"), ("Грунт", "Лишнее закрыли, борт загрунтовали", "Борт в сером грунте, остальное закрыто бумагой"),
           ("Цвет", "Покрасили борт в ангаре", "Борт окрашен в синий, катер в ангаре"), ("Готово", "Катер снова на прицепе", "Готовый катер на прицепе")]
     body = f'''<main id="main">
@@ -128,7 +128,7 @@ def build(g):
 </div></section>
 <section class="soft" id="faq"><div class="sec wrap qa">
   <div class="qa-l"><h2 class="h-l">Что обычно спрашивают</h2><div class="acc">{faq}</div></div>
-  <div class="qa-r"><h2 class="h-l">Отзывы клиентов</h2>{qs}<p class="rv-sum">Рейтинг 4,2 на Яндекс Карты, 8 оценок. <a href="{R["url"]}" target="_blank" rel="noopener">Все отзывы и оставить свой</a></p></div>
+  <div class="qa-r"><h2 class="h-l">Отзывы клиентов</h2>{qs}<p class="rv-sum">Рейтинг 4,3 на Яндекс Карты, 8 оценок. <a href="{R["url"]}" target="_blank" rel="noopener">Все отзывы и оставить свой</a></p></div>
 </div></section>
 <section class="sec wrap about" id="about">
   <img src="/images/v3/mayak.webp" alt="Корабль у красного маяка" width="1280" height="852" loading="lazy">
