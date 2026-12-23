@@ -329,8 +329,8 @@ main:has(.rash){max-width:1560px}.rash .lead{max-width:none}
 .call-info{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;max-width:900px;margin:28px auto 0;background:rgba(255,255,255,.08);text-align:left}
 .call-info div{background:var(--navy);padding:16px 20px;display:flex;flex-direction:column;gap:3px}
 .call-info span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f0a060}
-.call-info b{color:#fff;font-size:17px}
-.call-info small{color:#9fb0c2;font-size:13px}.call-info small a{color:#c4cdd8}
+.call-info b{color:#fff;font-size:17px}.call-info .call-b2{margin-top:10px}
+.call-info small{color:#9fb0c2;font-size:13px}.call-info small a{color:#c4cdd8;white-space:nowrap}
 .call-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0!important}
 .call-links a{color:#fff!important;text-decoration:none;border:1px solid rgba(255,255,255,.25);padding:7px 14px;font-size:14px}
 .call-links a:hover{border-color:var(--orange);background:var(--orange)}

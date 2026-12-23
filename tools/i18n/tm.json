@@ -17366,5 +17366,57 @@
 "Каталог запасных частей.": [
 "Spare parts catalogue.",
 "零件目录。"
+],
+"Маньяна Менеджмент — филиал в посёлке Лисий Нос": [
+"Manyana Management — Lisy Nos branch",
+"Manyana Management——Lisy Nos 分部"
+],
+"Хранение судов и весь комплекс работ: диагностика, ремонт и обслуживание катеров, яхт и лодочных моторов.": [
+"Boat storage and the full range of work: diagnostics, repair and maintenance of motor boats, yachts and outboard engines.",
+"船只存放及全套服务：快艇、游艇和舷外机的诊断、维修与保养。"
+],
+"Приморское шоссе, 140, лит. АХ, посёлок Лисий Нос": [
+"140 Primorskoe Highway, bldg. AKh, Lisy Nos",
+"Lisy Nos 镇滨海公路（Primorskoe shosse）140号 AKh 栋"
+],
+"Сервис катеров, яхт и лодочных моторов: диагностика, ремонт, обслуживание и хранение. Мастерская в порту «Морской фасад», вторая площадка в посёлке Лисий Нос, выезд к судну по Санкт-Петербургу и Ленинградской области. По договорённости работаем в других регионах и за рубежом.": [
+"Service for motor boats, yachts and outboard engines: diagnostics, repair, maintenance and storage. Our workshop is in the Marine Facade port, our second site is in Lisy Nos, and we come to your boat anywhere in St Petersburg and the Leningrad Region. By arrangement we work in other regions and abroad.",
+"快艇、游艇和舷外机服务：诊断、维修、保养与存放。维修车间位于“海洋立面”港，第二场地位于 Lisy Nos 镇，可在圣彼得堡及列宁格勒州上门服务。经协商也可前往其他地区及国外。"
+],
+"Мы базируемся в Санкт-Петербурге, в пассажирском порту «Морской фасад», поднимаем и обслуживаем лодки в яхтенном порту «Смоленка» и работаем с судами Яхт-клуба Санкт-Петербурга. Вторая площадка — в посёлке Лисий Нос: там храним суда и делаем весь комплекс работ. Выезжаем к судну по Санкт-Петербургу и Ленинградской области. По договорённости работаем в других регионах и за рубежом.": [
+"We are based in St Petersburg, in the Marine Facade passenger port. We lift and service boats at the Smolenka yacht port and work with the boats of the St Petersburg Yacht Club. Our second site is in Lisy Nos, where we store boats and carry out the full range of work. We come to your vessel anywhere in St Petersburg and the Leningrad Region, and by arrangement work in other regions and abroad.",
+"我们位于圣彼得堡“海洋立面”客运港，在“斯摩棱卡”游艇港吊装和保养船只，并为圣彼得堡游艇俱乐部的船只服务。第二场地位于 Lisy Nos 镇，提供船只存放和全套服务。可在圣彼得堡及列宁格勒州上门服务，经协商也可前往其他地区及国外。"
+],
+"Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее. Мастерская и хранение: проспект Крузенштерна, 18, пассажирский порт «Морской фасад» — {0}на карте{1}. Вторая площадка, хранение и весь комплекс работ: Приморское шоссе, 140, лит. АХ, посёлок Лисий Нос — {2}на карте{3}. {4}Цены{5}": [
+"We are open from 9:00 to 18:00. We are often out on call, so please phone ahead. Workshop and storage: 18 Kruzenshterna Avenue, Marine Facade passenger port — {0}on the map{1}. Second site, storage and the full range of work: 140 Primorskoe Highway, bldg. AKh, Lisy Nos — {2}on the map{3}. {4}Prices{5}",
+"营业时间 9:00 至 18:00。我们经常外出作业，请提前致电。维修车间与存放场地：克鲁森施滕大街18号，“海洋立面”客运港——{0}查看地图{1}。第二场地，存放及全套服务：Lisy Nos 镇滨海公路（Primorskoe shosse）140号 AKh 栋——{2}查看地图{3}。{4}价格{5}"
+],
+"Мастерская и хранение: Санкт-Петербург, проспект Крузенштерна, 18, пассажирский порт «Морской фасад» — {0}на карте{1}.<br>Вторая площадка, хранение и весь комплекс работ: Приморское шоссе, 140, лит. АХ, посёлок Лисий Нос — {2}на карте{3}.<br>Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее.": [
+"Workshop and storage: 18 Kruzenshterna Avenue, Marine Facade passenger port, St Petersburg — {0}on the map{1}.<br>Second site, storage and the full range of work: 140 Primorskoe Highway, bldg. AKh, Lisy Nos — {2}on the map{3}.<br>We are open from 9:00 to 18:00. We are often out on call, so please phone ahead.",
+"维修车间与存放场地：圣彼得堡克鲁森施滕大街18号，“海洋立面”客运港——{0}查看地图{1}。<br>第二场地，存放及全套服务：Lisy Nos 镇滨海公路（Primorskoe shosse）140号 AKh 栋——{2}查看地图{3}。<br>营业时间 9:00 至 18:00。我们经常外出作业，请提前致电。"
+],
+"Две площадки": [
+"Two sites",
+"两处场地"
+],
+"Посёлок Лисий Нос": [
+"Lisy Nos",
+"Lisy Nos 镇"
+],
+"Приморское шоссе, 140, лит. АХ · {0}Точка на карте{1}": [
+"140 Primorskoe Highway, bldg. AKh · {0}Point on the map{1}",
+"滨海公路（Primorskoe shosse）140号 AKh 栋 · {0}地图位置{1}"
+],
+"Вторая площадка: Приморское шоссе, 140, лит. АХ, посёлок Лисий Нос — {0}как добраться{1}. Хранение судов и весь комплекс работ.": [
+"Second site: 140 Primorskoe Highway, bldg. AKh, Lisy Nos — {0}how to find us{1}. Boat storage and the full range of work.",
+"第二场地：Lisy Nos 镇滨海公路（Primorskoe shosse）140号 AKh 栋——{0}如何到达{1}。船只存放及全套服务。"
+],
+"Храним суда и на второй площадке: Приморское шоссе, 140, лит. АХ, посёлок Лисий Нос — {0}на карте{1}. Наличие места и условия там уточняйте при заявке.": [
+"We also store boats at our second site: 140 Primorskoe Highway, bldg. AKh, Lisy Nos — {0}on the map{1}. Please ask about available space and terms there when you contact us.",
+"第二场地也可存放船只：Lisy Nos 镇滨海公路（Primorskoe shosse）140号 AKh 栋——{0}查看地图{1}。该场地的空位和条件请在咨询时确认。"
+],
+"{0}Посёлок Лисий Нос, Приморское шоссе, 140, лит. АХ{1} — вторая площадка: хранение судов и весь комплекс работ.": [
+"{0}140 Primorskoe Highway, bldg. AKh, Lisy Nos{1} — our second site: boat storage and the full range of work.",
+"{0}Lisy Nos 镇滨海公路（Primorskoe shosse）140号 AKh 栋{1}——第二场地：船只存放及全套服务。"
 ]
 }

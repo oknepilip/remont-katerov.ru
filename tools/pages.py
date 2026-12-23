@@ -29,7 +29,8 @@ ORG = {"@type": "LocalBusiness", "@id": ORG_ID, "name": "Маньяна Мене
        "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "logo": SITE + "/logo.jpg", "image": SITE + "/hero-photo.png",
        "telephone": PHONE_TXT, "email": "info@mmgmt.ru",
        "address": {"@type": "PostalAddress", "streetAddress": "проспект Крузенштерна, 18, пассажирский порт «Морской фасад»", "addressLocality": "Санкт-Петербург", "addressRegion": "Санкт-Петербург", "addressCountry": "RU"},
-       "geo": {"@type": "GeoCoordinates", "latitude": 59.944534, "longitude": 30.178689}, "hasMap": "https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map"}
+       "geo": {"@type": "GeoCoordinates", "latitude": 59.944534, "longitude": 30.178689}, "hasMap": "https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map",
+       "department": {"@id": SITE + "/#primorskoe"}}   # второй филиал описан на главной
 
 SITEMAP = []  # (path, priority)
 
@@ -134,7 +135,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=5">
-<link rel="stylesheet" href="/assets/pages.css?v=48">
+<link rel="stylesheet" href="/assets/pages.css?v=49">
 <link rel="stylesheet" href="/assets/lang.css?v=2">
 {ld(*jsonld)}
 {METRIKA}
@@ -151,7 +152,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
   <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
   <div class="call-info">
     <div><span>Часы работы</span><b>9:00–18:00</b><small>Мы часто на выездах — звоните заранее</small></div>
-    <div><span>Мастерская</span><b>Порт «Морской фасад»</b><small>пр. Крузенштерна, 18 · <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Точка на карте</a></small></div>
+    <div><span>Две площадки</span><b>Порт «Морской фасад»</b><small>пр. Крузенштерна, 18 · <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Точка на карте</a></small><b class="call-b2">Посёлок Лисий Нос</b><small>Приморское шоссе, 140, лит. АХ · <a href="https://yandex.ru/maps/org/remont_katerov_ru/192773985219/" target="_blank" rel="noopener">Точка на карте</a></small></div>
     <div><span>География</span><b>СПб и Ленобласть</b><small>По договорённости — другие регионы и страны</small></div>
   </div>
   <p class="call-links"><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2ГИС</a></p>
@@ -907,13 +908,15 @@ REV = ('<p class="reviews-links">Отзывы о нас: <a href="https://yandex
 HOURS = 'Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее.'
 ADDR = 'Санкт-Петербург, проспект Крузенштерна, 18, пассажирский порт «Морской фасад»'
 MAP_URL = 'https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map'
+ADDR2 = 'Приморское шоссе, 140, лит. АХ, посёлок Лисий Нос'
+MAP_URL2 = 'https://yandex.ru/maps/org/remont_katerov_ru/192773985219/'   # карточка второго филиала
 MAP_FRAME = '<div class="map-wrap"><iframe src="https://yandex.ru/map-widget/v1/?ll=30.178689%2C59.944534&z=16&pt=30.178689%2C59.944534%2Cpm2rdm" loading="lazy" title="Мастерская и хранение на карте" allowfullscreen></iframe></div>'
 PRICES = [("Нормо-час работы механика", "от 3 000 ₽"), ("Диагностика двигателя и систем судна", "от 10 000 ₽"),
           ("Техническое обслуживание мотора или двигателя", "от 15 000 ₽"), ("Консервация на зиму (подготовка к хранению)", "от 15 000 ₽"),
           ("Хранение на берегу, на охраняемой территории (площадь с прицепом)", "600 ₽ за м² в месяц"), ("Выезд мастера к судну по Санкт-Петербургу и Ленинградской области", "по договорённости"), ("Работа в других регионах и за рубежом", "по договорённости")]
 def price_table(rows):
     return '<div class="tbl"><table class="price-tbl"><tr><th>Услуга</th><th>Цена</th></tr>' + "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in rows) + "</table></div>"
-CONTACT_BOX = f'<div class="box"><h2>Как с нами связаться</h2><p>Телефон, Telegram и MAX: <a href="tel:{PHONE}">{PHONE_TXT}</a>. Почта для заявок: <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>.</p><p>Мастерская и хранение: {ADDR} — <a href="{MAP_URL}" target="_blank" rel="noopener">как добраться</a>. {HOURS}</p>{MAP_FRAME}{REV}</div>'
+CONTACT_BOX = f'<div class="box"><h2>Как с нами связаться</h2><p>Телефон, Telegram и MAX: <a href="tel:{PHONE}">{PHONE_TXT}</a>. Почта для заявок: <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>.</p><p>Мастерская и хранение: {ADDR} — <a href="{MAP_URL}" target="_blank" rel="noopener">как добраться</a>. {HOURS}</p><p>Вторая площадка: {ADDR2} — <a href="{MAP_URL2}" target="_blank" rel="noopener">как добраться</a>. Хранение судов и весь комплекс работ.</p>{MAP_FRAME}{REV}</div>'
 
 nav, cl = crumbs([("Цены", None)])
 body = f"""{nav}
@@ -954,6 +957,7 @@ body = f"""{nav}
   <ul>
     <li>Судно хранится на берегу, на охраняемой территории рядом с мастерской.</li>
     <li>Доставка на хранение — только на прицепе.</li>
+    <li>Храним суда и на второй площадке: {ADDR2} — <a href="{MAP_URL2}" target="_blank" rel="noopener">на карте</a>. Наличие места и условия там уточняйте при заявке.</li>
     <li>Стоимость считается по площади, которую занимает судно вместе с прицепом, за каждый месяц хранения. Пример: судно с прицепом 7 × 2,5 м = 17,5 м² — 10 500 ₽ в месяц.</li>
     <li><b>Сезон под ключ:</b> консервация осенью, хранение, расконсервация и ТО весной одним заказом — сумма по прайсу, считается в калькуляторе выше.</li>
     <li>Пока судно стоит у нас, можно сделать консервацию, ремонт и обслуживание — без перевозок между стоянкой и мастерской.</li>
@@ -1024,6 +1028,7 @@ body = f"""{nav}
   <h2>Где мы работаем</h2>
   <ul>
     <li><b>Пассажирский порт «Морской фасад»</b> — здесь базируется наша мастерская.</li>
+    <li><b>Посёлок Лисий Нос, Приморское шоссе, 140, лит. АХ</b> — вторая площадка: хранение судов и весь комплекс работ.</li>
     <li><b>Яхтенный порт «Смоленка»</b> — поднимаем и обслуживаем лодки.</li>
     <li><b>Яхт-клуб Санкт-Петербурга</b> — работаем с судами клуба.</li>
   </ul>
