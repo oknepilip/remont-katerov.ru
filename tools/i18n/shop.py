@@ -52,6 +52,7 @@ def build(t, L):
     t = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + u, t)
     t = t.replace("</head>", '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script></head>", 1)
     t = re.sub(r'(<h1>).*?(</h1>)', lambda m: m.group(1) + re.sub("</?em[^>]*>", "", a(x["h1"], "<em>")) + m.group(2), t, count=1, flags=re.S)
+    t = re.sub(r'(<div class="crumbs".*?<span>›</span> <span>)[^<]*', lambda m: m.group(1) + e(x["name"]), t, count=1, flags=re.S)
     t = re.sub(r'(<p class="lead">).*?(</p>)', lambda m: m.group(1) + e(x["lead"]) + m.group(2), t, count=1, flags=re.S)
     t = t.replace(f'<a href="/{x["lg"]}/ceny/" class="active">', f'<a href="/{x["lg"]}/ceny/">').replace(f'<li><a href="/{x["lg"]}/magazin/">', f'<li><a href="/{x["lg"]}/magazin/" class="active">')
     boty = f'<a href="/{x["lg"]}/boty/">'
