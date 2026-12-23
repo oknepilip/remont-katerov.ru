@@ -4,7 +4,7 @@
 Словарь фраз: tools/i18n/tm.json {русская фраза: [англ., кит.]}; детали моторов: parts.txt; строки скриптов: js.json.
 Страница публикуется на языке, только если переведена целиком; ссылки на остальные ведут на русскую версию.
 Магазин — одна обзорная страница (shop.py)."""
-import re, os, sys, json, html, collections, hashlib, shutil
+import re, os, sys, json, html, collections, hashlib, shutil, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from seg import *
 from rules import RULES
@@ -170,6 +170,7 @@ def t_js(s, L):
         b2 = re.sub(r"^(images|assets|articles)/", r"/\1/", b)
         if re.match(r"/(dokumenty|marki|baza-znanij|raboty|service-|works|ceny|boty|biblioteka|magazin|hranenie)[^ ]*$", b) and not b.endswith(".json"): b2 = link(b, L)
         b2 = re.sub(r'((?:href|src)=\\?")([^"$\\<>]+)', lambda m: m.group(1) + link(m.group(2), L), b2)
+        if b == "/raboty/": b2 = f"/{NAME[L]}/raboty/"   # адрес карточки собирается в скрипте: '/raboty/' + slug
         if not CYR.search(b2): return q + b2 + q
         if b2 in JSD: return q + JSD[b2][L] + q
         o = []
@@ -319,10 +320,19 @@ def main():
     # 5) карта сайта
     s = open("sitemap.xml", encoding="utf-8").read(); s = re.sub(r"  <url><loc>" + SITE + r"/(en|zh)/.*?</url>\n", "", s)
     add = []
+    # даты изменения текста переводов — в tools/dates.json: по ним .github/scripts/indexnow.py сообщает поисковикам о страницах
+    DF = "tools/dates.json"; D8 = json.load(open(DF, encoding="utf-8")); today = datetime.date.today().isoformat(); live = set()
+    def mod(u):
+        t = open(path(u), encoding="utf-8").read(); t = LSW.sub("", t[max(t.find("<body"), 0):])
+        t = " ".join(html.unescape(re.sub("<[^>]+>", " ", re.sub(r"<(script|style|noscript|nav|footer)\b.*?</\1>", " ", t, flags=re.S))).split())
+        fp = hashlib.md5(t.encode()).hexdigest()[:12]; old = D8.get(u); live.add(u)
+        if not old or old[0] != fp: D8[u] = [fp, old[1] if old else today, today]
+        return f"<lastmod>{D8[u][2]}</lastmod>"
     for m in re.finditer(r"  <url><loc>" + SITE + r"([^<]*)</loc>(<lastmod>[^<]*</lastmod>)", s):
         for L, lg in enumerate(NAME):
-            if m.group(1) in OKP[L]: add.append(f"  <url><loc>{SITE}/{lg}{m.group(1)}</loc>{m.group(2)}<priority>0.5</priority></url>\n")
+            if m.group(1) in OKP[L]: add.append(f"  <url><loc>{SITE}/{lg}{m.group(1)}</loc>{mod(f"/{lg}{m.group(1)}")}<priority>0.5</priority></url>\n")
     open("sitemap.xml", "w", encoding="utf-8").write(s.replace("</urlset>", "".join(add) + "</urlset>"))
+    json.dump({k: D8[k] for k in sorted(D8) if k in live or not re.match("/(en|zh)/", k)}, open(DF, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print("i18n: en", len(OKP[0]), "zh", len(OKP[1]), "| без перевода:", sorted(BAD[0] | BAD[1])[:20], "| фраз без перевода на опубликованных страницах:", len(left))
     for k in list(left)[:30]: print("  нет в tm.json:", k[:160])
 def boty_js(s, L):

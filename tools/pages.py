@@ -1533,7 +1533,7 @@ for p, pr in STATIC + SITEMAP:
 open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 print("pages:", len(SITEMAP), "| works:", len(projects), "| articles:", len(ARTICLES), "| doc pages:", len(DOC_PAGES), "| sitemap urls:", len(urls))
 live = {p for p, _ in STATIC + SITEMAP}
-json.dump({k: DATES[k] for k in sorted(DATES) if k in live}, open(DATES_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+json.dump({k: DATES[k] for k in sorted(DATES) if k in live or k.startswith(("/en/", "/zh/"))}, open(DATES_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
 # ═══ 6. Английская и китайская копии (/en/, /zh/) — словарь и правила в tools/i18n ═══
 import subprocess, sys
