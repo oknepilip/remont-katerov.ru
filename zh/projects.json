@@ -760,8 +760,8 @@
 },
 {
 "tag": "电气",
-"title": "舷外机发电机",
-"sub": "舷外机发电机维修：拆解、清洁电枢和换向器、更换碳刷并装配",
+"title": "舷外机起翘电机：碳刷卡滞",
+"sub": "舷外机液压起翘电机维修：拆解、清洁电枢和换向器、更换碳刷并装配",
 "cover": "/images/photo_02.jpg",
 "media": [
 {
@@ -790,7 +790,7 @@
 }
 ],
 "thumb": "/images/thumbs/photo_02.webp",
-"slug": "generator-podvesnogo-lodochnogo-motora",
+"slug": "elektromotor-trima",
 "term": "2–3 天",
 "price": "12 000 ₽ 起"
 },

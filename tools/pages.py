@@ -155,7 +155,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/noto-serif-display-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <link rel="stylesheet" href="/assets/pages.css?v=60">
 {ld(*jsonld)}
 {METRIKA}
@@ -316,11 +316,11 @@ for p in projects:
 
 
 # старые адреса работ → новые
-for old, new in {"remont-startera": "generator-podvesnogo-lodochnogo-motora"}.items():
+for old, new in {"remont-startera": "elektromotor-trima", "generator-podvesnogo-lodochnogo-motora": "elektromotor-trima"}.items():
     open(f"raboty/{old}.html", "w", encoding="utf-8").write(f"""<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><title>Страница переехала</title><link rel="canonical" href="{SITE}/raboty/{new}.html">
 <meta http-equiv="refresh" content="0; url=/raboty/{new}.html"></head>
-<body><p>Страница переехала: <a href="/raboty/{new}.html">генератор подвесного лодочного мотора</a>.</p></body></html>
+<body><p>Страница переехала: <a href="/raboty/{new}.html">электромотор трима</a>.</p></body></html>
 """)
 
 # ═══ 2. Статьи базы знаний ═══
@@ -1168,7 +1168,7 @@ body = f"""{nav}
   <h2>Марки</h2>
   <p>Регламенты и типовые неисправности: <a href="/marki/yamaha.html">Yamaha</a>, <a href="/marki/mercury.html">Mercury</a>, <a href="/marki/suzuki.html">Suzuki</a>. Документация производителей — в <a href="/dokumenty/">каталоге документов</a>. Новые моторы Suzuki — в <a href="/magazin/">магазине</a>.</p>
   <h2>Наши работы по моторам</h2>
-  {work_links(["yamaha-300-v6-golovki-bloka", "mercury-verado-i-tohatsu", "mercury-verado-remni-i-generator", "generator-podvesnogo-lodochnogo-motora", "sezonnoe-to-podvesnyh-motorov", "zamer-kompressii", "elektronnoe-upravlenie-mercury-dts"])}
+  {work_links(["yamaha-300-v6-golovki-bloka", "mercury-verado-i-tohatsu", "mercury-verado-remni-i-generator", "elektromotor-trima", "sezonnoe-to-podvesnyh-motorov", "zamer-kompressii", "elektronnoe-upravlenie-mercury-dts"])}
   <h2>Если мотор не работает</h2>
   <p>Статьи о частых неисправностях: <a href="/baza-znanij/motor-ne-zavoditsya.html">мотор не заводится</a>, <a href="/baza-znanij/motor-glohnet.html">мотор глохнет</a>, <a href="/baza-znanij/motor-ne-nabiraet-oboroty.html">не набирает обороты</a>, <a href="/baza-znanij/svechi-lodochnogo-motora.html">свечи</a>.</p>
   {fq_html}
@@ -1574,3 +1574,12 @@ json.dump({k: DATES[k] for k in sorted(DATES) if k in live or k.startswith(("/en
 # ═══ 6. Английская и китайская копии (/en/, /zh/) — словарь и правила в tools/i18n ═══
 import subprocess, sys
 subprocess.run([sys.executable, "-B", "tools/i18n/build.py"], check=True)
+
+# прежний адрес работы (до 23.12.2026) → новый, в английской и китайской копиях
+for lg, w in (("en", "This page has moved"), ("zh", "页面已迁移")):
+    old, new = "generator-podvesnogo-lodochnogo-motora", "elektromotor-trima"
+    open(f"{lg}/raboty/{old}.html", "w", encoding="utf-8").write(f'''<!DOCTYPE html>
+<html lang="{lg}"><head><meta charset="UTF-8"><title>{w}</title><link rel="canonical" href="{SITE}/{lg}/raboty/{new}.html">
+<meta http-equiv="refresh" content="0; url=/{lg}/raboty/{new}.html"></head>
+<body><p><a href="/{lg}/raboty/{new}.html">{w}</a></p></body></html>
+''')

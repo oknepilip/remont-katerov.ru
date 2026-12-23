@@ -162,9 +162,9 @@ h1,h2,h3{text-wrap:balance}
 .acc summary::after{content:"+";font-size:28px;font-weight:400;line-height:1;transition:transform .2s}.acc details[open] summary::after{transform:rotate(45deg)}
 .acc p{margin:0 0 22px;max-width:660px;color:#3a4663}
 .q{margin:0}.q blockquote{margin:0;font:400 clamp(22px,1.9vw,27px)/1.35 var(--serif)}.q figcaption b{font-weight:500;color:var(--ink)}.q figcaption{margin-top:12px;color:var(--mid)}
-.about{display:flex;flex-wrap:wrap;gap:30px 80px}.about h2{flex:1 1 340px}.about div{flex:2 1 560px}.about p{margin:0 0 16px;max-width:760px}
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px clamp(32px,5vw,80px);align-items:center}.about img{width:100%;height:auto}.about h2.h-l{margin-bottom:22px!important}.about p{margin:0 0 16px;max-width:640px}
 @media(max-width:900px){
- .hero{min-height:760px;background:linear-gradient(180deg,#b9c3c8 80%,#0a142c 95%)}.hero-t{padding-top:96px}.hero picture img{height:58%;object-position:62% 100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);mask-image:linear-gradient(180deg,transparent,#000 34%)}.hero::after{height:120px}.hero-a .ln{display:none}.hero-b{padding-bottom:18px;gap:2px 26px}.hero-b img{width:32px;height:32px}
+ .hero-t{padding-top:96px}.hero-a .ln{display:none}.about{grid-template-columns:minmax(0,1fr)}.hero-b{padding-bottom:18px;gap:2px 26px}.hero-b img{width:32px;height:32px}
  .stage{aspect-ratio:4/3}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dirs{margin-top:34px}.dirs img{height:260px}.macro{min-height:480px}
  .jobs.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(var(--gut)*-1);padding-bottom:12px}.jobs.row>a{flex:0 0 84%;scroll-snap-align:start}
 }
@@ -200,3 +200,9 @@ main>.wt{margin-top:22px}.eq i{font-style:normal}
 @media(max-width:350px){#mainNav .logo span{font-size:13px}}
 .wt .g td:last-child{white-space:normal}
 .steps button{display:flex;flex-direction:column;justify-content:flex-start}
+/* Первый экран: судно всегда видно целиком, от носа до кормы */
+@media(max-width:1200px){.hero picture img{object-position:65% 60%}}
+@media(max-width:1000px){.hero{min-height:900px;--sea:96px;background:linear-gradient(180deg,#b9c3c8 calc(100% - 40vw),#0a142c calc(100% - 30vw))}
+ .hero picture{inset:auto 0 var(--sea) 0;height:66.8vw}.hero picture img{inset:auto;left:-11.6%;bottom:0;width:112%;max-width:none;height:auto;object-fit:fill;-webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);mask-image:linear-gradient(180deg,transparent,#000 34%)}
+ .hero::after{height:190px;background:linear-gradient(180deg,rgba(10,20,44,0),#0a142c 50%)}}
+@media(max-width:600px){.hero{min-height:760px;background:linear-gradient(180deg,#b9c3c8 calc(100% - 60vw - 60px),#0a142c calc(100% - 40vw - 60px))}.hero picture{height:72.5vw}.hero picture img{left:0;width:100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%)}}

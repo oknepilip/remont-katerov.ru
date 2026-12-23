@@ -851,10 +851,6 @@
 "Repair of an aluminium hull and its steps",
 "铝制船体与断级维修"
 ],
-"Генератор подвесного лодочного мотора": [
-"Outboard engine alternator",
-"舷外机发电机"
-],
 "Volvo Penta DPH-C: эмульсия в колонке": [
 "Volvo Penta DPH-C: emulsion in the sterndrive",
 "Volvo Penta DPH-C：尾机油乳化"
@@ -4651,10 +4647,6 @@
 "Measure the voltage at the terminals before starting and at medium rpm. If it has not risen, the engine is not charging the battery.",
 "在启动前和中等转速时测量端子电压。如果没有升高，说明发动机没有给电瓶充电。"
 ],
-"Сняли и разобрали генератор подвесного лодочного мотора.": [
-"Removed and stripped the alternator of an outboard engine.",
-"拆下并分解舷外机发电机。"
-],
 "Очистили корпус, якорь и коллектор от масла и нагара.": [
 "Cleaned the housing, armature and commutator of oil and carbon.",
 "清除壳体、电枢和换向器上的机油和积碳。"
@@ -4662,10 +4654,6 @@
 "Заменили щётки, проверили пружины и втулки.": [
 "Replaced the brushes, checked the springs and bushes.",
 "更换碳刷，检查弹簧和衬套。"
-],
-"Собрали генератор.": [
-"Reassembled the alternator.",
-"装配发电机。"
 ],
 "Проверить зарядку стоит, если аккумулятор садится на ходу, напряжение на приборах не растёт после запуска или электроника отключается на малых оборотах.": [
 "Check the charging if the battery goes flat under way, the voltage does not rise after starting or the electronics cut out at low rpm.",
@@ -21302,5 +21290,49 @@
 "Оборудование": [
 "Equipment",
 "设备"
+],
+"Электромотор трима: залипли щётки": [
+"Trim motor: sticking brushes",
+"舷外机起翘电机：碳刷卡滞"
+],
+"Ремонт электромотора гидроподъёма (трима) подвесного мотора: разборка, чистка якоря и коллектора, замена щёток и сборка": [
+"Repair of an outboard power trim electric motor: stripping, cleaning the armature and commutator, replacing brushes and reassembly",
+"舷外机液压起翘电机维修：拆解、清洁电枢和换向器、更换碳刷并装配"
+],
+"{0}Электромотор трима: залипли щётки{1} — Ремонт электромотора гидроподъёма (трима) подвесного мотора: разборка, чистка якоря и коллектора, замена щёток и сборка": [
+"{0}Trim motor: sticking brushes{1} — Repair of an outboard power trim electric motor: stripping, cleaning the armature and commutator, replacing brushes and reassembly",
+"{0}舷外机起翘电机：碳刷卡滞{1} — 舷外机液压起翘电机维修：拆解、清洁电枢和换向器、更换碳刷并装配"
+],
+"Сняли и разобрали электромотор трима подвесного лодочного мотора.": [
+"Removed and stripped the electric motor of an outboard’s power trim.",
+"拆下并分解舷外机的起翘电机。"
+],
+"Нашли причину: щётки залипли в держателях и не прижимались к коллектору.": [
+"Found the cause: the brushes had stuck in their holders and were not pressing on the commutator.",
+"查明原因：碳刷卡在刷架内，无法压紧换向器。"
+],
+"Собрали электромотор.": [
+"Reassembled the motor.",
+"装配电机。"
+],
+"Трим поднимает и опускает подвесной мотор. Проверить его электромотор стоит, если при нажатии на кнопку слышен щелчок реле, а мотор не двигается, трим срабатывает через раз или заметно медленнее обычного.": [
+"Power trim raises and lowers the outboard. Have its electric motor checked if pressing the button gives a relay click but the outboard does not move, or if the trim works only now and then or noticeably slower than usual.",
+"起翘装置用于升降舷外机。如果按下按钮只听到继电器咔嗒声而舷外机不动、起翘时好时坏或明显变慢，应检查其电机。"
+],
+"Начинаем с электрики: аккумулятор, предохранитель, реле, провода и напряжение на самом электромоторе. Если питание приходит, а он не крутится, снимаем и разбираем его. Щётки должны свободно ходить в держателях, пружины — прижимать их к коллектору. Масло и вода внутри корпуса указывают на изношенное уплотнение, поэтому меняем и его.": [
+"We start with the electrics: battery, fuse, relay, wiring and the voltage at the motor itself. If power arrives but it does not turn, we remove and strip it. The brushes must move freely in their holders, and the springs must press them against the commutator. Oil and water inside the housing point to a worn seal, so we replace that too.",
+"先检查电路：电瓶、保险丝、继电器、导线以及电机端电压。如果有电而电机不转，则拆下分解。碳刷应在刷架内活动自如，弹簧应将其压紧在换向器上。壳体内有机油和水说明密封件磨损，一并更换。"
+],
+"Как понять, что дело в щётках, а не в насосе трима?": [
+"How can I tell it is the brushes and not the trim pump?",
+"如何判断是碳刷而不是起翘油泵的问题？"
+],
+"Если электромотор крутится и слышно, как он работает, а мотор стоит на месте, ищем причину в гидравлике: жидкость, воздух, насос. Если реле щёлкает, питание на электромотор приходит, а он молчит, вероятная причина — щётки.": [
+"If the electric motor turns and you can hear it running but the outboard stays put, we look for the cause in the hydraulics: fluid, air or the pump. If the relay clicks and power reaches the motor but it stays silent, the brushes are the likely cause.",
+"如果能听到电机转动而舷外机不动，原因在液压部分：油液、空气或油泵。如果继电器有咔嗒声、电机有电却不转，很可能是碳刷的问题。"
+],
+"Корабль у красного маяка": [
+"A ship passing a red lighthouse",
+"驶过红色灯塔的舰艇"
 ]
 }

@@ -760,8 +760,8 @@
 },
 {
 "tag": "ELECTRICS",
-"title": "Outboard engine alternator",
-"sub": "Repair of an outboard alternator: stripping, cleaning the armature and commutator, replacing brushes and reassembly",
+"title": "Trim motor: sticking brushes",
+"sub": "Repair of an outboard power trim electric motor: stripping, cleaning the armature and commutator, replacing brushes and reassembly",
 "cover": "/images/photo_02.jpg",
 "media": [
 {
@@ -790,7 +790,7 @@
 }
 ],
 "thumb": "/images/thumbs/photo_02.webp",
-"slug": "generator-podvesnogo-lodochnogo-motora",
+"slug": "elektromotor-trima",
 "term": "2–3 days",
 "price": "from 12 000 ₽"
 },

@@ -265,7 +265,7 @@
 "2026-12-23"
 ],
 "/boty/kibermehanik/": [
-"659980bae6f5",
+"f2c34cc770ba",
 "2026-12-23",
 "2026-12-23"
 ],
@@ -1324,13 +1324,13 @@
 "2026-12-23",
 "2026-12-23"
 ],
-"/en/raboty/elektronnoe-upravlenie-mercury-dts.html": [
-"75c0445a36e4",
+"/en/raboty/elektromotor-trima.html": [
+"997b6cecf6c2",
 "2026-12-23",
 "2026-12-23"
 ],
-"/en/raboty/generator-podvesnogo-lodochnogo-motora.html": [
-"68c4c6ff1a9d",
+"/en/raboty/elektronnoe-upravlenie-mercury-dts.html": [
+"75c0445a36e4",
 "2026-12-23",
 "2026-12-23"
 ],
@@ -1450,7 +1450,7 @@
 "2026-12-23"
 ],
 "/en/raboty/vyklyuchateli-massy.html": [
-"9c071093e3d2",
+"62eddb779016",
 "2026-12-23",
 "2026-12-23"
 ],
@@ -1475,7 +1475,7 @@
 "2026-12-23"
 ],
 "/en/remont-lodochnyh-motorov/": [
-"c60f77cb7044",
+"dca2807812c6",
 "2026-12-23",
 "2026-12-23"
 ],
@@ -1485,7 +1485,7 @@
 "2026-12-23"
 ],
 "/en/service-elektrika.html": [
-"ba7054e75553",
+"4c0c87de2916",
 "2026-12-23",
 "2026-12-23"
 ],
@@ -1535,7 +1535,7 @@
 "2026-12-23"
 ],
 "/en/works.html": [
-"7718af3189ef",
+"b1bd94512fce",
 "2026-12-23",
 "2026-12-23"
 ],
@@ -1904,14 +1904,14 @@
 "2026-12-03",
 "2026-12-23"
 ],
+"/raboty/elektromotor-trima.html": [
+"27d5ab36aa60",
+"2026-12-23",
+"2026-12-23"
+],
 "/raboty/elektronnoe-upravlenie-mercury-dts.html": [
 "db24b31fac5d",
 "2026-12-07",
-"2026-12-23"
-],
-"/raboty/generator-podvesnogo-lodochnogo-motora.html": [
-"5219c1ca0ba5",
-"2026-12-03",
 "2026-12-23"
 ],
 "/raboty/generator-whisper-power.html": [
@@ -2030,7 +2030,7 @@
 "2026-12-23"
 ],
 "/raboty/vyklyuchateli-massy.html": [
-"a2e9d7ecd752",
+"0c0adfa693d1",
 "2026-12-03",
 "2026-12-23"
 ],
@@ -2055,7 +2055,7 @@
 "2026-12-23"
 ],
 "/remont-lodochnyh-motorov/": [
-"09cc0358f129",
+"28b50a94d222",
 "2026-12-13",
 "2026-12-23"
 ],
@@ -2065,7 +2065,7 @@
 "2026-12-23"
 ],
 "/service-elektrika.html": [
-"e585470b3ec5",
+"411de8755ff7",
 "2026-04-07",
 "2026-12-23"
 ],
@@ -2115,7 +2115,7 @@
 "2026-12-23"
 ],
 "/works.html": [
-"bf97e5267086",
+"4a55d5663dbd",
 "2026-04-07",
 "2026-12-23"
 ],
@@ -2829,13 +2829,13 @@
 "2026-12-23",
 "2026-12-23"
 ],
-"/zh/raboty/elektronnoe-upravlenie-mercury-dts.html": [
-"6b0a45799680",
+"/zh/raboty/elektromotor-trima.html": [
+"4b923851b5a3",
 "2026-12-23",
 "2026-12-23"
 ],
-"/zh/raboty/generator-podvesnogo-lodochnogo-motora.html": [
-"34c07ed2c0c0",
+"/zh/raboty/elektronnoe-upravlenie-mercury-dts.html": [
+"6b0a45799680",
 "2026-12-23",
 "2026-12-23"
 ],
@@ -2955,7 +2955,7 @@
 "2026-12-23"
 ],
 "/zh/raboty/vyklyuchateli-massy.html": [
-"eb15c5141552",
+"2f9a8a93eab6",
 "2026-12-23",
 "2026-12-23"
 ],
@@ -2980,7 +2980,7 @@
 "2026-12-23"
 ],
 "/zh/remont-lodochnyh-motorov/": [
-"61011ae1764b",
+"804fa322f0c9",
 "2026-12-23",
 "2026-12-23"
 ],
@@ -2990,7 +2990,7 @@
 "2026-12-23"
 ],
 "/zh/service-elektrika.html": [
-"ad8d79d7e215",
+"16ec1cf06966",
 "2026-12-23",
 "2026-12-23"
 ],
@@ -3040,7 +3040,7 @@
 "2026-12-23"
 ],
 "/zh/works.html": [
-"b19931161ee8",
+"74c9b8f60bac",
 "2026-12-23",
 "2026-12-23"
 ]
