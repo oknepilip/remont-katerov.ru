@@ -88,6 +88,15 @@
     return { brand: b[1], hits: m.hits, want: WG.test(t) ? 'w' : /редуктор|ног/.test(t) ? 'g' : 'o' };
   }
   function brand(text) { var t = norm(text), b = BR.filter(function (x) { return x[0].test(t); })[0]; return b ? b[1] : ''; }
-  var api = { spec: spec, brand: brand, build: build, search: search, parts: parts, tokens: tokens, KIND: KIND, OK: 0.58 };
+  // вопрос о поломке: «глохнет на ходу ямаха 40» — ищем причину, а не детали
+  var SICK = { 'старт': 1, 'стартер': 1, 'глохнет': 1, 'греется': 1, 'струйка': 1, 'троит': 1, 'вибрация': 1, 'стук': 1, 'дым': 1, 'обороты': 1, 'тяга': 1 };
+  function clean(text) { var t = norm(text), b = BR.filter(function (x) { return x[0].test(t); })[0]; return b ? strip(t, b).replace(/[a-zа-я]{0,4}-?\d+(?:[.,]\d+)?[a-zа-я]*/g, ' ') : text; }
+  function sick(text) { return tokens(clean(text)).some(function (x) { return SICK[x]; }); }
+  function model(text) { // «ямаха 40» → ['Yamaha', '40']
+    var t = norm(text), b = BR.filter(function (x) { return x[0].test(t); })[0]; if (!b) return null;
+    var m = (strip(t, b).replace(/[фдбесахтмнвклр](?=[фдбесахтмнвклр]?\s?\d)/g, function (c) { return LAT[c]; }).match(b[1] === 'Mercury Diesel' ? /(qsd\s*)?\d[.,]\d(\s*e[is])?(\s*\d{3})?/ : /[a-z]{0,4}-?\d+(?:[.,]\d+)?[a-z]*/) || [''])[0].trim().toUpperCase();
+    return [b[1], /^[24][TX]$/.test(m) ? '' : m];
+  }
+  var api = { spec: spec, brand: brand, clean: clean, sick: sick, model: model, build: build, search: search, parts: parts, tokens: tokens, KIND: KIND, OK: 0.58 };
   if (typeof module !== 'undefined') module.exports = api; else root.Kiber = api;
 })(this);
