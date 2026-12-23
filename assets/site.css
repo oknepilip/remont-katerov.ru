@@ -41,7 +41,7 @@ h1,h2,h3{text-wrap:balance}
 .nav-services-drop li{break-inside:avoid}.nav-services-drop a{display:block;padding:9px 0;line-height:1.35}
 .nav-services-drop a:hover{text-decoration:underline!important;text-underline-offset:5px}
 .nav-cta-li{display:none}
-.nav-tel{font-weight:600;white-space:nowrap}
+.nav-ct{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;white-space:nowrap}.nav-ct a{padding:3px 0}.nav-tel{font-weight:600}.nav-mail{font-size:15px}.nav-ct a:hover{text-decoration:underline!important;text-underline-offset:4px}
 .lang-sw{display:flex;gap:4px}.lang-sw a{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:44px;color:inherit}
 .lang-sw a.on{display:none}.lang-sw a:hover{text-decoration:underline!important}
 .nav-burger{display:none;align-items:center;min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:22px;background:transparent;color:inherit;font:500 16px/1 var(--sans);cursor:pointer}
@@ -54,8 +54,8 @@ h1,h2,h3{text-wrap:balance}
 #mainNav.scrolled .logo img{background:#fff}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#mainNav.scrolled{background:rgba(6,12,30,.9)}}
 @media(max-width:1240px){#mainNav{gap:20px}.nav-links{gap:20px}.nav-links>li>a,.nav-services-trigger{font-size:15px}}
-@media(max-width:1080px){
- .nav-burger{display:inline-flex;order:4}.nav-tel{display:none}
+@media(max-width:1200px){
+ .nav-burger{display:inline-flex;order:4}.nav-ct{display:none}
  #mainNav{min-height:68px;gap:12px}
  .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100dvh - 68px);overflow-y:auto;padding:10px var(--gut) 90px;background:var(--navy);color:#fff}
  .nav-links.open{display:flex}
@@ -213,3 +213,13 @@ main>.wt{margin-top:22px}.eq i{font-style:normal}
  .hero::after{height:190px;background:linear-gradient(180deg,rgba(10,20,44,0),#0a142c 50%)}}
 @media(max-width:600px){.hero{min-height:760px;background:linear-gradient(180deg,#b9c3c8 calc(100% - 60vw - 60px),#0a142c calc(100% - 40vw - 60px))}.hero picture{height:72.5vw}.hero picture img{left:0;width:100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%)}}
 @media(max-width:400px){#mainNav:has(.nav-links.open) .lang-sw{display:none}}
+/* языки флагами */
+.lang-sw a{min-width:44px}.lang-sw img{width:30px;height:20px;box-shadow:0 0 0 1px rgba(14,26,56,.28)}.lang-sw a:hover img{box-shadow:0 0 0 2px var(--orange)}
+#mainNav.scrolled .lang-sw img{box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+@media(max-width:480px){.lang-sw a{min-width:33px}.lang-sw img{width:26px;height:17px}}
+/* логотип крупнее */
+#mainNav{padding-top:6px;padding-bottom:6px}#mainNav .logo img{width:62px;height:62px}#mainNav .logo{font-size:18px}
+@media(max-width:1200px){#mainNav .logo img{width:56px;height:56px}}
+@media(max-width:480px){#mainNav{padding-left:12px;padding-right:12px;gap:6px}#mainNav .logo{gap:7px}#mainNav .logo span{font-size:14px}.nav-burger{padding:0 11px}}
+@media(max-width:350px){#mainNav .logo img{width:48px;height:48px}#mainNav .logo span{font-size:12px}.lang-sw a{min-width:28px}.lang-sw img{width:23px;height:15px}.nav-burger{padding:0 9px;font-size:14px}}
+.call-mail{display:table;padding:6px 0;margin-bottom:14px;font-size:clamp(19px,1.8vw,24px);color:inherit;text-underline-offset:6px}

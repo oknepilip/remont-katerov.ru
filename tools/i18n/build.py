@@ -202,7 +202,7 @@ def flags(u, cur):
         ok = f == "ru" or u in OKP[LANGS[f]]
         x = u if f == "ru" else f"/{f}{u}" if ok else f"/{f}/magazin/" if u.startswith("/magazin/") else f"/{f}/"
         c = ' class="on" aria-current="true"' if f == cur else ""
-        o.append(f'<a href="{x}"{c} lang="{h}" hreflang="{h}" title="{n}">{dict(ru="RU", en="EN", zh="中文")[f]}</a>')
+        o.append(f'<a href="{x}"{c} lang="{h}" hreflang="{h}" aria-label="{n}" title="{n}"><img src="/assets/flags/{f}.svg" width="30" height="20" alt=""></a>')
     return f'<div class="lang-sw" role="group" aria-label="{dict(ru="Язык сайта / Language", en="Site language", zh="网站语言")[cur]}">\n    ' + "\n    ".join(o) + "\n  </div>"
 LSW = re.compile(r'<div class="lang-sw".*?</div>', re.S)
 def head(t, u, own):

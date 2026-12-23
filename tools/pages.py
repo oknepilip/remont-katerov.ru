@@ -107,6 +107,7 @@ CALL = f"""<section class="call" id="kontakty">
   <h2 class="h-xl">Расскажите, что с&nbsp;судном</h2>
   <p>Напишите тип судна, марку мотора и что случилось. Фото и видео можно прикрепить прямо в чате.</p>
   <a class="call-phone" href="tel:{PHONE}">{PHONE_TXT}</a>
+  <a class="call-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>
   <!--form-->
   <div class="call-pl">
     <div><b>Порт «Морской фасад»</b><span>Проспект Крузенштерна, 18. Мастерская и хранение. <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">На карте</a></span></div>
@@ -114,7 +115,7 @@ CALL = f"""<section class="call" id="kontakty">
   </div>
   <p class="small">Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее. По договорённости работаем в других регионах и за рубежом.</p>
   <p class="small">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
-  <p class="call-links"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2ГИС</a></p>
+  <p class="call-links"><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2ГИС</a></p>
 </div></div>
 </section>"""
 def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority="0.6", home=False, head="", acts="", form="", adds=""):
@@ -155,7 +156,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/noto-serif-display-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=12">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 <link rel="stylesheet" href="/assets/pages.css?v=61">
 {ld(*jsonld)}
 {METRIKA}
