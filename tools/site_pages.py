@@ -50,6 +50,7 @@ def build(g):
             b += f'<h2 class="h-l">{c}</h2>\n<ol class="prc">' + "".join(f"<li><b>{e(x)}</b><span>{e(y)}</span><em>{e(z)}</em></li>" for x, y, z in d["steps"]) + "</ol>\n"
             if d["eq"]:
                 b += '<h2 class="h-l">Оборудование</h2>\n<div class="eq">' + "".join(f'<div><b>{e(x)}</b><p>{e(y)}</p><span>{", ".join(f"<i>{e(s)}</i>" for s in z)}</span></div>' for x, y, z in d["eq"]) + "</div>\n"
+        if k in ("diagnostika", "mechanika"): b += '<p class="ru-only">Прибор уже показывает код? Посмотрите, что он значит: <a href="/kody-oshibok/">коды ошибок по маркам</a>.</p>\n'
         ps = [BY[s] for s in SVC_PICK.get(k, [])] or [p for p in P if p["tag"] in SVC_TAGS.get(k, []) and pic(p)][:3]
         if ps: b += '<div class="sec-h sec-g"><h2 class="h-l">Наши работы</h2><a class="ln" href="/works.html">Все работы с ценами</a></div>\n<div class="jobs all">' + "".join(job(p) for p in ps) + "</div>\n"
         for x in d["extra"]: b += re.sub(r"</?section>", "", x).replace("<h2>", '<h2 class="h-l">').replace(" · ", ", ") + "\n"
@@ -101,7 +102,7 @@ def build(g):
     <a href="/service-korpus.html"><img src="/images/v3/hull.webp" alt="" loading="lazy"><h3>Корпус</h3><p>Восстановление конструкций, антикоррозионная защита, правка деформаций, замена листов обшивки.</p></a>
     <a href="/service-elektrika.html"><img src="/images/v3/elec.webp" alt="" loading="lazy"><h3>Электрика</h3><p>Диагностика и ремонт электросистем, генераторов, распределительных щитов, навигационного оборудования.</p></a>
   </div>
-  <div class="more"><span>Ещё делаем:</span><a href="/service-diagnostika.html">Диагностика</a><a href="/obsluzhivanie-lodochnyh-motorov/">Обслуживание моторов</a><a href="/service-interer.html">Интерьер</a><a href="/service-proektirovanie.html">Проектирование</a><a href="/service-upravlenie.html">Управление проектом</a><a href="/service-zapchasti.html">Оборудование и поставки</a><a href="/hranenie/">Хранение</a><a href="/termousadochnaya-plenka/">Упаковка в плёнку</a><a href="/poshiv-tentov-i-chehlov/">Тенты и чехлы</a><a href="/podbor-personala/">Подбор персонала</a><a href="/organizaciyam/">Организациям</a></div>
+  <div class="more"><span>Ещё делаем:</span><a href="/service-diagnostika.html">Диагностика</a><a href="/obsluzhivanie-lodochnyh-motorov/">Обслуживание моторов</a><a href="/remont-webasto/">Ремонт отопителей</a><a href="/service-interer.html">Интерьер</a><a href="/service-proektirovanie.html">Проектирование</a><a href="/service-upravlenie.html">Управление проектом</a><a href="/service-zapchasti.html">Оборудование и поставки</a><a href="/hranenie/">Хранение</a><a href="/termousadochnaya-plenka/">Упаковка в плёнку</a><a href="/poshiv-tentov-i-chehlov/">Тенты и чехлы</a><a href="/podbor-personala/">Подбор персонала</a><a href="/organizaciyam/">Организациям</a></div>
 </section>
 <section class="macro"><img src="/images/v3/macro.webp" alt="" loading="lazy"><div class="wrap"><h2 class="h-xl">Сначала разбираем и&nbsp;смотрим, потом называем цену</h2><p>Головка блока Yamaha 300 на дефектации. Объём работ и сумму согласуем до начала ремонта.</p></div></section>
 <section class="sec wrap" id="raboty">

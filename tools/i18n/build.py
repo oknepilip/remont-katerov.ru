@@ -199,6 +199,17 @@ def no_hub(o):
             x["itemListElement"] = [i for i in x["itemListElement"] if i.get("item") != SITE + HUB]
             for n, i in enumerate(x["itemListElement"]): i["position"] = n + 1
     return o
+RUO = re.compile(r'<(\w+)\b[^>]*\bclass="[^"]*\bru-only\b[^"]*"[^>]*>')
+def no_ru(t):
+    """Куски с классом ru-only есть только на русском: из переводов убираем целиком."""
+    while m := RUO.search(t):
+        n = 1
+        for x in re.finditer(rf"<(/?){m[1]}\b[^>]*>", t[m.end():]):
+            n += -1 if x[1] else 1
+            if not n: break
+        assert not n, t[m.start():m.start() + 200]
+        t = t[:m.start()] + t[m.end() + x.end():]
+    return t
 def path(u): return u.lstrip("/") + ("index.html" if u.endswith("/") else "")
 WORD = {0: re.compile(r"[a-z0-9][a-z0-9.+-]*"), 1: re.compile(r"[a-z0-9][a-z0-9.+-]*|[\u4e00-\u9fff]+")}
 def alts(u):
@@ -289,9 +300,9 @@ def t_json(o, L):
 
 urls = [u.replace(SITE, "") for u in re.findall("<loc>(.*?)</loc>", open("sitemap.xml", encoding="utf-8").read())]
 RU = [u for u in urls if not re.match("/(en|zh)/", u)]
-PAGES = [u for u in RU if not u.startswith("/magazin/")]
+PAGES = [u for u in RU if not u.startswith(("/magazin/", "/kody-oshibok/"))]   # коды ошибок — только на русском
 SRC = {u: open(path(u), encoding="utf-8").read() for u in PAGES}
-for u in PAGES: SRC[u] = re.sub(r"<!--i18n-->.*?<!--/i18n-->\n?", "", SRC[u], flags=re.S)
+for u in PAGES: SRC[u] = no_ru(re.sub(r"<!--i18n-->.*?<!--/i18n-->\n?", "", SRC[u], flags=re.S))
 BODY = [{}, {}]
 def main():
     global CUR

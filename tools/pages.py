@@ -12,6 +12,7 @@ import os, re, json, html, sys, datetime, collections, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brands_content as B
 import works_text as WT
+import kody
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://remontkaterov.ru"
@@ -76,7 +77,7 @@ SITE_NAV = open("tools/site_nav.html", encoding="utf-8").read()
 SITE_FOOTER = open('tools/site_footer.html', encoding='utf-8').read()
 SITE_MODALS = open("tools/site_modals.html", encoding="utf-8").read()
 SECTIONS = [("/boty/", "Инструменты", "/boty/"), ("/raboty/", "Наши работы", "/works.html"), ("/biblioteka/", "Библиотека", "/biblioteka/"), ("/baza-znanij/", "Библиотека", "/biblioteka/"),
-            ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/termousadochnaya-plenka/", "Услуги", None), ("/poshiv-tentov-i-chehlov/", "Услуги", None), ("/podbor-personala/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None), ("/remont-lodochnyh-motorov/", "Услуги", None), ("/obsluzhivanie-lodochnyh-motorov/", "Услуги", None), ("/svarka-alyuminievyh-katerov/", "Услуги", None), ("/pokraska-alyuminievyh-katerov/", "Услуги", None), ("/peskostruj-korpusa/", "Услуги", None)]
+            ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/termousadochnaya-plenka/", "Услуги", None), ("/poshiv-tentov-i-chehlov/", "Услуги", None), ("/podbor-personala/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None), ("/remont-lodochnyh-motorov/", "Услуги", None), ("/obsluzhivanie-lodochnyh-motorov/", "Услуги", None), ("/svarka-alyuminievyh-katerov/", "Услуги", None), ("/pokraska-alyuminievyh-katerov/", "Услуги", None), ("/peskostruj-korpusa/", "Услуги", None), ("/remont-webasto/", "Услуги", None), ("/kody-oshibok/", "Инструменты", "/boty/")]
 def hero_split(body):
     m = re.search(r"<h1>(.*?)</h1>", body, re.S)
     if not m: return None, None, None, body
@@ -157,7 +158,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/noto-serif-display-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=13">
-<link rel="stylesheet" href="/assets/pages.css?v=65">
+<link rel="stylesheet" href="/assets/pages.css?v=66">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -585,6 +586,8 @@ for slug, b in B.BRANDS.items():
     docs_html = f'<div class="box"><h2>Документация {e(b["name"])}</h2><p>В библиотеке мастерской — {dcount} документов по {e(b["name"])}: руководства по эксплуатации и ремонту, каталоги деталей. <a href="{dk}">Найти документ по модели →</a></p></div>' if dk else ""
     if os.path.exists(f"boty/rashodniki-{slug}.html"):
         docs_html += f'<div class="box"><h2>Расходники {e(b["name"])}</h2><p>Номера фильтров, свечей и других деталей для ТО по каталогам производителя. <a href="/boty/rashodniki-{slug}.html">Таблица по моделям →</a></p></div>'
+    if b["name"] in kody.URL:
+        docs_html += f'<section class="box ru-only"><h2>{e(kody.TITLE[b["name"]])}</h2><p>Что значит каждый и что проверить самому. <a href="{kody.URL[b["name"]]}">Открыть таблицу →</a></p></section>'
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in b["faq"])
     other = " · ".join(f'<a href="/marki/{s}.html">{e(x["name"])}</a>' for s, x in B.BRANDS.items() if s != slug)
     nav, cl = crumbs([("Марки", None), (b["name"], None)])
@@ -687,6 +690,7 @@ for s, m in sorted(ARTICLES, key=lambda x: SEC_ORDER.get(x[1].get("cat", "").spl
 cards.append(lib_card("/dokumenty/", "ДОКУМЕНТАЦИЯ", f"Каталог документации — {len(docs)} документов", "Руководства по эксплуатации и ремонту, каталоги деталей, сервисные бюллетени. Поиск по модели.", "outboard inboard", " lc-dark lc-catalog").replace("Читать →", "Открыть каталог →"))
 for s, b in B.BRANDS.items():
     cards.append(lib_card(f"/marki/{s}.html", "МАРКИ", f'{b["name"]}: ремонт и ТО', "Что делаем с моторами марки, регламент обслуживания, оригинальные и неоригинальные запчасти.", ("inboard" if s in ("yanmar", "nanni", "man") else "outboard inboard" if s == "volvo-penta" else "outboard"), brands=MARKI_BRAND[s]))
+cards.append(lib_card("/kody-oshibok/", "ДИАГНОСТИКА", "Коды ошибок по маркам", "Что значит код на приборе или пульте и что проверить самому: моторы, отопители, генераторы, кондиционеры.", "outboard inboard electric", " ru-only", brands="|".join(k for k in MOTORS if k in kody.URL), keys="ошибка код неисправности лампа сигнал зуммер " + " ".join(kody.URL)).replace("Читать →", "Открыть →"))
 present = {c.split('data-sec="')[1].split('"')[0] for c in cards}
 def chk(name, val, label): return f'<label class="fc"><input type="checkbox" name="{name}" value="{val}"><span>{label}</span></label>'
 filters = f"""<aside class="filters" id="filters">
@@ -1172,7 +1176,7 @@ body = f"""{nav}
   <h2>Наши работы по моторам</h2>
   {work_links(["yamaha-300-v6-golovki-bloka", "mercury-verado-i-tohatsu", "mercury-verado-remni-i-generator", "elektromotor-trima", "sezonnoe-to-podvesnyh-motorov", "zamer-kompressii", "elektronnoe-upravlenie-mercury-dts"])}
   <h2>Если мотор не работает</h2>
-  <p>Статьи о частых неисправностях: <a href="/baza-znanij/motor-ne-zavoditsya.html">мотор не заводится</a>, <a href="/baza-znanij/motor-glohnet.html">мотор глохнет</a>, <a href="/baza-znanij/motor-ne-nabiraet-oboroty.html">не набирает обороты</a>, <a href="/baza-znanij/svechi-lodochnogo-motora.html">свечи</a>.</p>
+  <p>Статьи о частых неисправностях: <a href="/baza-znanij/motor-ne-zavoditsya.html">мотор не заводится</a>, <a href="/baza-znanij/motor-glohnet.html">мотор глохнет</a>, <a href="/baza-znanij/motor-ne-nabiraet-oboroty.html">не набирает обороты</a>, <a href="/baza-znanij/svechi-lodochnogo-motora.html">свечи</a>.<span class="ru-only"> Прибор показывает код — <a href="/kody-oshibok/">расшифровка по маркам</a>.</span></p>
   {fq_html}
   {REVIEWS}
   <div class="lead-form" data-type="motor_repair" data-topic="Ремонт лодочного мотора" data-title="Заявка на ремонт"></div>
@@ -1268,6 +1272,60 @@ def tent_page():
     page("/poshiv-tentov-i-chehlov/index.html", "Пошив тентов и чехлов для катеров, яхт и лодок в Санкт-Петербурге", "Шьём ходовые и стояночные тенты, чехлы для хранения и перевозки, чехлы на мотор и консоль по размерам судна. Замер, выбор ткани, подгонка на месте. Санкт-Петербург.", body, [cl, svc_ld("Пошив тентов и чехлов для катеров и яхт", "/poshiv-tentov-i-chehlov/"), fq_ld], priority="0.8")
     SITEMAP[-1] = ("/poshiv-tentov-i-chehlov/", "0.8")
 tent_page()
+
+# ═══ Ремонт отопителей ═══
+def heat_page():
+    nav, cl = crumbs([("Услуги", None), ("Ремонт отопителей", None)])
+    fq_html, fq_ld = faq_block([
+      ("Сколько стоит ремонт Webasto?", "Работа от 3 000 ₽ за нормо-час, запчасти отдельно. Точную сумму называем, когда нашли причину, до начала ремонта."),
+      ("Можно ли починить отопитель, не снимая его с катера?", "Питание, топливо, пульт и выхлоп проверяем на месте. Чтобы почистить камеру сгорания, отопитель снимают."),
+      ("Стоит ли чинить старый отопитель?", "Свечу, сетку, прокладки, насос и вентилятор меняют по отдельности. Если прогорел теплообменник или вышел из строя блок управления, сравним цену ремонта с ценой нового отопителя."),
+      ("Как часто обслуживать отопитель?", "Раз в месяц, даже летом, включайте его на 10 минут. Перед сезоном проверяйте топливо, трубы и разъёмы. Webasto Thermo Top Evo и Thermo Pro 90 полностью проверяют раз в 2 года."),
+      ("Можно ли спать с включённым отопителем?", "Можно, если выхлоп герметичен по всей длине, а в каюте висит исправный датчик угарного газа."),
+    ])
+    own = "".join(f'<li><a href="/boty/kibermehanik/#{i}">{t}</a></li>' for i, t in (("wb-start", "Webasto не запускается"), ("cn-start", "Китайская автономка не запускается"), ("wb-smoke", "Отопитель дымит"), ("wb-weak", "Отопитель плохо греет"), ("wb-reset", "Как сбросить блокировку Webasto"), ("wb-remove", "Как снять отопитель с катера")))
+    body = f"""{nav}
+<article class="text">
+  <h1>Ремонт Webasto и&nbsp;других отопителей</h1>
+  <p class="lead">Чиним воздушные и жидкостные отопители на катерах и яхтах: Webasto, Eberspächer, Планар, Бинар и китайские автономки. Сначала находим причину, потом называем цену.</p>
+  {price_table([("Нормо-час работы механика", "от 3 000 ₽"), ("Свеча, сетка, прокладки, насос и другие детали", "отдельно, по смете"), ("Выезд к судну по Санкт-Петербургу и Ленинградской области", "по договорённости")])}
+  <p>Проверку отопителя считаем отдельно. Её цену называем заранее: она зависит от модели и от того, как отопитель стоит на судне.</p>
+  <h2>С чем обращаются</h2>
+  <ul>
+    <li><b>Не запускается или гаснет.</b> Чаще всего дело в топливе, просевшем напряжении, свече или забитом выхлопе.</li>
+    <li><b>Дымит или пахнет выхлопом.</b> Выключите отопитель и не включайте до проверки: в выхлопе есть угарный газ.</li>
+    <li><b>Греет слабо.</b> Закрыты решётки, в контуре воздух или камера сгорания заросла сажей.</li>
+    <li><b>Показывает ошибку или заблокировался.</b> Блокировку снимаем после того, как нашли причину, иначе отопитель остановится снова.</li>
+  </ul>
+  <p class="ru-only">На пульте код? Посмотрите, что он значит: <a href="/kody-oshibok/webasto/">Webasto</a>, <a href="/kody-oshibok/eberspacher/">Eberspächer</a>, <a href="/kody-oshibok/planar/">Планар</a>, <a href="/kody-oshibok/binar/">Бинар</a>, <a href="/kody-oshibok/kitajskaya-avtonomka/">китайская автономка</a>.</p>
+  <h2>Что делаем</h2>
+  <ul>
+    <li>Читаем код и измеряем напряжение у отопителя в момент запуска.</li>
+    <li>Проверяем свечу накала, вентилятор, топливный насос и датчики, неисправное меняем.</li>
+    <li>Чистим камеру сгорания и теплообменник от сажи, ставим новую сетку и прокладки.</li>
+    <li>Проверяем топливо от бака до отопителя: заборник, фильтр, шланги, хомуты.</li>
+    <li>Осматриваем выхлоп по всей длине: стыки, хомуты, теплоизоляцию, выход через борт.</li>
+    <li>У жидкостных отопителей проверяем антифриз и циркуляционный насос, выпускаем воздух из контура.</li>
+  </ul>
+  <h2>Как работаем</h2>
+  <ol>
+    <li>Вы пишете модель отопителя, код на пульте и что происходит. Модель указана на табличке на корпусе.</li>
+    <li>Проверяем отопитель на судне или снимаем и везём в мастерскую.</li>
+    <li>Называем причину, цену и срок. Ремонтируем после вашего согласия.</li>
+    <li>Ставим отопитель на место, запускаем и проверяем в работе. Выдаём акт и письменную гарантию.</li>
+  </ol>
+  <section class="ru-only"><h2>Проверьте сами</h2>
+  <p>Часть неисправностей можно найти за десять минут без разборки. Кибермеханик подскажет, с чего начать:</p>
+  <ul>{own}</ul></section>
+  {fq_html}
+  <div class="lead-form" data-type="heater" data-topic="Ремонт отопителя" data-title="Заявка на ремонт отопителя" data-motor-label="Марка и модель отопителя" data-placeholder="Код на пульте и что происходит"></div>
+  {CONTACT_BOX}
+</article>"""
+    page("/remont-webasto/index.html", "Ремонт Webasto и других отопителей на катерах и яхтах в Санкт-Петербурге",
+         "Ремонт воздушных и жидкостных отопителей на катерах и яхтах: Webasto, Eberspächer, Планар, Бинар, китайские автономки. Не запускается, дымит, показывает ошибку. Санкт-Петербург и область.",
+         body, [cl, svc_ld("Ремонт отопителей на катерах и яхтах", "/remont-webasto/"), fq_ld], priority="0.8")
+    SITEMAP[-1] = ("/remont-webasto/", "0.8")
+heat_page()
 
 def landing(slug, crumb, h1, lead, prices, sections, works, arts, faq, title, desc, topic):
     nav, cl = crumbs([("Услуги", "/service-korpus.html"), (crumb, None)])
@@ -1542,6 +1600,7 @@ for br in RASH["brands"]:
     what = ", ".join(c.lower() for c, _ in ncat.most_common(5))
     nav, cl = crumbs([("Инструменты", "/boty/"), (f"Расходники {bname}", None)])
     mk_link = f' Ремонт и обслуживание — на странице <a href="/marki/{bslug}.html">{e(bname)}</a>.' if bslug in B.BRANDS else ""
+    if bname in kody.URL: mk_link += f'<span class="ru-only"> Мотор показывает код или мигает лампой — <a href="{kody.URL[bname]}">{e(kody.TITLE[bname][0].lower() + kody.TITLE[bname][1:])}</a>.</span>'
     body = f"""{nav}
 <article class="text wide">
   <h1>Расходники <em>{e(bname)}</em></h1>
@@ -1575,6 +1634,7 @@ body = f"""{nav}
   <div class="tl">{tool(IMPELLER, "Подбор запчастей", "Номера фильтров, свечей, крыльчаток, анодов и&nbsp;ремней для вашего мотора и&nbsp;регламент ТО: что и&nbsp;когда менять.", cnt(len(RASH["brands"]), "марка", "марки", "марок") + ", " + cnt(RASH_MODELS, "модель", "модели", "моделей"), "Подобрать детали", PICK)}
   {tool('<img src="/assets/kiber/meh-orange.webp" width="72" height="72" alt="">', "Кибермеханик", "Проведёт по&nbsp;шагам до&nbsp;причины поломки и&nbsp;расшифрует код ошибки: мотор, колонка, Webasto, генератор, электрика, руль, корпус.", "Без регистрации, работает и&nbsp;без связи", "Спросить кибермеханика", "/boty/kibermehanik/#chat")}
   {tool('<img src="/boty/canlab/canlab.webp" width="72" height="72" alt="">', "Лаборатория CAN", "Показывает на&nbsp;телефоне обороты, температуру, давление и&nbsp;ошибки прямо с&nbsp;мотора, записывает выезд и&nbsp;разбирает его.", "Только Android, нужен адаптер к&nbsp;шине CAN", "Подробнее и скачать", "/boty/canlab/")}</div>
+  {kody.block(kody.load())}
 </article>"""
 # старые ссылки вида /boty/#podbor-rashodnikov и /boty/#Марка|Модель ведут на новую страницу подбора
 page("/boty/index.html", "Инструменты для владельца катера: подбор запчастей, диагностика мотора",
@@ -1684,6 +1744,9 @@ body = f"""{nav}
 page("/boty/kibermehanik/index.html", "Кибермеханик: поломки лодочных моторов, коды ошибок, Webasto, электрика", f"Почему не заводится лодочный мотор, дизель или Webasto, что значит код ошибки, отчего садится аккумулятор и молчит эхолот. {cnt(KB_N, 'ответ', 'ответа', 'ответов')} мастерской, диагностика по шагам, номера деталей и сроки ТО.", body, [cl, KB_LD], priority="0.8", head='<link rel="manifest" href="/boty/kibermehanik/app.webmanifest">')
 SITEMAP[-1] = ("/boty/kibermehanik/", "0.8")
 print("кибермеханик: ответов", KB_N, "| со страниц сайта", KB_P)
+
+# ═══ Коды ошибок по маркам: /kody-oshibok/ (таблицы — tools/kiber/codes.json) ═══
+kody.build({**globals(), "qa": kiber.load()})
 
 # ═══ 4j. Страница 404 ═══
 page("/404.html", "Страница не найдена — remontkaterov.ru", "Такой страницы нет. Перейдите к услугам, ценам или выполненным работам.", """<article class="text">

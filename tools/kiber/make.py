@@ -1,6 +1,7 @@
 """Кибермеханик: из базы tools/kiber/qa.json собирает данные для чата (assets/kiber) и текст страницы /boty/kibermehanik/.
 Вызывается из tools/pages.py. Как пополнять базу — tools/kiber/README.md."""
 import glob, hashlib, html, json, os, re
+import kody
 e = html.escape
 OUT = "assets/kiber"
 CATS = ["Ремонт и поломки", "Обслуживание", "Стационарный двигатель", "Отопление и Webasto", "Генераторы", "Кондиционеры и холодильники", "Помпы и вода", "Электрика и приборы", "Руль и управление", "Брашпили и лебёдки", "Корпус и покраска", "Выбор и установка", "Зима", "Документы", "Лодки ПВХ", "Мастерская"]
@@ -10,7 +11,7 @@ TILES = [("inb", "Стационарный двигатель, колонка"),
 # вопросы со страниц сайта, на которые в базе уже есть свой ответ
 SKIP = ["Как часто нужно обслуживать", "Сколько стоит ТО?", "Что входит в консервацию", "Сколько стоит упаковка", "Сколько стоит ремонт лодочного", "Какое масло заливать в Yamaha",
         "Выезжаете ли вы на судно", "Что показывает масло", "Что делать сразу после подъёма", "Как понять, что виноват не аккумулятор", "Когда пора менять аноды", "Можно ли варить алюминиевый",
-        "Можно ли сделать ТО на лодке", "Можно ли обслужить мотор на лодке", "Работаете ли с организациями", "Даёте ли гарантию?", "Почему двигатель запускают", "Зачем подписывать", "Можно ли поставить более мощный", "Что делать, если в масле колонки"]
+        "Можно ли сделать ТО на лодке", "Можно ли обслужить мотор на лодке", "Работаете ли с организациями", "Даёте ли гарантию?", "Почему двигатель запускают", "Как часто обслуживать отопитель", "Сколько стоит ремонт Webasto", "Зачем подписывать", "Можно ли поставить более мощный", "Что делать, если в масле колонки"]
 RENAME = {"Сколько времени занимает?": "Сколько времени занимает пескоструйная очистка корпуса?", "Сколько держится покрытие?": "Сколько держится краска на алюминиевом катере?",
           "Можно ли просто заменить сальники?": "Можно ли просто заменить сальники в колонке?", "Сколько времени занимает ремонт?": "Сколько времени занимает ремонт мотора?",
           "Можно ли наложить заплату сверху?": "Можно ли наложить заплату на обшивку?", "Как происходит оплата за судоремонт?": "Как оплатить ремонт?"}
@@ -20,7 +21,7 @@ def from_pages(have):
     """Вопросы и ответы, которые уже есть на страницах сайта (разметка FAQPage)."""
     out, seen = [], set(have)
     for f in sorted(glob.glob("**/*.html", recursive=True)):
-        if f.startswith(("en/", "zh/", "boty/kibermehanik")): continue
+        if f.startswith(("en/", "zh/", "boty/kibermehanik", "kody-oshibok")): continue
         for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', open(f, encoding="utf-8").read(), re.S):
             if '"Question"' not in m: continue
             stack = [json.loads(m)]
@@ -88,24 +89,6 @@ def parts():
         open(f"{OUT}/parts/{n}", "w", encoding="utf-8").write("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in rows) + "\n]\n")
 
 
-def spin(n):
-    return f"{n} вспыш" + ("ка" if n % 10 == 1 and n != 11 else "ки" if 1 < n % 10 < 5 and not 11 < n < 15 else "ек")
-
-
-def codes_html(c):
-    """Таблицы кодов и сигналов под помощником: их находят через поиск."""
-    o = f'<details class="kb-sec" id="kody"><summary><h2>Коды ошибок и сигналы</h2><small>{sum(len(x) for x in c["codes"].values())}</small></summary>'
-    for b in c["sig"]:
-        cs, ss = c["codes"].get(b, []), c["sig"][b]
-        o += f'<details><summary><h3>{e(b)}: {"коды ошибок и сигналы" if cs else "сигналы"}</h3></summary><p>{e(c["how"][b])}</p>'
-        def alt(x): return f'<small>{spin(x["b"])}</small>' if x.get("b") else f'<small>или {e(x["h"].replace(" ", ", "))}</small>' if x.get("h") else ""
-        if cs: o += '<div class="kb-tb"><table><thead><tr><th>Код</th><th>Что значит</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(x["c"])}{alt(x)}</td><td>{e(x["t"])}{"<small>" + e(". ".join(y.rstrip(".") for y in (x["m"], x.get("d", "")) if y)) + "</small>" if x["m"] or x.get("d") else ""}</td></tr>' for x in cs) + "</tbody></table></div>"
-        o += '<div class="kb-tb"><table><thead><tr><th>Сигнал</th><th>Что значит</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(x["q"])}</td><td>{e((x["t"] + ". " + x["d"]).strip())}</td></tr>' for x in ss) + "</tbody></table></div>"
-        src = dict.fromkeys(z for x in cs + ss for z in x["s"].split())
-        o += '<p class="kb-src">Источник: ' + "; ".join(e(c["src"][z]) for z in src) + ".</p></details>"
-    return o + "</details>"
-
-
 def offline(ver):
     """Работа без связи: после первого визита страница, база и скрипты лежат в браузере. Сначала сеть, без неё — копия."""
     v = dict(re.findall(r"(site|pages)\.css\?v=(\d+)", open("tools/pages.py", encoding="utf-8").read())); js = re.search(r"site\.js\?v=(\d+)", open("tools/pages.py", encoding="utf-8").read())[1]
@@ -145,7 +128,7 @@ def build(site):
     pub = [{k: v for k, v in x.items() if v not in ("", [], None)} for x in qa] + pg
     for x in pub:
         if x.get("u", "").startswith(site): x["u"] = x["u"][len(site):]
-    tree = json.load(open("tools/kiber/tree.json", encoding="utf-8")); codes = json.load(open("tools/kiber/codes.json", encoding="utf-8"))
+    tree = json.load(open("tools/kiber/tree.json", encoding="utf-8")); codes = kody.load(); codes["url"] = kody.URL
     pics = sorted(os.path.basename(f)[:-5] for f in glob.glob("images/kiber/*.webp"))   # фото «где это»: имя файла — ключ из PIC в kiber.js
     data = json.dumps({"qa": pub, "specs": specs(), "tree": tree, "codes": codes, "pics": pics}, ensure_ascii=False, separators=(",", ":"))
     open(f"{OUT}/qa.json", "w", encoding="utf-8").write(data)
@@ -159,7 +142,7 @@ def build(site):
                 + (f'<p><a href="{e(u)}">Подробнее: {e(x["ut"])}</a></p>' if u else "") + (f'<p class="kb-src">{e(x.get("sl", "Источник"))}:{src}</p>' if src else "") + "</details>")
     offline(ver)
     of = lambda c: sorted((y for y in ans if y["cat"] == c), key=lambda y: -(y["n"] or 0))
-    lists = codes_html(codes) + "".join(f'<details class="kb-sec" id="r{i}"><summary><h2>{e(TITLE.get(c, c))}</h2><small>{len(of(c))}</small></summary>' + "".join(item(x) for x in of(c)) + "</details>" for i, c in enumerate(CATS))
+    lists = "".join(f'<details class="kb-sec" id="r{i}"><summary><h2>{e(TITLE.get(c, c))}</h2><small>{len(of(c))}</small></summary>' + "".join(item(x) for x in of(c)) + "</details>" for i, c in enumerate(CATS))
     assert not {x["cat"] for x in ans} - set(CATS)
     pop = "".join(f'<button type="button" data-id="{x["id"]}">{e(x["q"])}</button>' for i in ("oil", "gear-oil", "choose", "breakin", "stall", "winter", "wb-start", "snr-depth", "el-batt", "boat-buy") for x in ans if x["id"] == i)
     tiles = "".join(f'<button type="button" data-t="{k}"><b>{t}</b></button>' for k, t in TILES)
@@ -174,6 +157,7 @@ def build(site):
   <aside class="kb-pop"><h2>Чаще всего спрашивают</h2>{pop}</aside>
 </div>
 <p class="muted kb-note">Ответы готовые, из базы мастерской, статей сайта и руководств производителей. Они справочные: перед ремонтом и покупкой деталей сверьтесь с руководством своего мотора. Вопросы, на которые ответа нет, попадают в статистику без имени и контактов, чтобы мы дополнили базу. Откройте кибермеханика один раз на берегу, и он будет работать без связи.</p>
+{kody.block(codes)}
 <div class="kb-all"><h2 class="kb-t">Все ответы</h2>{lists}</div>
 <script>window.KIBER_V="{ver}"</script><script src="/assets/kiber/engine.js?v={ver}" defer></script><script src="/assets/kiber/kiber.js?v={ver}" defer></script>"""
     ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": " ".join([x["s"]] + ([x["w"]] if x["w"] else []) + x["l"])}} for x in sorted(ans, key=lambda x: -(x["n"] or 0))[:50]]}   # разметка — для самых частых вопросов: со всеми страница тяжелее на треть

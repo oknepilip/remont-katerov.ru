@@ -103,13 +103,13 @@
         (s.at || own.length ? '<button type="button" class="kb-l" data-cb="">Показать все марки</button>' : '') + '<p class="kb-n">Нет вашей марки? Напишите механику: марка, код и что происходит.</p>';
       var l = CODES.codes[s.b] || [], g = CODES.sig[s.b] || [];
       return trail(s) + h((l.length ? 'Код ошибки ' : 'Сигналы ') + (OF[s.b] || s.b)) + '<button type="button" class="kb-l kb-oth" data-cb="">Другая марка</button><p class="kb-n">' + E(CODES.how[s.b]) + '</p>' + (l.length ? '<label class="kb-f" for="kCd">Код</label><div class="kb-in"><input id="kCd" autocomplete="off" maxlength="24" value="' + E(s.c || '') + '" placeholder="Например, ' + E(CODES.ex[s.b]) + '"><button type="button" class="kb-b kb-go" data-v="code">Показать</button></div><p id="kCe" class="kb-bad" role="alert"' + (s.nf ? '>' + E(nocode()) : ' hidden>') + '</p>' : '') +
-        (g.length ? '<h3>' + (l.length ? 'Или выберите сигнал' : 'Какой сигнал?') + '</h3><div class="kb-os">' + g.map(function (x, i) { return opt(x.q, 'data-sg="' + i + '"'); }).join('') + '</div>' : '');
+        (g.length ? '<h3>' + (l.length ? 'Или выберите сигнал' : 'Какой сигнал?') + '</h3><div class="kb-os">' + g.map(function (x, i) { return opt(x.q, 'data-sg="' + i + '"'); }).join('') + '</div>' : '') + allcodes(s.b);
     },
     code: function (s) {
       return '<p class="kb-tr">' + E(s.b + (s.c ? ', код ' + s.c : '')) + '</p>' + s.x.map(function (x, n) {
         var l = [].concat.apply([], x.f.split('+').map(function (k) { return CODES.fix[k]; }));
-        return '<div class="kb-cd">' + (x.k ? '<p class="kb-f">' + E(x.k) + '</p>' : '') + (n ? '<h3>' + E(x.t) + '</h3>' : h(x.t)) + (x.m ? '<p class="kb-n">' + E(x.m) + '</p>' : '') + (x.d ? '<p>' + T(x.d) + '</p>' : '') + (/hot|oil|cool/.test(x.f) ? bad('Не ходите дальше с этим сигналом: мотор может заклинить.') : '') + (l.length ? checks(l, s.b + x.t) : '') + '<p class="kb-n">Источник: ' + x.s.split(' ').map(function (k) { return E(CODES.src[k]); }).join('; ') + '</p></div>';
-      }).join('') + (s.suf ? '<p>Число после дефиса: ' + E(s.suf) + '.</p>' : '') + (s.c ? '<p>Код показывает, где искать. Причину подтверждают замерами.</p>' : '') + yesno(s.x.some(function (x) { return x.f !== 'ok'; }));
+        return '<div class="kb-cd">' + (x.k ? '<p class="kb-f">' + E(x.k) + '</p>' : '') + (n ? '<h3>' + E(x.t) + '</h3>' : h(x.t)) + (x.m ? '<p class="kb-n">' + E(x.m) + '</p>' : '') + (x.d ? '<p>' + T(x.d) + '</p>' : '') + (/\b(hot|oil|oil2t|cool)\b/.test(x.f) ? bad('Не ходите дальше с этим сигналом: мотор может заклинить.') : '') + (l.length ? checks(l, s.b + x.t) : '') + '<p class="kb-n">Источник: ' + x.s.split(' ').map(function (k) { return E(CODES.src[k]); }).join('; ') + '</p></div>';
+      }).join('') + (s.suf ? '<p>Число после дефиса: ' + E(s.suf) + '.</p>' : '') + (s.c ? '<p>Код показывает, где искать. Причину подтверждают замерами.</p>' : '') + yesno(s.x.some(function (x) { return x.f !== 'ok'; })) + allcodes(s.b);
     },
     service: function (s) {
       var r = s.r, it = [], yr = [], N = +s.n || 0, L = Math.min(+s.l || 0, N);
@@ -201,6 +201,7 @@
   function best(x, kind) { var w = function (r) { return Object.keys(r[2]).length + (kind && r[2][kind] ? 20 : 0); }, i = 0; x.forEach(function (r, j) { if (w(r) > w(x[i])) i = j; }); return i; }
   // коды и сигналы
   var OF = { 'Планар': 'Планара', 'Бинар': 'Бинара', 'Китайская автономка': 'китайской автономки', 'Автохолодильник': 'автохолодильника' }, GR = { wb: 'Отопление', gen: 'Генераторы, кондиционеры, холодильники', ac: 'Генераторы, кондиционеры, холодильники', inb: 'Стационарные двигатели' };
+  function allcodes(b) { return (CODES.codes[b] || []).length ? '<p class="kb-more"><a href="' + CODES.url[b] + '">Все коды ' + E(OF[b] || b) + '</a></p>' : ''; }
   function eqroot(b) { return { 'Отопление': 'wb', 'Генераторы': 'gen', 'Кондиционеры': 'ac', 'Холодильники': 'ac' }[CODES.eq[b]] || (CODES.grp[1][1].indexOf(b) > -1 ? 'inb' : ''); }
   function nocode() { return 'Этого кода в базе нет. Проверьте цифры или напишите механику.'; }
   function codes(b, asked, c, at) { // at — раздел или группа марок, c — код, который человек уже назвал

@@ -21590,5 +21590,165 @@
 "Приморское шоссе, 140, лит. АХ. Хранение, подъём краном, весь комплекс работ. {0}Яндекс Карты{1} · {2}2ГИС{3}": [
 "140 Primorskoe Highway, bldg. AKh. Storage, crane lifting and the full range of work. {0}Yandex Maps{1} · {2}2GIS{3}",
 "滨海公路 140 号 АХ 栋。存船、吊车起吊及全部维修服务。{0}Yandex 地图{1} · {2}2GIS{3}"
+],
+"Отопители": [
+"Heaters",
+"加热器"
+],
+"Ремонт отопителей": [
+"Heater repair",
+"加热器维修"
+],
+"Ремонт отопителя": [
+"Heater repair",
+"加热器维修"
+],
+"Ремонт отопителей на катерах и яхтах": [
+"Heater repair on boats and yachts",
+"快艇与游艇加热器维修"
+],
+"Ремонт Webasto и других отопителей на катерах и яхтах в Санкт-Петербурге": [
+"Webasto and other heater repair on boats and yachts in St Petersburg",
+"圣彼得堡快艇与游艇 Webasto 等加热器维修"
+],
+"Ремонт воздушных и жидкостных отопителей на катерах и яхтах: Webasto, Eberspächer, Планар, Бинар, китайские автономки. Не запускается, дымит, показывает ошибку. Санкт-Петербург и область.": [
+"Repair of air and water heaters on boats and yachts: Webasto, Eberspächer, Planar, Binar and Chinese diesel heaters. Will not start, smokes or shows an error. St Petersburg and the region.",
+"维修快艇和游艇上的空气加热器与液体加热器：Webasto、Eberspächer、Planar、Binar 及国产柴油加热器。无法启动、冒烟、报故障码。圣彼得堡及周边地区。"
+],
+"Ремонт Webasto и других отопителей": [
+"Webasto and other heater repair",
+"Webasto 等加热器维修"
+],
+"Чиним воздушные и жидкостные отопители на катерах и яхтах: Webasto, Eberspächer, Планар, Бинар и китайские автономки. Сначала находим причину, потом называем цену.": [
+"We repair air and water heaters on boats and yachts: Webasto, Eberspächer, Planar, Binar and Chinese diesel heaters. First we find the cause, then we name the price.",
+"我们维修快艇和游艇上的空气加热器与液体加热器：Webasto、Eberspächer、Planar、Binar 及国产柴油加热器。先查明原因，再报价。"
+],
+"Свеча, сетка, прокладки, насос и другие детали": [
+"Glow plug, screen, gaskets, pump and other parts",
+"电热塞、滤网、垫片、油泵及其他配件"
+],
+"отдельно, по смете": [
+"separately, as per the estimate",
+"另计，以报价单为准"
+],
+"Выезд к судну по Санкт-Петербургу и Ленинградской области": [
+"Call-out to the vessel in St Petersburg and the Leningrad Region",
+"圣彼得堡及列宁格勒州上船服务"
+],
+"Проверку отопителя считаем отдельно. Её цену называем заранее: она зависит от модели и от того, как отопитель стоит на судне.": [
+"Checking the heater is charged separately. We tell you the price in advance: it depends on the model and on how the heater is installed on board.",
+"加热器检查单独计费。费用会提前告知，取决于型号以及加热器在船上的安装方式。"
+],
+"С чем обращаются": [
+"Typical problems",
+"常见问题"
+],
+"{0}Не запускается или гаснет.{1} Чаще всего дело в топливе, просевшем напряжении, свече или забитом выхлопе.": [
+"{0}Will not start or goes out.{1} The usual causes are fuel, low voltage, the glow plug or a blocked exhaust.",
+"{0}无法启动或自行熄火。{1}多半是燃油、电压过低、电热塞或排气堵塞所致。"
+],
+"{0}Дымит или пахнет выхлопом.{1} Выключите отопитель и не включайте до проверки: в выхлопе есть угарный газ.": [
+"{0}Smokes or smells of exhaust.{1} Switch the heater off and do not use it until it has been checked: exhaust gas contains carbon monoxide.",
+"{0}冒烟或有废气味。{1}请关闭加热器，检查前不要再使用：废气中含有一氧化碳。"
+],
+"{0}Греет слабо.{1} Закрыты решётки, в контуре воздух или камера сгорания заросла сажей.": [
+"{0}Little heat.{1} The outlets are closed, there is air in the coolant circuit, or the combustion chamber is full of soot.",
+"{0}制热不足。{1}出风口被关闭、水路中有空气，或燃烧室积碳严重。"
+],
+"{0}Показывает ошибку или заблокировался.{1} Блокировку снимаем после того, как нашли причину, иначе отопитель остановится снова.": [
+"{0}Shows an error or has locked out.{1} We clear the lockout only after finding the cause, otherwise the heater will stop again.",
+"{0}显示故障码或已锁定。{1}我们先查明原因再解除锁定，否则加热器还会停机。"
+],
+"Читаем код и измеряем напряжение у отопителя в момент запуска.": [
+"Read the fault code and measure the voltage at the heater during start-up.",
+"读取故障码，并在启动时测量加热器处的电压。"
+],
+"Проверяем свечу накала, вентилятор, топливный насос и датчики, неисправное меняем.": [
+"Check the glow plug, fan, fuel pump and sensors, and replace what is faulty.",
+"检查电热塞、风机、油泵和传感器，更换故障件。"
+],
+"Чистим камеру сгорания и теплообменник от сажи, ставим новую сетку и прокладки.": [
+"Clean soot from the combustion chamber and heat exchanger, and fit a new screen and gaskets.",
+"清除燃烧室和换热器积碳，更换新的滤网和垫片。"
+],
+"Проверяем топливо от бака до отопителя: заборник, фильтр, шланги, хомуты.": [
+"Check the fuel line from tank to heater: pick-up, filter, hoses and clamps.",
+"检查从油箱到加热器的整条油路：吸油口、滤清器、软管和卡箍。"
+],
+"Осматриваем выхлоп по всей длине: стыки, хомуты, теплоизоляцию, выход через борт.": [
+"Inspect the exhaust along its full length: joints, clamps, insulation and the hull outlet.",
+"检查整条排气管：接头、卡箍、隔热层和舷侧出口。"
+],
+"У жидкостных отопителей проверяем антифриз и циркуляционный насос, выпускаем воздух из контура.": [
+"On water heaters, check the antifreeze and circulation pump, and bleed air from the circuit.",
+"对液体加热器，检查防冻液和循环泵，并排出水路中的空气。"
+],
+"Вы пишете модель отопителя, код на пульте и что происходит. Модель указана на табличке на корпусе.": [
+"You send us the heater model, the code on the control panel and what is happening. The model is on the plate on the heater body.",
+"您告诉我们加热器型号、控制面板上的代码以及故障现象。型号标在机身铭牌上。"
+],
+"Проверяем отопитель на судне или снимаем и везём в мастерскую.": [
+"We check the heater on board, or remove it and take it to the workshop.",
+"我们在船上检查加热器，或拆下带回车间。"
+],
+"Называем причину, цену и срок. Ремонтируем после вашего согласия.": [
+"We tell you the cause, the price and the time needed. Repair starts once you agree.",
+"我们告知原因、价格和工期。经您同意后开始维修。"
+],
+"Ставим отопитель на место, запускаем и проверяем в работе. Выдаём акт и письменную гарантию.": [
+"We refit the heater, start it and check it running. You get a completion certificate and a written warranty.",
+"装回加热器，启动并检查运行情况。提供验收单和书面保修。"
+],
+"Сколько стоит ремонт Webasto?": [
+"How much does Webasto repair cost?",
+"维修 Webasto 加热器多少钱？"
+],
+"Работа от 3 000 ₽ за нормо-час, запчасти отдельно. Точную сумму называем, когда нашли причину, до начала ремонта.": [
+"Labour is from 3 000 ₽ per hour, parts are charged separately. We name the exact amount once we have found the cause, before the repair starts.",
+"工时费 3 000 ₽ 起/小时，配件另计。查明原因后、维修开始前告知准确金额。"
+],
+"Можно ли починить отопитель, не снимая его с катера?": [
+"Can the heater be repaired without removing it from the boat?",
+"能否不拆下加热器直接在船上维修？"
+],
+"Питание, топливо, пульт и выхлоп проверяем на месте. Чтобы почистить камеру сгорания, отопитель снимают.": [
+"We check the power supply, fuel, control panel and exhaust on board. To clean the combustion chamber the heater has to be removed.",
+"供电、燃油、控制面板和排气可在船上检查。清洗燃烧室则需拆下加热器。"
+],
+"Стоит ли чинить старый отопитель?": [
+"Is an old heater worth repairing?",
+"旧加热器值得修吗？"
+],
+"Свечу, сетку, прокладки, насос и вентилятор меняют по отдельности. Если прогорел теплообменник или вышел из строя блок управления, сравним цену ремонта с ценой нового отопителя.": [
+"The glow plug, screen, gaskets, pump and fan can each be replaced separately. If the heat exchanger has burned through or the control unit has failed, we will compare the cost of repair with the price of a new heater.",
+"电热塞、滤网、垫片、油泵和风机都可以单独更换。如果换热器烧穿或控制单元损坏，我们会把维修费用与新加热器的价格作比较。"
+],
+"Как часто обслуживать отопитель?": [
+"How often should a heater be serviced?",
+"加热器多久保养一次？"
+],
+"Раз в месяц, даже летом, включайте его на 10 минут. Перед сезоном проверяйте топливо, трубы и разъёмы. Webasto Thermo Top Evo и Thermo Pro 90 полностью проверяют раз в 2 года.": [
+"Run it for 10 minutes once a month, even in summer. Before the season check the fuel, pipes and connectors. Webasto Thermo Top Evo and Thermo Pro 90 need a full check every 2 years.",
+"每月运行 10 分钟，夏季也不例外。季前检查燃油、管路和插头。Webasto Thermo Top Evo 和 Thermo Pro 90 每 2 年做一次全面检查。"
+],
+"Можно ли спать с включённым отопителем?": [
+"Is it safe to sleep with the heater on?",
+"开着加热器睡觉安全吗？"
+],
+"Можно, если выхлоп герметичен по всей длине, а в каюте висит исправный датчик угарного газа.": [
+"Yes, if the exhaust is gas-tight along its full length and there is a working carbon monoxide alarm in the cabin.",
+"可以，前提是排气管全程密封，且舱内装有工作正常的一氧化碳报警器。"
+],
+"Заявка на ремонт отопителя": [
+"Request heater repair",
+"加热器维修申请"
+],
+"Марка и модель отопителя": [
+"Heater make and model",
+"加热器品牌和型号"
+],
+"Код на пульте и что происходит": [
+"Code on the control panel and what is happening",
+"控制面板上的代码及故障现象"
 ]
 }

@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://remontkaterov.ru/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
   <url><loc>https://remontkaterov.ru/works.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://remontkaterov.ru/biblioteka/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://remontkaterov.ru/service-diagnostika.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://remontkaterov.ru/biblioteka/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://remontkaterov.ru/service-diagnostika.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://remontkaterov.ru/service-elektrika.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://remontkaterov.ru/service-interer.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://remontkaterov.ru/service-korpus.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
-  <url><loc>https://remontkaterov.ru/service-mechanika.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://remontkaterov.ru/service-mechanika.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://remontkaterov.ru/service-proektirovanie.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://remontkaterov.ru/service-upravlenie.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://remontkaterov.ru/service-zapchasti.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
@@ -146,14 +146,14 @@
   <url><loc>https://remontkaterov.ru/dokumenty/sisu.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/dokumenty/prochie.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/dokumenty/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://remontkaterov.ru/marki/mercury.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://remontkaterov.ru/marki/volvo-penta.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://remontkaterov.ru/marki/yamaha.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://remontkaterov.ru/marki/suzuki.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://remontkaterov.ru/marki/tohatsu.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://remontkaterov.ru/marki/honda.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://remontkaterov.ru/marki/parsun.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://remontkaterov.ru/marki/yanmar.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://remontkaterov.ru/marki/mercury.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://remontkaterov.ru/marki/volvo-penta.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://remontkaterov.ru/marki/yamaha.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://remontkaterov.ru/marki/suzuki.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://remontkaterov.ru/marki/tohatsu.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://remontkaterov.ru/marki/honda.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://remontkaterov.ru/marki/parsun.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://remontkaterov.ru/marki/yanmar.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://remontkaterov.ru/marki/nanni.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://remontkaterov.ru/marki/man.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://remontkaterov.ru/magazin/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
@@ -208,10 +208,11 @@
   <url><loc>https://remontkaterov.ru/politika/</loc><lastmod>2026-12-23</lastmod><priority>0.3</priority></url>
   <url><loc>https://remontkaterov.ru/soglasie/</loc><lastmod>2026-12-13</lastmod><priority>0.3</priority></url>
   <url><loc>https://remontkaterov.ru/magazin/usloviya.html</loc><lastmod>2026-12-23</lastmod><priority>0.4</priority></url>
-  <url><loc>https://remontkaterov.ru/remont-lodochnyh-motorov/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://remontkaterov.ru/remont-lodochnyh-motorov/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://remontkaterov.ru/obsluzhivanie-lodochnyh-motorov/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://remontkaterov.ru/termousadochnaya-plenka/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://remontkaterov.ru/poshiv-tentov-i-chehlov/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://remontkaterov.ru/remont-webasto/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://remontkaterov.ru/svarka-alyuminievyh-katerov/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://remontkaterov.ru/pokraska-alyuminievyh-katerov/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://remontkaterov.ru/peskostruj-korpusa/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -221,17 +222,17 @@
   <url><loc>https://remontkaterov.ru/magazin/pod-zakaz-weichai.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://remontkaterov.ru/magazin/pod-zakaz-reduktory.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://remontkaterov.ru/magazin/komplekty-to.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
-  <url><loc>https://remontkaterov.ru/boty/rashodniki-suzuki.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://remontkaterov.ru/boty/rashodniki-yamaha.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://remontkaterov.ru/boty/rashodniki-mercury.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/boty/rashodniki-suzuki.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/boty/rashodniki-yamaha.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/boty/rashodniki-mercury.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://remontkaterov.ru/boty/rashodniki-mercury-diesel.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://remontkaterov.ru/boty/rashodniki-tohatsu.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://remontkaterov.ru/boty/rashodniki-honda.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://remontkaterov.ru/boty/rashodniki-volvo-penta.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://remontkaterov.ru/boty/rashodniki-mercruiser.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://remontkaterov.ru/boty/rashodniki-yanmar.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/boty/rashodniki-tohatsu.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/boty/rashodniki-honda.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/boty/rashodniki-volvo-penta.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/boty/rashodniki-mercruiser.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/boty/rashodniki-yanmar.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://remontkaterov.ru/boty/rashodniki-crusader.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://remontkaterov.ru/boty/rashodniki-hidea.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/boty/rashodniki-hidea.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://remontkaterov.ru/boty/rashodniki-hyundai-seasall.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://remontkaterov.ru/boty/rashodniki-indmar.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://remontkaterov.ru/boty/rashodniki-lombardini-marine.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
@@ -243,12 +244,34 @@
   <url><loc>https://remontkaterov.ru/magazin/rashodniki/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://remontkaterov.ru/podbor-personala/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://remontkaterov.ru/boty/kibermehanik/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/yamaha/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/suzuki/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/mercury/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/honda/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/tohatsu/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/parsun/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/hidea/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/evinrude/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/volvo-penta/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/yanmar/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/fpt-iveco/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/torqeedo/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/epropulsion/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/webasto/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/planar/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/binar/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/kitajskaya-avtonomka/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/eberspacher/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/cummins-onan/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/sudovoj-kondicioner/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/holodilnik/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://remontkaterov.ru/kody-oshibok/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://remontkaterov.ru/en/</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/zh/</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/en/works.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/zh/works.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
-  <url><loc>https://remontkaterov.ru/en/biblioteka/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
-  <url><loc>https://remontkaterov.ru/zh/biblioteka/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
+  <url><loc>https://remontkaterov.ru/en/biblioteka/</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
+  <url><loc>https://remontkaterov.ru/zh/biblioteka/</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/en/service-diagnostika.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/zh/service-diagnostika.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/en/service-elektrika.html</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
@@ -575,6 +598,8 @@
   <url><loc>https://remontkaterov.ru/zh/termousadochnaya-plenka/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/en/poshiv-tentov-i-chehlov/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/zh/poshiv-tentov-i-chehlov/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
+  <url><loc>https://remontkaterov.ru/en/remont-webasto/</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
+  <url><loc>https://remontkaterov.ru/zh/remont-webasto/</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/en/svarka-alyuminievyh-katerov/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/zh/svarka-alyuminievyh-katerov/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://remontkaterov.ru/en/pokraska-alyuminievyh-katerov/</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
