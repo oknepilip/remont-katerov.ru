@@ -51,6 +51,21 @@ def specs():
     return r
 
 
+def service(m):
+    """Регламент ТО коротко: узел → [замена: часы, месяцы, осмотр: часы, месяцы, первое ТО: часы, название]. Редакции руководств разные — берём меньший интервал."""
+    o = {}
+    for k, act, typ, h0, h1, mon, _, note, *rest in m["r"]:
+        if "яжёлые условия" in note or not (h1 or mon): continue
+        x = o.setdefault(k, [0, 0, 0, 0, 0, ""]); low = lambda i, v: x.__setitem__(i, min(x[i] or v, v)) if v else None
+        if typ == "initial": low(4, h1); continue
+        if typ != "repeat": continue
+        i = 0 if act in ("replace",) else 2
+        low(i, h1); low(i + 1, mon)
+        if k == "belt" and "ГРМ" in note: x[5] = "Ремень ГРМ"
+        if k == "oil" and "оторное масло" in note: x[5] = "Моторное масло и фильтр"
+    return {k: v for k, v in o.items() if v[0] or v[1] or v[2] or v[3]}
+
+
 def parts():
     """Номера деталей по моделям, коротко — по файлу на марку."""
     os.makedirs(f"{OUT}/parts", exist_ok=True)
@@ -65,8 +80,22 @@ def parts():
                 if not k or (p[10] and p[1] in kits): continue
                 l = c.setdefault(k, [])
                 if p[1] not in l and len(l) < 4: l.append(p[1])
-            if c: rows.append([m["m"], c])
+            s = service(m)
+            if c or s: rows.append([m["m"], c] + ([s] if s else []))
         open(f"{OUT}/parts/{n}", "w", encoding="utf-8").write("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in rows) + "\n]\n")
+
+
+def codes_html(c):
+    """Таблицы кодов и сигналов под помощником: их находят через поиск."""
+    o = '<section id="kody"><h2>Коды ошибок и сигналы</h2>'
+    for b in c["sig"]:
+        cs, ss = c["codes"].get(b, []), c["sig"][b]
+        o += f'<details><summary><h3>{e(b)}: {"коды ошибок и сигналы" if cs else "сигналы"}</h3></summary><p>{e(c["how"][b])}</p>'
+        if cs: o += '<div class="kb-tb"><table><thead><tr><th>Код</th><th>Что значит</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(x["c"])}</td><td>{e(x["t"])}<small>{e(x["m"])}</small></td></tr>' for x in cs) + "</tbody></table></div>"
+        o += '<div class="kb-tb"><table><thead><tr><th>Сигнал</th><th>Что значит</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(x["q"])}</td><td>{e(x["t"])}. {e(x["d"])}</td></tr>' for x in ss) + "</tbody></table></div>"
+        src = dict.fromkeys(z for x in cs + ss for z in x["s"].split())
+        o += '<p class="kb-src">Источник: ' + "; ".join(e(c["src"][z]) for z in src) + ".</p></details>"
+    return o + "</section>"
 
 
 def load():
@@ -81,7 +110,9 @@ def build(site):
     pub = [{k: v for k, v in x.items() if v not in ("", [], None)} for x in qa] + pg
     for x in pub:
         if x.get("u", "").startswith(site): x["u"] = x["u"][len(site):]
-    data = json.dumps({"qa": pub, "specs": specs()}, ensure_ascii=False, separators=(",", ":"))
+    tree = json.load(open("tools/kiber/tree.json", encoding="utf-8")); codes = json.load(open("tools/kiber/codes.json", encoding="utf-8"))
+    pics = sorted(os.path.basename(f)[:-5] for f in glob.glob("images/kiber/*.webp"))   # фото «где это»: имя файла — ключ из PIC в kiber.js
+    data = json.dumps({"qa": pub, "specs": specs(), "tree": tree, "codes": codes, "pics": pics}, ensure_ascii=False, separators=(",", ":"))
     open(f"{OUT}/qa.json", "w", encoding="utf-8").write(data)
     ver = hashlib.md5(b"".join(open(f"{OUT}/{f}", "rb").read() for f in ("qa.json", "engine.js", "kiber.js", "kiber.css"))).hexdigest()[:8]
     ans = [x for x in qa if x["st"] != "gap"]
@@ -91,17 +122,18 @@ def build(site):
         return (f'<details id="{x["id"]}"><summary><h3>{e(x["q"])}</h3></summary><p>{e(x["s"])}</p>' + (f'<p class="kb-bad">{e(x["w"])}</p>' if x["w"] else "")
                 + ("<ul>" + "".join(f"<li>{e(l)}</li>" for l in x["l"]) + "</ul>" if x["l"] else "") + (f'<p><b>К мастеру, если:</b> {e(x["m"][0].lower() + x["m"][1:])}</p>' if x["m"] else "")
                 + (f'<p><a href="{e(u)}">Подробнее: {e(x["ut"])}</a></p>' if u else "") + (f'<p class="kb-src">Источник:{src}</p>' if src else "") + "</details>")
-    nav = '<div class="kb-nav" role="group" aria-label="Разделы ответов">' + "".join(f'<a href="#r{i}">{e(c)}</a>' for i, c in enumerate(CATS)) + "</div>"
-    lists = "".join(f'<section id="r{CATS.index(c)}"><h2>{e(c)}</h2>' + "".join(item(x) for x in sorted((y for y in ans if y["cat"] == c), key=lambda y: -(y["n"] or 0))) + "</section>" for c in CATS)
+    nav = '<div class="kb-nav" role="group" aria-label="Разделы ответов"><a href="#kody">Коды ошибок</a>' + "".join(f'<a href="#r{i}">{e(c)}</a>' for i, c in enumerate(CATS)) + "</div>"
+    lists = codes_html(codes) + "".join(f'<section id="r{CATS.index(c)}"><h2>{e(c)}</h2>' + "".join(item(x) for x in sorted((y for y in ans if y["cat"] == c), key=lambda y: -(y["n"] or 0))) + "</section>" for c in CATS)
     assert not {x["cat"] for x in ans} - set(CATS)
     pop = "".join(f'<button type="button" data-id="{x["id"]}">{e(x["q"])}</button>' for i in ("oil", "gear-oil", "engine-qty", "choose", "carry", "breakin", "stall", "winter") for x in ans if x["id"] == i)
     page = f"""<link rel="stylesheet" href="/assets/kiber/kiber.css?v={ver}">
 <div class="kb" id="chat">
   <section class="kb-app" aria-label="Кибермеханик">
     <div class="kb-bar"><button type="button" id="kBack" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>Назад</button><span id="kName">Кибермеханик</span><button type="button" id="kMot" data-v="motor">Указать мотор</button></div>
-    <div id="kScr" class="kb-scr"><div class="kb-hi"><h2 tabindex="-1">Что с&nbsp;мотором?</h2><img src="/assets/kiber/meh-orange.webp" width="60" height="60" alt=""></div><div class="kb-st"><button type="button" data-t="start"><span><b>Не заводится</b><small>Стартер молчит или крутит впустую</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="stall"><span><b>Глохнет</b><small>На холостых, под газом, на ходу</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="heat"><span><b>Греется</b><small>Нет струйки воды, пищит сигнал</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-v="parts"><span><b>Нужна деталь</b><small>Свечи, фильтры, крыльчатка</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button></div></div>
+    <div id="kScr" class="kb-scr"><div class="kb-hi"><h2 tabindex="-1">Что с&nbsp;мотором?</h2><img src="/assets/kiber/meh-orange.webp" width="60" height="60" alt=""></div><div class="kb-st"><button type="button" data-t="start"><span><b>Не заводится</b><small>Стартер молчит или крутит впустую</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="stall"><span><b>Глохнет</b><small>На холостых, под газом, на ходу</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="heat"><span><b>Греется</b><small>Нет струйки воды</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="other"><span><b>Другая поломка</b><small>Троит, нет тяги, трим, зарядка, редуктор</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-v="codes"><span><b>Код ошибки или сигнал</b><small>Мигает лампа, пищит, код на экране</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button></div><div class="kb-2"><button type="button" class="kb-b" data-v="parts">Нужна деталь</button><button type="button" class="kb-b" data-v="service">ТО по моточасам</button></div></div>
     <div class="kb-dock"><form id="kForm"><div id="kSug" hidden></div><input id="kQ" autocomplete="off" maxlength="300" enterkeyhint="search" placeholder="Или своими словами" aria-label="Ваш вопрос"><button aria-label="Спросить"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form><button type="button" id="kFast" class="kb-l" data-v="hand">Сразу написать механику</button></div>
   </section>
+  <dialog id="kPic"><img id="kPi" alt=""><form method="dialog"><span id="kPt"></span><button class="kb-b">Закрыть</button></form></dialog>
   <aside class="kb-pop"><h2>Чаще всего спрашивают</h2>{pop}</aside>
 </div>
 <p class="muted kb-note">Ответы готовые, из базы мастерской, статей сайта и руководств производителей. Они справочные: перед ремонтом и покупкой деталей сверьтесь с руководством своего мотора. Вопросы, на которые ответа нет, попадают в статистику без имени и контактов, чтобы мы дополнили базу.</p>
