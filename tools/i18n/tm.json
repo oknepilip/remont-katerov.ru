@@ -21546,5 +21546,17 @@
 "Диагностика мотора по шине CAN на телефоне": [
 "Engine diagnostics over the CAN bus, on your phone",
 "在手机上通过 CAN 总线诊断发动机"
+],
+"Диагностика по шине (OBD / CAN)": [
+"Bus diagnostics (OBD / CAN)",
+"总线诊断（OBD / CAN）"
+],
+"Считываем коды ошибок и параметры мотора в реальном времени. Используем и собственные разработки — программу «Лаборатория CAN», которая читает шину CAN напрямую, — и фирменные диагностические приборы, в том числе OBDSTAR MarineMaster.": [
+"We read fault codes and live engine parameters. We use both our own developments — the CAN Lab app that reads the CAN bus directly — and professional branded diagnostic tools, including the OBDSTAR MarineMaster.",
+"我们读取故障码和发动机实时参数。既使用我们自己的开发成果——直接读取 CAN 总线的 CAN 实验室程序，也使用专业的原厂诊断设备，包括 OBDSTAR MarineMaster。"
+],
+"Лаборатория CAN — своя разработка": [
+"CAN Lab — our own development",
+"CAN 实验室——自主开发"
 ]
 }
