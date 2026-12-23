@@ -1,0 +1,20 @@
+[
+["5.7L Carburetor",{"impeller":["RP061022"],"oil":["22679"],"spark":["RP030010"]}],
+["Captain’s Choice 5.0L MPI",{"separator_element":["R080033"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066028","R066029A"],"spark":["R030010"]}],
+["Captain’s Choice 5.0L MPI CES",{"separator_element":["R080033"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066028","R066029A"]}],
+["Captain’s Choice 5.7L MPI",{"separator_element":["R080033"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066028","R066029A"],"spark":["R030010"]}],
+["Captain’s Choice 5.7L MPI CES",{"separator_element":["R080033"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066028","R066029A"]}],
+["Captain’s Choice 6.0L HO MPI CES",{"separator_element":["R080033"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066033"]}],
+["Captain’s Choice 6.0L MPI",{"separator_element":["R080033"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066033"],"spark":["R030011"]}],
+["Captain’s Choice 6.0L MPI CES",{"separator_element":["R080033"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066033"]}],
+["Captain’s Choice 8.1L MPI",{"separator_element":["R080033"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066024A"],"spark":["R030009"]}],
+["Captain’s Choice 8.1L MPI (HO)",{"separator_element":["R080033"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066024A"],"spark":["R030009"]}],
+["Challenger 5.7L Catanium CES",{"separator_element":["R077019"],"fuel_element":["RP080026"],"impeller":["RP061018"],"oil":["22679"],"belt":["R066039"],"spark":["R030010"]}],
+["Challenger 6.0L Catanium CES",{"separator_element":["R077019"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066033"],"spark":["R030011"]}],
+["Challenger 6.0L HO Catanium CES",{"separator_element":["R077019"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066033"],"spark":["R030011"]}],
+["Challenger 6.2L SC",{"separator_element":["R077019"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066037","R066038"],"spark":["R030012"]}],
+["Challenger Salt Series 5.7L Catanium CES",{"separator_element":["R077019"],"fuel_element":["RP080026"],"impeller":["RP061018"],"oil":["22679"],"belt":["R066039"],"spark":["R030010"]}],
+["Challenger Salt Series 6.0L Catanium CES",{"separator_element":["R077019"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066033"],"spark":["R030011"]}],
+["Challenger Salt Series 6.0L HO Catanium CES",{"separator_element":["R077019"],"fuel_element":["RP080026"],"impeller":["RP061022"],"oil":["22679"],"belt":["R066033"],"spark":["R030011"]}],
+["Sterndrive Repower Pak 5.7L MPI",{"separator_element":["R080033"],"fuel_element":["RP080026"],"oil":["R077002"],"spark":["R030010"]}]
+]

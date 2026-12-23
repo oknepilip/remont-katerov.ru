@@ -17458,5 +17458,201 @@
 "Подобрать запчасти": [
 "Find parts",
 "查找配件"
+],
+"Подбор персонала на суда": [
+"Crew recruitment for vessels",
+"船员招聘"
+],
+"Подбор персонала": [
+"Crew recruitment",
+"船员招聘"
+],
+"Спросить кибер­механика": [
+"Ask CyberMechanic",
+"询问 CyberMechanic"
+],
+"ПОДБОР {0}ПЕРСОНАЛА{1}": [
+"CREW {0}RECRUITMENT{1}",
+"船员{0}招聘{1}"
+],
+"Найдём человека на катер, яхту или рабочее судно: на один выход, на сезон или на постоянную работу.": [
+"We will find the right person for your motor boat, yacht or work vessel: for one trip, a season or a permanent job.",
+"为您的快艇、游艇或工作船寻找合适人选：单次出航、整个航季或长期工作。"
+],
+"Капитаны": [
+"Skippers",
+"船长"
+],
+"Управление судном и безопасность на борту": [
+"Handling the vessel and safety on board",
+"驾驶船舶与船上安全"
+],
+"Механики": [
+"Engineers",
+"轮机员"
+],
+"Двигатели, системы и мелкий ремонт": [
+"Engines, systems and minor repairs",
+"发动机、系统与小修"
+],
+"Матросы": [
+"Deckhands",
+"水手"
+],
+"Швартовка, палуба и порядок на судне": [
+"Mooring, deck work and keeping the vessel in order",
+"系泊、甲板工作与船舶整洁"
+],
+"Стюарды": [
+"Stewards",
+"乘务员"
+],
+"Гости, питание, каюты и салон": [
+"Guests, meals, cabins and saloon",
+"宾客、餐饮、舱室与沙龙"
+],
+"Подобрать персонал": [
+"Find crew",
+"招聘船员"
+],
+"Номера деталей и регламент ТО по марке и модели": [
+"Part numbers and service schedule by make and model",
+"按品牌和型号查询零件编号与保养规程"
+],
+"Кибермеханик": [
+"CyberMechanic",
+"CyberMechanic"
+],
+"Отвечает на вопросы о моторах и помогает найти причину поломки": [
+"Answers questions about engines and helps find the cause of a fault",
+"解答发动机问题并帮助查找故障原因"
+],
+"Подбор персонала на катера и яхты в Санкт-Петербурге: капитаны, механики, матросы, стюарды": [
+"Crew for boats and yachts in St Petersburg: skippers, engineers, deckhands, stewards",
+"圣彼得堡快艇与游艇船员招聘：船长、轮机员、水手、乘务员"
+],
+"Подбираем капитанов, механиков, матросов и стюардов на катера, яхты и рабочие суда в Санкт-Петербурге и Ленинградской области.": [
+"We recruit skippers, engineers, deckhands and stewards for motor boats, yachts and work vessels in St Petersburg and the Leningrad Region.",
+"我们为圣彼得堡及列宁格勒州的快艇、游艇和工作船招聘船长、轮机员、水手和乘务员。"
+],
+"Подбор капитанов, механиков, матросов и стюардов": [
+"Recruitment of skippers, engineers, deckhands and stewards",
+"招聘船长、轮机员、水手和乘务员"
+],
+"Можно ли найти сразу весь экипаж?": [
+"Can you find a whole crew at once?",
+"能一次招齐全部船员吗？"
+],
+"Да. Опишите судно и задачу, подберём и капитана, и команду.": [
+"Yes. Describe the vessel and the job, and we will find both the skipper and the crew.",
+"可以。请说明船舶和任务，我们会找到船长和船员。"
+],
+"Сколько стоит подбор?": [
+"How much does recruitment cost?",
+"招聘费用是多少？"
+],
+"Стоимость зависит от того, кто нужен и на какой срок. Назовём её после заявки, до начала поиска.": [
+"The cost depends on who you need and for how long. We name it after your request, before the search begins.",
+"费用取决于所需岗位和期限。收到申请后、开始寻找之前告知。"
+],
+"Какие документы нужны капитану?": [
+"What documents does a skipper need?",
+"船长需要哪些证件？"
+],
+"Это зависит от судна. Для маломерного нужно удостоверение ГИМС с подходящим типом судна и районом плавания. Для остальных судов нужны диплом и документы, которые требует порт. Напишите, какое у вас судно, и мы уточним требования.": [
+"It depends on the vessel. A small craft requires a GIMS licence for the right type of vessel and navigation area. Other vessels require a diploma and the documents the port asks for. Tell us what vessel you have and we will clarify the requirements.",
+"取决于船舶。小型船舶需要 GIMS 颁发的、与船型和航区相符的驾驶证。其他船舶需要资格证书及港口要求的文件。请告诉我们您的船舶情况，我们会确认具体要求。"
+],
+"Подбор {0}персонала{1}": [
+"Crew {0}recruitment{1}",
+"船员{0}招聘{1}"
+],
+"Найдём капитана, механика, матроса или стюарда на ваш катер, яхту или рабочее судно в Санкт-Петербурге и Ленинградской области.": [
+"We will find a skipper, engineer, deckhand or steward for your motor boat, yacht or work vessel in St Petersburg and the Leningrad Region.",
+"为您在圣彼得堡及列宁格勒州的快艇、游艇或工作船寻找船长、轮机员、水手或乘务员。"
+],
+"Кого подбираем": [
+"Who we recruit",
+"招聘岗位"
+],
+"Капитан": [
+"Skipper",
+"船长"
+],
+"Управляет судном, отвечает за людей на борту, маршрут и документы.": [
+"Handles the vessel and is responsible for the people on board, the route and the documents.",
+"驾驶船舶，负责船上人员、航线和文件。"
+],
+"Механик": [
+"Engineer",
+"轮机员"
+],
+"Следит за двигателями и системами судна, проводит обслуживание и мелкий ремонт.": [
+"Looks after the engines and systems, carries out maintenance and minor repairs.",
+"照管发动机和船舶系统，进行保养和小修。"
+],
+"Матрос": [
+"Deckhand",
+"水手"
+],
+"Швартует судно, следит за палубой и корпусом, помогает капитану.": [
+"Moors the vessel, looks after the deck and hull, helps the skipper.",
+"负责系泊，照管甲板和船体，协助船长。"
+],
+"Стюард": [
+"Steward",
+"乘务员"
+],
+"Встречает гостей, накрывает на стол, держит в порядке каюты и салон.": [
+"Welcomes guests, serves at table, keeps the cabins and saloon in order.",
+"迎接宾客、布置餐桌、保持舱室和沙龙整洁。"
+],
+"Мы сами ремонтируем и обслуживаем суда, поэтому понимаем, что должен уметь механик и как устроена работа на борту.": [
+"We repair and service vessels ourselves, so we know what an engineer must be able to do and how work on board is organised.",
+"我们自己维修和保养船舶，因此了解轮机员应具备的技能以及船上工作的安排。"
+],
+"Что написать в заявке": [
+"What to put in your request",
+"申请中请注明"
+],
+"Судно: тип, длина, двигатели, где стоит.": [
+"The vessel: type, length, engines, where it is kept.",
+"船舶：类型、长度、发动机、停泊地点。"
+],
+"Кто нужен и сколько человек.": [
+"Who you need and how many people.",
+"所需岗位和人数。"
+],
+"Срок: один выход, сезон или постоянная работа.": [
+"The term: one trip, a season or a permanent job.",
+"期限：单次出航、整个航季或长期工作。"
+],
+"Условия: график, оплата, проживание и питание на борту.": [
+"The conditions: schedule, pay, accommodation and meals on board.",
+"条件：工作时间、报酬、船上食宿。"
+],
+"Требования к опыту и документам.": [
+"Requirements for experience and documents.",
+"对经验和证件的要求。"
+],
+"Найти человека на судно": [
+"Find crew for your vessel",
+"为船舶寻找船员"
+],
+"Кто нужен": [
+"Who you need",
+"所需岗位"
+],
+"Судно, срок работы и условия": [
+"The vessel, term and conditions",
+"船舶、期限和条件"
+],
+"Ищете работу на судне?": [
+"Looking for a job on board?",
+"想在船上工作？"
+],
+"Пришлите резюме на {0}info@mmgmt.ru{1}. Укажите должность, опыт, документы и когда готовы выйти на работу.": [
+"Send your CV to {0}info@mmgmt.ru{1}. State the position, your experience, documents and when you can start.",
+"请将简历发送至 {0}info@mmgmt.ru{1}。注明职位、经验、证件以及可到岗时间。"
 ]
 }

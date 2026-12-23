@@ -82,7 +82,8 @@
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ремонт интерьера яхт и катеров", "url": "https://remontkaterov.ru/service-interer.html"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Проектирование и модернизация судов", "url": "https://remontkaterov.ru/service-proektirovanie.html"}},
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Поставка судовых запчастей", "url": "https://remontkaterov.ru/service-zapchasti.html"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Упаковка катеров в термоусадочную плёнку", "url": "https://remontkaterov.ru/termousadochnaya-plenka/"}}
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Упаковка катеров в термоусадочную плёнку", "url": "https://remontkaterov.ru/termousadochnaya-plenka/"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Подбор персонала на суда", "url": "https://remontkaterov.ru/podbor-personala/"}}
       ]
     },
     "department": {"@type": "LocalBusiness", "@id": "https://remontkaterov.ru/#primorskoe", "name": "Маньяна Менеджмент — филиал в посёлке Лисий Нос", "description": "Хранение судов, подъём краном с причальной стенки и весь комплекс работ: диагностика, ремонт и обслуживание катеров, яхт и лодочных моторов.", "url": "https://remontkaterov.ru/", "image": "https://remontkaterov.ru/hero-photo.png", "telephone": "+7-921-772-71-77", "email": "info@mmgmt.ru", "address": {"@type": "PostalAddress", "streetAddress": "Приморское шоссе, 140, лит. АХ, посёлок Лисий Нос", "addressLocality": "Санкт-Петербург", "addressRegion": "Санкт-Петербург", "addressCountry": "RU"}, "geo": {"@type": "GeoCoordinates", "latitude": 60.033234, "longitude": 29.96646}, "openingHours": "Mo-Su 09:00-18:00", "priceRange": "от 3000 ₽/ч", "hasMap": "https://yandex.ru/maps/org/remont_katerov_ru/192773985219/", "sameAs": ["https://yandex.ru/maps/org/remont_katerov_ru/192773985219/", "https://2gis.ru/spb/firm/70000001110960431"]},
@@ -484,7 +485,6 @@
     /* справа на первом экране — вход в подбор запчастей */
     .hero-left .hero-buttons { width: 100%; align-items: flex-end; }
     .btn-parts {
-      margin-left: auto; margin-right: clamp(0px, 9vw, 170px);
       width: 216px; min-height: 80px; padding: 12px 20px;
       display: flex; align-items: center; justify-content: center; text-align: center;
       background: #c25200; color: #fff; text-decoration: none;
@@ -493,6 +493,12 @@
       letter-spacing: 2px; text-transform: uppercase;
       transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
     }
+    .hero-tools { margin-left: auto; display: flex; gap: 14px; }
+    .btn-km { background: #fff; color: #0d1b2a; width: 256px; gap: 14px; justify-content: flex-start; text-align: left; font-size: 15px; letter-spacing: 1px; padding: 12px 16px; hyphens: none; }
+    .btn-km img { flex: none; }
+    .hero-tools .btn-km:hover { background: #eef2f7; }
+    html:not([lang=ru]) .ru-only { display: none; }
+    @media (max-width: 1240px) { .hero-tools { flex-direction: column; } .hero-tools .btn-parts { width: 256px; min-height: 68px; } }
     .btn-parts:hover { background: #a84700; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
     .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); background: rgba(255,255,255,0.06); }
 
@@ -1273,7 +1279,11 @@
       .hero-buttons { flex-direction: column; align-items: stretch; gap: 10px; padding: 0 16px; }
       .hero-left .hero-buttons { align-items: stretch; }
       .btn-primary, .btn-ghost { text-align: center; width: 100%; }
-      .btn-parts { width: 100%; margin: 0; min-height: 56px; }
+      .hero-tools { margin: 0; width: 100%; gap: 10px; }
+      .hero-tools { flex-direction: row; }
+      .hero-tools .btn-parts { flex: 1 1 0; width: auto; min-width: 0; min-height: 60px; padding: 6px 8px; font-size: 13px; letter-spacing: 0.5px; }
+      .hero-tools .btn-km { gap: 8px; font-size: 12.5px; line-height: 1.2; letter-spacing: 0; padding: 6px; justify-content: center; hyphens: manual; }
+      .btn-km img { width: 34px; height: 34px; }
 
       .stats-bar { flex-direction: column; }
       .stat-item { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); padding: 16px 20px; flex-direction: row; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -1938,6 +1948,7 @@
         <li role="none"><a href="service-zapchasti.html" role="menuitem">Оборудование и поставки</a></li>
         <li role="none"><a href="/hranenie/" role="menuitem">Хранение</a></li>
         <li role="none"><a href="/termousadochnaya-plenka/" role="menuitem">Упаковка в плёнку</a></li>
+        <li role="none"><a href="/podbor-personala/" role="menuitem">Подбор персонала</a></li>
         <li role="none"><a href="/organizaciyam/" role="menuitem">Организациям</a></li>
       </ul>
     </li>
@@ -1967,7 +1978,10 @@
     <div class="hero-buttons">
       <a href="#zayavka" class="btn-primary">Оставить заявку</a>
       <a href="#services" class="btn-ghost">Наши услуги</a>
-      <a href="/boty/#podbor-rashodnikov" class="btn-parts">Подобрать запчасти</a>
+      <div class="hero-tools">
+        <a href="/boty/#podbor-rashodnikov" class="btn-parts">Подобрать запчасти</a>
+        <a href="/boty/kibermehanik/#chat" class="btn-parts btn-km ru-only"><img src="/assets/kiber/meh-orange.webp" width="56" height="56" alt=""><span>Спросить кибер&shy;механика</span></a>
+      </div>
     </div>
   </div>
 
@@ -2046,6 +2060,34 @@
     </a></div></section>
 
 <div class="divider"></div>
+
+<!-- ─── ПОДБОР ПЕРСОНАЛА ─── -->
+<section class="crew-band" id="personal">
+  <div class="crew-top">
+    <h2>ПОДБОР <em>ПЕРСОНАЛА</em></h2>
+    <p>Найдём человека на катер, яхту или рабочее судно: на один выход, на сезон или на постоянную работу.</p>
+  </div>
+  <ul class="crew-list">
+    <li><b>Капитаны</b><span>Управление судном и безопасность на борту</span></li>
+    <li><b>Механики</b><span>Двигатели, системы и мелкий ремонт</span></li>
+    <li><b>Матросы</b><span>Швартовка, палуба и порядок на судне</span></li>
+    <li><b>Стюарды</b><span>Гости, питание, каюты и салон</span></li>
+  </ul>
+  <a href="/podbor-personala/" class="btn-primary">Подобрать персонал</a>
+</section>
+<style>
+  .crew-band { background: #0d1b2a; color: #fff; padding: 64px 60px; }
+  .crew-top { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px 48px; align-items: end; margin-bottom: 32px; }
+  .crew-band h2 { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 900; font-size: clamp(32px, 5vw, 64px); line-height: 1; letter-spacing: 1px; color: #fff; margin: 0; }
+  .crew-band h2 em { font-style: normal; color: #e07a2c; }
+  .crew-top p { font-size: 17px; line-height: 1.6; color: #d5deea; margin: 0; max-width: 52ch; }
+  .crew-list { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid #3a4d63; }
+  .crew-list li { padding: 20px 20px 20px 0; border-bottom: 1px solid #3a4d63; }
+  .crew-list li b { display: block; font-weight: 700; font-size: 22px; margin-bottom: 4px; }
+  .crew-list span { font-size: 16px; line-height: 1.5; color: #d5deea; }
+  @media (max-width: 860px) { .crew-band { padding: 44px 20px; } .crew-top { grid-template-columns: minmax(0,1fr); align-items: start; margin-bottom: 22px; } .crew-list { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 480px) { .crew-list { grid-template-columns: minmax(0,1fr); } .crew-list li { padding: 14px 0; } }
+</style>
 
 <!-- ─── WORKS GALLERY ─── -->
 <section class="works section-fade-top section-fade-bottom" id="works">

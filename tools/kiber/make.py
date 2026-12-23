@@ -1,0 +1,100 @@
+"""Кибермеханик: из базы tools/kiber/qa.json собирает данные для чата (assets/kiber) и текст страницы /boty/kibermehanik/.
+Вызывается из tools/pages.py. Как пополнять базу — tools/kiber/README.md."""
+import glob, hashlib, html, json, os, re
+e = html.escape
+OUT = "assets/kiber"
+CATS = ["Ремонт и поломки", "Обслуживание", "Выбор и установка", "Зима", "Документы", "Корпус и покраска", "Мастерская"]
+# вопросы со страниц сайта, на которые в базе уже есть свой ответ
+SKIP = ["Как часто нужно обслуживать", "Сколько стоит ТО?", "Что входит в консервацию", "Сколько стоит упаковка", "Сколько стоит ремонт лодочного", "Какое масло заливать в Yamaha",
+        "Выезжаете ли вы на судно", "Что показывает масло", "Что делать сразу после подъёма", "Как понять, что виноват не аккумулятор", "Когда пора менять аноды", "Можно ли варить алюминиевый",
+        "Можно ли сделать ТО на лодке", "Можно ли обслужить мотор на лодке", "Работаете ли с организациями", "Даёте ли гарантию?", "Почему двигатель запускают", "Зачем подписывать", "Можно ли поставить более мощный", "Что делать, если в масле колонки"]
+RENAME = {"Сколько времени занимает?": "Сколько времени занимает пескоструйная очистка корпуса?", "Сколько держится покрытие?": "Сколько держится краска на алюминиевом катере?",
+          "Можно ли просто заменить сальники?": "Можно ли просто заменить сальники в колонке?", "Сколько времени занимает ремонт?": "Сколько времени занимает ремонт мотора?",
+          "Можно ли наложить заплату сверху?": "Можно ли наложить заплату на обшивку?", "Как происходит оплата за судоремонт?": "Как оплатить ремонт?"}
+
+
+def from_pages(have):
+    """Вопросы и ответы, которые уже есть на страницах сайта (разметка FAQPage)."""
+    out, seen = [], set(have)
+    for f in sorted(glob.glob("**/*.html", recursive=True)):
+        if f.startswith(("en/", "zh/", "boty/kibermehanik")): continue
+        for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', open(f, encoding="utf-8").read(), re.S):
+            if '"Question"' not in m: continue
+            stack = [json.loads(m)]
+            while stack:
+                o = stack.pop()
+                if isinstance(o, list): stack += o; continue
+                if not isinstance(o, dict): continue
+                if o.get("@type") == "Question":
+                    q = RENAME.get(o["name"], o["name"])
+                    if q in seen or any(s in o["name"] for s in SKIP): continue
+                    seen.add(q)
+                    s = re.sub(r"\s*(Все цены\.|Подробно — в статье[^.]*\.)", "", o["acceptedAnswer"]["text"]).strip()
+                    u = "/" + re.sub(r"index\.html$", "", f)
+                    out.append({"id": "p" + hashlib.md5(q.encode()).hexdigest()[:8], "cat": "page", "q": q, "p": [], "s": s, "u": u + ("#faq" if u == "/" else ""), "ut": "страница сайта", "st": "site"})
+                stack += list(o.values())
+    return out
+
+
+def specs():
+    """Масло и вес по моделям: Suzuki — характеристики магазина, Yamaha и Tohatsu — руководства."""
+    ml = lambda s: (("%.2f" % (int(re.sub(r"\D", "", s)) / 1000)).rstrip("0").rstrip(".").replace(".", ",") + " л") if s else ""
+    r, seen = [], set()
+    for i in json.load(open("tools/shop/suzuki.json", encoding="utf-8"))["items"]:
+        s = i["sp"]
+        if i["kind"] == "kit" or not s.get("model") or s["model"] in seen: continue
+        seen.add(s["model"]); r.append(["Suzuki", s["model"], {"o": ml(s.get("oil")), "g": ml(s.get("gearoil")), "w": s.get("weight", "")}])
+    for m, w in (("F9.9H", "от 51 кг"), ("F15C", ""), ("F20B", "")): r.append(["Yamaha", m, {"o": "1,6 л, с заменой фильтра 1,8 л", "g": "0,25 л", "w": w}])
+    for m, g in (("F8", "0,15 л"), ("F15B", "0,25 л"), ("F30A", "0,43 л"), ("40X", "0,43 л"), ("E60", "0,61 л"), ("F115A", "0,76 л, обратного вращения 0,715 л"), ("F150A", "0,98 л"), ("F200G", "0,98 л"), ("F225A", "1,15 л")): r.append(["Yamaha", m, {"g": g}])
+    for m in ("MFS4", "MFS5", "MFS6"): r.append(["Tohatsu", m, {"g": "0,195 л"}])
+    return r
+
+
+def parts():
+    """Номера деталей по моделям, коротко — по файлу на марку."""
+    os.makedirs(f"{OUT}/parts", exist_ok=True)
+    for f in glob.glob("assets/rashodniki/*.json"):
+        d = json.load(open(f, encoding="utf-8")); n = os.path.basename(f)
+        if not isinstance(d, dict) or "e" not in d: continue
+        rows = []
+        for m in d["e"]:
+            c = {}; kits = {p[1] for p in m["p"] if not p[10] and p[0] == "Комплект ТО"}
+            for p in m["p"]:
+                k = p[10] or ("kit" if p[0] == "Комплект ТО" else "")
+                if not k or (p[10] and p[1] in kits): continue
+                l = c.setdefault(k, [])
+                if p[1] not in l and len(l) < 4: l.append(p[1])
+            if c: rows.append([m["m"], c])
+        open(f"{OUT}/parts/{n}", "w", encoding="utf-8").write("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in rows) + "\n]\n")
+
+
+def build(site):
+    qa = json.load(open("tools/kiber/qa.json", encoding="utf-8")); parts()
+    pg = from_pages([x["q"] for x in qa])
+    pub = [{k: v for k, v in x.items() if v not in ("", [], None)} for x in qa] + pg
+    for x in pub:
+        if x.get("u", "").startswith(site): x["u"] = x["u"][len(site):]
+    data = json.dumps({"qa": pub, "specs": specs()}, ensure_ascii=False, separators=(",", ":"))
+    open(f"{OUT}/qa.json", "w", encoding="utf-8").write(data)
+    ver = hashlib.md5(b"".join(open(f"{OUT}/{f}", "rb").read() for f in ("qa.json", "engine.js", "kiber.js", "kiber.css"))).hexdigest()[:8]
+    ans = [x for x in qa if x["st"] != "gap"]
+    def item(x):
+        u = x["u"].replace(site, "")
+        src = "".join(f' <a href="{e(l)}" target="_blank" rel="noopener">{e(t)}</a>;' for t, l in x["src"]).rstrip(";")
+        return (f'<details id="{x["id"]}"><summary><h3>{e(x["q"])}</h3></summary><p>{e(x["s"])}</p>' + (f'<p class="kb-bad">{e(x["w"])}</p>' if x["w"] else "")
+                + ("<ul>" + "".join(f"<li>{e(l)}</li>" for l in x["l"]) + "</ul>" if x["l"] else "") + (f'<p><b>К мастеру, если:</b> {e(x["m"][0].lower() + x["m"][1:])}</p>' if x["m"] else "")
+                + (f'<p><a href="{e(u)}">Подробнее: {e(x["ut"])}</a></p>' if u else "") + (f'<p class="kb-src">Источник:{src}</p>' if src else "") + "</details>")
+    lists = "".join(f'<section><h2>{e(c)}</h2>' + "".join(item(x) for x in sorted((y for y in ans if y["cat"] == c), key=lambda y: -(y["n"] or 0))) + "</section>" for c in CATS)
+    assert not {x["cat"] for x in ans} - set(CATS)
+    pop = "".join(f'<button type="button" data-id="{x["id"]}">{e(x["q"])}</button>' for i in ("oil", "gear-oil", "engine-qty", "choose", "carry", "breakin", "stall", "winter") for x in ans if x["id"] == i)
+    page = f"""<link rel="stylesheet" href="/assets/kiber/kiber.css?v={ver}">
+<div class="kb" id="chat">
+  <section class="kb-chat" aria-label="Чат с кибермехаником"><div id="kLog" aria-live="polite"><div class="kb-m"><div class="kb-h"><img src="/assets/kiber/meh-orange.webp" width="44" height="44" alt=""><h3>Здравствуйте! Что случилось с мотором?</h3></div><p>Напишите своими словами или выберите:</p><div class="kb-row"><button type="button" data-t="start">Не заводится</button><button type="button" data-t="stall">Глохнет</button><button type="button" data-t="heat">Греется</button><button type="button" data-id="plugs">Нужны свечи или фильтр</button></div></div></div>
+  <form id="kForm"><div id="kSug" hidden></div><input id="kQ" autocomplete="off" maxlength="300" placeholder="Свечи Yamaha F150" aria-label="Ваш вопрос"><button>Спросить</button></form></section>
+  <aside class="kb-pop"><h2>Чаще всего спрашивают</h2>{pop}</aside>
+</div>
+<p class="muted kb-note">Ответы готовые, из базы мастерской, статей сайта и руководств производителей. Они справочные: перед ремонтом и покупкой деталей сверьтесь с руководством своего мотора. Вопросы, на которые ответа нет, попадают в статистику без имени и контактов, чтобы мы дополнили базу.</p>
+<div class="kb-all"><h2 class="kb-t">Все ответы</h2>{lists}</div>
+<script>window.KIBER_V="{ver}"</script><script src="/assets/kiber/engine.js?v={ver}" defer></script><script src="/assets/kiber/kiber.js?v={ver}" defer></script>"""
+    ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": " ".join([x["s"]] + ([x["w"]] if x["w"] else []) + x["l"])}} for x in ans]}
+    return page, ld, len(ans), len(pg)

@@ -1,0 +1,20 @@
+[
+["2.5L & 3.0L Carb engines",{"kit":["8M0147048"]}],
+["3.0L Carb engines with std cooling",{"kit":["8M0147061"]}],
+["3.0L MPI engines",{"kit":["8M0147049"]}],
+["3.0L MPI engines with std cooling",{"kit":["8M0147062"]}],
+["4.3L Carb engines w/o remote oil",{"kit":["8M0147050"]}],
+["4.3L MPI Alpha engines with std cooling",{"kit":["8M0147064"]}],
+["4.3L MPI Bravo engines with std cooling",{"kit":["8M0147065"]}],
+["4.3L carb Alpha engines with std cooling and w/o remote oil",{"kit":["8M0147063"]}],
+["4.5L & 6.2L (Mercury) engines",{"kit":["8M0147052"]}],
+["4.5L MPI Alpha engines with std cooling",{"kit":["8M0147066"]}],
+["4.5L MPI Bravo engines with std cooling",{"kit":["8M0147067"]}],
+["5.0L & 5.7L MPI Alpha engines with std cooling",{"kit":["8M0147068"]}],
+["5.0L, 5.7L & 6.2L (GM) MPI Bravo engines with std cooling",{"kit":["8M0147069"]}],
+["6.2L (Mercury) MPI Bravo engines with std cooling",{"kit":["8M0147070"]}],
+["8.2L MPI Bravo engines",{"kit":["8M0147071"]}],
+["MerCruiser 4.5L / 6.2L MPI",{"spark":["BPR5EFS-13"]}],
+["all GM V6 & V8 engines with spin on fuel filter, except V6 w/o remote oil",{"kit":["8M0147051"]}],
+["all GM V8 MPI engines w/Gen III cool fuel",{"kit":["8M0147053"]}]
+]

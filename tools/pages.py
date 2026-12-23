@@ -76,7 +76,7 @@ SITE_NAV = open("tools/site_nav.html", encoding="utf-8").read()
 SITE_FOOTER = open('tools/site_footer.html', encoding='utf-8').read()
 SITE_MODALS = open("tools/site_modals.html", encoding="utf-8").read()
 SECTIONS = [("/boty/", "Инструменты", "/boty/"), ("/raboty/", "Наши работы", "/works.html"), ("/biblioteka/", "Библиотека", "/biblioteka/"), ("/baza-znanij/", "Библиотека", "/biblioteka/"),
-            ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/termousadochnaya-plenka/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None), ("/remont-lodochnyh-motorov/", "Услуги", None), ("/obsluzhivanie-lodochnyh-motorov/", "Услуги", None), ("/svarka-alyuminievyh-katerov/", "Услуги", None), ("/pokraska-alyuminievyh-katerov/", "Услуги", None), ("/peskostruj-korpusa/", "Услуги", None)]
+            ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/termousadochnaya-plenka/", "Услуги", None), ("/podbor-personala/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None), ("/remont-lodochnyh-motorov/", "Услуги", None), ("/obsluzhivanie-lodochnyh-motorov/", "Услуги", None), ("/svarka-alyuminievyh-katerov/", "Услуги", None), ("/pokraska-alyuminievyh-katerov/", "Услуги", None), ("/peskostruj-korpusa/", "Услуги", None)]
 def hero_split(body):
     m = re.search(r"<h1>(.*?)</h1>", body, re.S)
     if not m: return None, None, None, body
@@ -96,7 +96,7 @@ def h1_size(h):
     n = len(re.sub(r"<[^>]+>", "", h))
     return "clamp(44px,6vw,92px)" if n <= 24 else ("clamp(34px,4.4vw,66px)" if n <= 50 else "clamp(28px,3.5vw,52px)")
 
-CTA_LABELS = [("/boty/", "Открыть подбор"), ("/magazin/index.html", "Смотреть предложения"), ("/magazin/usloviya", "Смотреть условия"), ("/magazin/pod-zakaz", "Смотреть условия"), ("/magazin/komplekty", "Смотреть комплекты"), ("/magazin/rashodniki", "Подобрать расходники"), ("/magazin/", "Смотреть характеристики"),
+CTA_LABELS = [("/boty/kibermehanik/", "Задать вопрос"), ("/podbor-personala/", "Кого подбираем"), ("/boty/", "Открыть подбор"), ("/magazin/index.html", "Смотреть предложения"), ("/magazin/usloviya", "Смотреть условия"), ("/magazin/pod-zakaz", "Смотреть условия"), ("/magazin/komplekty", "Смотреть комплекты"), ("/magazin/rashodniki", "Подобрать расходники"), ("/magazin/", "Смотреть характеристики"),
               ("/biblioteka/", "Смотреть материалы"), ("/baza-znanij/", "Читать статью"), ("/raboty/", "Смотреть работу"),
               ("/dokumenty/", "Смотреть документы"), ("/marki/", "Смотреть регламенты"), ("/ceny/", "Смотреть цены"),
               ("/hranenie/", "Смотреть условия"), ("/termousadochnaya-plenka/", "Смотреть услугу"), ("/organizaciyam/", "Смотреть условия"), ("/politika/", "Читать документ"),
@@ -135,7 +135,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=5">
-<link rel="stylesheet" href="/assets/pages.css?v=51">
+<link rel="stylesheet" href="/assets/pages.css?v=52">
 <link rel="stylesheet" href="/assets/lang.css?v=2">
 {ld(*jsonld)}
 {METRIKA}
@@ -1455,6 +1455,7 @@ body = f"""{nav}
 <article class="text wide">
   <h1><em>Инструменты</em></h1>
   <p class="lead">Выберите марку и модель мотора — покажем номера расходников по каталогам производителей и регламент ТО: операции и периодичность.</p>
+  <div class="tool-sw"><a href="#podbor-rashodnikov"><b>Подбор запчастей</b><span>Номера деталей и регламент ТО по марке и модели</span></a><a class="tool-km ru-only" href="/boty/kibermehanik/#chat"><img src="/assets/kiber/meh-orange.webp" width="64" height="64" alt=""><b>Кибермеханик</b><span>Отвечает на вопросы о моторах и помогает найти причину поломки</span></a></div>
   <section class="bot-card rash" id="podbor-rashodnikov">
     <h2>Подбор расходников</h2>
     <p class="bot-lead">Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник. Фильтры, свечи, крыльчатки, аноды, ремни, термостаты и комплекты ТО — {RASH_MODELS} моделей.</p>
@@ -1510,6 +1511,55 @@ open("works.html", "w", encoding="utf-8").write(_w)
 inject_ld("works.html", crumbs([("Наши работы", None)])[1],
           {"@type": "CollectionPage", "name": head_of("works.html")[0], "url": SITE + "/works.html", "inLanguage": "ru",
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": SITE + f"/raboty/{p['slug']}.html"} for i, p in enumerate(projects)]}})
+
+# ═══ Подбор персонала ═══
+CREW = [("Капитан", "Управляет судном, отвечает за людей на борту, маршрут и документы."),
+        ("Механик", "Следит за двигателями и системами судна, проводит обслуживание и мелкий ремонт."),
+        ("Матрос", "Швартует судно, следит за палубой и корпусом, помогает капитану."),
+        ("Стюард", "Встречает гостей, накрывает на стол, держит в порядке каюты и салон.")]
+CREW_FAQ = [("Можно ли найти сразу весь экипаж?", "Да. Опишите судно и задачу, подберём и капитана, и команду."),
+            ("Сколько стоит подбор?", "Стоимость зависит от того, кто нужен и на какой срок. Назовём её после заявки, до начала поиска."),
+            ("Какие документы нужны капитану?", "Это зависит от судна. Для маломерного нужно удостоверение ГИМС с подходящим типом судна и районом плавания. Для остальных судов нужны диплом и документы, которые требует порт. Напишите, какое у вас судно, и мы уточним требования.")]
+nav, cl = crumbs([("Подбор персонала", None)])
+body = f"""{nav}
+<article class="text">
+  <h1>Подбор <em>персонала</em></h1>
+  <p class="lead">Найдём капитана, механика, матроса или стюарда на ваш катер, яхту или рабочее судно в Санкт-Петербурге и Ленинградской области.</p>
+  <h2>Кого подбираем</h2>
+  <div class="crew">{"".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in CREW)}</div>
+  <p>Мы сами ремонтируем и обслуживаем суда, поэтому понимаем, что должен уметь механик и как устроена работа на борту.</p>
+  <h2>Что написать в заявке</h2>
+  <ul>
+    <li>Судно: тип, длина, двигатели, где стоит.</li>
+    <li>Кто нужен и сколько человек.</li>
+    <li>Срок: один выход, сезон или постоянная работа.</li>
+    <li>Условия: график, оплата, проживание и питание на борту.</li>
+    <li>Требования к опыту и документам.</li>
+  </ul>
+  <div class="lead-form" data-type="crew" data-topic="Подбор персонала" data-title="Найти человека на судно" data-motor-label="Кто нужен" data-placeholder="Судно, срок работы и условия"></div>
+  <h2>Ищете работу на судне?</h2>
+  <p>Пришлите резюме на <a href="mailto:info@mmgmt.ru?subject=%D0%A0%D0%B5%D0%B7%D1%8E%D0%BC%D0%B5">info@mmgmt.ru</a>. Укажите должность, опыт, документы и когда готовы выйти на работу.</p>
+  <h2>Вопросы и ответы</h2>
+  {"".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in CREW_FAQ)}
+  {{CONTACT_BOX}}
+</article>""".replace("{CONTACT_BOX}", CONTACT_BOX)
+page("/podbor-personala/index.html", "Подбор персонала на катера и яхты в Санкт-Петербурге: капитаны, механики, матросы, стюарды", "Подбираем капитанов, механиков, матросов и стюардов на катера, яхты и рабочие суда в Санкт-Петербурге и Ленинградской области.", body,
+     [cl, {"@type": "Service", "name": "Подбор персонала на суда", "serviceType": "Подбор капитанов, механиков, матросов и стюардов", "provider": {"@id": ORG_ID}, "url": SITE + "/podbor-personala/", "areaServed": ["Санкт-Петербург", "Ленинградская область"]},
+      {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in CREW_FAQ]}], priority="0.8")
+SITEMAP[-1] = ("/podbor-personala/", "0.8")
+
+# ═══ Кибермеханик: чат и ответы (база — tools/kiber/qa.json) ═══
+sys.path.insert(0, "tools"); sys.dont_write_bytecode = True
+from kiber import make as kiber
+KB, KB_LD, KB_N, KB_P = kiber.build(SITE)
+nav, cl = crumbs([("Инструменты", "/boty/"), ("Кибермеханик", None)])
+body = f"""{nav}
+<h1><em>Кибермеханик</em></h1>
+<p class="lead">Спросите про лодочный мотор или катер своими словами. Подскажет причину поломки, назовёт номер детали, а если не знает, предложит написать механику.</p>
+{KB}"""
+page("/boty/kibermehanik/index.html", "Кибермеханик: ответы на вопросы о лодочных моторах и катерах", "Почему не заводится или глохнет лодочный мотор, какое масло и свечи нужны, как обкатать, перевезти и подготовить к зиме. Диагностика по шагам и номера деталей.", body, [cl, KB_LD], priority="0.8")
+SITEMAP[-1] = ("/boty/kibermehanik/", "0.8")
+print("кибермеханик: ответов", KB_N, "| со страниц сайта", KB_P)
 
 # ═══ 4j. Страница 404 ═══
 page("/404.html", "Страница не найдена — remontkaterov.ru", "Такой страницы нет. Перейдите к услугам, ценам или выполненным работам.", """<article class="text">
