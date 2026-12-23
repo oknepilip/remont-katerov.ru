@@ -74,6 +74,16 @@ def build(g):
     qs = "".join(f'<a class="rv-card" href="{R["url"]}" target="_blank" rel="noopener"><span class="rv-stars">★★★★★</span><span class="rv-q">{e(x["text"])}</span><span class="rv-by"><b>{e(x["name"])}</b> · Яндекс Карты</span></a>' for x in R["items"][::-1][:0] or R["items"])
     st = [("До покраски", "Голый алюминий в пятнах", "Катер до покраски, голый металл в пятнах"), ("Грунт", "Лишнее закрыли, борт загрунтовали", "Борт в сером грунте, остальное закрыто бумагой"),
           ("Цвет", "Покрасили борт в ангаре", "Борт окрашен в синий, катер в ангаре"), ("Готово", "Катер снова на прицепе", "Готовый катер на прицепе")]
+    # Блок «Один катер, четыре снимка» скрыт 24.12.2026 до новых фотографий. Вернуть: заменить images/v3/b1.webp … b4.webp, поправить подписи в st и поставить BOAT = True
+    BOAT = False
+    boat = f'''<section class="boat" data-stage>
+  <div class="wrap">
+    <div class="boat-h"><h2 class="h-xl">Один катер, четыре&nbsp;снимка</h2><div class="boat-p"><p>Грунтовка и покраска алюминиевого катера.</p><p>{e(paint["term"])}, {e(paint["price"])}</p><a class="ln" href="/raboty/{paint["slug"]}.html">Смотреть работу</a></div></div>
+    <div class="stage">{"".join(f'<img src="/images/v3/b{i+1}.webp" alt="{e(x[2])}"{" class=on" if i == 0 else ""} loading="lazy">' for i, x in enumerate(st))}</div>
+    <div class="steps">{"".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}"><b>{e(x[0])}</b><span>{e(x[1])}</span></button>' for i, x in enumerate(st))}</div>
+  </div>
+</section>
+''' if BOAT else ""
     body = f'''<main id="main">
 <section class="hero">
   <picture><source media="(max-width:600px)" srcset="/images/v3/yacht-p.webp"><img src="/images/v3/yacht.webp" alt="" width="2200" height="1238" fetchpriority="high"></picture>
@@ -84,14 +94,7 @@ def build(g):
   </div>
   <div class="hero-b"><a href="/boty/podbor-zapchastej/"><span>Подобрать запчасти</span></a><a class="ru-only" href="/boty/kibermehanik/#chat"><img src="/assets/kiber/meh-orange.webp" width="40" height="40" alt=""><span>Спросить кибермеханика</span></a></div>
 </section>
-<section class="boat" data-stage>
-  <div class="wrap">
-    <div class="boat-h"><h2 class="h-xl">Один катер, четыре&nbsp;снимка</h2><div class="boat-p"><p>Грунтовка и покраска алюминиевого катера.</p><p>{e(paint["term"])}, {e(paint["price"])}</p><a class="ln" href="/raboty/{paint["slug"]}.html">Смотреть работу</a></div></div>
-    <div class="stage">{"".join(f'<img src="/images/v3/b{i+1}.webp" alt="{e(x[2])}"{" class=on" if i == 0 else ""} loading="lazy">' for i, x in enumerate(st))}</div>
-    <div class="steps">{"".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}"><b>{e(x[0])}</b><span>{e(x[1])}</span></button>' for i, x in enumerate(st))}</div>
-  </div>
-</section>
-<section class="sec wrap" id="services">
+{boat}<section class="sec wrap" id="services">
   <h2 class="h-xl">Что мы ремонтируем</h2>
   <div class="dirs">
     <a href="/service-mechanika.html"><img src="/images/v3/motor.webp" alt="" loading="lazy" style="object-position:42% 50%"><h3>Моторы</h3><p>Ремонт двигателей, редукторов, валовых линий, водомётов и вспомогательного оборудования.</p></a>
