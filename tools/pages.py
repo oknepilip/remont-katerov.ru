@@ -157,7 +157,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/noto-serif-display-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=13">
-<link rel="stylesheet" href="/assets/pages.css?v=63">
+<link rel="stylesheet" href="/assets/pages.css?v=64">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -833,7 +833,7 @@ body = f"""{nav}
   <h1>Магазин: <em>лодочные моторы</em></h1>
   <p class="lead">В каталоге — новые четырёхтактные подвесные моторы Suzuki от 40 до 325 л.с. и комплекты подключения. Под заказ привозим стационарные и подвесные двигатели Volvo Penta, Mercury, Yamaha и Weichai, а также редукторы Mercury и Volvo Penta. Предпродажная подготовка, установка и обслуживание — в нашей мастерской.</p>
   {PERKS}
-  <div class="order-brands"><div><b>Под заказ: Volvo Penta, Mercury, Yamaha, Weichai</b><span>Стационарные и подвесные двигатели, редукторы Mercury и Volvo Penta. Подберём под ваше судно, рассчитаем цену и срок поставки.</span><span class="ob-links"><a href="/magazin/pod-zakaz-volvo-penta.html">Volvo Penta</a><a href="/magazin/pod-zakaz-mercury.html">Mercury</a><a href="/magazin/pod-zakaz-yamaha.html">Yamaha</a><a href="/magazin/pod-zakaz-weichai.html">Weichai</a><a href="/magazin/pod-zakaz-reduktory.html">Редукторы</a><a href="/magazin/komplekty-to.html">Комплекты для ТО</a><a href="/boty/">Подбор расходников</a></span></div><a href="tel:{PHONE}">{PHONE_TXT}</a></div>
+  <div class="order-brands"><div><b>Под заказ: Volvo Penta, Mercury, Yamaha, Weichai</b><span>Стационарные и подвесные двигатели, редукторы Mercury и Volvo Penta. Подберём под ваше судно, рассчитаем цену и срок поставки.</span><span class="ob-links"><a href="/magazin/pod-zakaz-volvo-penta.html">Volvo Penta</a><a href="/magazin/pod-zakaz-mercury.html">Mercury</a><a href="/magazin/pod-zakaz-yamaha.html">Yamaha</a><a href="/magazin/pod-zakaz-weichai.html">Weichai</a><a href="/magazin/pod-zakaz-reduktory.html">Редукторы</a><a href="/magazin/komplekty-to.html">Комплекты для ТО</a><a href="/boty/podbor-zapchastej/">Подбор расходников</a></span></div><a href="tel:{PHONE}">{PHONE_TXT}</a></div>
   <div class="shop-layout">
     {filters}
     <div class="shop-main">
@@ -1387,7 +1387,7 @@ body = f"""{nav}
   <h1>Комплекты <em>для ТО</em></h1>
   <p class="lead">Всё для планового обслуживания на 100 часов или сезон одним заказом. Состав уточняем по серийному номеру мотора — у одной модели разных лет детали могут отличаться. Номера деталей для своей модели можно посмотреть в <a href="/magazin/rashodniki/">подборе расходников</a>.</p>
   <div class="tbl"><table class="price-tbl"><tr><th>Мотор</th><th>Состав комплекта</th></tr>{kit_rows}</table></div>
-  <p>Номера фильтров, свечей, крыльчаток и анодов для своей модели можно найти в <a href="/boty/">подборе расходников</a> (раздел «Инструменты»).</p>
+  <p>Номера фильтров, свечей, крыльчаток и анодов для своей модели можно найти в <a href="/boty/podbor-zapchastej/">подборе расходников</a> (раздел «Инструменты»).</p>
   <p>Стоимость комплекта называем после подбора по серийному номеру. Можно заказать <b>ТО под ключ</b> — комплект и работу: <a href="/obsluzhivanie-lodochnyh-motorov/">обслуживание лодочных моторов</a>, цены работ — на странице <a href="/ceny/">цены</a>.</p>
   <div class="lead-form" data-type="kit" data-topic="Комплект ТО" data-title="Заказать комплект для ТО" data-no-vessel="1" data-motor-label="Марка, модель и серийный номер мотора" data-placeholder="Только комплект или ТО под ключ"></div>
   {CONTACT_BOX}
@@ -1546,7 +1546,7 @@ for br in RASH["brands"]:
 <article class="text wide">
   <h1>Расходники <em>{e(bname)}</em></h1>
   <p class="lead">Номера деталей для ТО и периодичность обслуживания, моделей в таблицах: {nmod}. Узлы: {e(what)}. По каталогам и руководствам производителей, база от {RASH["upd"]}.</p>
-  <p>Модели с одинаковым набором деталей собраны в одну таблицу. Ссылки на страницы источников и другие модели — в <a href="/boty/">интерактивном подборе</a>.{mk_link}</p>
+  <p>Модели с одинаковым набором деталей собраны в одну таблицу. Ссылки на страницы источников и другие модели — в <a href="/boty/podbor-zapchastej/">интерактивном подборе</a>.{mk_link}</p>
   <details><summary>Модели ({nmod})</summary><p>{" · ".join(toc)}</p></details>
   {"".join(secs)}
   <p class="muted">Если указаны и моточасы, и календарный срок, обслуживание выполняют по тому пределу, который наступит первым.</p>
@@ -1557,35 +1557,54 @@ for br in RASH["brands"]:
 RD_LINKS = " · ".join(f'<a href="{p_}">{e(n)}</a>' for n, p_, _, _ in RD_PAGES)
 print("расходники:", [(n, m, g, os.path.getsize(p_.lstrip("/")) // 1024) for n, p_, m, g in RD_PAGES])
 
-# ═══ 4b. Инструменты (адрес /boty/): подбор расходников (данные: tools/rashodniki/export.py → assets/rashodniki/data.json) ═══
+# ═══ 4b. Инструменты: /boty/ — страница выбора из трёх сервисов, /boty/podbor-zapchastej/ — сам подбор
+#      (данные подбора: tools/rashodniki/export.py → assets/rashodniki/) ═══
+# В английской и китайской версиях есть только подбор, поэтому /en/boty/ и /zh/boty/ ведут сразу на него (tools/i18n/build.py).
+PICK = "/boty/podbor-zapchastej/"
 RM = json.load(open("tools/rashodniki/meta.json", encoding="utf-8"))
 RV = f'{RM["snapshot"]}-{RM["fits"]}-{RM.get("rules", 0)}-ui4'
-nav, cl = crumbs([("Инструменты", None)])
 rm_brands = ", ".join(b["name"] for b in RM["brands"])
+def cnt(n, a, b, c): return f"{n} " + (a if n % 10 == 1 and n % 100 != 11 else b if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else c)
+def tool(icon, name, text, note, btn, url): return f'<section>{icon}<h2>{name}</h2><p>{text}</p><p class="tl-n">{note}</p><a class="btn" href="{url}">{btn}</a></section>'
+IMPELLER = '<svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="36" cy="36" r="34.5" stroke-width="1.6"/>' + "".join(f'<path transform="rotate({a} 36 36)" d="M36 26C36 20 39 15 44 11.5"/>' for a in range(0, 360, 45)) + '<circle cx="36" cy="36" r="10"/><path d="M33 31.5h6v4h-6z" stroke-width="2"/></svg>'
+nav, cl = crumbs([("Инструменты", None)])
 body = f"""{nav}
 <article class="text wide">
   <h1><em>Инструменты</em></h1>
+  <p class="lead">Три бесплатных сервиса мастерской: найти деталь, разобраться с поломкой, посмотреть данные мотора.</p>
+  <div class="tl">{tool(IMPELLER, "Подбор запчастей", "Номера фильтров, свечей, крыльчаток, анодов и&nbsp;ремней для вашего мотора и&nbsp;регламент ТО: что и&nbsp;когда менять.", cnt(len(RASH["brands"]), "марка", "марки", "марок") + ", " + cnt(RASH_MODELS, "модель", "модели", "моделей"), "Подобрать детали", PICK)}
+  {tool('<img src="/assets/kiber/meh-orange.webp" width="72" height="72" alt="">', "Кибермеханик", "Мотор не&nbsp;заводится, глохнет или греется? Проведёт по&nbsp;шагам до&nbsp;причины, расшифрует код ошибки, ответит на&nbsp;вопрос.", "Работает прямо на&nbsp;сайте, без регистрации", "Спросить кибермеханика", "/boty/kibermehanik/#chat")}
+  {tool('<img src="/boty/canlab/canlab.webp" width="72" height="72" alt="">', "Лаборатория CAN", "Показывает на&nbsp;телефоне обороты, температуру, давление и&nbsp;ошибки прямо с&nbsp;мотора, записывает выезд и&nbsp;разбирает его.", "Только Android, нужен адаптер к&nbsp;шине CAN", "Подробнее и скачать", "/boty/canlab/")}</div>
+</article>"""
+# старые ссылки вида /boty/#podbor-rashodnikov и /boty/#Марка|Модель ведут на новую страницу подбора
+page("/boty/index.html", "Инструменты для владельца катера: подбор запчастей, диагностика мотора",
+     "Бесплатные сервисы мастерской: номера деталей и регламент ТО по модели мотора, кибермеханик для поиска причины поломки, программа диагностики по шине CAN.",
+     body, [cl], priority="0.7", head='<script>if (/^#(podbor-rashodnikov$|.*(\\||%7C))/i.test(location.hash)) location.replace("/boty/podbor-zapchastej/" + location.hash);</script>')
+SITEMAP[-1] = ("/boty/", "0.7")
+
+nav, cl = crumbs([("Инструменты", "/boty/"), ("Подбор запчастей", None)])
+body = f"""{nav}
+<article class="text wide">
+  <h1><em>Подбор запчастей</em></h1>
   <p class="lead">Выберите марку и модель мотора — покажем номера расходников по каталогам производителей и регламент ТО: операции и периодичность.</p>
-  <div class="tool-sw"><a href="#podbor-rashodnikov"><b>Подбор запчастей</b><span>Номера деталей и регламент ТО по марке и модели</span></a><a class="tool-km ru-only" href="/boty/kibermehanik/#chat"><img src="/assets/kiber/meh-orange.webp" width="64" height="64" alt=""><b>Кибермеханик</b><span>Отвечает на вопросы о моторах и помогает найти причину поломки</span></a><a class="tool-cl ru-only" href="/boty/canlab/"><img src="/boty/canlab/canlab.webp" width="64" height="64" alt=""><b>Лаборатория CAN</b><span>Диагностика мотора по шине CAN на телефоне</span></a></div>
   <section class="bot-card rash" id="podbor-rashodnikov">
-    <h2>Подбор расходников</h2>
-    <p class="bot-lead">Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник. Фильтры, свечи, крыльчатки, аноды, ремни, термостаты и комплекты ТО — {RASH_MODELS} моделей.</p>
 {RASH_BLOCK}  </section>
   <p class="muted">Таблицы по маркам: {RD_LINKS}</p>
   <p class="bot-disclaimer"><b>Сервис носит справочный характер.</b> Номера и интервалы обслуживания собраны из каталогов и руководств производителей и дилеров и могут содержать неточности или устареть; у одной модели разных лет и исполнений детали могут отличаться. Перед покупкой и установкой сверяйте детали по серийному номеру мотора с механиком, который выполняет работы. ООО «Маньяна Менеджмент» не несёт ответственности за последствия использования этих данных.</p>
 </article>
 {RASH_JS}"""
-page("/boty/index.html", "Подбор расходников для лодочных моторов по марке и модели — инструменты мастерской",
+os.makedirs("boty/podbor-zapchastej", exist_ok=True)
+page(PICK + "index.html", "Подбор расходников для лодочных моторов по марке и модели — инструменты мастерской",
      f"Подбор расходников для лодочных моторов {rm_brands}: номера масляных и топливных фильтров, свечей, крыльчаток, ремкомплектов помпы и анодов, регламент и периодичность ТО по марке и модели.",
-     body, [cl], priority="0.7")
-SITEMAP[-1] = ("/boty/", "0.7")
-# старый адрес подбора — перенаправление на /boty/
+     body, [cl], priority="0.8")
+SITEMAP[-1] = (PICK, "0.8")
+# старый адрес подбора — перенаправление
 os.makedirs("magazin", exist_ok=True)
 open("magazin/podbor-rashodnikov.html", "w", encoding="utf-8").write(f"""<!DOCTYPE html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}/boty/">
-<meta http-equiv="refresh" content="0; url=/boty/"><title>Подбор расходников — переехал в раздел «Инструменты»</title>
-<script>location.replace("/boty/" + location.hash)</script></head>
-<body><p>Подбор расходников теперь в разделе <a href="/boty/">«Инструменты»</a>.</p></body></html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{PICK}">
+<meta http-equiv="refresh" content="0; url={PICK}"><title>Подбор запчастей переехал в раздел «Инструменты»</title>
+<script>location.replace("{PICK}" + location.hash)</script></head>
+<body><p>Подбор запчастей теперь в разделе <a href="{PICK}">«Инструменты»</a>.</p></body></html>
 """)
 
 # ═══ 4g. Лаборатория CAN (адрес /boty/canlab/): приложение диагностики по шине CAN ═══
@@ -1670,7 +1689,7 @@ print("кибермеханик: ответов", KB_N, "| со страниц �
 page("/404.html", "Страница не найдена — remontkaterov.ru", "Такой страницы нет. Перейдите к услугам, ценам или выполненным работам.", """<article class="text">
   <h1>Страница <em>не найдена</em></h1>
   <p class="lead">Адрес изменился или в нём опечатка. Вот основные разделы сайта.</p>
-  <ul><li><a href="/">Главная</a></li><li><a href="/remont-lodochnyh-motorov/">Ремонт лодочных моторов</a></li><li><a href="/obsluzhivanie-lodochnyh-motorov/">Обслуживание и консервация</a></li><li><a href="/ceny/">Цены</a></li><li><a href="/works.html">Наши работы</a></li><li><a href="/biblioteka/">Библиотека</a></li><li><a href="/boty/">Подбор расходников</a></li></ul>
+  <ul><li><a href="/">Главная</a></li><li><a href="/remont-lodochnyh-motorov/">Ремонт лодочных моторов</a></li><li><a href="/obsluzhivanie-lodochnyh-motorov/">Обслуживание и консервация</a></li><li><a href="/ceny/">Цены</a></li><li><a href="/works.html">Наши работы</a></li><li><a href="/biblioteka/">Библиотека</a></li><li><a href="/boty/podbor-zapchastej/">Подбор расходников</a></li></ul>
 </article>""", noindex=True)
 
 # ═══ 5. sitemap.xml ═══

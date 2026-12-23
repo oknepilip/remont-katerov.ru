@@ -82,7 +82,7 @@ def build(g):
     <p>Моторы, корпус, электрика и хранение. Мастерская в порту «Морской фасад» и площадка в Лисьем Носу.</p>
     <div class="hero-a"><a class="btn" href="#zayavka">Оставить заявку</a><a class="ln" href="/works.html">Наши работы и цены</a></div>
   </div>
-  <div class="hero-b"><a href="/boty/#podbor-rashodnikov"><span>Подобрать запчасти</span></a><a class="ru-only" href="/boty/kibermehanik/#chat"><img src="/assets/kiber/meh-orange.webp" width="40" height="40" alt=""><span>Спросить кибермеханика</span></a></div>
+  <div class="hero-b"><a href="/boty/podbor-zapchastej/"><span>Подобрать запчасти</span></a><a class="ru-only" href="/boty/kibermehanik/#chat"><img src="/assets/kiber/meh-orange.webp" width="40" height="40" alt=""><span>Спросить кибермеханика</span></a></div>
 </section>
 <section class="boat" data-stage>
   <div class="wrap">
@@ -118,7 +118,7 @@ def build(g):
 </div></section>
 <section class="sec wrap trio">
   <div><h2 class="h-l">Новые моторы</h2><p>Подвесные Suzuki от 40 до 325 л.с. Под заказ привозим Volvo Penta, Mercury, Yamaha и Weichai. Гарантия 12 месяцев, установка в мастерской.</p><a class="ln" href="/magazin/">Открыть магазин</a></div>
-  <div><h2 class="h-l">Подбор расходников</h2><p>Выберите марку и модель мотора и получите номера фильтров, свечей и крыльчаток с регламентом ТО. Данные справочные, сверяйте с механиком.</p><a class="ln" href="/boty/#podbor-rashodnikov">Подобрать запчасти</a></div>
+  <div><h2 class="h-l">Подбор расходников</h2><p>Выберите марку и модель мотора и получите номера фильтров, свечей и крыльчаток с регламентом ТО. Данные справочные, сверяйте с механиком.</p><a class="ln" href="/boty/podbor-zapchastej/">Подобрать запчасти</a></div>
   <div class="ru-only"><h2 class="h-l">Кибермеханик</h2><div class="km"><img src="/assets/kiber/meh-orange.webp" width="64" height="64" alt=""><div><p>Задайте вопрос о моторе, коде ошибки или обслуживании. Отвечает сразу, без звонка.</p><a class="ln" href="/boty/kibermehanik/#chat">Спросить кибермеханика</a></div></div></div>
 </section>
 <section class="crewb" id="personal"><div class="sec wrap">

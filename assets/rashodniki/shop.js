@@ -6,7 +6,7 @@
   var B = document.getElementById('rB'), Q = document.getElementById('rQ'), M = document.getElementById('rM'),
     H = document.getElementById('rH'), R = document.getElementById('rRes');
   if (!B) return;
-  var data = [], src = [], cur = null, brand = '', kitNo = {}, picked = {}, rows = [];
+  var data = [], src = [], cur = null, want = '', brand = '', kitNo = {}, picked = {}, rows = [];
   var TYPES = [['oil', 'Масляный фильтр'], ['fuel', 'Топливный фильтр'], ['fuel_element', 'Вставка топливного фильтра'],
     ['separator', 'Фильтр-сепаратор'], ['separator_element', 'Вставка сепаратора'], ['spark', 'Свечи зажигания'],
     ['glow', 'Свечи накаливания'], ['impeller', 'Крыльчатка помпы'], ['belt', 'Ремень'], ['thermostat', 'Термостат'], ['anode', 'Аноды']];
@@ -32,10 +32,19 @@
     R.innerHTML = ''; M.innerHTML = ''; Q.value = ''; cur = null; H.innerHTML = '<option>—</option>'; H.disabled = true;
     if (!B.value) { Q.disabled = M.disabled = true; return; }
     fetch('/assets/rashodniki/' + B.value + '.json?v=' + (window.RASH_V || 1)).then(function (r) { return r.json(); }).then(function (d) {
-      data = d.e; src = d.src; Q.disabled = M.disabled = false; list(); Q.focus();
+      data = d.e; src = d.src; Q.disabled = M.disabled = false; if (want) { preset(want); want = ''; } else { list(); Q.focus(); }
     });
   };
   Q.oninput = list;
+  // ссылка вида #Марка|Модель (из кибермеханика) сразу открывает нужный мотор
+  function preset(m) {
+    var n = norm(m), at = -1;
+    data.forEach(function (e, i) { if (at < 0 && e.m === m) at = i; });
+    if (at < 0) data.forEach(function (e, i) { if (at < 0 && norm(e.m) === n) at = i; });
+    if (at < 0) Q.value = m;
+    list();
+    if (at > -1) { cur = at; prepare(); }
+  }
   M.onchange = function () { cur = +M.value; prepare(); };
   H.onchange = function () { picked = {}; show(); };
   function list() {
@@ -252,4 +261,6 @@
     setTimeout(function () { if (kind === 'mail') location.href = url; else window.open(url, '_blank', 'noopener'); }, 400);
   }
   function note(t) { var n = document.getElementById('rNote'); if (n) { n.textContent = t; n.hidden = false; } }
+  var hp = ''; try { hp = decodeURIComponent(location.hash.slice(1)).split('|'); } catch (er) {}
+  if (hp.length > 1) [].forEach.call(B.options, function (o) { if (o.value && o.text.split(' — ')[0] === hp[0]) { B.value = o.value; want = hp.slice(1).join('|'); B.onchange(); } });
 })();

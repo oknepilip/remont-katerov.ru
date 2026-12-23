@@ -55,7 +55,7 @@ def build(t, L):
     t = re.sub(r'(<div class="crumbs".*?<span>›</span> <span>)[^<]*', lambda m: m.group(1) + e(x["name"]), t, count=1, flags=re.S)
     t = re.sub(r'(<p class="lead">).*?(</p>)', lambda m: m.group(1) + e(x["lead"]) + m.group(2), t, count=1, flags=re.S)
     t = t.replace(f'<a href="/{x["lg"]}/ceny/" class="active">', f'<a href="/{x["lg"]}/ceny/">').replace(f'<li><a href="/{x["lg"]}/magazin/">', f'<li><a href="/{x["lg"]}/magazin/" class="active">')
-    boty = f'<a href="/{x["lg"]}/boty/">'
+    boty = f'<a href="/{x["lg"]}/boty/podbor-zapchastej/">'
     box = re.search(r'<div class="box map-box"><h2>.*?</div>\s*</article>', t, re.S).group(0)
     rows = "".join(f"<tr><td><b>{b}</b></td><td>{a(e(s), boty)}</td></tr>" for b, s in x["rows"])
     main = f'''<main id="main">

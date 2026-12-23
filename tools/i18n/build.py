@@ -118,7 +118,7 @@ def T(k, L):
     return r
 MC, TC = [collections.Counter(), collections.Counter()], [collections.Counter(), collections.Counter()]
 def bad(L): return {u for u in MC[L] if MC[L][u] > 0.1 * (MC[L][u] + TC[L][u])}   # больше 10% текста без перевода
-BAD = [set(), set()]
+BAD = [{"/boty/"}, {"/boty/"}]   # раздел «Инструменты»: в переводах вместо него сразу подбор
 
 def esc(s, q=False): return html.escape(s, quote=q).replace("&#x27;", "'")
 def t_attr(v, L):
@@ -149,11 +149,13 @@ def t_tag(t, L):
     return RATTR.sub(f, t)
 def css(s): return re.sub(r"url\((['\"]?)(?!['\"]?(?:/|#|data:|https?:|%))", r"url(\1/", s)
 OKP = [set(), set()]; NAME = ["en", "zh"]; FILES = set()
+HUB, PICK = "/boty/", "/boty/podbor-zapchastej/"
 def link(v, L):
     if v.startswith(SITE): r = link(v[len(SITE):] or "/", L); return SITE + r
     if v.startswith(("http", "tel:", "mailto:", "#", "data:", "javascript:", "//", "$")) or not v: return v
     p = v if v.startswith("/") else "/" + re.sub(r"^\./", "", v)
     base = re.split(r"[?#]", p)[0]; rest = p[len(base):]; base2 = "/" if base == "/index.html" else base
+    if base2 == HUB: base2 = PICK   # в переводах из «Инструментов» есть только подбор
     if base2 in OKP[L]: return f"/{NAME[L]}{base2}{rest}"
     if base2.startswith("/magazin/"): return f"/{NAME[L]}/magazin/"
     if base in JSF: return f"/assets/{NAME[L]}/{os.path.basename(base)}?v={JSV[L].get(base, '1')}"
@@ -190,6 +192,13 @@ def t_ld(o, L, key=""):
         if o.startswith(SITE) and not re.search(r"\.(jpg|png|webp|svg|mp4)$", o): return link(o, L)
         if CYR.search(o): return T(norm(o), L)
     return o
+def no_hub(o):
+    """Хлебные крошки подбора в переводах — без промежуточного раздела «Инструменты»."""
+    for x in (o.get("@graph", [o]) if isinstance(o, dict) else o):
+        if x.get("@type") == "BreadcrumbList":
+            x["itemListElement"] = [i for i in x["itemListElement"] if i.get("item") != SITE + HUB]
+            for n, i in enumerate(x["itemListElement"]): i["position"] = n + 1
+    return o
 def path(u): return u.lstrip("/") + ("index.html" if u.endswith("/") else "")
 WORD = {0: re.compile(r"[a-z0-9][a-z0-9.+-]*"), 1: re.compile(r"[a-z0-9][a-z0-9.+-]*|[\u4e00-\u9fff]+")}
 def alts(u):
@@ -199,9 +208,11 @@ FL = [("ru", "ru", "Русский"), ("en", "en", "English"), ("zh", "zh-CN", "
 def flags(u, cur):
     o = []
     for f, h, n in FL:
+        if f != "ru" and u == HUB: u, back = PICK, u
+        else: back = u
         ok = f == "ru" or u in OKP[LANGS[f]]
         x = u if f == "ru" else f"/{f}{u}" if ok else f"/{f}/magazin/" if u.startswith("/magazin/") else f"/{f}/"
-        c = ' class="on" aria-current="true"' if f == cur else ""
+        u = back; c = ' class="on" aria-current="true"' if f == cur else ""
         o.append(f'<a href="{x}"{c} lang="{h}" hreflang="{h}" aria-label="{n}" title="{n}"><img src="/assets/flags/{f}.svg" width="30" height="20" alt=""></a>')
     return f'<div class="lang-sw" role="group" aria-label="{dict(ru="Язык сайта / Language", en="Site language", zh="网站语言")[cur]}">\n    ' + "\n    ".join(o) + "\n  </div>"
 LSW = re.compile(r'<div class="lang-sw".*?</div>', re.S)
@@ -211,17 +222,18 @@ def head(t, u, own):
     i = t.find("</title>")
     return t[:i + 8] + "\n" + a + t[i + 8:] if i > 0 else t
 NOTE = re.compile(r'<span class="mn" tabindex="0">([^<]*)<span class="mn-note"><b>[^<]*</b> — (.*?)</span></span>', re.S)
+TOOLCR = f' <span>›</span> <a href="{HUB}">Инструменты</a>'
 def page(u, L):
     global CUR, CTX
     CUR = u; CTX = "boty" if u.startswith("/boty/") else "dok" if u.startswith("/dokumenty/") and u != "/dokumenty/" else ""
-    doc = SRC[u]; out = []; td = 0; lg = NAME[L]; notes = []
+    doc = SRC[u].replace(TOOLCR, "") if u == PICK else SRC[u]; out = []; td = 0; lg = NAME[L]; notes = []
     def note(m): notes.append(m.group(2)); return f'<i class="mn{len(notes) - 1}">{m.group(1)}</i>'
     if 'class="mn-note"' in doc: doc = NOTE.sub(note, doc)   # всплывающие пояснения терминов переводим отдельно
     for kind, s in split_html(doc):
         if kind == "js":
             if "ld+json" in s[:60]:
                 a = re.match(r"<script[^>]*>", s).group(0)
-                out.append(a + json.dumps(t_ld(json.loads(s[len(a):-9]), L), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>")
+                out.append(a + json.dumps(t_ld(no_hub(json.loads(s[len(a):-9])) if u == PICK else json.loads(s[len(a):-9]), L), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>")
             else:
                 a = re.match(r"<script[^>]*>", s).group(0); out.append(t_tag(a, L) + (t_js(s[len(a):-9], L) if len(s) > len(a) + 9 else "") + "</script>")
         elif kind == "raw":
@@ -312,6 +324,11 @@ def main():
             t = page(u, L); BODY[L][u] = t; p = f"{lg}/{path(u)}"; os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w", encoding="utf-8").write(t)
         t = shop.build(BODY[L]["/ceny/"], L); t = LSW.sub(lambda m: flags("/magazin/", lg), t, count=1); t = head(t, "/magazin/", lg)
         os.makedirs(f"{lg}/magazin", exist_ok=True); open(f"{lg}/magazin/index.html", "w", encoding="utf-8").write(t)
+        open(f"{lg}/boty/index.html", "w", encoding="utf-8").write(f'''<!DOCTYPE html>
+<html lang="{HL[lg]}"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>{T("Подбор запчастей", L)}</title><link rel="canonical" href="{SITE}/{lg}{PICK}">
+<meta http-equiv="refresh" content="0; url=/{lg}{PICK}"><script>location.replace("/{lg}{PICK}" + location.hash)</script></head>
+<body><p><a href="/{lg}{PICK}">{T("Подбор запчастей", L)}</a></p></body></html>
+''')
     # 4) русские страницы: ссылки на переводы и флажки
     for u in RU:
         f = path(u); t = open(f, encoding="utf-8").read()

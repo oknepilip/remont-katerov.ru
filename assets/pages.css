@@ -273,19 +273,7 @@ body.gen main:has(.has-notes){max-width:1240px}
 .order-brands .ob-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .order-brands .ob-links a{flex-shrink:0;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff!important;font-weight:600;font-size:14px;padding:6px 13px;white-space:nowrap;line-height:1.3}
 .order-brands .ob-links a:hover{border-color:var(--accent2);color:var(--accent2)!important}
-.tool-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 28px}
-.tool-sw a{display:grid;align-content:center;min-height:104px;padding:16px 20px;background:var(--ink);color:#fff!important;text-decoration:none;gap:2px 16px}
-.tool-sw a:hover{background:#1a2a52}
-.tool-sw b{font-size:20px;line-height:1.25}
-.tool-sw span{font-size:15px;line-height:1.4;color:#dbe1ee}
-.tool-sw .tool-km{grid-template-columns:64px minmax(0,1fr);background:var(--orange)}
-.tool-sw .tool-km:hover{background:var(--orange-d)}
-.tool-sw .tool-km span{color:#fff}
-.tool-km img{grid-row:1/3;width:64px;height:64px;align-self:center}
 html:not([lang=ru]) .ru-only{display:none!important}
-@media(max-width:700px){
-.tool-sw{grid-template-columns:minmax(0,1fr)}
-}
 .crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 22px}
 .crew>div{background:var(--soft);padding:18px}
 body.gen .text .crew h3{margin:0 0 6px;font-size:20px;color:var(--ink)}
@@ -461,7 +449,6 @@ main>:first-child,main article>:first-child{margin-top:0}
 .order-brands{margin-top:0;padding:28px 32px}.order-brands b{font:300 30px/1.2 var(--serif)}.order-brands .ob-links{gap:4px 22px}.order-brands .ob-links a{border:0;border-bottom:1px solid rgba(255,255,255,.55);padding:0;font-weight:500;font-size:16px;min-height:0;display:inline;background:none}
 .calc{border:0;background:var(--soft);padding:30px 32px}.calc label,.rash-ctl label{font-size:16px;color:var(--mid)}.calc-out div{background:#fff}.calc-out span{font-size:15px}.calc-out b{font:400 26px/1.2 var(--serif);color:inherit}.calc-out .tot b,.calc-out .tot span{color:#fff}
 .f-search,.f-select,.filter,.calc select,.calc input[type=number],.rash-ctl select,.rash-ctl input,.shop-bar select{min-height:48px;border:1px solid #8b95ac;background:#fff;color:var(--ink);font-size:16px}
-.tool-sw a{background:var(--navy);padding:22px 26px}.tool-sw .tool-km{background:var(--accent)}.tool-sw .tool-km:hover{background:#16307a}.tool-sw b{font:400 26px/1.2 var(--serif)}.tool-km img{border-radius:50%}
 .crew{gap:28px}.crew>div{background:none;padding:14px 0 0;border-top:1px solid var(--ink)}.text .crew h3{margin:0 0 6px;font:400 26px/1.2 var(--serif)}
 .rs-box{border:1px solid var(--ink)}.rash .rs-box .rs-head h2{font-family:var(--serif);font-weight:300}.rs-head,.rs-kits .rs-kit code{background:var(--navy)}.rash-cat td{background:var(--navy)}
 .rash-num,.rs-num code,.kb-num{font-family:ui-monospace,Menlo,Consolas,monospace}
@@ -494,3 +481,21 @@ main tr:has(td)>th{border-bottom-color:var(--line)!important}
 .rv-q{display:block;margin:12px 0 14px;font-size:17px;line-height:1.6;color:var(--ink)}
 .rv-by{display:block;margin-top:auto;font-size:14px;color:var(--mid)}
 .rv-by b{color:var(--ink);font-weight:500}
+/* Инструменты: три сервиса с описанием и кнопкой */
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin:0 0 24px;border-top:1px solid var(--ink)}
+.tl section{display:grid;grid-row:span 5;grid-template-rows:subgrid;justify-items:start;align-content:start;padding:34px 0 0;margin:0}
+.tl img,.tl svg{width:72px;height:72px;margin:0 0 24px;display:block}
+.text .tl h2{font:400 34px/1.15 var(--serif);margin:0 0 14px}
+.tl p{margin:0 0 14px;font-size:18px;line-height:1.55}
+.tl .tl-n{margin:0 0 26px;font-size:16px;color:var(--mid)}
+.text .tl .btn{align-self:end;background:var(--navy);color:#fff;text-decoration:none}
+.text .tl .btn:hover{background:var(--accent)}
+@media(max-width:1100px){.tl{gap:0 32px}.text .tl h2{font-size:29px}.tl .btn{padding:8px 20px}}
+@media(max-width:900px){
+.tl{grid-template-columns:minmax(0,1fr);border:0}
+.tl section{grid-row:auto;grid-template:none/56px minmax(0,1fr);gap:0 18px;align-items:center;padding:26px 0 34px;border-top:1px solid var(--line)}
+.tl img,.tl svg{width:56px;height:56px;margin:0}
+.text .tl h2{font-size:28px;margin:0}
+.text .tl p{grid-column:1/3;margin:18px 0 0}.text .tl .tl-n{margin:10px 0 20px}
+.tl .btn{grid-column:1/3;justify-self:stretch}
+}
