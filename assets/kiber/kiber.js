@@ -30,6 +30,11 @@
   function save(b, m) { motor = b || m ? { b: b, m: m } : null; keep(); }
   function keep() { try { if (motor) localStorage.setItem(KEY, JSON.stringify(motor)); else localStorage.removeItem(KEY); } catch (e) {} }
 
+  // разделы первого экрана: ветка, название, слово для поиска, подсказка в поле
+  var ROOTS = [['mot', 'Мотор'], ['wb', 'Отопление, Webasto', 'вебасто', 'про отопление'], ['gen', 'Генератор', 'генератор', 'про генератор'], ['ac', 'Кондиционер', 'кондиционер', 'про кондиционер'], ['pw', 'Помпы, вода, туалет', 'помпа', 'про помпы'], ['wl', 'Брашпиль, лебёдки', 'брашпиль', 'про брашпиль'], ['hull', 'Корпус', 'корпус', 'про корпус'], ['pnt', 'Покраска', 'краска', 'про краску']];
+  function room(s) { return s && s.root ? ROOTS.filter(function (r) { return r[0] === s.root; })[0] : null; }
+  function section(k) { return Kiber.SYS.filter(function (x) { return x[1] === k; })[0] || ['Корпус и покраска', k, /(?!)/]; }
+
   // ── Экраны
   var stack = [{ v: 'start' }], cur = 0, done = {};
   function S() { return stack[cur]; }
@@ -59,7 +64,7 @@
 
   var VIEW = {
     start: function () { return START; },
-    step: function (s) { var n = TREE[s.id]; return trail(s) + h(n.q) + bad(n.w) + '<div class="kb-os">' + n.o.map(function (o) { return o[2] ? '<button type="button" class="kb-o" data-t="' + o[1] + '" data-l="' + E(o[0]) + '">' + E(o[0]) + '<small>' + E(o[2]) + '</small></button>' : opt(o[0], 'data-t="' + o[1] + '"'); }).join('') + '</div><button type="button" class="kb-l" data-v="hand">Не могу определить</button>'; },
+    step: function (s) { var n = TREE[s.id]; return trail(s) + h(n.q) + bad(n.w) + '<div class="kb-os">' + n.o.map(function (o) { return o[2] ? '<button type="button" class="kb-o" data-t="' + o[1] + '" data-l="' + E(o[0]) + '">' + E(o[0]) + '<small>' + E(o[2]) + '</small></button>' : opt(o[0], 'data-t="' + o[1] + '"'); }).join('') + '</div>' + (n.btn ? '<div class="kb-2">' + n.btn.map(function (x) { return '<button type="button" class="kb-b" data-v="' + x[1] + '">' + E(x[0]) + '</button>'; }).join('') + '</div>' : '<button type="button" class="kb-l" data-v="hand">Не могу определить</button>') + (n.faq ? '<h3>Частые вопросы</h3><div class="kb-fq">' + n.faq.map(byId).map(function (x) { return '<button type="button" data-id="' + E(x.id) + '">' + E(x.q) + '</button>'; }).join('') + '</div>' : ''); },
     tree: function (s) { var n = TREE[s.id]; return trail(s) + h(n.a[0]) + bad(n.w) + checks(n.a[1], s.id) + yesno(true); },
     qa: function (s) {
       var e = byId(s.id), fix = fx(e) && e.l && e.l.length, b = trail(s) + h(e.q) + bad(e.w) + '<p class="kb-s">' + T(e.s) + '</p>';
@@ -75,7 +80,7 @@
     ok: function (s) { return h(s.fix ? 'Отлично, что получилось' : 'Рады, что помогло') + '<p>' + (s.fix ? 'Если неисправность вернётся, откройте кибермеханика снова' + (motor && !s.sys ? ': ваш мотор он запомнил.' : '.') : 'Появится ещё вопрос — спрашивайте.') + '</p><button type="button" class="kb-b" data-v="start">Задать другой вопрос</button>'; },
     ask: function (s) {
       return (s.hi ? '' : trail(s)) + h(s.hi ? 'Здравствуйте! О чём вопрос?' : s.gap ? 'На этот вопрос ответа пока нет' : 'Уточните, пожалуйста, о чём вопрос') + '<div class="kb-os">' + (s.near || []).map(byId).map(qbtn).join('') +
-        ((s.near || []).length > 1 ? '' : opt('Мотор не заводится', 'data-t="start"') + opt('Мотор глохнет', 'data-t="stall"') + opt('Мотор греется', 'data-t="heat"') + opt('Другая система на судне', 'data-t="sys"') + opt('Нужна деталь', 'data-v="parts"')) + '</div>' +
+        ((s.near || []).length > 1 ? '' : ROOTS.map(function (r) { return opt(r[1], 'data-t="' + r[0] + '"'); }).join('')) + '</div>' +
         (s.hi ? '' : '<p>Ничего не подходит? Механик ответит сам, ваш вопрос мы ему передадим.</p><button type="button" class="kb-b kb-go kb-w" data-v="hand">Написать механику</button>');
     },
     spec: function (s) {
@@ -134,9 +139,9 @@
   };
   function draw(move) {
     var s = S(), v = s.v; box.innerHTML = VIEW[v](s); box.className = 'kb-scr kb-v-' + v;
-    $('kBack').hidden = !cur; $('kName').hidden = !!cur; $('kMot').textContent = mname() || 'Указать мотор';
+    $('kBack').hidden = !cur; $('kName').hidden = !!cur; $('kMot').textContent = mname() || 'Указать мотор'; $('kMot').hidden = !!s.root;
     $('kForm').hidden = v === 'motor' || v === 'hand' || v === 'ok'; $('kFast').hidden = v !== 'start' && v !== 'step';
-    $('kQ').placeholder = v === 'start' || v === 'step' ? 'Или своими словами' : 'Другой вопрос'; $('kSug').hidden = true;
+    $('kQ').placeholder = room(s) ? 'Спросите ' + room(s)[3] : v === 'start' || v === 'step' ? 'Или своими словами' : 'Другой вопрос'; $('kSug').hidden = true;
     if (v === 'motor') models();
     if (!move) return;
     var r = $('chat').getBoundingClientRect(), nav = $('mainNav'), top = nav ? nav.offsetHeight : 0;
@@ -146,18 +151,23 @@
 
   // ── Что показать
   function byId(i) { return QA.filter(function (x) { return x.id === i; })[0]; }
-  function step(k, label, asked) {
+  function step(k, label, asked, from) {
     if (k.indexOf('!codes') === 0) return codes(k.slice(7));
-    var s = S(), n = TREE[k], sy = n && n.k ? n.sys || '' : s.sys || '', path = n && n.k ? [n.k] : (s.path || []).concat(label ? [label] : []);
+    var s = S(), n = TREE[k], sy = n && n.k ? n.sys || '' : s.sys || '', rt = n && n.k ? (n.sys ? k : '') : from || s.root || '', path = n && n.k ? [n.k] : (s.path || []).concat(label ? [label] : []);
     if (n && n.k) done = {};
     goal('kiber_step', { step: k });
-    if (k.charAt(0) === '#') return go({ v: 'qa', id: k.slice(1), path: path, sys: sy });
-    go({ v: n.q ? 'step' : 'tree', id: k, path: path, asked: asked, sys: sy });
+    if (k.charAt(0) === '#') return go({ v: 'qa', id: k.slice(1), path: path, sys: sy, root: rt });
+    go({ v: n.q ? 'step' : 'tree', id: k, path: path, asked: asked, sys: sy, root: rt });
+  }
+  function rootOf(e) { // раздел, к которому относится ответ
+    var x = Kiber.SYS.filter(function (y) { return y[0] === e.cat; })[0]; if (x) return x[1];
+    if (/^(bilge|windlass|anchor)$/.test(e.id)) return e.id === 'bilge' ? 'pw' : 'wl';
+    return e.cat === 'Корпус и покраска' ? (/^(paint|antifoul)/.test(e.id) ? 'pnt' : 'hull') : '';
   }
   function answer(e, asked, more) {
     if (e.st === 'gap') { stat(e.q); goal('kiber_unknown'); return go({ v: 'ask', gap: true, asked: asked || e.q, near: [] }); }
-    if (e.go) return step(e.go, '', asked);
-    done = {}; goal('kiber_answer', { id: e.id }); go({ v: 'qa', id: e.id, asked: asked, more: more, sys: (Kiber.SYS.filter(function (x) { return x[0] === e.cat; })[0] ? e.cat : '') });
+    if (e.go) return step(e.go, '', asked, rootOf(e));
+    done = {}; goal('kiber_answer', { id: e.id }); go({ v: 'qa', id: e.id, asked: asked, more: more, sys: rootOf(e) ? e.cat : '', root: rootOf(e) });
   }
   function letter() {
     var s = S(), l = [], c = Object.keys(done).map(function (k) { return done[k]; });
@@ -188,7 +198,8 @@
   }
   function best(x, kind) { var w = function (r) { return Object.keys(r[2]).length + (kind && r[2][kind] ? 20 : 0); }, i = 0; x.forEach(function (r, j) { if (w(r) > w(x[i])) i = j; }); return i; }
   // коды и сигналы
-  function codes(b, asked) { goal('kiber_codes', { b: b || '' }); go({ v: 'codes', b: b || (motor && CODES.sig[motor.b] ? motor.b : ''), asked: asked }); }
+  function eqroot(b) { return { 'Отопление': 'wb', 'Генераторы': 'gen', 'Кондиционеры': 'ac' }[CODES.eq[b]] || ''; }
+  function codes(b, asked) { goal('kiber_codes', { b: b || '' }); b = b || (motor && CODES.sig[motor.b] ? motor.b : ''); go({ v: 'codes', b: b, asked: asked, root: eqroot(b) }); }
   function CN(s) { return String(s).toUpperCase().replace(/[–—_.,/]/g, '-').replace(/[^A-Z0-9-]/g, '').replace(/^-+|-+$/g, ''); }
   function code(b, c, asked) { // ищет код; '' — если такого нет
     if (CODES.eq[b]) c = String(c).toUpperCase().replace(/Ф/g, 'F').replace(/А/g, 'A').replace(/Е/g, 'E');
@@ -198,7 +209,7 @@
     if (!x.length && b === 'Volvo Penta') { var k = (n.match(/(PSID|PPID|SID|PID)-?(\d+)/) || []), q = k[2] || n; x = l.filter(function (r) { var z = r.c.split(' '); return z[1] === q && (!k[1] || z[0] === k[1]); }); }
     if (!x.length && CODES.eq[b]) { var P = /^([A-Z]*)-?0*(\d+)$/, z = n.match(P); if (z) x = l.filter(function (r) { var w = r.c.match(P); return w && +w[2] === +z[2] && (!z[1] || w[1] === z[1]); }); }
     if (!x.length) return false;
-    done = {}; goal('kiber_code', { b: b, c: n }); go({ v: 'code', b: b, c: x[0].c, x: x, asked: asked }); return true;
+    done = {}; goal('kiber_code', { b: b, c: n }); go({ v: 'code', b: b, c: x[0].c, x: x, asked: asked, root: eqroot(b) }); return true;
   }
   // ТО по моточасам
   function service() {
@@ -223,8 +234,10 @@
     q = q.trim(); if (!q) return; $('kSug').hidden = true;
     if (/^(привет|здрав|добр(ый|ое|ого)|хай|hello|hi|спасибо)[\s!.,а-яё]{0,14}$/i.test(q)) return go({ v: 'ask', hi: true, near: [] });
     ready.then(function () {
-      var sy = Kiber.sys(q), eq = Kiber.equip(q);
+      var sy = Kiber.sys(q), eq = Kiber.equip(q), at = room(S());
+      if ((sy || eq || at) && !Kiber.brand(q) && /сколько .{0,12}стои|почем|цен[аыу](\s|$|\?)|стоимост|расценк/i.test(q) && byId('price')) return answer(byId('price'), q);
       if (sy || eq) return system(q, sy, eq);
+      if (at && !Kiber.brand(q) && !/мотор|двигател/i.test(q)) return system(q, section(at[0]), Kiber.eqcode(q) ? { wb: 'Webasto', gen: 'Cummins Onan', ac: 'Webasto BlueCool' }[at[0]] || '' : '', at[2]); // вопрос задан внутри раздела
       var cb = Kiber.brand(q), cq = q.toLowerCase(), cd = (cq.match(/(?:^|[^\d])(\d{1,2}\s?[-–]\s?\d)(?!\d)/) || cq.match(/(p?s?id\s*\d+)/) || (/код|ошибк|мига|вспыш/.test(cq) ? cq.replace(/[a-zа-я]{1,4}-?\d{2,3}[a-z]*/g, ' ').match(/(?:^|\s)(\d{1,2})(?=\s|$)/) : null) || [])[1];
       cb = cb && CODES.sig[cb] ? cb : !cb && motor && CODES.sig[motor.b] ? motor.b : '';
       if (cd && cb && code(cb, cd.replace(/\s/g, ''), q)) return;
@@ -253,11 +266,13 @@
     }).catch(function () { go({ v: 'fail', asked: q }); });
   }
   // отопитель, генератор, кондиционер, помпы, брашпиль: ищем только в своём разделе
-  function system(q, sy, eq) {
+  function system(q, sy, eq, word) {
     var ec = eq && Kiber.eqcode(q), cat = sy && sy[0]; goal('kiber_system', { s: cat || eq });
     if (ec && code(eq, ec, q)) return;
     if (eq && /код|ошибк/.test(q.toLowerCase()) && !/сброс|сбит|снять|как /.test(q.toLowerCase())) return codes(eq, q);
     var r = sy ? Kiber.sysfind(IX, q, sy) : [], top = r[0];
+    if (word) { var r2 = Kiber.sysfind(IX, word + ' ' + q, sy); if (r2[0] && (!top || r2[0].s > top.s)) { r = r2; top = r[0]; } }
+    if (word && !(top && top.s >= 0.4)) { var r3 = Kiber.search(IX, q); if (r3[0] && r3[0].s >= Kiber.OK) return answer(r3[0].e, q); stat(q); goal('kiber_unknown'); return go({ v: 'ask', asked: q, near: r.slice(0, 3).map(function (x) { return x.e.id; }), sys: S().sys, root: S().root }); }
     if (top && top.s >= 0.4) return answer(top.e, q, r.slice(1).filter(function (x) { return x.s > 0.4 && x.e.cat === cat; }).slice(0, 2).map(function (x) { return x.e.id; }));
     if (sy) { if (q.split(/\s+/).length > 2) stat(q); return step(sy[1], '', q); }
     codes(eq, q);
@@ -275,7 +290,7 @@
   ready.catch(function () {});
   $('kForm').addEventListener('submit', function (ev) { ev.preventDefault(); var v = $('kQ').value; $('kQ').value = ''; $('kQ').blur(); ask(v); });
   $('kQ').addEventListener('input', function () {
-    var v = this.value.trim(), r = IX && v.length > 3 && !Kiber.brand(v) ? Kiber.search(IX, v).filter(function (x) { return x.s > 0.3 && x.e.st !== 'gap'; }).slice(0, 4) : [];
+    var v = this.value.trim(), at = room(S()), r = IX && v.length > 3 && !Kiber.brand(v) ? (at && !Kiber.sys(v) ? Kiber.sysfind(IX, at[2] + ' ' + v, section(at[0])) : Kiber.search(IX, v)).filter(function (x) { return x.s > 0.3 && x.e.st !== 'gap'; }).slice(0, 4) : [];
     $('kSug').innerHTML = r.map(function (x) { return '<button type="button" data-id="' + E(x.e.id) + '">' + E(x.e.q) + '</button>'; }).join(''); $('kSug').hidden = !r.length;
   });
   $('kQ').addEventListener('keydown', function (ev) { if (ev.key === 'Escape') $('kSug').hidden = true; });
@@ -325,8 +340,8 @@
     if (d.id) { $('kSug').hidden = true; $('kQ').value = ''; ready.then(function () { answer(byId(d.id)); }).catch(function () { go({ v: 'fail' }); }); }
     else if (d.t) ready.then(function () { step(d.t, d.l || b.textContent); }).catch(function () { go({ v: 'fail' }); });
     else if (d.v) act(d.v);
-    else if (d.cb) { S().b = d.cb; S().c = ''; draw(); box.querySelector('[data-cb="' + d.cb + '"]').focus(); }
-    else if (d.sg) { var cs = S(); done = {}; goal('kiber_signal', { b: cs.b }); go({ v: 'code', b: cs.b, x: [CODES.sig[cs.b][+d.sg]], asked: cs.asked }); }
+    else if (d.cb) { S().b = d.cb; S().c = ''; S().root = eqroot(d.cb); draw(); box.querySelector('[data-cb="' + d.cb + '"]').focus(); }
+    else if (d.sg) { var cs = S(); done = {}; goal('kiber_signal', { b: cs.b }); go({ v: 'code', b: cs.b, x: [CODES.sig[cs.b][+d.sg]], asked: cs.asked, root: eqroot(cs.b) }); }
     else if (d.pic) { $('kPi').src = '/images/kiber/' + d.pic + '.webp'; $('kPi').alt = $('kPt').textContent = PIC[d.pic][1]; $('kPic').showModal(); }
     else if (d.br) { S().b = d.br; draw(); box.querySelector('[data-br="' + d.br + '"]').focus(); }
     else if (d.md) { $('kMd').value = S().m = d.md; models(); }
