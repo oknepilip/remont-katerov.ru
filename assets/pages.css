@@ -399,3 +399,4 @@ body.gen .text .qz-result ul{margin:0 0 14px}
 .qz-line{grid-column:1/-1;height:6px;background:#33435a;margin-top:6px}.qz-line i{display:block;height:100%;background:var(--orange)}
 @media(max-width:600px){.quiz{padding:20px 18px}.qz-result{grid-template-columns:1fr;padding:20px 18px 22px}.qz-m{flex-basis:100%;padding-left:32px}.qz-bar button{width:100%}}
 body.gen .text .svc-cta h2{color:#fff;margin:0 0 10px}
+@media(max-width:600px){.text table:not(.docs){font-size:14px}.text table:not(.docs) td,.text table:not(.docs) th{padding:7px 7px;hyphens:auto;-webkit-hyphens:auto}}

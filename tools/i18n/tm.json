@@ -17654,5 +17654,3317 @@
 "Пришлите резюме на {0}info@mmgmt.ru{1}. Укажите должность, опыт, документы и когда готовы выйти на работу.": [
 "Send your CV to {0}info@mmgmt.ru{1}. State the position, your experience, documents and when you can start.",
 "请将简历发送至 {0}info@mmgmt.ru{1}。注明职位、经验、证件以及可到岗时间。"
+],
+"Аккумулятор для лодочного мотора: какой нужен и как не посадить": [
+"Outboard battery: which one you need and how not to run it flat",
+"舷外机蓄电池：如何选择、如何避免亏电"
+],
+"Требования Suzuki по току и ёмкости, чем стартерный отличается от тягового, сколько проработает электромотор и как поставить две батареи.": [
+"Suzuki’s current and capacity requirements, how a starting battery differs from a deep-cycle one, how long an electric motor will run and how to fit two batteries.",
+"Suzuki对电流和容量的要求、起动电池与深循环电池的区别、电动机能运行多久，以及如何安装两块电池。"
+],
+"Не держит заряд или не крутит стартер?": [
+"Battery not holding charge or starter not turning?",
+"电池不存电或起动机不转？"
+],
+"Suzuki DT9.9A/DT15A, DF40A–DF60A, DF70A–DF100B, DF200AP: руководства владельца": [
+"Suzuki DT9.9A/DT15A, DF40A–DF60A, DF70A–DF100B, DF200AP: owner’s manuals",
+"Suzuki DT9.9A/DT15A、DF40A–DF60A、DF70A–DF100B、DF200AP 用户手册"
+],
+"Какой аккумулятор нужен для пуска": [
+"Which battery you need for starting",
+"起动需要什么样的电池"
+],
+"Для пуска важен ток холодной прокрутки, а ёмкость — уже потом. Вот минимальные требования из руководств Suzuki.": [
+"For starting, cold cranking current matters first and capacity second. Here are the minimum requirements from Suzuki manuals.",
+"起动首先看冷起动电流，其次才是容量。以下为Suzuki手册中的最低要求。"
+],
+"Ток холодного пуска (SAE)": [
+"Cold cranking current (SAE)",
+"冷起动电流（SAE）"
+],
+"Ёмкость": [
+"Capacity",
+"容量"
+],
+"DT9.9A, DT15A с электростартером": [
+"DT9.9A, DT15A with electric start",
+"DT9.9A、DT15A 电启动"
+],
+"330 А": [
+"330 A",
+"330 A"
+],
+"35 А·ч": [
+"35 Ah",
+"35 Ah"
+],
+"512 А": [
+"512 A",
+"512 A"
+],
+"80 А·ч": [
+"80 Ah",
+"80 Ah"
+],
+"100 А·ч": [
+"100 Ah",
+"100 Ah"
+],
+"670 А": [
+"670 A",
+"670 A"
+],
+"Это минимум только для мотора. Эхолот, музыка, помпа и свет требуют запаса. На батарее ищите ток именно по SAE (CCA): цифра по стандарту EN для той же батареи другая.": [
+"This is the minimum for the motor alone. A fishfinder, music, pump and lights need a reserve. Look for the SAE (CCA) figure on the battery: the EN figure for the same battery is different.",
+"这只是发动机本身的最低要求。探鱼仪、音响、水泵和灯光需要余量。请看电池上的SAE（CCA）数值：同一电池的EN数值不同。"
+],
+"Стартерный, тяговый или литиевый": [
+"Starting, deep-cycle or lithium",
+"起动型、深循环型还是锂电池"
+],
+"Для чего": [
+"Purpose",
+"用途"
+],
+"Чего не любит": [
+"Weak point",
+"弱点"
+],
+"Стартерный": [
+"Starting",
+"起动型"
+],
+"Пуск мотора": [
+"Starting the motor",
+"起动发动机"
+],
+"Глубокий разряд: после нескольких раз теряет ёмкость": [
+"Deep discharge: loses capacity after a few times",
+"深度放电：几次后容量下降"
+],
+"Тяговый": [
+"Deep-cycle",
+"深循环型"
+],
+"Электромотор, эхолот, холодильник": [
+"Electric motor, fishfinder, fridge",
+"电动机、探鱼仪、冰箱"
+],
+"Большой ток пуска": [
+"High starting current",
+"大电流起动"
+],
+"Двойного назначения": [
+"Dual-purpose",
+"双用途"
+],
+"Пуск и небольшая нагрузка на стоянке": [
+"Starting plus a small load at rest",
+"起动和停泊时的小负载"
+],
+"Постоянная глубокая разрядка": [
+"Constant deep discharge",
+"经常深度放电"
+],
+"Электромотор: лёгкий, отдаёт почти всю ёмкость": [
+"Electric motor: light, gives nearly all its capacity",
+"电动机：重量轻，可用容量接近全部"
+],
+"Зарядка на морозе и зарядное не от того типа": [
+"Charging in frost, the wrong charger",
+"低温充电、充电器类型不符"
+],
+"Suzuki не разрешает использовать тяговую батарею как основную для пуска. Двойного назначения — можно, если она проходит по току. Для серии DF70A–DF100B завод не рекомендует герметичные и гелевые батареи: они могут не подойти к системе зарядки мотора. То же касается лития: сначала проверьте, что его допускает производитель мотора.": [
+"Suzuki does not allow a deep-cycle battery as the main starting battery. A dual-purpose one is acceptable if it meets the current requirement. For the DF70A–DF100B the factory does not recommend sealed or gel batteries: they may not suit the motor’s charging system. The same goes for lithium: first check that the motor maker allows it.",
+"Suzuki不允许将深循环电池用作主起动电池；双用途电池若满足电流要求则可以使用。对于DF70A–DF100B，厂家不建议使用密封或胶体电池，因为可能与发动机充电系统不兼容。锂电池同理：先确认发动机厂家是否允许。"
+],
+"Сколько проработает электромотор": [
+"How long an electric motor will run",
+"电动机能运行多久"
+],
+"Разделите доступную ёмкость на ток. Мотор тягой 55 фунтов на полном ходу берёт до 50 А. От свинцовой батареи 100 А·ч без вреда можно взять половину — получится час. LiFePO4 той же ёмкости отдаст 80–90 А·ч, это больше полутора часов. На средней скорости ток падает в разы, и времени хватает на день рыбалки.": [
+"Divide the usable capacity by the current. A 55 lb motor at full speed draws up to 50 A. A 100 Ah lead battery can safely give half of that, so one hour. A LiFePO4 of the same size gives 80–90 Ah, more than an hour and a half. At medium speed the current drops several times and lasts a day’s fishing.",
+"用可用容量除以电流。55磅推力电机全速时电流可达50 A。100 Ah铅酸电池安全可用一半，约1小时；同容量LiFePO4可提供80–90 Ah，超过1.5小时。中速时电流会下降数倍，足够钓鱼一天。"
+],
+"Две батареи на борту": [
+"Two batteries on board",
+"船上安装两块电池"
+],
+"Если на стоянке работает эхолот или холодильник, разделите пуск и потребителей. Ставят две батареи и переключатель «1 — 2 — обе» или зарядное реле: от мотора заряжаются обе, а разряжается только бытовая.": [
+"If a fishfinder or fridge runs at anchor, separate starting from the other loads. Fit two batteries and a “1 — 2 — both” switch or a charging relay: the motor charges both, but only the service battery is drained.",
+"若停泊时使用探鱼仪或冰箱，应将起动与用电分开：安装两块电池和“1—2—并联”开关或充电继电器，发动机同时为两块充电，而只有生活电池放电。"
+],
+"Батареи, соединённые параллельно, должны быть одного типа, ёмкости и возраста. Меняют их тоже вместе.": [
+"Batteries connected in parallel must be of the same type, capacity and age. Replace them together too.",
+"并联的电池必须类型、容量和使用年限相同，更换时也要一起更换。"
+],
+"Как подключить": [
+"How to connect it",
+"如何连接"
+],
+"Закрепите батарею в сухом месте, в боксе с крышкой.": [
+"Fix the battery in a dry place, in a box with a lid.",
+"将电池固定在干燥处，置于带盖电池盒内。"
+],
+"Сначала подключите красный провод к плюсу, потом чёрный к минусу. Снимайте в обратном порядке.": [
+"Connect the red cable to the positive first, then the black to the negative. Disconnect in reverse order.",
+"先接红线至正极，再接黑线至负极；拆卸顺序相反。"
+],
+"Затяните клеммы гайками, а не «барашками»: от вибрации те ослабнут.": [
+"Tighten the terminals with nuts, not wing nuts: those work loose from vibration.",
+"用六角螺母紧固端子，不要用蝶形螺母，后者会因振动松脱。"
+],
+"Не отсоединяйте батарею при работающем моторе: скачок напряжения сожжёт выпрямитель.": [
+"Do not disconnect the battery while the motor is running: the voltage spike will burn out the rectifier.",
+"发动机运转时不要断开电池：电压尖峰会烧坏整流器。"
+],
+"Если батарея садится": [
+"If the battery keeps going flat",
+"电池总是亏电怎么办"
+],
+"Измерьте напряжение на клеммах. Заряженная батарея в покое показывает 12,6–12,8 В. С работающим мотором на средних оборотах должно быть 13,8–14,5 В. Меньше — не заряжает генератор или выпрямитель. Если зарядка есть, а за неделю батарея садится, ищите утечку: ток при выключенном оборудовании.": [
+"Measure the voltage at the terminals. A charged battery at rest shows 12.6–12.8 V. With the motor at medium revs it should be 13.8–14.5 V. Less means the alternator or rectifier is not charging. If it charges but goes flat within a week, look for a leak: current drawn with everything switched off.",
+"测量端子电压：充满并静置时为12.6–12.8 V，发动机中速运转时应为13.8–14.5 V。偏低说明发电线圈或整流器不充电。若充电正常但一周内亏电，应检查漏电，即设备全部关闭时的电流。"
+],
+"Зимой храните батарею заряженной: разряженный электролит замерзает и рвёт корпус.": [
+"In winter keep the battery charged: discharged electrolyte freezes and cracks the case.",
+"冬季应保持电池满电：亏电的电解液会结冰并胀裂外壳。"
+],
+"Дистанционное управление лодочным мотором: комплект, тросы, установка": [
+"Remote control for an outboard: kit, cables and installation",
+"舷外机远程操控：套件、拉索与安装"
+],
+"Что входит в комплект, как измерить длину тросов газа и руля, когда нужна гидравлика и какие ошибки опасны.": [
+"What the kit includes, how to measure the throttle and steering cables, when you need hydraulics and which mistakes are dangerous.",
+"套件包含什么、如何测量油门和转向拉索长度、何时需要液压转向，以及哪些错误很危险。"
+],
+"Поставить дистанцию или заменить тросы?": [
+"Need a remote fitted or cables replaced?",
+"需要安装远程操控或更换拉索？"
+],
+"Что входит в комплект": [
+"What the kit includes",
+"套件包含什么"
+],
+"Узел": [
+"Part",
+"部件"
+],
+"Машинка (контроллер)": [
+"Control box",
+"操纵盒"
+],
+"Газ и реверс одной рукояткой": [
+"Throttle and gear in one lever",
+"用一个手柄控制油门和换挡"
+],
+"Два троса": [
+"Two cables",
+"两根拉索"
+],
+"Один ведёт газ, второй — передачу": [
+"One for throttle, one for gear",
+"一根控制油门，一根控制换挡"
+],
+"Рулевой редуктор, штурвал и трос": [
+"Steering helm, wheel and cable",
+"转向机、方向盘和拉索"
+],
+"Поворот мотора": [
+"Turning the motor",
+"转动发动机"
+],
+"Тяга к мотору": [
+"Link arm",
+"连杆"
+],
+"Соединяет рулевой трос с мотором": [
+"Joins the steering cable to the motor",
+"连接转向拉索与发动机"
+],
+"Жгут, замок, кнопка подъёма": [
+"Harness, key switch, tilt button",
+"线束、钥匙开关、起翘按钮"
+],
+"Пуск, остановка, подъём ноги": [
+"Starting, stopping, tilting",
+"启动、停机、起翘"
+],
+"Чека аварийной остановки": [
+"Kill-switch clip",
+"熄火卡扣"
+],
+"Глушит мотор, если рулевого выбросило": [
+"Stops the motor if the driver falls out",
+"驾驶员落水时使发动机停机"
+],
+"Комплект на сам мотор": [
+"Motor-side kit",
+"发动机端套件"
+],
+"Кронштейны и тяги вместо румпеля": [
+"Brackets and linkages instead of the tiller",
+"取代舵柄的支架和拉杆"
+],
+"Не каждый румпельный мотор переделывается. Сначала найдите в каталоге деталей комплект на свою модель, а потом покупайте машинку: тросы и наконечники у марок разные.": [
+"Not every tiller motor can be converted. First find the kit for your model in the parts catalogue, then buy the control box: cables and end fittings differ between makes.",
+"并非所有舵柄机型都能改装。先在零件目录中找到适合您机型的套件，再购买操纵盒：各品牌的拉索和接头不同。"
+],
+"Как измерить тросы газа и реверса": [
+"Measuring the throttle and gear cables",
+"测量油门和换挡拉索"
+],
+"Проложите верёвку от машинки по будущей трассе до центра мотора на уровне транца. К длине прибавьте 1–1,2 м на петлю: она позволяет мотору свободно поворачиваться и подниматься. Округлите до ближайшего большего размера.": [
+"Lay a rope from the control box along the planned route to the centre of the motor at transom level. Add 1–1.2 m for the loop that lets the motor turn and tilt freely. Round up to the next available size.",
+"用绳子从操纵盒沿预定走向量到艉板高度处的发动机中心，再加1–1.2米作为回环，使发动机能自由转动和起翘，然后取最接近的较大规格。"
+],
+"Радиус изгиба — не меньше 15 см. На каждом лишнем повороте трос тяжелеет и быстрее перетирается.": [
+"The bend radius must be at least 15 cm. Every extra bend makes the cable stiffer and wears it faster.",
+"弯曲半径不得小于15厘米。每多一个弯，拉索就更沉、磨损更快。"
+],
+"Как измерить рулевой трос": [
+"Measuring the steering cable",
+"测量转向拉索"
+],
+"Сложите три отрезка: от центра штурвала до борта, вдоль борта до транца и от борта до центра мотора. Если трос проходит через трубу наклона мотора, прибавьте 15 см. Результат переведите в футы (1 фут — 30,5 см) и округлите вверх.": [
+"Add three lengths: from the wheel centre to the side, along the side to the transom, and from the side to the motor’s centre. If the cable runs through the motor’s tilt tube, add 15 cm. Convert to feet (1 foot is 30.5 cm) and round up.",
+"将三段相加：方向盘中心到船舷、沿船舷到艉板、船舷到发动机中心。若拉索穿过发动机的起翘管，再加15厘米。换算成英尺（1英尺=30.5厘米）并向上取整。"
+],
+"Пример: 0,5 + 3,2 + 0,9 + 0,15 = 4,75 м, то есть 15,6 фута. Нужен трос 16 футов.": [
+"Example: 0.5 + 3.2 + 0.9 + 0.15 = 4.75 m, or 15.6 feet. You need a 16-foot cable.",
+"例如：0.5 + 3.2 + 0.9 + 0.15 = 4.75米，即15.6英尺，需选16英尺的拉索。"
+],
+"Механика или гидравлика": [
+"Mechanical or hydraulic",
+"机械还是液压"
+],
+"У тросового рулевого есть предел по мощности, его указывает производитель. На небольших моторах механики хватает. На мощных она даёт люфт, а руль тянет в сторону от вращения винта. Гидравлика этого не передаёт: штурвал легче и держит курс. Для скоростного катера выбирайте гидравлику.": [
+"Cable steering has a power limit set by its maker. On small motors it is enough. On powerful ones it develops play and the wheel is pulled to one side by the propeller. Hydraulics do not pass that on: the wheel is lighter and holds course. For a fast boat choose hydraulics.",
+"拉索转向有厂家规定的功率上限，小型机足够使用。大功率机型上会产生旷量，方向盘还会因螺旋桨旋转而跑偏。液压转向不会传递这种力，更轻便并能保持航向。高速艇应选液压。"
+],
+"Порядок установки": [
+"Procedure",
+"安装步骤"
+],
+"Примерьте место машинки: рычаг не должен задевать борт, сиденье и колено.": [
+"Try the control box in place: the lever must not touch the side, seat or your knee.",
+"试装操纵盒位置：手柄不得碰到船舷、座椅或膝盖。"
+],
+"Усильте панель под машинкой и рулевым редуктором.": [
+"Reinforce the panel under the control box and helm.",
+"加强操纵盒和转向机下方的面板。"
+],
+"Проложите тросы без перегибов и отдельно от острых кромок.": [
+"Route the cables without kinks and away from sharp edges.",
+"布置拉索时避免弯折和锐边。"
+],
+"Подключите трос передачи и отрегулируйте нейтраль, потом — трос газа.": [
+"Connect the gear cable and adjust neutral, then the throttle cable.",
+"先接换挡拉索并调整空挡，再接油门拉索。"
+],
+"Проверьте, что мотор не заводится на включённой передаче.": [
+"Check that the motor will not start in gear.",
+"确认挂挡时发动机不能启动。"
+],
+"Поверните мотор до упора в обе стороны и поднимите его. Ничего не должно натянуться.": [
+"Turn the motor fully both ways and tilt it. Nothing must be pulled tight.",
+"将发动机左右转到底并起翘，任何部件都不得被拉紧。"
+],
+"Проверьте чеку аварийной остановки на берегу и на воде.": [
+"Test the kill switch ashore and afloat.",
+"在岸上和水上分别测试熄火开关。"
+],
+"Когда менять тросы": [
+"When to replace cables",
+"何时更换拉索"
+],
+"Руль стал тугим, рычаг возвращается рывком, оболочка вздулась или порвалась — трос заржавел внутри. Разбирать и смазывать его бесполезно: производители прямо предупреждают, что отремонтированный трос может отказать на ходу. Меняйте целиком, а газ и передачу — парой.": [
+"If the wheel is stiff, the lever returns in jerks, or the jacket is swollen or torn, the cable has rusted inside. Stripping and greasing it is no use: makers warn that a repaired cable may fail under way. Replace it whole, and the throttle and gear cables as a pair.",
+"方向盘变沉、手柄回位发涩、外皮鼓起或破裂，说明拉索内部已锈蚀。拆开润滑没有意义：厂家明确警告，修复后的拉索可能在行驶中失效。应整根更换，油门和换挡拉索成对更换。"
+],
+"Работы по управлению описаны на странице {0}«Системы управления»{1}.": [
+"Our work on steering and controls is described on the {0}“Control systems”{1} page.",
+"操控系统相关服务见{0}“控制系统”{1}页面。"
+],
+"Двухтактный или четырёхтактный лодочный мотор: что лучше": [
+"Two-stroke or four-stroke outboard: which is better",
+"二冲程还是四冲程舷外机：哪种更好"
+],
+"Честное сравнение по весу, расходу, шуму, ремонту и хранению — и ответ, кому какой мотор подходит.": [
+"A fair comparison of weight, fuel, noise, repair and storage, and who each type suits.",
+"从重量、油耗、噪声、维修和存放方面客观比较，并说明各自适合的人群。"
+],
+"Нужен совет или ремонт мотора?": [
+"Need advice or a motor repair?",
+"需要建议或维修？"
+],
+"Короткий ответ": [
+"The short answer",
+"简短回答"
+],
+"{0}Двухтактный{1} берите, если мотор каждый раз носят на руках, лодка лёгкая, а выходов немного.": [
+"{0}Choose a two-stroke{1} if you carry the motor by hand every time, the boat is light and trips are few.",
+"{0}选二冲程{1}：每次都要手提搬运、船较轻、出航次数不多。"
+],
+"{0}Четырёхтактный{1} — если мотор живёт на лодке, вы много ходите, троллите или не любите шум и дым.": [
+"{0}Choose a four-stroke{1} if the motor stays on the boat, you go out a lot, troll, or dislike noise and smoke.",
+"{0}选四冲程{1}：发动机常驻船上、出航频繁、需要拖钓，或不喜欢噪声和油烟。"
+],
+"В чём разница по устройству": [
+"How they differ inside",
+"结构上的区别"
+],
+"У двухтактного мотора рабочий ход происходит на каждом обороте. Клапанов и масляного картера нет, детали смазывает масло в бензине. У четырёхтактного рабочий ход приходится на каждый второй оборот. У него есть клапаны, ремень или цепь, масляный насос и своё масло в картере.": [
+"A two-stroke fires on every turn of the crankshaft. It has no valves or oil sump, and its parts are lubricated by oil in the petrol. A four-stroke fires on every second turn. It has valves, a belt or chain, an oil pump and its own oil in the sump.",
+"二冲程机每转一圈做功一次，没有气门和油底壳，靠汽油中的机油润滑。四冲程机每两圈做功一次，有气门、皮带或链条、机油泵和独立机油。"
+],
+"2-тактный с карбюратором": [
+"2-stroke with carburettor",
+"化油器式二冲程"
+],
+"Вес": [
+"Weight",
+"重量"
+],
+"Легче, разница заметна при переноске": [
+"Lighter, noticeably so when carried",
+"较轻，搬运时差别明显"
+],
+"Тяжелее": [
+"Heavier",
+"较重"
+],
+"Разгон": [
+"Acceleration",
+"加速"
+],
+"Резче": [
+"Sharper",
+"更猛"
+],
+"Плавнее": [
+"Smoother",
+"更平顺"
+],
+"Расход на полном газу": [
+"Consumption at full throttle",
+"全油门油耗"
+],
+"0,35–0,5 л/ч на 1 л.с.": [
+"0.35–0.5 l/h per hp",
+"每马力0.35–0.5升/小时"
+],
+"0,3–0,38 л/ч на 1 л.с.": [
+"0.3–0.38 l/h per hp",
+"每马力0.3–0.38升/小时"
+],
+"Расход на малом ходу": [
+"Fuel at low speed",
+"低速油耗"
+],
+"Может быть вдвое выше, чем у 4-тактного": [
+"May be double that of a 4-stroke",
+"可能是四冲程的两倍"
+],
+"Низкий": [
+"Low",
+"低"
+],
+"Масло": [
+"Oil",
+"机油"
+],
+"Добавляют в бензин постоянно": [
+"Added to the petrol all the time",
+"需持续加入汽油"
+],
+"Меняют раз в сезон или каждые 100 часов": [
+"Changed once a season or every 100 hours",
+"每季或每100小时更换"
+],
+"Шум и дым": [
+"Noise and smoke",
+"噪声与烟雾"
+],
+"Громче, дымит на холодную": [
+"Louder, smokes when cold",
+"较响，冷机冒烟"
+],
+"Тише, без дыма": [
+"Quieter, no smoke",
+"较安静，无烟"
+],
+"Перевозка лёжа": [
+"Lying down in transit",
+"平放运输"
+],
+"Проще": [
+"Easier",
+"较方便"
+],
+"Только на указанном боку": [
+"Only on the stated side",
+"只能放在指定一侧"
+],
+"Проще и дешевле": [
+"Simpler and cheaper",
+"更简单、更便宜"
+],
+"Больше деталей и регулировок": [
+"More parts and adjustments",
+"零件和调整项目更多"
+],
+"Цифры расхода мы разобрали {0}в отдельной статье{1}.": [
+"We look at fuel figures {0}in a separate article{1}.",
+"油耗数据详见{0}另一篇文章{1}。"
+],
+"Когда четырёхтактный окупится": [
+"When a four-stroke pays off",
+"四冲程何时更划算"
+],
+"Возьмём мотор 9.9 и средний режим. Пусть двухтактный берёт 3 л в час, а четырёхтактный 2 л, плюс у первого уходит 60 мл масла. За 20 часов в год разница — 20 литров бензина и чуть больше литра масла. За 100 часов — уже 100 литров бензина и 6 литров масла. Посчитайте по местным ценам и сравните с разницей в цене моторов.": [
+"Take a 9.9 motor at medium speed. Say the two-stroke uses 3 l per hour and the four-stroke 2 l, plus 60 ml of oil for the former. Over 20 hours a year the difference is 20 litres of petrol and a little over a litre of oil. Over 100 hours it is 100 litres of petrol and 6 litres of oil. Work it out at local prices and compare it with the price gap between the motors.",
+"以9.9马力中速运行为例：假设二冲程每小时耗油3升，四冲程2升，前者另需60毫升机油。每年20小时，差额为20升汽油和1升多机油；每年100小时，则为100升汽油和6升机油。请按当地价格计算，并与两种发动机的差价比较。"
+],
+"Мифы": [
+"Myths",
+"常见误解"
+],
+"{0}«Четырёхтактный не заведётся в мороз».{1} Заведётся, если залито масло нужной вязкости. Suzuki для температур ниже +5 °C указывает 5W-30.": [
+"{0}“A four-stroke will not start in the cold.”{1} It will, with oil of the right viscosity. Suzuki specifies 5W-30 below +5 °C.",
+"{0}“四冲程机低温下无法启动。”{1}使用合适粘度的机油即可启动。Suzuki规定低于+5 °C时使用5W-30。"
+],
+"{0}«Двухтактный вечный, там нечему ломаться».{1} Он прощает многое, но не работу без масла и перегрев: поршень прихватит за минуты.": [
+"{0}“A two-stroke lasts for ever, there is nothing to break.”{1} It forgives a lot, but not running without oil or overheating: the piston will seize in minutes.",
+"{0}“二冲程机结构简单，永远不坏。”{1}它很耐用，但经不起缺油和过热：活塞几分钟内就会抱死。"
+],
+"{0}«Двухтактные запретили».{1} В России на них можно ходить. Но новых моделей с карбюратором становится меньше, потому что в ряде стран они не проходят экологические нормы.": [
+"{0}“Two-strokes are banned.”{1} They may be used in Russia. But there are fewer new carburetted models, because in some countries they do not meet emission rules.",
+"{0}“二冲程机已被禁止。”{1}在俄罗斯可以使用。但由于在一些国家不符合排放标准，新的化油器机型越来越少。"
+],
+"Что с обслуживанием": [
+"Servicing",
+"保养方面"
+],
+"Обоим нужны свечи, {0}масло в редукторе{1}, крыльчатка помпы и {2}консервация{3}. У четырёхтактного добавляются моторное масло с фильтром, проверка клапанов и, если он есть, ремень ГРМ. У двухтактного важнее чистый карбюратор и {4}правильная смесь{5}.": [
+"Both need spark plugs, {0}gearcase oil{1}, a pump impeller and {2}winterisation{3}. A four-stroke also needs engine oil and a filter, a valve check and a timing belt if fitted. For a two-stroke a clean carburettor and the {4}right mixture{5} matter more.",
+"两者都需要更换火花塞、{0}齿轮油{1}、水泵叶轮并做{2}越冬保养{3}。四冲程机还需更换机油和滤清器、检查气门，以及正时皮带（如有）。二冲程机则更需要清洁的化油器和{4}正确的混合比{5}。"
+],
+"Мы обслуживаем и те и другие. Если сомневаетесь, что ремонтировать, а что менять, опишите мотор и лодку — подскажем.": [
+"We service both. If you are unsure whether to repair or replace, describe the motor and boat and we will advise.",
+"两种机型我们都提供服务。如不确定该维修还是更换，请描述发动机和船艇，我们会给出建议。"
+],
+"Гелькоут: что это такое и как отремонтировать сколы и трещины": [
+"Gelcoat: what it is and how to repair chips and cracks",
+"胶衣：是什么，如何修补缺口与裂纹"
+],
+"Чем гелькоут отличается от краски, какой выбрать для лодки, при какой температуре работать и как заделать скол, чтобы пятно не было видно.": [
+"How gelcoat differs from paint, which type to use on a boat, at what temperature to work and how to fill a chip so the patch does not show.",
+"胶衣与油漆有何区别、船艇应选哪种、施工温度是多少，以及如何修补缺口而不留痕迹。"
+],
+"Сколы, трещины или пузыри на корпусе?": [
+"Chips, cracks or blisters on the hull?",
+"船体有缺口、裂纹或气泡？"
+],
+"Что за катер, где повреждение и какого размера": [
+"What boat, where the damage is and how big",
+"船型、损伤位置和大小"
+],
+"Что такое гелькоут": [
+"What gelcoat is",
+"什么是胶衣"
+],
+"Гелькоут — это окрашенная смола, наружный слой пластикового корпуса. На заводе её наносят в форму первой, а сверху укладывают стеклоткань. Поэтому гелькоут не лежит на корпусе, как краска, а составляет с ним одно целое. Он защищает стеклопластик от воды и солнца и даёт блеск.": [
+"Gelcoat is pigmented resin, the outer layer of a fibreglass hull. At the factory it goes into the mould first and glass cloth is laid on top. So gelcoat does not sit on the hull like paint but is part of it. It protects the laminate from water and sun and gives it shine.",
+"胶衣是加了颜料的树脂，是玻璃钢船体的最外层。工厂先将其涂入模具，再铺玻璃纤维布。因此胶衣并非像油漆那样附着在船体上，而是与船体融为一体。它保护玻璃钢免受水和阳光侵害，并赋予光泽。"
+],
+"Рабочая толщина — 0,4–0,8 мм. Это в несколько раз толще краски, поэтому гелькоут можно много раз полировать. Толще делать нельзя: слой станет хрупким и потрескается.": [
+"Its working thickness is 0.4–0.8 mm. That is several times thicker than paint, so gelcoat can be polished many times. It must not be thicker: the layer becomes brittle and cracks.",
+"其工作厚度为0.4–0.8毫米，是油漆的数倍，因此可多次抛光。但不能更厚，否则会变脆开裂。"
+],
+"Какой выбрать": [
+"Which to choose",
+"选择哪种"
+],
+"Вид": [
+"Type",
+"类型"
+],
+"Где применяют": [
+"Use",
+"用途"
+],
+"Полиэфирный": [
+"Polyester",
+"聚酯型"
+],
+"Ремонт обычных пластиковых лодок: из него сделано большинство корпусов": [
+"Repairing ordinary fibreglass boats: most hulls are made with it",
+"修补普通玻璃钢艇：多数船体采用此类"
+],
+"Винилэфирный": [
+"Vinyl ester",
+"乙烯基酯型"
+],
+"Там, где важна стойкость к воде: днище": [
+"Where water resistance matters: the bottom",
+"需要耐水的部位：船底"
+],
+"Эпоксидный": [
+"Epoxy",
+"环氧型"
+],
+"Поверх ремонта на эпоксидной смоле": [
+"Over repairs made with epoxy resin",
+"用于环氧树脂修补层之上"
+],
+"Матричный": [
+"Tooling",
+"模具型"
+],
+"Изготовление форм, для лодки не нужен": [
+"Making moulds, not needed on a boat",
+"制作模具，船艇不需要"
+],
+"С парафином (топкоут)": [
+"With wax (topcoat)",
+"含蜡型（面胶衣）"
+],
+"Последний открытый слой: застывает на воздухе": [
+"The last exposed layer: it cures in air",
+"最外露层：可在空气中固化"
+],
+"Обычный полиэфирный гелькоут на воздухе остаётся липким: кислород мешает ему застыть. Поэтому в последний слой добавляют раствор парафина или накрывают скол плёнкой.": [
+"Ordinary polyester gelcoat stays tacky in air because oxygen stops it curing. So a wax solution is added to the last coat, or the chip is covered with film.",
+"普通聚酯胶衣在空气中表面会发粘，因为氧气阻碍固化。因此最后一层需加入石蜡溶液，或用薄膜覆盖。"
+],
+"Не наносите полиэфирный гелькоут прямо на эпоксидную смолу: сцепление ненадёжное. Такой ремонт закрывают эпоксидным составом или краской.": [
+"Do not put polyester gelcoat straight onto epoxy: the bond is unreliable. Finish such a repair with an epoxy product or paint.",
+"不要将聚酯胶衣直接涂在环氧树脂上，附着力不可靠。此类修补应使用环氧材料或油漆收面。"
+],
+"Как заделать скол": [
+"How to fill a chip",
+"如何修补缺口"
+],
+"Высушите место. Температура корпуса и воздуха — не ниже +15 °C, лучше 18–25 °C.": [
+"Dry the area. The hull and air must be at least +15 °C, ideally 18–25 °C.",
+"使修补处干燥。船体和空气温度不低于+15 °C，最好18–25 °C。"
+],
+"Раскройте скол шарошкой или скребком до прочных краёв. Трещину разделайте канавкой в виде буквы V.": [
+"Open up the chip with a burr or scraper to sound edges. Cut a crack into a V-shaped groove.",
+"用磨头或刮刀将缺口修至坚实边缘，裂纹开成V形槽。"
+],
+"Зашкурьте вокруг на 2–3 см зерном P180–P240, обеспыльте и обезжирьте ацетоном.": [
+"Sand 2–3 cm around with P180–P240, remove dust and degrease with acetone.",
+"用P180–P240砂纸打磨周围2–3厘米，除尘并用丙酮脱脂。"
+],
+"Подберите цвет. Делайте пробу на бумаге и ждите высыхания: гелькоут меняет оттенок.": [
+"Match the colour. Make a test on paper and let it dry: gelcoat changes shade.",
+"调色。先在纸上试涂并待其干燥：胶衣颜色会变化。"
+],
+"Добавьте отвердитель по инструкции, обычно 1–3%. Больше нормы лить нельзя: слой перегреется и потрескается.": [
+"Add hardener as instructed, usually 1–3%. Do not exceed the dose: the layer will overheat and crack.",
+"按说明加入固化剂，通常为1–3%。不得过量，否则会过热开裂。"
+],
+"Заполните скол с горкой 0,5 мм и накройте плёнкой.": [
+"Fill the chip about 0.5 mm proud and cover it with film.",
+"填充时略高出0.5毫米，并用薄膜覆盖。"
+],
+"После отверждения снимите излишек: P400, затем P800, P1200, P2000 с водой.": [
+"When cured, take off the excess: P400, then P800, P1200 and P2000 with water.",
+"固化后去除多余部分：依次用P400、P800、P1200、P2000水磨。"
+],
+"Отполируйте и покройте воском.": [
+"Polish and wax.",
+"抛光并上蜡。"
+],
+"Отвердитель MEKP опасен для глаз и кожи. Работайте в очках, перчатках и респираторе, на сквозняке и без огня. Не смешивайте отвердитель с ускорителем напрямую: смесь может вспыхнуть.": [
+"The MEKP hardener is dangerous for eyes and skin. Wear goggles, gloves and a respirator, ventilate the area and keep flames away. Never mix hardener directly with accelerator: the mixture can catch fire.",
+"MEKP固化剂会伤害眼睛和皮肤。请佩戴护目镜、手套和呼吸器，保持通风并远离明火。切勿将固化剂与促进剂直接混合，可能起火。"
+],
+"Паутина трещин: о чём она говорит": [
+"Spider cracks: what they tell you",
+"蛛网状裂纹说明什么"
+],
+"{0}Звёздочка в одной точке{1} — след удара. Простучите вокруг: глухой звук означает расслоение.": [
+"{0}A star at one point{1} — the mark of an impact. Tap around it: a dull sound means delamination.",
+"{0}单点星状{1}：撞击痕迹。敲击周围，声音发闷说明已分层。"
+],
+"{0}Параллельные трещины у стоек, кнехтов и углов кокпита{1} — корпус в этом месте гнётся. Сначала нужно усиление изнутри, иначе трещины вернутся.": [
+"{0}Parallel cracks by stanchions, cleats and cockpit corners{1} — the hull flexes there. It needs reinforcing from inside first, or the cracks will return.",
+"{0}栏杆柱、系缆桩和驾驶舱角部的平行裂纹{1}：该处船体会变形。应先从内部加强，否则裂纹会复现。"
+],
+"{0}Мелкая сетка по всей палубе{1} — слишком толстый слой с завода. Это косметика.": [
+"{0}A fine network all over the deck{1} — the factory layer was too thick. It is cosmetic.",
+"{0}整个甲板的细密网纹{1}：出厂时胶衣过厚，仅影响外观。"
+],
+"Пузыри на днище": [
+"Blisters on the bottom",
+"船底气泡"
+],
+"Если после подъёма на днище видны пузыри, а из них вытекает жидкость с запахом уксуса, это осмос: вода прошла через гелькоут и разрушает смолу. Одиночные пузыри вскрывают, сушат и заделывают. Если их сотни, гелькоут снимают, корпус сушат неделями и восстанавливают защиту эпоксидным грунтом.": [
+"If you see blisters on the bottom after hauling out, and a liquid smelling of vinegar comes out of them, this is osmosis: water has passed through the gelcoat and is breaking down the resin. Single blisters are opened, dried and filled. If there are hundreds, the gelcoat is removed, the hull is dried for weeks and protection is rebuilt with epoxy primer.",
+"若吊出后船底有气泡，并流出带醋味的液体，这就是渗透病：水透过胶衣并破坏树脂。个别气泡可打开、干燥并填补；若有数百个，则需去除胶衣，将船体干燥数周，再用环氧底漆恢复保护。"
+],
+"Мы заделываем сколы, подбираем цвет, лечим осмос и восстанавливаем {0}силовой набор и обшивку{1}.": [
+"We fill chips, match colours, treat osmosis and restore the {0}structure and laminate{1}.",
+"我们可修补缺口、调配颜色、处理渗透病，并修复{0}骨架与船壳{1}。"
+],
+"Гидрокрыло и транцевые плиты: что выбрать для лодки": [
+"Hydrofoil or trim tabs: which to choose for your boat",
+"水翼板与艉压浪板：该如何选择"
+],
+"Зачем нужны, чем отличаются, как подобрать размер плит и когда дело вовсе не в них.": [
+"What they are for, how they differ, how to size trim tabs and when the problem lies elsewhere.",
+"它们有何作用、有何区别、如何确定压浪板尺寸，以及何时问题根本不在此。"
+],
+"Лодка плохо выходит на глиссирование?": [
+"Boat slow to get on the plane?",
+"船艇难以进入滑行？"
+],
+"В чём разница": [
+"What is the difference",
+"区别何在"
+],
+"И крыло, и плиты делают одно: поднимают корму, а нос опускается. Лодка раньше выходит на глиссирование и держит его на меньшей скорости.": [
+"Both do the same thing: they lift the stern and the bow comes down. The boat gets on the plane sooner and stays there at a lower speed.",
+"两者作用相同：抬升船尾、压低船头，使船更早进入滑行，并能在较低航速下保持。"
+],
+"Гидрокрыло": [
+"Hydrofoil",
+"水翼板"
+],
+"Транцевые плиты": [
+"Trim tabs",
+"艉压浪板"
+],
+"Где стоит": [
+"Location",
+"位置"
+],
+"На антикавитационной плите мотора": [
+"On the motor’s anti-cavitation plate",
+"发动机防涡流板上"
+],
+"На транце по бортам": [
+"On the transom, port and starboard",
+"艉板两侧"
+],
+"Нет, только наклоном мотора": [
+"None, only by motor trim",
+"无，只能靠发动机倾角"
+],
+"Кнопкой с места рулевого или пружиной": [
+"By switch at the helm or by spring",
+"驾驶位按钮或弹簧"
+],
+"Выравнивает крен": [
+"Corrects list",
+"纠正横倾"
+],
+"Да, плиты работают раздельно": [
+"Yes, the tabs work separately",
+"可以，左右独立"
+],
+"На полной скорости": [
+"At full speed",
+"全速时"
+],
+"Добавляет сопротивление, если остаётся в воде": [
+"Adds drag if it stays in the water",
+"若仍在水中则增加阻力"
+],
+"Поднимаются и почти не мешают": [
+"Raised, almost no effect",
+"可收起，几乎无影响"
+],
+"Для каких лодок": [
+"Best for",
+"适用"
+],
+"Лёгкие лодки, моторы до 30 л.с.": [
+"Light boats, motors up to 30 hp",
+"轻型艇，30马力以下"
+],
+"Катера от 4,5–5 м": [
+"Boats from 4.5–5 m",
+"4.5–5米以上船艇"
+],
+"За час, иногда со сверлением плиты мотора": [
+"An hour, sometimes drilling the motor’s plate",
+"约一小时，有时需在防涡流板上钻孔"
+],
+"Работы на транце, проводка или гидравлика": [
+"Work on the transom, wiring or hydraulics",
+"艉板施工、布线或液压"
+],
+"Сначала проверьте причину": [
+"Check the cause first",
+"先查明原因"
+],
+"Крыло часто покупают, чтобы скрыть ошибку установки. Прежде чем тратить деньги, проверьте:": [
+"People often buy a foil to hide an installation mistake. Before spending money, check:",
+"人们常买水翼板来掩盖安装错误。花钱之前请检查："
+],
+"высоту мотора — {0}плита у днища{1};": [
+"the motor’s height — {0}the plate level with the bottom{1};",
+"发动机高度——{0}防涡流板与船底的位置{1}；"
+],
+"угол наклона мотора;": [
+"the motor’s trim angle;",
+"发动机倾角；"
+],
+"шаг винта — на полном газу обороты {0}должны попадать в диапазон{1};": [
+"the propeller pitch — full-throttle revs {0}must be within the range{1};",
+"螺距——全油门转速{0}应在规定范围内{1}；"
+],
+"загрузку: перенесите бак и аккумулятор ближе к носу;": [
+"the load: move the tank and battery towards the bow;",
+"载重：将油箱和电池向船头移动；"
+],
+"давление в баллонах и киле надувной лодки.": [
+"the pressure in an inflatable’s tubes and keel.",
+"充气艇气囊和龙骨的气压。"
+],
+"Часто после этого крыло уже не нужно.": [
+"Quite often no foil is needed after that.",
+"很多情况下，调整之后就不再需要水翼板了。"
+],
+"Как подобрать транцевые плиты": [
+"How to size trim tabs",
+"如何选择压浪板尺寸"
+],
+"Общее правило производителей: один дюйм ширины плиты на каждый фут длины лодки, причём с каждого борта. Лодка 5 м — это 16,4 фута, значит, нужны плиты шириной по 40 см. Для скоростных лодок хватает глубины 23 см, для тяжёлых и тихоходных берут 30 см.": [
+"The makers’ general rule is one inch of tab width for each foot of boat length, on each side. A 5 m boat is 16.4 feet, so you need tabs 40 cm wide. For fast boats a depth of 23 cm is enough; heavy and slow boats take 30 cm.",
+"厂家的通用规则：船长每英尺对应1英寸板宽（每侧）。5米船为16.4英尺，每侧需约40厘米宽的压浪板。高速艇板深23厘米即可，重型低速艇用30厘米。"
+],
+"Между плитами и мотором оставьте 20–30 см от центральной линии, от края борта — 8–10 см. Слишком маленькие плиты приходится сильнее отклонять, и они тормозят.": [
+"Leave 20–30 cm from the centreline to clear the motor and 8–10 cm from the outer edge. Tabs that are too small have to be deflected further and act as a brake.",
+"距中心线留20–30厘米以避开发动机，距外缘留8–10厘米。压浪板过小就必须加大偏转角度，反而形成阻力。"
+],
+"{0}Зарывание носом.{1} Если плиты опущены слишком сильно, на попутной волне нос входит в воду, и лодку резко бросает в сторону. На скорости и на попутной волне плиты поднимайте.": [
+"{0}Bow steering.{1} With the tabs too far down, in a following sea the bow digs in and the boat swerves sharply. Raise the tabs at speed and in a following sea.",
+"{0}船头扎水。{1}压浪板下压过多时，顺浪中船头会扎入水中，船艇突然偏转。高速和顺浪时应收起压浪板。"
+],
+"{0}Нагрузка на плиту мотора.{1} Крыло держится на тонкой алюминиевой отливке. После удара о бревно ломается не крыло, а корпус редуктора.": [
+"{0}Load on the motor’s plate.{1} A foil hangs on a thin aluminium casting. After hitting a log it is the gearcase housing that breaks, not the foil.",
+"{0}防涡流板受力。{1}水翼板固定在较薄的铝铸件上，撞到浮木后损坏的往往是齿轮箱壳体而不是水翼板。"
+],
+"{0}Гарантия.{1} Отверстия в плите мотора могут стать причиной отказа. Есть крылья, которые крепятся без сверления.": [
+"{0}Warranty.{1} Holes in the motor’s plate may be grounds for refusal. Some foils clamp on without drilling.",
+"{0}保修。{1}在防涡流板上钻孔可能导致保修被拒。也有免钻孔的水翼板。"
+],
+"Итог": [
+"Summary",
+"总结"
+],
+"На лёгкой лодке с мотором 9.9, которая едва выходит с двумя людьми, крыло поможет. На катере с каютой, который кренится от одного пассажира, оно бесполезно — ставьте плиты. Мы монтируем плиты, усиливаем транец и настраиваем углы на воде.": [
+"A foil will help a light boat with a 9.9 motor that barely planes with two people. On a cabin boat that lists with one passenger it is useless: fit trim tabs. We install tabs, reinforce the transom and set the angles on the water.",
+"对于装9.9马力发动机、载两人勉强滑行的轻型艇，水翼板有帮助。对于一名乘客就会倾斜的带舱船艇则没有用，应安装压浪板。我们可安装压浪板、加固艉板并在水上调整角度。"
+],
+"Винт для лодочного мотора: как подобрать шаг и диаметр": [
+"Outboard propeller: how to choose pitch and diameter",
+"舷外机螺旋桨：如何选择螺距和直径"
+],
+"Что означают цифры на винте, как подобрать шаг по оборотам, чем отличаются алюминий и сталь и сколько лопастей нужно.": [
+"What the numbers on a propeller mean, how to choose pitch by engine speed, how aluminium differs from steel and how many blades you need.",
+"螺旋桨上的数字代表什么、如何按转速选螺距、铝桨与钢桨的区别，以及需要几片桨叶。"
+],
+"Мотор не выходит на обороты?": [
+"Motor not reaching its revs?",
+"发动机达不到转速？"
+],
+"Что написано на винте": [
+"What the markings mean",
+"螺旋桨标记的含义"
+],
+"Маркировка вида {0}3 × 9 1/4 × 10{1} читается так: три лопасти, диаметр 9 1/4 дюйма, шаг 10 дюймов. Шаг — это путь, который винт прошёл бы за один оборот в твёрдой среде. В воде он проскальзывает, поэтому реальный путь меньше.": [
+"A marking such as {0}3 × 9 1/4 × 10{1} reads: three blades, 9 1/4 inches in diameter, 10 inches of pitch. Pitch is how far the propeller would travel in one turn through a solid. In water it slips, so the real distance is shorter.",
+"例如 {0}3 × 9 1/4 × 10{1} 表示：三叶、直径9 1/4英寸、螺距10英寸。螺距是螺旋桨在固体中转一圈前进的距离；在水中会打滑，实际距离更短。"
+],
+"Подбираем по оборотам, а не по скорости": [
+"Choose by revs, not speed",
+"按转速而不是航速选择"
+],
+"Правильный винт позволяет мотору на полном газу попасть в диапазон из руководства. Проверяют с обычной загрузкой и по тахометру.": [
+"The right propeller lets the motor reach the range given in the manual at full throttle. Check it with your usual load and a tachometer.",
+"合适的螺旋桨能让发动机在全油门时达到手册规定的转速范围。请在常规载重下用转速表检查。"
+],
+"Модель Suzuki": [
+"Suzuki model",
+"Suzuki型号"
+],
+"Обороты на полном газу": [
+"Full-throttle revs",
+"全油门转速"
+],
+"4 500–5 500 об/мин": [
+"4,500–5,500 rpm",
+"4500–5500转/分"
+],
+"4 800–5 600 об/мин": [
+"4,800–5,600 rpm",
+"4800–5600转/分"
+],
+"5 000–6 000 об/мин": [
+"5,000–6,000 rpm",
+"5000–6000转/分"
+],
+"5 300–6 300 об/мин": [
+"5,300–6,300 rpm",
+"5300–6300转/分"
+],
+"5 700–6 300 об/мин": [
+"5,700–6,300 rpm",
+"5700–6300转/分"
+],
+"5 500–6 100 об/мин": [
+"5,500–6,100 rpm",
+"5500–6100转/分"
+],
+"{0}Обороты ниже диапазона{1} — шаг велик. Мотор перегружен, греется, хуже выходит на глиссирование. Берите шаг меньше.": [
+"{0}Revs below the range{1} — too much pitch. The motor is overloaded, runs hot and is slow to plane. Choose less pitch.",
+"{0}转速低于范围{1}：螺距过大，发动机超负荷、发热，难以进入滑行。应减小螺距。"
+],
+"{0}Обороты выше диапазона{1} или срабатывает ограничитель — шаг мал. Берите шаг больше.": [
+"{0}Revs above the range{1} or the limiter cuts in — too little pitch. Choose more pitch.",
+"{0}转速高于范围{1}或触发限速：螺距过小。应增大螺距。"
+],
+"Один дюйм шага меняет обороты примерно на 150–200 в минуту. Пример: мотор DF60A раскручивается до 4 900 при минимуме 5 300. Не хватает 400 оборотов — значит, шаг уменьшаем на 2 дюйма.": [
+"One inch of pitch changes the revs by roughly 150–200 rpm. Example: a DF60A reaches 4,900 against a minimum of 5,300. It is 400 rpm short, so reduce the pitch by 2 inches.",
+"螺距每变化1英寸，转速约变化150–200转/分。例如：DF60A只能达到4900，而最低要求为5300，差400转，因此螺距应减小2英寸。"
+],
+"Диаметр рассчитан производителем под корпус редуктора, поэтому обычно подбирают именно шаг.": [
+"The maker sets the diameter to suit the gearcase, so it is normally the pitch that you choose.",
+"直径由厂家按齿轮箱确定，因此通常只选择螺距。"
+],
+"Как посчитать скорость": [
+"How to calculate speed",
+"如何计算航速"
+],
+"Скорость (км/ч) = обороты ÷ передаточное число × шаг (дюймы) × 0,00152 × (1 − проскальзывание). Возьмём 5 500 оборотов, передаточное число 2,08, шаг 10 и проскальзывание 15%. Получим 34 км/ч. Если реальная скорость намного ниже, проверьте {0}высоту мотора{1}, днище и состояние винта.": [
+"Speed (km/h) = revs ÷ gear ratio × pitch (inches) × 0.00152 × (1 − slip). Take 5,500 rpm, a ratio of 2.08, a pitch of 10 and 15% slip. The result is 34 km/h. If the real speed is much lower, check the {0}motor height{1}, the bottom and the propeller’s condition.",
+"航速（公里/小时）= 转速 ÷ 速比 × 螺距（英寸）× 0.00152 ×（1 − 滑失率）。以5500转、速比2.08、螺距10、滑失率15%计算，约为34公里/小时。若实际航速低得多，请检查{0}发动机高度{1}、船底和螺旋桨状况。"
+],
+"Алюминий или сталь": [
+"Aluminium or steel",
+"铝桨还是钢桨"
+],
+"Алюминий": [
+"Aluminium",
+"铝合金"
+],
+"Нержавеющая сталь": [
+"Stainless steel",
+"不锈钢"
+],
+"Ниже": [
+"Lower",
+"较低"
+],
+"В несколько раз выше": [
+"Several times higher",
+"高出数倍"
+],
+"Форма лопасти": [
+"Blade",
+"桨叶"
+],
+"Толще, немного гнётся под нагрузкой": [
+"Thicker, flexes slightly under load",
+"较厚，受力时略有弯曲"
+],
+"Тоньше, держит форму": [
+"Thinner, keeps its shape",
+"较薄，形状稳定"
+],
+"Удар о камень": [
+"Hitting a rock",
+"撞到石头"
+],
+"Гнётся лопасть, её часто можно восстановить": [
+"The blade bends and can often be repaired",
+"桨叶弯曲，多数可修复"
+],
+"Лопасть цела, но удар уходит в редуктор": [
+"The blade survives, but the shock goes into the gearcase",
+"桨叶完好，但冲击传给齿轮箱"
+],
+"Мелководье, рыбалка, небольшие моторы": [
+"Shallows, fishing, small motors",
+"浅水、钓鱼、小功率"
+],
+"Глубокая вода, скорость, моторы средней и большой мощности": [
+"Deep water, speed, medium and large motors",
+"深水、高速、中大功率"
+],
+"Три лопасти дают лучшую максимальную скорость. Четыре — уверенный выход на глиссирование с грузом и меньше вибрации. При переходе с трёх на четыре лопасти шаг обычно уменьшают на дюйм.": [
+"Three blades give the best top speed. Four give stronger planing with a load and less vibration. When moving from three to four blades, pitch is usually reduced by an inch.",
+"三叶桨最高航速更好；四叶桨载重时更易滑行，振动更小。由三叶改四叶时，螺距通常减小1英寸。"
+],
+"Когда винт пора менять или править": [
+"When to replace or repair a propeller",
+"何时更换或修复螺旋桨"
+],
+"Лопасть погнута или выщерблена: появляется вибрация, а от неё страдают сальники и подшипники.": [
+"A blade is bent or chipped: this causes vibration, which damages seals and bearings.",
+"桨叶弯曲或缺口：会产生振动，损坏油封和轴承。"
+],
+"Провернулась втулка: мотор ревёт, а лодка не разгоняется. Проверить просто — поставьте метку краской на ступицу и втулку.": [
+"The hub has spun: the motor races but the boat does not accelerate. A simple check is to paint a mark across the hub and the bush.",
+"轴套打滑：发动机空转而船不加速。简单方法是在桨毂和轴套上画一道标记。"
+],
+"Кромки изъедены кавитацией.": [
+"The edges are eaten away by cavitation.",
+"边缘被空泡腐蚀。"
+],
+"Перед снятием винта заглушите мотор, снимите чеку аварийного выключателя и вставьте деревянный брусок между лопастью и плитой. Шлицы вала смажьте водостойкой смазкой, иначе винт прикипит.": [
+"Before removing the propeller, stop the motor, pull the kill-switch clip and wedge a block of wood between a blade and the plate. Coat the shaft splines with waterproof grease or the propeller will seize on.",
+"拆卸前先熄火，拔下熄火开关卡扣，在桨叶与防涡流板之间垫一块木头。轴花键要涂防水润滑脂，否则螺旋桨会锈死。"
+],
+"Какой лодочный мотор выбрать: мощность, марка, новый или б/у": [
+"Which outboard to choose: power, make, new or used",
+"如何选择舷外机：功率、品牌、新机还是二手"
+],
+"Как посчитать нужную мощность, где проходит граница регистрации, чем отличаются японские и китайские моторы и как проверить подержанный.": [
+"How to work out the power you need, where the registration limit lies, how Japanese and Chinese motors differ and how to check a used one.",
+"如何计算所需功率、登记门槛在哪里、日本机与中国机有何区别，以及如何检查二手机。"
+],
+"Выбираете мотор? Подскажем": [
+"Choosing a motor? We can advise",
+"正在选购发动机？我们可以提供建议"
+],
+"Какая лодка, сколько человек, где ходите": [
+"Which boat, how many people, where you go",
+"船型、人数、使用水域"
+],
+"Начните с лодки, а не с марки": [
+"Start with the boat, not the brand",
+"先看船，再看品牌"
+],
+"Три ограничения задаёт лодка:": [
+"The boat sets three limits:",
+"船艇决定了三个限制条件："
+],
+"{0}максимальная мощность{1} — на табличке у транца; превышать её нельзя;": [
+"{0}maximum power{1} — on the plate by the transom; it must not be exceeded;",
+"{0}最大功率{1}——见艉板旁的铭牌，不得超过；"
+],
+"{0}допустимый вес мотора{1} — четырёхтактный тяжелее двухтактного той же мощности;": [
+"{0}permitted motor weight{1} — a four-stroke is heavier than a two-stroke of the same power;",
+"{0}允许的发动机重量{1}——同功率四冲程机比二冲程机更重；"
+],
+"{0}высота транца{1} — от неё зависит {2}длина ноги{3}.": [
+"{0}transom height{1} — it determines the {2}shaft length{3}.",
+"{0}艉板高度{1}——决定{2}轴长{3}。"
+],
+"Сколько нужно лошадиных сил": [
+"How much horsepower you need",
+"需要多少马力"
+],
+"Чтобы вывести лодку на глиссирование, нужна примерно одна лошадиная сила на 18–25 кг полного веса. Полный вес — это лодка, мотор, топливо, люди и вещи. Меньшая цифра относится к тяжёлым корпусам, большая — к лёгким с плоским днищем.": [
+"To get a boat on the plane you need roughly one horsepower per 18–25 kg of total weight. Total weight means boat, motor, fuel, people and gear. The lower figure is for heavy hulls, the higher for light flat-bottomed ones.",
+"要使船进入滑行，总重每18–25公斤约需1马力。总重包括船、发动机、燃油、人员和物品。较小的数值适用于重型船体，较大的适用于轻型平底船。"
+],
+"Пример. Надувная лодка 50 кг, мотор 40 кг, два человека по 85 кг, бак и вещи 40 кг — всего 300 кг. Нужно 12–17 л.с. С мотором 9.9 вдвоём с вещами такая лодка выйдет с трудом, а один человек поедет уверенно.": [
+"Example. A 50 kg inflatable, a 40 kg motor, two people of 85 kg, and 40 kg of fuel and gear make 300 kg. You need 12–17 hp. With a 9.9 and two people plus gear such a boat will struggle to plane, but with one person it will go well.",
+"例如：充气艇50公斤、发动机40公斤、两人各85公斤、燃油和物品40公斤，共300公斤，需要12–17马力。装9.9马力时，两人加物品勉强滑行，单人则没有问题。"
+],
+"Лодка": [
+"Boat",
+"船型"
+],
+"Обычная мощность": [
+"Usual power",
+"常见功率"
+],
+"Гребная или ПВХ до 3 м": [
+"Rowing boat or inflatable up to 3 m",
+"3米以下划艇或充气艇"
+],
+"2,5–5 л.с.": [
+"2.5–5 hp",
+"2.5–5马力"
+],
+"ПВХ 3,2–3,6 м": [
+"Inflatable 3.2–3.6 m",
+"3.2–3.6米充气艇"
+],
+"9,8–20 л.с.": [
+"9.8–20 hp",
+"9.8–20马力"
+],
+"Алюминиевая лодка 4–4,5 м": [
+"Aluminium boat 4–4.5 m",
+"4–4.5米铝艇"
+],
+"30–50 л.с.": [
+"30–50 hp",
+"30–50马力"
+],
+"Катер 5–5,5 м": [
+"Boat 5–5.5 m",
+"5–5.5米船艇"
+],
+"60–115 л.с.": [
+"60–115 hp",
+"60–115马力"
+],
+"Катер с каютой от 6 м": [
+"Cabin boat from 6 m",
+"6米以上带舱船艇"
+],
+"от 150 л.с.": [
+"from 150 hp",
+"150马力以上"
+],
+"Это ориентир для первого разговора. Последнее слово за табличкой лодки.": [
+"This is a guide for a first conversation. The boat’s plate has the last word.",
+"以上仅供初步参考，最终以船艇铭牌为准。"
+],
+"Мотор, который всё время работает на полном газу, изнашивается быстрее и тратит больше. Берите ближе к верхней границе лодки и ходите на двух третях газа.": [
+"A motor that always runs flat out wears faster and uses more fuel. Choose one near the boat’s upper limit and run at two-thirds throttle.",
+"长期全油门运行会加速磨损并增加油耗。应选接近船艇上限的功率，以三分之二油门行驶。"
+],
+"Граница регистрации": [
+"The registration limit",
+"登记门槛"
+],
+"Порог — 8 кВт, это 10,88 л.с. Поэтому так популярны моторы 9.8 и 9.9: на лёгкой лодке до 200 кг с ними не нужны ни регистрация, ни {0}права{1}.": [
+"In Russia the limit is 8 kW, or 10.88 hp. That is why 9.8 and 9.9 motors are so popular: on a light boat under 200 kg they need neither registration nor a {0}licence{1}.",
+"俄罗斯的门槛为8千瓦，即10.88马力。因此9.8和9.9马力机型非常受欢迎：装在200公斤以下的轻型艇上，既无需登记，也无需{0}驾驶证{1}。"
+],
+"Многие 9.9 — это «придушенные» 15 или 20 л.с. Если снять ограничения, мотор станет мощнее документов. Для инспектора это изменённое судно, а для производителя — повод отказать в гарантии.": [
+"Many 9.9s are restricted 15 or 20 hp motors. Remove the restriction and the motor becomes more powerful than its papers say. For an inspector that is a modified craft, and for the maker a reason to refuse the warranty.",
+"许多9.9马力机实际上是限制功率的15或20马力机。解除限制后，功率会超过文件标注：对检查员来说属于改装，对厂家来说则是拒绝保修的理由。"
+],
+"Японский или китайский": [
+"Japanese or Chinese",
+"日本机还是中国机"
+],
+"Японские марки": [
+"Japanese makes",
+"日本品牌"
+],
+"Китайские марки": [
+"Chinese makes",
+"中国品牌"
+],
+"Выше": [
+"Higher",
+"较高"
+],
+"Заметно ниже": [
+"Noticeably lower",
+"明显较低"
+],
+"Качество": [
+"Quality",
+"质量"
+],
+"Ровное от мотора к мотору": [
+"Even from motor to motor",
+"稳定一致"
+],
+"Зависит от завода и партии": [
+"Depends on the factory and batch",
+"取决于工厂和批次"
+],
+"Каталоги по номерам, сроки поставки бывают долгими": [
+"Catalogues by number, delivery can be slow",
+"按编号查询，供货周期可能较长"
+],
+"Дёшевы, многие узлы повторяют старые японские модели": [
+"Cheap, many units copy older Japanese models",
+"便宜，许多部件仿自旧款日本机型"
+],
+"Продажа через пять лет": [
+"Resale after five years",
+"五年后转售"
+],
+"Дешевеют медленно": [
+"Lose value slowly",
+"贬值慢"
+],
+"Дешевеют быстро": [
+"Lose value quickly",
+"贬值快"
+],
+"Дешёвый мотор разумен для десятка выходов за лето рядом с берегом. Для Ладоги, залива и дальних маршрутов важнее надёжность и сервис.": [
+"A cheap motor makes sense for a dozen trips a summer near the shore. For Lake Ladoga, the gulf and long routes, reliability and service matter more.",
+"若一个夏天只在近岸出航十来次，便宜机型就够用。若前往拉多加湖、芬兰湾或远途航行，可靠性和服务更重要。"
+],
+"Как проверить подержанный мотор": [
+"How to check a used motor",
+"如何检查二手机"
+],
+"Сверьте номер и модель с документами. Перебитая табличка — повод уйти.": [
+"Compare the number and model with the documents. A tampered plate is a reason to walk away.",
+"核对编号、型号与文件。铭牌被改动就应放弃。"
+],
+"Попросите не прогревать мотор до вашего приезда: холодный пуск скажет больше.": [
+"Ask the seller not to warm it up before you arrive: a cold start tells you more.",
+"请卖家不要提前暖机：冷启动更能说明问题。"
+],
+"Измерьте {0}компрессию{1} во всех цилиндрах.": [
+"Measure the {0}compression{1} in every cylinder.",
+"测量所有气缸的{0}压力{1}。"
+],
+"Слейте немного масла из редуктора: молочное говорит о {0}воде{1}.": [
+"Drain a little gearcase oil: milky oil means {0}water{1}.",
+"放出少量齿轮油：呈乳白色说明{0}进水{1}。"
+],
+"Проверьте контрольную струю, холостой ход и включение обеих передач.": [
+"Check the tell-tale stream, idling and both gears.",
+"检查观察水流、怠速和前进、倒挡。"
+],
+"Снимите колпак: солёный налёт и свежая краска на блоке указывают на затопление или коррозию.": [
+"Take off the cowl: salt deposits and fresh paint on the block point to flooding or corrosion.",
+"打开机罩：盐渍和机体上的新漆说明可能进水或腐蚀。"
+],
+"Пройдите на воде под нагрузкой не меньше 15 минут.": [
+"Run it on the water under load for at least 15 minutes.",
+"在水上带负荷试航至少15分钟。"
+],
+"Мы проверяем моторы перед покупкой, продаём новые Suzuki, привозим под заказ Yamaha, Mercury и Volvo Penta. На новые моторы гарантия 12 месяцев.": [
+"We check motors before purchase, sell new Suzuki outboards and bring in Yamaha, Mercury and Volvo Penta to order. New motors carry a 12-month warranty.",
+"我们提供购前检测，销售全新Suzuki舷外机，并可订购Yamaha、Mercury和Volvo Penta。新机保修12个月。"
+],
+"Компрессия лодочного мотора: какая должна быть и как измерить": [
+"Outboard compression: what it should be and how to measure it",
+"舷外机气缸压力：标准值与测量方法"
+],
+"Нормы из сервисных руководств Yamaha, порядок замера, проба с маслом и что означает разница между цилиндрами.": [
+"Figures from Yamaha service manuals, the test procedure, the wet test and what a difference between cylinders means.",
+"Yamaha维修手册中的标准值、测量步骤、加油测试，以及各缸差异的含义。"
+],
+"Проверить мотор перед ремонтом или покупкой?": [
+"Need a motor checked before repair or purchase?",
+"维修或购买前需要检测发动机？"
+],
+"Одной нормы для всех моторов нет": [
+"There is no single figure for all motors",
+"没有适用于所有发动机的统一标准"
+],
+"На форумах пишут «должно быть 10». На деле минимум зависит от модели, и у мощного мотора он бывает ниже, чем у слабого. Вот значения из сервисных руководств Yamaha.": [
+"Forums say “it should be 10”. In fact the minimum depends on the model, and a powerful motor may have a lower one than a small motor. Here are the figures from Yamaha service manuals.",
+"论坛上常说“应该是10”。实际上最低值取决于型号，大功率机型的数值可能比小机型还低。以下为Yamaha维修手册的数据。"
+],
+"Модель": [
+"Model",
+"型号"
+],
+"Минимальная компрессия, кгс/см²": [
+"Minimum compression, kgf/cm²",
+"最低气缸压力，kgf/cm²"
+],
+"кПа": [
+"kPa",
+"kPa"
+],
+"F30A с ручным стартером": [
+"F30A, manual start",
+"F30A 手拉启动"
+],
+"F30A с электростартером": [
+"F30A, electric start",
+"F30A 电启动"
+],
+"Обратите внимание на F30A: один и тот же двигатель даёт разные цифры. В нём стоит декомпрессор, и результат зависит от того, как быстро крутят коленчатый вал. Поэтому сравнивайте замер с руководством именно своей модификации.": [
+"Look at the F30A: the same engine gives different figures. It has a decompressor, and the reading depends on how fast the crankshaft is turned. So compare your result with the manual for your exact version.",
+"请注意F30A：同一台发动机却有不同数值。它装有减压机构，读数取决于曲轴转动的速度。因此应与您所用具体版本的手册对比。"
+],
+"Важнее разница между цилиндрами": [
+"The difference between cylinders matters more",
+"各缸之间的差异更重要"
+],
+"Манометры врут, аккумуляторы бывают подсевшими. Но если один прибор в одних условиях показал 9, 9 и 6, третий цилиндр неисправен независимо от точности прибора. В мастерской мы считаем поводом для разборки разброс больше 10–15%.": [
+"Gauges are inaccurate and batteries may be low. But if one gauge in the same conditions shows 9, 9 and 6, the third cylinder is faulty whatever the gauge’s accuracy. In our workshop a spread of more than 10–15% is a reason to look inside.",
+"压力表可能不准，电池也可能电量不足。但若同一只表在相同条件下显示9、9和6，那么无论精度如何，第三缸都有问题。在我们的车间，差异超过10–15%就需要拆检。"
+],
+"Как измерить": [
+"How to measure",
+"测量步骤"
+],
+"Прогрейте мотор и заглушите его. Холодный мотор покажет меньше.": [
+"Warm the motor up and stop it. A cold motor will read lower.",
+"暖机后熄火。冷机读数偏低。"
+],
+"Поставьте нейтраль. Зарядите аккумулятор: стартер должен крутить бодро.": [
+"Select neutral. Charge the battery: the starter must spin briskly.",
+"挂空挡。给电池充足电：起动机必须转动有力。"
+],
+"Снимите чеку аварийного выключателя, чтобы не было искры и впрыска. Отсоединённые провода свечей замкните на массу, иначе можно сжечь блок зажигания.": [
+"Pull the kill-switch clip so there is no spark or injection. Earth the disconnected plug leads, otherwise you may burn out the ignition unit.",
+"拔下熄火开关卡扣，切断点火和喷油。将拆下的高压线接地，否则可能烧坏点火模块。"
+],
+"Выкрутите {0}все{1} свечи и вкрутите штуцер компрессометра в первый цилиндр.": [
+"Remove {0}all{1} the spark plugs and screw the gauge into the first cylinder.",
+"拆下{0}所有{1}火花塞，将压力表接头拧入第一缸。"
+],
+"Откройте дроссель полностью и крутите стартером, пока стрелка не остановится.": [
+"Open the throttle fully and crank until the needle stops rising.",
+"全开节气门，用起动机转动，直到指针不再上升。"
+],
+"Повторите на остальных цилиндрах с тем же числом оборотов и запишите цифры.": [
+"Repeat on the other cylinders with the same number of turns and write the figures down.",
+"以相同转动次数测量其余各缸并记录数值。"
+],
+"Уберите от мотора бензин и тряпки: из свечных отверстий вылетают пары топлива.": [
+"Keep petrol and rags away from the motor: fuel vapour comes out of the plug holes.",
+"将汽油和抹布移开：火花塞孔会喷出燃油蒸气。"
+],
+"Что означает результат": [
+"What the result means",
+"结果说明什么"
+],
+"Если компрессия низкая, влейте в цилиндр чайную ложку моторного масла и повторите замер. Так советует и руководство Yamaha.": [
+"If compression is low, pour a teaspoon of engine oil into the cylinder and test again. The Yamaha manual advises the same.",
+"若压力偏低，向气缸内加入一茶匙机油后重新测量。Yamaha手册也是这样建议的。"
+],
+"Что показал замер": [
+"Reading",
+"测量结果"
+],
+"С маслом выросла": [
+"Rises with oil",
+"加油后升高"
+],
+"Износ или залегание колец, задиры": [
+"Worn or stuck rings, scoring",
+"活塞环磨损或卡滞、拉缸"
+],
+"С маслом не изменилась": [
+"No change with oil",
+"加油后无变化"
+],
+"Клапаны, прокладка головки; у двухтактного — прокладка или прогар поршня": [
+"Valves, head gasket; on a two-stroke, the gasket or a burnt piston",
+"气门、缸垫；二冲程则为缸垫或活塞烧穿"
+],
+"Низкая в двух соседних цилиндрах": [
+"Low in two adjacent cylinders",
+"相邻两缸偏低"
+],
+"Прокладка пробита между ними": [
+"Gasket blown between them",
+"两缸之间的缸垫被击穿"
+],
+"Ровная, но ниже нормы во всех": [
+"Even but low in all",
+"各缸均匀但都偏低"
+],
+"Общий износ, слабый стартер или закрытый дроссель": [
+"General wear, weak starter or closed throttle",
+"整体磨损、起动机无力或节气门未打开"
+],
+"Выше нормы": [
+"Above the norm",
+"高于标准"
+],
+"Нагар в камере сгорания": [
+"Carbon in the combustion chamber",
+"燃烧室积碳"
+],
+"Проверка перед покупкой": [
+"Checking before you buy",
+"购买前检查"
+],
+"Компрессия — первая проверка подержанного мотора. Просите измерить её при вас. Но хорошие цифры ещё не гарантия: они ничего не говорят о редукторе, охлаждении и электронике. Посмотрите {0}масло в редукторе{1}, контрольную струю и коды ошибок.": [
+"Compression is the first check on a used motor. Ask for it to be measured in front of you. But good figures are not a guarantee: they say nothing about the gearcase, cooling or electronics. Look at the {0}gearcase oil{1}, the tell-tale stream and the fault codes.",
+"气缸压力是检查二手机的第一步，请要求当面测量。但数值良好并不代表一切正常：它无法反映齿轮箱、冷却和电子系统的状况。还要查看{0}齿轮油{1}、观察水流和故障码。"
+],
+"Мы замеряем компрессию, смотрим цилиндры и считываем коды ошибок. Приехать можем к вам или к продавцу.": [
+"We measure compression, inspect the cylinders and read fault codes. We can come to you or to the seller.",
+"我们可测量气缸压力、检查气缸并读取故障码，可上门到您或卖家处。"
+],
+"Масло для лодочного мотора: какое заливать в 2-тактный и 4-тактный": [
+"Outboard motor oil: what to use in a 2-stroke and a 4-stroke",
+"舷外机机油：二冲程和四冲程分别用什么油"
+],
+"Чем отличаются TC-W3 и FC-W, как смешать бензин с маслом, сколько масла купить и почему автомобильное не подходит.": [
+"How TC-W3 differs from FC-W, how to mix petrol and oil, how much oil to buy and why car oil is not the right choice.",
+"TC-W3与FC-W有何区别、汽油和机油如何混合、需要买多少油，以及为什么不能用汽车机油。"
+],
+"Нужно подобрать масло или сделать ТО?": [
+"Need help choosing oil or a service?",
+"需要选油或做保养吗？"
+],
+"Коротко": [
+"In short",
+"简要回答"
+],
+"{0}Двухтактный мотор{1} — масло для подвесных моторов с допуском {2}TC-W3{3}. Его смешивают с бензином или заливают в отдельный бачок.": [
+"{0}Two-stroke{1} — outboard oil certified to {2}TC-W3{3}. It is mixed with petrol or poured into a separate tank.",
+"{0}二冲程机{1}：使用符合 {2}TC-W3{3} 认证的舷外机油，与汽油混合或加入独立油箱。"
+],
+"{0}Четырёхтактный мотор{1} — масло с допуском {2}FC-W{3} и вязкостью из руководства, чаще всего 10W-30 или 10W-40.": [
+"{0}Four-stroke{1} — oil certified to {2}FC-W{3} with the viscosity given in the manual, most often 10W-30 or 10W-40.",
+"{0}四冲程机{1}：使用符合 {2}FC-W{3} 认证、粘度符合手册要求的机油，通常为 10W-30 或 10W-40。"
+],
+"{0}Редуктор{1} — отдельное трансмиссионное масло. О нём есть {2}своя статья{3}.": [
+"{0}Gearcase{1} — a separate gear oil. It has {2}its own article{3}.",
+"{0}齿轮箱{1}：使用专门的齿轮油，详见{2}单独的文章{3}。"
+],
+"Почему не годится автомобильное": [
+"Why car oil will not do",
+"为什么不能用汽车机油"
+],
+"Подвесной мотор живёт в воде и подолгу работает на высоких оборотах. Масло FC-W проверяют на защиту от коррозии и на стойкость к попаданию воды и топлива — для автомобильных масел таких испытаний нет.": [
+"An outboard lives in water and runs at high revs for long periods. FC-W oil is tested for corrosion protection and for resistance to water and fuel getting in; car oils do not go through such tests.",
+"舷外机长期在水中工作，并长时间高转速运行。FC-W机油要通过防腐蚀以及抗水、抗燃油稀释的测试，而汽车机油没有这类测试。"
+],
+"Масло TC-W3 беззольное: оно сгорает вместе с бензином и почти не оставляет отложений на поршне и свечах. Масла для мотоциклов и бензопил рассчитаны на другую температуру и содержат другие присадки. В моторе с водяным охлаждением они дают нагар.": [
+"TC-W3 oil is ashless: it burns with the petrol and leaves almost no deposits on the piston and spark plugs. Oils for motorcycles and chainsaws are made for different temperatures and contain other additives. In a water-cooled motor they cause carbon build-up.",
+"TC-W3是无灰机油：随汽油一起燃烧，几乎不会在活塞和火花塞上留下沉积物。摩托车和油锯用油针对不同的温度设计，添加剂也不同，用在水冷发动机上会产生积碳。"
+],
+"Suzuki в руководстве на DF40A–DF60A допускает замену: если масла FC-W нет, можно взять качественное моторное масло для четырёхтактных двигателей класса не ниже SG и подходящей вязкости. Считайте это запасным вариантом, а не нормой.": [
+"In the DF40A–DF60A manual Suzuki allows a substitute: if FC-W oil is not available, a good four-stroke motor oil of class SG or higher with a suitable viscosity may be used. Treat this as a fallback, not the rule.",
+"Suzuki在DF40A–DF60A手册中允许替代：如果没有FC-W机油，可使用SG级或更高级别、粘度合适的优质四冲程机油。请把它当作应急方案，而不是常规做法。"
+],
+"Как смешать бензин и масло для двухтактного мотора": [
+"How to mix petrol and oil for a two-stroke",
+"二冲程机的汽油与机油如何混合"
+],
+"Пропорция указана в руководстве. У Suzuki DT9.9A и DT15A это 50:1, а в обкатку — 25:1. У других марок цифры могут отличаться.": [
+"The ratio is given in the manual. For the Suzuki DT9.9A and DT15A it is 50:1, and 25:1 during running-in. Other makes may give different figures.",
+"比例见用户手册。Suzuki DT9.9A和DT15A为50:1，磨合期为25:1。其他品牌的数值可能不同。"
+],
+"Бензин": [
+"Petrol",
+"汽油"
+],
+"25:1 (обкатка)": [
+"25:1 (running-in)",
+"25:1（磨合）"
+],
+"5 л": [
+"5 l",
+"5升"
+],
+"100 мл": [
+"100 ml",
+"100毫升"
+],
+"200 мл": [
+"200 ml",
+"200毫升"
+],
+"10 л": [
+"10 l",
+"10升"
+],
+"400 мл": [
+"400 ml",
+"400毫升"
+],
+"12 л": [
+"12 l",
+"12升"
+],
+"240 мл": [
+"240 ml",
+"240毫升"
+],
+"480 мл": [
+"480 ml",
+"480毫升"
+],
+"20 л": [
+"20 l",
+"20升"
+],
+"800 мл": [
+"800 ml",
+"800毫升"
+],
+"Сначала налейте в чистую канистру половину бензина, добавьте всё масло, закройте и встряхните. Затем долейте остальной бензин и перемешайте ещё раз. Готовьте столько смеси, сколько израсходуете за ближайшие выходы: старая смесь оставляет смолы в карбюраторе.": [
+"Pour half of the petrol into a clean can, add all the oil, close the can and shake it. Then add the rest of the petrol and mix again. Prepare only as much as you will use on the next few trips: old mixture leaves gum in the carburettor.",
+"先向干净的油桶倒入一半汽油，加入全部机油，盖紧摇匀，再加入其余汽油并再次混合。按近期用量配制即可：陈旧的混合油会在化油器内留下胶质。"
+],
+"Бензин нужен неэтилированный. Suzuki для всех моделей, руководства которых мы проверили, указывает октановое число не ниже 91 по исследовательскому методу. На наших заправках этому отвечает АИ-92.": [
+"Use unleaded petrol. For every model whose manual we checked, Suzuki specifies at least 91 RON. At Russian filling stations AI-92 meets this.",
+"请使用无铅汽油。在我们查阅的所有Suzuki手册中，要求研究法辛烷值不低于91。俄罗斯加油站的AI-92即可满足。"
+],
+"Сколько масла нужно на замену": [
+"How much oil an oil change takes",
+"换油需要多少机油"
+],
+"Объёмы из руководств Suzuki для четырёхтактных моторов:": [
+"Capacities from Suzuki manuals for four-stroke motors:",
+"Suzuki四冲程机手册中的机油容量："
+],
+"Масло в двигатель": [
+"Engine oil",
+"发动机机油"
+],
+"2,7 л": [
+"2.7 l",
+"2.7升"
+],
+"4,0 л": [
+"4.0 l",
+"4.0升"
+],
+"8,0 л": [
+"8.0 l",
+"8.0升"
+],
+"Масло и фильтр для своей модели можно найти в {0}подборе расходников{1}.": [
+"You can find the oil and filter for your model in the {0}consumables finder{1}.",
+"可在{0}耗材选配{1}中查找适合您机型的机油和滤清器。"
+],
+"{0}Лить «на глаз».{1} Мало масла — задиры на поршне. Много — нагар, дым и закопчённые свечи.": [
+"{0}Pouring by eye.{1} Too little oil scores the piston. Too much gives carbon, smoke and fouled plugs.",
+"{0}凭感觉加油。{1}机油过少会拉伤活塞；过多则产生积碳、冒烟、火花塞积炭。"
+],
+"{0}Проверять уровень на тёплом или наклонённом моторе.{1} Мотор ставят вертикально и проверяют холодным.": [
+"{0}Checking the level with the motor warm or tilted.{1} The motor must stand upright and be cold.",
+"{0}在热机或倾斜状态下检查油位。{1}应将发动机竖直放置并在冷机时检查。"
+],
+"{0}Переливать четырёхтактный мотор.{1} Излишек масла попадает в вентиляцию картера и на впуск.": [
+"{0}Overfilling a four-stroke.{1} Excess oil gets into the crankcase breather and the intake.",
+"{0}四冲程机加油过量。{1}多余的机油会进入曲轴箱通风和进气系统。"
+],
+"{0}Оставлять старое масло на зиму.{1} В нём накопились вода и кислоты, поэтому масло меняют до хранения. Порядок — в статье о {2}консервации{3}.": [
+"{0}Leaving old oil in for the winter.{1} It holds water and acids, so change it before storage. See the article on {2}winterisation{3}.",
+"{0}旧机油留着过冬。{1}旧油中含有水分和酸性物质，应在存放前更换。步骤见{2}越冬保养{3}一文。"
+],
+"Когда масло говорит о поломке": [
+"When the oil points to a fault",
+"机油异常说明什么"
+],
+"Масло посветлело и помутнело — в картер попала вода. Уровень растёт и пахнет бензином — топливо не сгорает и стекает в картер. На щупе блестит металл — изнашиваются подшипники. Во всех трёх случаях доливать бесполезно: нужна диагностика. Точную картину даёт {0}анализ масла{1}.": [
+"If the oil has turned pale and cloudy, water has got into the crankcase. If the level rises and it smells of petrol, unburnt fuel is running down into the crankcase. If metal glitters on the dipstick, the bearings are wearing. In all three cases topping up is no use: the motor needs diagnostics. An {0}oil analysis{1} gives the exact picture.",
+"机油变白变浑，说明曲轴箱进水；油位上升并有汽油味，说明未燃燃油流入曲轴箱；油尺上有金属光泽，说明轴承磨损。这三种情况补加机油都无济于事，需要诊断。{0}机油分析{1}可给出准确结论。"
+],
+"Обкатка лодочного мотора: режим по часам для 2-тактного и 4-тактного": [
+"Running in an outboard: hour-by-hour schedule for 2-stroke and 4-stroke",
+"舷外机磨合：二冲程与四冲程的分时方案"
+],
+"Сколько часов обкатывать, какие обороты держать, сколько масла лить в бензин и можно ли обкатать мотор в бочке.": [
+"How many hours to run in, which revs to hold, how much oil to add to the petrol and whether a barrel will do.",
+"需要磨合多少小时、保持什么转速、汽油中加多少机油，以及能否在水桶里磨合。"
+],
+"Поставить и обкатать новый мотор?": [
+"Need a new motor fitted and run in?",
+"需要安装并磨合新发动机？"
+],
+"Suzuki DT9.9A/DT15A, DF40A–DF60A: руководства владельца, раздел «Обкатка мотора»": [
+"Suzuki DT9.9A/DT15A, DF40A–DF60A: owner’s manuals, break-in section",
+"Suzuki DT9.9A/DT15A、DF40A–DF60A 用户手册“磨合”章节"
+],
+"Зачем нужна обкатка": [
+"Why run in at all",
+"为什么要磨合"
+],
+"У нового мотора кольца ещё не притёрлись к цилиндрам, а на шестернях остались следы обработки. В первые часы детали приглаживают друг друга. Если сразу дать полный газ, в точках трения металл перегревается, и на поршне появляются задиры. Если всё время держать малые обороты, кольца не прижмутся и мотор будет расходовать масло. Нужна нагрузка, но переменная.": [
+"In a new motor the rings have not yet bedded into the cylinders and the gears still carry machining marks. In the first hours the parts smooth each other. Full throttle straight away overheats the contact points and scores the piston. Holding low revs all the time leaves the rings unseated and the motor will burn oil. Load is needed, but it must vary.",
+"新机的活塞环尚未与气缸磨合，齿轮上仍有加工痕迹，最初几小时零件相互磨光。若立即全油门，摩擦点会过热并拉伤活塞；若一直低速，活塞环无法贴合，发动机会烧机油。因此需要负荷，但负荷要有变化。"
+],
+"Режим по часам": [
+"Hour-by-hour schedule",
+"分时方案"
+],
+"Порядок задаёт руководство вашей модели. Для примера — требования Suzuki.": [
+"The manual for your model sets the procedure. As an example, here is what Suzuki requires.",
+"具体步骤以您机型的手册为准。以Suzuki的要求为例："
+],
+"Время": [
+"Time",
+"时间"
+],
+"Двухтактный DT9.9A, DT15A": [
+"Two-stroke DT9.9A, DT15A",
+"二冲程 DT9.9A、DT15A"
+],
+"Перед каждым выходом": [
+"Before every trip",
+"每次出航前"
+],
+"Прогрев на холостых не меньше 5 минут": [
+"Warm up at idle for at least 5 minutes",
+"怠速暖机不少于5分钟"
+],
+"Часы 1–3": [
+"Hours 1–3",
+"第1–3小时"
+],
+"Не больше половины мощности": [
+"No more than half power",
+"不超过一半功率"
+],
+"Часы 4–5": [
+"Hours 4–5",
+"第4–5小时"
+],
+"Любые обороты, полный газ — до 30 секунд за раз": [
+"Any revs, full throttle for up to 30 seconds at a time",
+"任意转速，全油门每次不超过30秒"
+],
+"Весь период": [
+"Whole period",
+"整个磨合期"
+],
+"Смесь бензина с маслом 25:1": [
+"Petrol and oil mixed 25:1",
+"汽油与机油按25:1混合"
+],
+"Четырёхтактный DF40A, DF50A, DF60A": [
+"Four-stroke DF40A, DF50A, DF60A",
+"四冲程 DF40A、DF50A、DF60A"
+],
+"Часы 1–2": [
+"Hours 1–2",
+"第1–2小时"
+],
+"Прогрев 5 минут, затем щадящий режим из руководства": [
+"Warm up for 5 minutes, then the gentle range given in the manual",
+"暖机5分钟，然后按手册规定的低负荷运行"
+],
+"Час 3": [
+"Hour 3",
+"第3小时"
+],
+"До 4 000 об/мин или три четверти мощности": [
+"Up to 4,000 rpm or three-quarter power",
+"不超过4000转/分或四分之三功率"
+],
+"Часы 4–10": [
+"Hours 4–10",
+"第4–10小时"
+],
+"Любые обороты, полный газ — до 5 минут за раз": [
+"Any revs, full throttle for up to 5 minutes at a time",
+"任意转速，全油门每次不超过5分钟"
+],
+"Чтобы вывести лодку на глиссирование, газ можно открыть сильнее, но сразу после выхода обороты сбрасывают до разрешённых.": [
+"To get the boat on the plane you may open the throttle further, but bring the revs back into the permitted range as soon as it is planing.",
+"为使船进入滑行状态，可以短时加大油门，但进入滑行后应立即把转速降回允许范围。"
+],
+"Сколько масла лить при обкатке": [
+"How much oil to use while running in",
+"磨合期加多少机油"
+],
+"Для двухтактного Suzuki 25:1 — это 40 мл масла на литр бензина. После обкатки переходят на 50:1, то есть 20 мл на литр. Не продолжайте лить двойную норму «для надёжности»: лишнее масло закоксует кольца и зальёт свечи.": [
+"For a two-stroke Suzuki, 25:1 means 40 ml of oil per litre of petrol. After running in, switch to 50:1, or 20 ml per litre. Do not keep using a double dose to be safe: excess oil gums up the rings and fouls the plugs.",
+"对于二冲程Suzuki，25:1即每升汽油加40毫升机油。磨合后改为50:1，即每升20毫升。不要为了保险继续加倍：过多的机油会使活塞环结胶并弄湿火花塞。"
+],
+"В бензин для четырёхтактного мотора масло не добавляют. Перед первым пуском проверьте уровень в картере: многие моторы приходят с завода сухими.": [
+"Oil is not added to the petrol for a four-stroke. Before the first start check the crankcase level: many motors leave the factory dry.",
+"四冲程机的汽油中不加机油。首次启动前检查曲轴箱油位：许多发动机出厂时没有加油。"
+],
+"Можно ли обкатать мотор в бочке": [
+"Can you run a motor in a barrel?",
+"能在水桶里磨合吗"
+],
+"Полностью — нет. В бочке нет нормальной нагрузки, вода быстро нагревается и насыщается выхлопными газами, и мотор перегревается. Бочка годится для первого пуска: проверить контрольную струю, холостой ход и включение передач. Дальше — на воду.": [
+"Not completely. A barrel gives no proper load, the water quickly heats up and fills with exhaust gas, and the motor overheats. A barrel is fine for the first start: to check the tell-tale stream, idling and gear engagement. After that, go on the water.",
+"不能完全在桶里磨合。桶内没有正常负荷，水很快升温并充满废气，发动机会过热。水桶只适合首次启动：检查观察水流、怠速和挂挡，随后应下水进行。"
+],
+"Запускайте мотор только на улице: выхлоп содержит угарный газ.": [
+"Run the motor outdoors only: the exhaust contains carbon monoxide.",
+"只能在室外启动：废气含有一氧化碳。"
+],
+"Что сделать после обкатки": [
+"What to do after running in",
+"磨合后要做什么"
+],
+"Заменить моторное масло и фильтр. Suzuki назначает первую замену фильтра через 20 часов или месяц.": [
+"Change the engine oil and filter. Suzuki sets the first filter change at 20 hours or one month.",
+"更换机油和滤清器。Suzuki规定首次更换滤清器为20小时或1个月。"
+],
+"Заменить масло в редукторе и посмотреть, нет ли стружки. Мелкая пыль допустима, крупные частицы — нет.": [
+"Change the gearcase oil and look for metal. Fine dust is acceptable, larger particles are not.",
+"更换齿轮油并检查金属屑：细粉末可以接受，大颗粒则不行。"
+],
+"Подтянуть болты крепления к транцу и проверить тяги.": [
+"Tighten the transom bolts and check the linkages.",
+"紧固艉板螺栓并检查拉杆。"
+],
+"Осмотреть свечи и топливный фильтр.": [
+"Inspect the spark plugs and fuel filter.",
+"检查火花塞和燃油滤清器。"
+],
+"Записать дату и часы: отметки о ТО нужны для гарантии.": [
+"Note the date and hours: service records are needed for the warranty.",
+"记录日期和小时数：保修需要保养记录。"
+],
+"Мотор уже поработал на полном газу — что теперь": [
+"The motor has already seen full throttle — what now?",
+"已经全油门运行过怎么办"
+],
+"Одна ошибка обычно не губит мотор. Вернитесь к щадящему режиму и следите за пуском, оборотами и дымом. Если тяга упала, {0}замерьте компрессию{1}: разница между цилиндрами покажет, есть ли повреждение.": [
+"One mistake rarely ruins a motor. Go back to the gentle regime and watch how it starts, revs and smokes. If power has dropped, {0}measure the compression{1}: the difference between cylinders shows whether there is damage.",
+"一次失误通常不会毁掉发动机。恢复低负荷运行，注意启动、转速和冒烟情况。若动力下降，请{0}测量气缸压力{1}：各缸差异能说明是否受损。"
+],
+"Права на лодку с мотором: кому нужны и как получить в ГИМС": [
+"Boat licence in Russia: who needs one and how to get it from GIMS",
+"俄罗斯船艇驾驶证：谁需要、如何在GIMS办理"
+],
+"Когда можно без прав, какие документы собрать, сколько вопросов на экзамене, сколько стоит удостоверение и какой штраф за езду без него.": [
+"When you can go without a licence, which documents to collect, how many exam questions there are, what the certificate costs and the fine for driving without it.",
+"何时可以无证驾驶、需要哪些文件、考试有多少题、证件费用以及无证驾驶的罚款。"
+],
+"Готовите катер к сезону или осмотру?": [
+"Preparing your boat for the season or an inspection?",
+"正在为航季或检验准备船艇？"
+],
+"Какое судно и мотор, что нужно сделать": [
+"Which boat and motor, and what needs doing",
+"船艇和发动机型号，需要做什么"
+],
+"Подготовим катер, пока вы готовитесь к экзамену": [
+"We will prepare the boat while you prepare for the exam",
+"您备考，我们备船"
+],
+"Права мы не выдаём и к экзамену не готовим. Зато поможем зарегистрировать судно и подготовим его к осмотру: проверим двигатель, электрику, ходовые огни и корпус. Работаем в Санкт-Петербурге и Ленинградской области.": [
+"We do not issue licences or teach for the exam. We can help you register the boat and prepare it for inspection: engine, electrics, navigation lights and hull. We work in St Petersburg and the Leningrad Region.",
+"我们不发放驾驶证，也不提供考试培训。但我们可以协助船艇登记，并为检验做好准备：检查发动机、电气、航行灯和船体。服务范围为圣彼得堡及列宁格勒州。"
+],
+"Статья носит справочный характер и не заменяет консультацию юриста. Правила и пошлины меняются: перед подачей заявления сверьтесь с ГИМС или Госуслугами. Сведения проверены 23 декабря 2026 года.": [
+"This article is for reference and does not replace legal advice. Rules and fees change: check with GIMS or the Gosuslugi portal before applying. Information checked on 23 December 2026.",
+"本文仅供参考，不能替代法律咨询。规则和费用会变化：提交申请前请向GIMS或Gosuslugi核实。信息核对日期：2026年12月23日。"
+],
+"Приказ МЧС России № 90 от 13.02.2026 (порядок аттестации)": [
+"EMERCOM of Russia Order No. 90 of 13.02.2026 (certification procedure)",
+"俄罗斯紧急情况部2026年2月13日第90号令（考核程序）"
+],
+"Порядок аттестации: полный текст": [
+"Certification procedure: full text",
+"考核程序全文"
+],
+"Права на маломерное судно: документы и сроки": [
+"Small-craft licence: documents and terms",
+"小型船舶驾驶证：文件与期限"
+],
+"Кому нужны права": [
+"Who needs a licence",
+"谁需要驾驶证"
+],
+"Удостоверение нужно тому, кто управляет судном, подлежащим регистрации в ГИМС. Для лодки, которую регистрировать не надо, права не требуются.": [
+"A certificate is needed by anyone driving a boat that must be registered with GIMS. If the boat does not have to be registered, no licence is required.",
+"驾驶须在GIMS登记的船艇，必须持有证件。无需登记的船艇不要求驾驶证。"
+],
+"Права": [
+"Licence",
+"驾驶证"
+],
+"Легче 200 кг, мотор слабее 8 кВт (например, 9,8 или 9,9 л.с.)": [
+"Under 200 kg, motor under 8 kW (for example 9.8 or 9.9 hp)",
+"船重低于200公斤，发动机低于8千瓦（例如9.8或9.9马力）"
+],
+"Не нужны": [
+"Not needed",
+"不需要"
+],
+"От 200 кг и мотор от 8 кВт (10,88 л.с.)": [
+"200 kg or more and a motor of 8 kW (10.88 hp) or more",
+"船重200公斤及以上且发动机8千瓦（10.88马力）及以上"
+],
+"Нужны": [
+"Needed",
+"需要"
+],
+"Превышен только один предел": [
+"Only one limit exceeded",
+"仅超出其中一项"
+],
+"Уточните в ГИМС письменно": [
+"Ask GIMS in writing",
+"请书面咨询GIMS"
+],
+"Почему в последней строке нет простого ответа, мы разобрали в статье {0}о регистрации катера{1}: новый закон читают по-разному.": [
+"We explain why the last row has no simple answer in the article {0}on registering a boat{1}: the new law is read in different ways.",
+"最后一行为何没有简单答案，请看{0}船艇登记{1}一文：对新法律的理解并不一致。"
+],
+"Смотрите на мощность в документах, а не на наклейку. Мотор 15 л.с. с шильдиком 9.9 инспектор проверит по номеру и модели.": [
+"Go by the power in the documents, not the sticker. If a 15 hp motor carries a 9.9 badge, the inspector will check the number and model.",
+"以文件上的功率为准，而不是贴纸。贴着9.9标牌的15马力发动机，检查员会核对编号和型号。"
+],
+"Кто может получить": [
+"Who can apply",
+"谁可以申请"
+],
+"Аттестуют с 18 лет. Обязательных курсов закон не требует: можно готовиться самому, а документ об обучении не нужен для допуска.": [
+"Applicants must be at least 18. The law does not require a course: you may study on your own, and no training certificate is needed to sit the exam.",
+"申请人须年满18岁。法律不强制参加培训：可以自学，考试资格也不要求培训证明。"
+],
+"В заявлении выбирают тип судна и район плавания. Типы: моторное, парусное, парусно-моторное, гидроцикл, судно на воздушной подушке, судно особой конструкции. Районы: внутренние воды, внутренние водные пути, внутренние морские воды и территориальное море.": [
+"In the application you choose the type of craft and the area. Types: motor, sailing, motor-sailing, jet ski, hovercraft, special-design craft. Areas: inland waters, inland waterways, internal sea waters and the territorial sea.",
+"申请时选择船型和航区。船型：机动船、帆船、机帆船、水上摩托、气垫船、特殊结构船。航区：内水、内河航道、内海和领海。"
+],
+"Подумайте о районе заранее. Нева и Ладога относятся к внутренним водным путям, а Финский залив — уже море. Если выбрали не всё, новый район добавляют отдельной проверкой.": [
+"Think about the area in advance. The Neva and Lake Ladoga are inland waterways, while the Gulf of Finland is already the sea. A new area can be added later through a separate test.",
+"请提前考虑航区。涅瓦河和拉多加湖属于内河航道，芬兰湾则属于海域。以后增加航区需要另行考核。"
+],
+"Документы и цена": [
+"Documents and cost",
+"文件与费用"
+],
+"медицинское заключение по форме {0}001-СВ/у{1} — она действует с 1 марта 2026 года, водительская справка не подойдёт;": [
+"a medical certificate on form {0}001-SV/u{1}, in use since 1 March 2026; a car driver’s certificate will not do;",
+"{0}001-SV/u{1} 格式的体检证明（自2026年3月1日起使用），汽车驾驶体检证明无效；"
+],
+"госпошлина {0}2 000 ₽{1} за первое удостоверение.": [
+"the state fee of {0}2,000 ₽{1} for a first certificate.",
+"首次办证的国家规费 {0}2000 ₽{1}。"
+],
+"Заключение действует один год. Фотографию делают на месте. Заявление подают через Госуслуги, в подразделении ГИМС или в МФЦ, если у него есть соглашение с инспекцией.": [
+"The medical certificate is valid for one year. The photo is taken on the spot. You can apply through Gosuslugi, at a GIMS office or at an MFC service centre that has an agreement with the inspectorate.",
+"体检证明有效期一年。照片现场拍摄。可通过Gosuslugi、GIMS办事处或与其签有协议的多功能服务中心（MFC）提交申请。"
+],
+"Как проходит экзамен": [
+"How the exam works",
+"考试流程"
+],
+"{0}Теория.{1} Число вопросов зависит от того, сколько типов судов и районов вы заявили.": [
+"{0}Theory.{1} The number of questions depends on how many craft types and areas you apply for.",
+"{0}理论。{1}题目数量取决于申请的船型和航区数量。"
+],
+"{0}Практика.{1} Проверяют управление на воде. Для этого берут судно ГИМС или другое исправное судно с билетом и отметкой об освидетельствовании.": [
+"{0}Practical test.{1} Your handling on the water is checked. It uses a GIMS boat or another sound boat with a ship’s ticket and a survey mark.",
+"{0}实操。{1}考核水上驾驶能力，使用GIMS的船艇，或其他持有船舶证书并经检验的完好船艇。"
+],
+"{0}Выдача.{1} На всю услугу отводится до 7 рабочих дней, не считая пауз.": [
+"{0}Issue.{1} The whole service takes up to 7 working days, not counting suspensions.",
+"{0}发证。{1}整个服务不超过7个工作日（不含暂停时间）。"
+],
+"Вопросов": [
+"Questions",
+"题数"
+],
+"Верных ответов для зачёта": [
+"Correct answers to pass",
+"及格所需正确题数"
+],
+"40 минут": [
+"40 minutes",
+"40分钟"
+],
+"45 минут": [
+"45 minutes",
+"45分钟"
+],
+"Не сдали — пересдачу назначат не раньше чем через 5 и не позже чем через 20 рабочих дней. Пересдавать можно не больше двух раз. Практику нужно пройти в течение 9 месяцев после теории. Поэтому теорию удобно сдать зимой, а на воду выйти весной.": [
+"If you fail, a resit is set no sooner than 5 and no later than 20 working days later. There can be no more than two resits. The practical test must be taken within 9 months of the theory. So it is convenient to pass the theory in winter and go on the water in spring.",
+"未通过者可在5至20个工作日内补考，最多补考两次。实操须在理论通过后9个月内完成。因此，冬季先考理论、春季再下水实操比较合适。"
+],
+"Срок действия и замена": [
+"Validity and renewal",
+"有效期与换证"
+],
+"Удостоверение действует 10 лет. Без новой проверки знаний его меняют до конца срока, при смене фамилии, порче или утрате, а также если срок истёк не больше года назад. Пошлина за замену — 650 ₽.": [
+"The certificate is valid for 10 years. It can be replaced without a new test before it expires, on a change of name, damage or loss, and also if it expired no more than a year ago. The replacement fee is 650 ₽.",
+"证件有效期10年。到期前、姓名变更、损坏或遗失，以及过期不超过一年时，可免考换证。换证规费为650 ₽。"
+],
+"Штраф без прав": [
+"Fine for having no licence",
+"无证驾驶罚款"
+],
+"За управление судном без права управления — от 10 000 до 15 000 ₽. Столько же заплатит владелец, который передал руль человеку без прав (часть 2 статьи 11.8 КоАП). Если права есть, но остались дома, это другое нарушение с небольшим штрафом или предупреждением.": [
+"Driving without the right to do so costs from 10,000 to 15,000 ₽. An owner who hands the helm to someone without a licence pays the same (part 2 of article 11.8 of the Administrative Offences Code). If you have a licence but left it at home, that is a different offence with a small fine or a warning.",
+"无驾驶资格驾船，罚款10000至15000 ₽。将船交给无证人员驾驶的船主，罚款相同（《行政违法法典》第11.8条第2款）。有证但未随身携带属于另一种违规，处以小额罚款或警告。"
+],
+"Расход топлива лодочного мотора: таблица по мощности и расчёт": [
+"Outboard fuel consumption: table by power and how to calculate it",
+"舷外机油耗：按功率对照表与计算方法"
+],
+"Сколько литров в час берут моторы от 5 до 150 л.с., как посчитать запас на маршрут и почему расход вырос.": [
+"How many litres per hour motors from 5 to 150 hp use, how to work out fuel for a route and why consumption has gone up.",
+"5至150马力发动机每小时耗油多少、如何计算航程所需燃油，以及油耗升高的原因。"
+],
+"Вырос расход топлива?": [
+"Fuel consumption gone up?",
+"油耗升高？"
+],
+"Бензиновый двигатель тратит топливо пропорционально мощности, которую отдаёт. Четырёхтактный на полном газу берёт 0,3–0,38 л в час на каждую лошадиную силу, двухтактный с карбюратором — 0,35–0,5 л. Отсюда таблица.": [
+"A petrol engine uses fuel in proportion to the power it delivers. At full throttle a four-stroke takes 0.3–0.38 l per hour for each horsepower, and a carburetted two-stroke 0.35–0.5 l. Hence the table.",
+"汽油机的油耗与输出功率成正比。全油门时，四冲程机每马力每小时耗油0.3–0.38升，化油器式二冲程机为0.35–0.5升。据此得出下表。"
+],
+"Мощность": [
+"Power",
+"功率"
+],
+"4-тактный, л/ч": [
+"4-stroke, l/h",
+"四冲程，升/小时"
+],
+"2-тактный, л/ч": [
+"2-stroke, l/h",
+"二冲程，升/小时"
+],
+"5 л.с.": [
+"5 hp",
+"5马力"
+],
+"9,9 л.с.": [
+"9.9 hp",
+"9.9马力"
+],
+"15 л.с.": [
+"15 hp",
+"15马力"
+],
+"20 л.с.": [
+"20 hp",
+"20马力"
+],
+"30 л.с.": [
+"30 hp",
+"30马力"
+],
+"40 л.с.": [
+"40 hp",
+"40马力"
+],
+"60 л.с.": [
+"60 hp",
+"60马力"
+],
+"100 л.с.": [
+"100 hp",
+"100马力"
+],
+"150 л.с.": [
+"150 hp",
+"150马力"
+],
+"Это расчёт, а не паспортные данные. Ваш мотор может отличаться, но ошибки в разы не будет. Двухтактные с непосредственным впрыском расходуют столько же, сколько четырёхтактные.": [
+"This is a calculation, not factory data. Your motor may differ, but not by several times. Two-strokes with direct injection use about the same as four-strokes.",
+"以上为计算值而非出厂数据。您的发动机可能有出入，但不会相差数倍。直喷二冲程机的油耗与四冲程机相当。"
+],
+"Почему на ходу выходит меньше": [
+"Why you use less when cruising",
+"为什么巡航时更省油"
+],
+"Полный газ нужен редко. Мотор 150 л.с. при оборотах чуть ниже 4 000 тратит меньше половины от максимума. Для лодки есть самый выгодный режим: она уверенно идёт в глиссировании, а газ открыт примерно на две трети.": [
+"Full throttle is rarely needed. A 150 hp motor at just under 4,000 rpm uses less than half its maximum. Every boat has a most economical mode: it planes steadily with the throttle about two-thirds open.",
+"很少需要全油门。150马力发动机在略低于4000转时，油耗不到最大值的一半。每艘船都有最经济的状态：油门约三分之二，稳定滑行。"
+],
+"Хуже всего — переходный режим. Нос задран, лодка толкает перед собой волну, расход высокий, а скорости нет. Идите либо медленно, либо в глиссировании.": [
+"The worst is the transition. The bow is up, the boat pushes a wave ahead of it, consumption is high and there is no speed. Go either slowly or on the plane.",
+"最费油的是过渡状态：船头上扬、推着波浪走，油耗高而航速低。要么慢速，要么滑行。"
+],
+"Как посчитать запас на маршрут": [
+"How to work out fuel for a route",
+"如何计算航程燃油"
+],
+"Узнайте расход в час на крейсерском ходу: заправьте полный бак, пройдите час и долейте до того же уровня.": [
+"Find your hourly use at cruising speed: fill the tank, run for an hour and top up to the same level.",
+"测出巡航时的小时油耗：加满油，行驶一小时后再加至同一油位。"
+],
+"Разделите расстояние на скорость — получите часы.": [
+"Divide the distance by the speed to get the hours.",
+"用距离除以航速得到小时数。"
+],
+"Умножьте часы на расход.": [
+"Multiply the hours by the consumption.",
+"用小时数乘以油耗。"
+],
+"Планируйте по правилу третей: треть топлива туда, треть обратно, треть — запас на ветер, волну и течение.": [
+"Plan by the rule of thirds: a third out, a third back and a third in reserve for wind, waves and current.",
+"按“三分法”规划：三分之一去程、三分之一返程、三分之一备用，以应对风浪和水流。"
+],
+"Пример: 60 км со скоростью 30 км/ч — это 2 часа. Мотор 60 л.с. на крейсерском ходу берёт 10 л/ч, значит, на дорогу уйдёт 20 л, а с запасом нужно 30 л.": [
+"Example: 60 km at 30 km/h takes 2 hours. A 60 hp motor uses 10 l/h when cruising, so the trip takes 20 l, and with a reserve you need 30 l.",
+"例如：以30公里/小时行驶60公里需2小时。60马力发动机巡航油耗为10升/小时，航程需20升，加上备用共需30升。"
+],
+"Почему расход вырос": [
+"Why consumption has gone up",
+"油耗为何升高"
+],
+"{0}Винт.{1} Погнутая лопасть или неверный шаг. {2}Как подобрать{3}.": [
+"{0}Propeller.{1} A bent blade or the wrong pitch. {2}How to choose{3}.",
+"{0}螺旋桨。{1}桨叶弯曲或螺距不当。{2}如何选择{3}。"
+],
+"{0}Днище.{1} Обрастание и вода в корпусе. У старых пластиковых лодок намокает пенопласт под палубой, и они тяжелеют на десятки килограммов.": [
+"{0}Bottom.{1} Fouling and water in the hull. In old fibreglass boats the foam under the deck soaks up water and adds tens of kilograms.",
+"{0}船底。{1}附着生物和船体积水。旧玻璃钢艇甲板下的泡沫会吸水，增重数十公斤。"
+],
+"{0}Дифферент.{1} Нос задран или зарывается.": [
+"{0}Trim.{1} The bow is too high or digging in.",
+"{0}纵倾。{1}船头过高或扎水。"
+],
+"{0}Мотор.{1} Закрытая заслонка, грязный карбюратор, старые свечи, залипший термостат: холодный двигатель льёт больше топлива.": [
+"{0}Motor.{1} Closed choke, dirty carburettor, old plugs, a thermostat stuck open: a cold engine uses more fuel.",
+"{0}发动机。{1}阻风门关闭、化油器脏污、火花塞老化、节温器卡在打开位置：冷机会喷入更多燃油。"
+],
+"{0}Утечка.{1} Запах бензина в отсеке — повод не искать экономию, а немедленно остановиться и проверить шланги.": [
+"{0}A leak.{1} If you smell petrol in a compartment, forget economy: stop at once and check the hoses.",
+"{0}泄漏。{1}舱内有汽油味时不要考虑省油问题，应立即停机检查油管。"
+],
+"Редуктор лодочного мотора: устройство, неисправности и ремонт": [
+"Outboard gearcase: how it works, faults and repair",
+"舷外机齿轮箱：结构、故障与维修"
+],
+"Из чего состоит «нога», почему она гудит, стучит и теряет масло, какие сальники в ней стоят и когда редуктор ремонтируют, а когда меняют.": [
+"What the lower unit consists of, why it whines, knocks and loses oil, which seals it has, and when to repair it or replace it.",
+"下部齿轮箱由什么组成，为什么会啸叫、敲击和漏油，内部有哪些油封，何时维修、何时更换。"
+],
+"Гудит или течёт редуктор?": [
+"Gearcase whining or leaking?",
+"齿轮箱啸叫或漏油？"
+],
+"Как устроен редуктор": [
+"How the gearcase is built",
+"齿轮箱的结构"
+],
+"Вертикальный вал приходит от двигателя и заканчивается ведущей шестернёй. Она постоянно крутит две шестерни на гребном валу — переднего и заднего хода. Между ними стоит кулачковая муфта. Когда вы включаете передачу, муфта сцепляется с одной из шестерён, и винт начинает вращаться.": [
+"A vertical driveshaft comes down from the engine and ends in a pinion gear. It constantly turns two gears on the propeller shaft, forward and reverse. A dog clutch sits between them. When you engage a gear, the clutch locks to one of the two and the propeller starts to turn.",
+"竖直的传动轴从发动机向下，末端是主动小齿轮，它始终带动螺旋桨轴上的前进齿轮和倒挡齿轮。两者之间是牙嵌式离合器。挂挡时，离合器与其中一个齿轮啮合，螺旋桨开始转动。"
+],
+"Редуктор ещё и снижает обороты: винт вращается примерно вдвое медленнее коленчатого вала. Точное число указано в характеристиках мотора.": [
+"The gearcase also reduces speed: the propeller turns roughly half as fast as the crankshaft. The exact ratio is in the motor’s specifications.",
+"齿轮箱还起减速作用：螺旋桨转速大约是曲轴的一半，准确速比见发动机技术参数。"
+],
+"Какие сальники держат воду снаружи": [
+"Which seals keep the water out",
+"哪些油封负责防水"
+],
+"Уплотнение": [
+"Seal",
+"密封件"
+],
+"Что бывает": [
+"Typical failure",
+"常见问题"
+],
+"Сальники гребного вала": [
+"Propeller shaft seals",
+"螺旋桨轴油封"
+],
+"За винтом, в стакане подшипника": [
+"Behind the propeller, in the bearing carrier",
+"螺旋桨后方的轴承座内"
+],
+"Режет намотанная леска, изнашивает песок": [
+"Cut by wound fishing line, worn by sand",
+"被缠绕的鱼线割坏、被泥沙磨损"
+],
+"Сальники вертикального вала": [
+"Driveshaft seals",
+"传动轴油封"
+],
+"Под помпой охлаждения": [
+"Under the water pump",
+"冷却水泵下方"
+],
+"Повреждают при замене крыльчатки": [
+"Damaged during impeller replacement",
+"更换叶轮时受损"
+],
+"Уплотнение тяги переключения": [
+"Shift rod seal",
+"换挡杆密封"
+],
+"В верхней части корпуса": [
+"At the top of the housing",
+"壳体上部"
+],
+"Дубеет от возраста": [
+"Hardens with age",
+"老化变硬"
+],
+"Кольцо стакана подшипника": [
+"Bearing carrier O-ring",
+"轴承座O形圈"
+],
+"Между стаканом и корпусом": [
+"Between the carrier and the housing",
+"轴承座与壳体之间"
+],
+"Разъедает коррозия посадочного места": [
+"Its seat corrodes",
+"安装面腐蚀"
+],
+"Шайбы пробок": [
+"Plug washers",
+"螺塞垫片"
+],
+"На сливной и контрольной пробках": [
+"On the drain and level plugs",
+"放油塞和油位塞"
+],
+"Их ставят повторно, и они не держат": [
+"Reused and no longer seal",
+"重复使用后失去密封性"
+],
+"Симптомы и причины": [
+"Symptoms and causes",
+"症状与原因"
+],
+"Что замечаете": [
+"What you notice",
+"现象"
+],
+"Можно ли ехать": [
+"Can you keep going?",
+"能否继续使用"
+],
+"Масло молочное": [
+"Milky oil",
+"机油呈乳白色"
+],
+"Вода через сальник или пробку": [
+"Water past a seal or plug",
+"油封或螺塞进水"
+],
+"Нет: дойдите до берега и слейте масло": [
+"No: get ashore and drain the oil",
+"否：返回岸边并放油"
+],
+"Передача выскакивает под газом": [
+"Jumps out of gear under throttle",
+"加油时跳挡"
+],
+"Закруглились кулачки муфты и шестерни": [
+"Rounded dogs on the clutch and gear",
+"离合器和齿轮的牙齿磨圆"
+],
+"Нет: зубья продолжат крошиться": [
+"No: the dogs will keep chipping",
+"否：牙齿会继续崩裂"
+],
+"Гул растёт с оборотами": [
+"Whine rises with revs",
+"啸叫随转速升高"
+],
+"Износ подшипников или шестерён": [
+"Worn bearings or gears",
+"轴承或齿轮磨损"
+],
+"Только малым ходом до берега": [
+"Only slowly to shore",
+"只能低速返航"
+],
+"Стук при включении": [
+"Clunk when engaging",
+"挂挡时敲击"
+],
+"Высокие холостые обороты или износ муфты": [
+"Idle too high or worn clutch",
+"怠速过高或离合器磨损"
+],
+"Да, но проверьте обороты": [
+"Yes, but check the idle speed",
+"可以，但应检查怠速"
+],
+"Мотор ревёт, лодка не едет": [
+"Engine revs, boat does not move",
+"发动机空转、船不走"
+],
+"Провернулась втулка винта": [
+"Propeller hub has spun",
+"螺旋桨轴套打滑"
+],
+"Малым ходом: редуктор может быть цел": [
+"Slowly: the gearcase may be fine",
+"低速行驶：齿轮箱可能完好"
+],
+"Стук в редукторе часто делают сами владельцы, когда включают передачу плавно. Кулачковую муфту включают быстро и уверенно, на холостых оборотах: при медленном движении рычага кулачки бьют друг о друга и скругляются.": [
+"Owners often cause the clunk themselves by easing into gear. A dog clutch should be engaged quickly and firmly at idle: if the lever moves slowly, the dogs strike each other and become rounded.",
+"齿轮箱的敲击往往是车主挂挡太慢造成的。牙嵌式离合器应在怠速时迅速、果断地挂入：手柄推得太慢，牙齿会互相撞击并磨圆。"
+],
+"Как проверяют редуктор": [
+"How a gearcase is tested",
+"如何检测齿轮箱"
+],
+"Сливают масло и осматривают его: вода, цвет, стружка на магните пробки.": [
+"The oil is drained and examined: water, colour, metal on the plug magnet.",
+"放油并检查：是否有水、颜色、螺塞磁铁上的金属屑。"
+],
+"Проверяют люфт и биение гребного вала.": [
+"The propeller shaft is checked for play and run-out.",
+"检查螺旋桨轴的间隙和跳动。"
+],
+"Опрессовывают корпус воздухом, затем создают вакуум. Одни уплотнения текут под давлением, другие — под разрежением.": [
+"The housing is pressure-tested with air and then put under vacuum. Some seals leak under pressure, others under suction.",
+"对壳体加气压测试，然后抽真空：有的密封件在加压时泄漏，有的在负压时泄漏。"
+],
+"Если есть стружка или стук, редуктор разбирают и осматривают зубья, муфту и подшипники.": [
+"If there is metal or a knock, the gearcase is stripped and the teeth, clutch and bearings are inspected.",
+"若有金属屑或敲击声，则拆解检查齿面、离合器和轴承。"
+],
+"Ремонтировать или менять": [
+"Repair or replace",
+"维修还是更换"
+],
+"{0}Ремонт выгоден{1}, если текут уплотнения, изношена муфта или один подшипник, а корпус и шестерни целы.": [
+"{0}Repair makes sense{1} if the seals leak or the clutch or one bearing is worn, while the housing and gears are sound.",
+"{0}适合维修{1}：密封件泄漏、离合器或单个轴承磨损，而壳体和齿轮完好。"
+],
+"{0}Замена выгоднее{1}, если треснул корпус, разбиты посадочные места или пострадала вся пара шестерён. Сумма деталей быстро догоняет цену узла в сборе.": [
+"{0}Replacement is better{1} if the housing is cracked, the bearing seats are worn out or the whole gear set is damaged. The cost of parts soon catches up with a complete unit.",
+"{0}适合更换{1}：壳体开裂、轴承座磨坏或整副齿轮损坏，零件总价很快就会接近总成价格。"
+],
+"{0}Б/у редуктор{1} берите только после опрессовки и осмотра масла. Сверьте передаточное число и длину ноги: внешне одинаковые узлы бывают от разных модификаций.": [
+"{0}A used gearcase{1} should be bought only after a pressure test and a look at the oil. Check the ratio and shaft length: units that look the same may come from different versions.",
+"{0}二手齿轮箱{1}必须先做压力测试并检查机油。请核对速比和轴长：外观相同的总成可能来自不同型号。"
+],
+"При замене шестерён заново выставляют зазоры регулировочными шайбами. Без этого новая пара начнёт гудеть и быстро выкрошится. Поэтому полный ремонт редуктора в гараже без оснастки обычно заканчивается повторной разборкой.": [
+"When gears are replaced, the clearances have to be set again with shims. Otherwise the new pair will whine and soon break up. That is why a full gearcase rebuild in a garage without tooling usually ends in a second strip-down.",
+"更换齿轮后必须用调整垫片重新设定间隙，否则新齿轮会啸叫并很快崩齿。因此，没有专用工具在车库里大修齿轮箱，往往要返工。"
+],
+"Как продлить срок службы": [
+"How to make it last",
+"如何延长寿命"
+],
+"Меняйте {0}масло{1} каждые 100 часов или раз в сезон, каждый раз с новыми шайбами.": [
+"Change the {0}oil{1} every 100 hours or once a season, always with new washers.",
+"每100小时或每季更换一次{0}齿轮油{1}，每次都换新垫片。"
+],
+"После рыбалки снимайте винт и убирайте леску с вала.": [
+"After fishing, take the propeller off and clear any line from the shaft.",
+"钓鱼后拆下螺旋桨，清除轴上的鱼线。"
+],
+"После удара о дно в тот же день проверьте масло и вал.": [
+"After hitting the bottom, check the oil and shaft the same day.",
+"触底后当天检查机油和轴。"
+],
+"Перед зимой обязательно слейте старое масло: вода в нём замёрзнет и {0}разорвёт корпус{1}.": [
+"Always drain the old oil before winter: water in it will freeze and {0}crack the housing{1}.",
+"入冬前务必放掉旧油：其中的水会结冰并{0}胀裂壳体{1}。"
+],
+"Мы опрессовываем редукторы, меняем сальники, подшипники и шестерни, привозим узлы Mercury и Volvo Penta под заказ.": [
+"We pressure-test gearcases, replace seals, bearings and gears, and bring in Mercury and Volvo Penta units to order.",
+"我们提供齿轮箱压力测试，更换油封、轴承和齿轮，并可订购Mercury和Volvo Penta总成。"
+],
+"Ремонт катера из стеклопластика: пробоины, расслоение, транец": [
+"Fibreglass boat repair: holes, delamination and transom",
+"玻璃钢艇维修：破洞、分层与艉板"
+],
+"Как оценить повреждение, почему заплатку делают на ус 12:1, чем эпоксидная смола лучше полиэфирной и что нельзя заделывать шпатлёвкой.": [
+"How to assess damage, why a patch needs a 12:1 bevel, why epoxy beats polyester and what must not be filled with putty.",
+"如何评估损伤、为什么补片需要12:1斜面、环氧为何优于聚酯，以及哪些地方不能只刮腻子。"
+],
+"Повреждён пластиковый корпус?": [
+"Fibreglass hull damaged?",
+"玻璃钢船体受损？"
+],
+"Сначала найдите границы повреждения": [
+"First find how far the damage goes",
+"先确定损伤范围"
+],
+"Удар о камень оставляет снаружи царапину, а внутри может расслоить корпус на полметра вокруг. Поэтому начинают с осмотра.": [
+"Hitting a rock may leave a scratch outside while the hull has delaminated for half a metre around it. So start with an inspection.",
+"撞到石头后外表可能只有划痕，而内部周围半米都可能已分层。因此应先检查。"
+],
+"Простучите корпус рукояткой отвёртки. Звонкий звук — монолит, глухой — расслоение или намокший наполнитель.": [
+"Tap the hull with a screwdriver handle. A clear ring means solid laminate, a dull sound means delamination or a wet core.",
+"用螺丝刀柄敲击船体：声音清脆为完好，发闷说明分层或芯材进水。"
+],
+"Обведите маркером границу глухой зоны.": [
+"Mark the edge of the dull area.",
+"用记号笔标出发闷区域的边界。"
+],
+"Осмотрите место изнутри: белёсые пятна — это сломанные волокна.": [
+"Look at the area from inside: whitish patches are broken fibres.",
+"从内侧检查：发白处为断裂的纤维。"
+],
+"Проверьте влажность. Мокрый пластик клеить нельзя.": [
+"Check the moisture. Wet laminate cannot be bonded.",
+"检测湿度。潮湿的玻璃钢不能粘接。"
+],
+"Что можно сделать самому": [
+"What you can do yourself",
+"哪些可以自己做"
+],
+"Повреждение": [
+"Damage",
+"损伤"
+],
+"Скол или царапина в гелькоуте": [
+"Chip or scratch in the gelcoat",
+"胶衣缺口或划痕"
+],
+"{0}Ремонт гелькоута{1}, можно самому": [
+"{0}Gelcoat repair{1}, possible yourself",
+"{0}胶衣修补{1}，可自行处理"
+],
+"Пробоина выше ватерлинии до ладони": [
+"Hole above the waterline up to palm size",
+"水线以上手掌大小的破洞"
+],
+"Можно самому, если есть доступ изнутри": [
+"Possible yourself with access from inside",
+"若能从内侧接触，可自行处理"
+],
+"Пробоина ниже ватерлинии": [
+"Hole below the waterline",
+"水线以下的破洞"
+],
+"В мастерской: от шва зависит, утонет ли лодка": [
+"In a workshop: whether the boat floats depends on the joint",
+"送修：接缝质量关系到是否会沉没"
+],
+"Трещины у стрингеров, киля, транца": [
+"Cracks by stringers, keel or transom",
+"纵桁、龙骨、艉板处裂纹"
+],
+"В мастерской: повреждён силовой набор": [
+"In a workshop: the structure is damaged",
+"送修：骨架受损"
+],
+"Мокрый наполнитель палубы или днища": [
+"Wet core in the deck or bottom",
+"甲板或船底芯材进水"
+],
+"В мастерской: вскрытие и замена": [
+"In a workshop: opening up and replacing",
+"送修：打开并更换"
+],
+"Почему заплатка держится на усе": [
+"Why a patch needs a bevel",
+"为什么补片需要斜面"
+],
+"Новый пластик не сплавляется со старым, а приклеивается. Прочность даёт площадь склейки. Поэтому края пробоины стачивают на пологий ус: на каждый миллиметр толщины — не меньше 12 мм ширины. Для обшивки 6 мм это 72 мм с каждой стороны. В нагруженных местах делают ещё положе — 20:1.": [
+"New laminate does not fuse with the old; it is glued to it. Strength comes from the bonded area. So the edges of the hole are ground to a shallow bevel: at least 12 mm wide for every millimetre of thickness. For a 6 mm hull that is 72 mm on each side. In loaded areas it is even shallower, 20:1.",
+"新玻璃钢不会与旧层熔合，而是粘接在一起，强度取决于粘接面积。因此破洞边缘要磨成缓坡：厚度每1毫米，斜面宽度至少12毫米。6毫米船壳每侧需72毫米。受力部位更缓，为20:1。"
+],
+"Толщина заплатки должна совпасть с родной. Тоньше — корпус сломается рядом, толще — появится жёсткое пятно, и трещины пойдут по его краю.": [
+"The patch must be as thick as the original. Thinner, and the hull will break there; thicker, and it makes a hard spot with cracks along its edge.",
+"补片厚度应与原厚度一致：过薄会在此断裂，过厚会形成硬点，边缘产生裂纹。"
+],
+"Эпоксидная или полиэфирная смола": [
+"Epoxy or polyester resin",
+"环氧还是聚酯树脂"
+],
+"Эпоксидная": [
+"Epoxy",
+"环氧"
+],
+"Полиэфирная": [
+"Polyester",
+"聚酯"
+],
+"Сцепление со старым пластиком": [
+"Bond to old laminate",
+"与旧玻璃钢的粘接"
+],
+"Высокое": [
+"High",
+"强"
+],
+"Слабее": [
+"Weaker",
+"较弱"
+],
+"Усадка": [
+"Shrinkage",
+"收缩"
+],
+"Почти нет": [
+"Almost none",
+"几乎没有"
+],
+"Заметная": [
+"Noticeable",
+"明显"
+],
+"Сверху можно нанести": [
+"Can be finished with",
+"表面可涂"
+],
+"Краску или эпоксидный состав": [
+"Paint or an epoxy product",
+"油漆或环氧材料"
+],
+"Полиэфирный гелькоут": [
+"Polyester gelcoat",
+"聚酯胶衣"
+],
+"Для силового ремонта мы выбираем эпоксидную. Стекломат с порошковым связующим с ней не работает: связующее не растворится. Берите ткань.": [
+"For structural repair we choose epoxy. Powder-bound chopped mat does not work with it: the binder will not dissolve. Use woven cloth.",
+"结构性维修我们选用环氧树脂。粉末粘结的短切毡不适合环氧，粘结剂无法溶解，应使用织物。"
+],
+"Как ремонтируют пробоину": [
+"How a hole is repaired",
+"破洞维修步骤"
+],
+"Вырезают всё повреждённое до звонкого пластика, углы скругляют.": [
+"Everything damaged is cut out back to sound laminate, with rounded corners.",
+"切除所有损坏部分至完好层，拐角修圆。"
+],
+"Стачивают ус и сушат корпус.": [
+"The bevel is ground and the hull dried.",
+"磨出斜面并干燥船体。"
+],
+"Ставят подложку изнутри или снаружи по форме корпуса.": [
+"A backing is fitted inside or outside to the hull’s shape.",
+"按船形在内侧或外侧安装衬板。"
+],
+"Укладывают слои ткани от большего к меньшему, прокатывают валиком и выгоняют воздух.": [
+"Layers of cloth are laid from largest to smallest and rolled to drive out the air.",
+"由大到小铺设织物，并用滚筒压实排气。"
+],
+"Выдерживают при температуре из инструкции к смоле. Холод останавливает отверждение.": [
+"It cures at the temperature in the resin’s instructions. Cold stops the cure.",
+"按树脂说明的温度养护。低温会使固化停止。"
+],
+"Смывают водой липкий налёт, шлифуют, выравнивают и восстанавливают покрытие.": [
+"The sticky film is washed off with water, then the surface is sanded, faired and refinished.",
+"用水洗去表面胶粘物，打磨、找平并恢复涂层。"
+],
+"Пыль стеклопластика вредна для лёгких и кожи. Нужны респиратор, очки, перчатки и пылесос.": [
+"Fibreglass dust harms the lungs and skin. You need a respirator, goggles, gloves and a vacuum cleaner.",
+"玻璃钢粉尘对肺和皮肤有害，需佩戴呼吸器、护目镜、手套并使用吸尘器。"
+],
+"Транец": [
+"The transom",
+"艉板"
+],
+"Внутри транца обычно фанера. Вода попадает в неё через отверстия болтов, и за несколько лет дерево превращается в труху. Признаки: трещины вокруг мотора, вода из отверстий, болты приходится подтягивать каждый месяц, транец прогибается, если качнуть ногу мотора.": [
+"Inside a transom there is usually plywood. Water gets in through the bolt holes, and in a few years the wood turns to mush. Signs: cracks around the motor, water from the holes, bolts that need tightening every month, a transom that flexes when you rock the motor.",
+"艉板内部通常是胶合板。水从螺栓孔渗入，几年内木材就会腐烂。迹象：发动机周围有裂纹、孔中渗水、螺栓每月都要拧紧、晃动发动机时艉板变形。"
+],
+"Заливать пустоты смолой через отверстия бесполезно: гниль останется. Транец вскрывают, убирают старую фанеру, клеят новую и ламинируют с заходом на борта и днище. С гнилым транцем на воду не выходят: мотор может оторваться на ходу.": [
+"Pouring resin into the voids through holes is no use: the rot stays. The transom is opened, the old plywood removed, new plywood bonded in and laminated over onto the sides and bottom. Do not go afloat with a rotten transom: the motor can tear off under way.",
+"从孔中灌注树脂没有用，腐烂部分仍在。应打开艉板，清除旧胶合板，粘入新板并积层延伸至船舷和船底。艉板腐烂时不得下水：发动机可能在行驶中脱落。"
+],
+"Чего не делать": [
+"What not to do",
+"不要这样做"
+],
+"Не закрывайте пробоину шпатлёвкой: она не несёт нагрузку и отвалится.": [
+"Do not cover a hole with putty: it carries no load and will fall out.",
+"不要用腻子填补破洞：它不承受载荷，会脱落。"
+],
+"Не клейте заплатку поверх гелькоута и краски.": [
+"Do not bond a patch over gelcoat or paint.",
+"不要在胶衣或油漆上直接粘贴补片。"
+],
+"Не ламинируйте за один раз толстый слой: он закипит и покоробится.": [
+"Do not lay up a thick section in one go: it will overheat and warp.",
+"不要一次积层过厚：会过热并翘曲。"
+],
+"Не заделывайте течь изнутри, не найдя вход воды снаружи.": [
+"Do not seal a leak from inside without finding where the water comes in.",
+"未找到外部进水点前，不要从内侧堵漏。"
+],
+"Мы ремонтируем корпуса из стеклопластика и углеткани на полиэфирных и эпоксидных смолах, меняем транцы и стрингеры. Подробнее — на странице {0}«Корпусные работы»{1}.": [
+"We repair fibreglass and carbon hulls with polyester and epoxy resins and replace transoms and stringers. More on the {0}“Hull work”{1} page.",
+"我们使用聚酯和环氧树脂维修玻璃钢和碳纤维船体，更换艉板和纵桁。详见{0}“船体工程”{1}页面。"
+],
+"Транспортировочный упор и перевозка лодочного мотора": [
+"Transom saver and how to transport an outboard",
+"舷外机运输支撑杆与运输方法"
+],
+"Нужен ли упор на прицепе, почему нельзя везти мотор на штатном фиксаторе, на какой бок класть 2-тактный и 4-тактный.": [
+"Whether you need a support on the trailer, why the tilt lock is not enough and which side to lay a 2-stroke or 4-stroke on.",
+"拖车运输是否需要支撑杆、为什么不能依靠自带的起翘锁，以及二冲程和四冲程应朝哪一侧放置。"
+],
+"Мотор повредили при перевозке?": [
+"Motor damaged in transit?",
+"发动机运输途中受损？"
+],
+"Suzuki DT9.9A/DT15A, DF40A–DF60A: руководства владельца, раздел «Транспортировка»": [
+"Suzuki DT9.9A/DT15A, DF40A–DF60A: owner’s manuals, transport section",
+"Suzuki DT9.9A/DT15A、DF40A–DF60A 用户手册“运输”章节"
+],
+"Зачем нужен упор": [
+"What a support is for",
+"支撑杆的作用"
+],
+"На прицепе мотор висит на транце и раскачивается на каждой кочке. Поднятый мотор работает как рычаг: чем он тяжелее и дальше отклонён, тем сильнее рвёт болты и ломает транец. Упор передаёт вес ноги на раму прицепа.": [
+"On a trailer the motor hangs from the transom and swings at every bump. A tilted motor works like a lever: the heavier it is and the further it is tilted, the harder it pulls at the bolts and transom. A support carries the weight of the lower unit to the trailer frame.",
+"在拖车上，发动机悬挂于艉板，每次颠簸都会晃动。起翘的发动机如同杠杆：越重、角度越大，对螺栓和艉板的拉扯越大。支撑杆将下部重量传递到拖车车架。"
+],
+"Suzuki в руководстве прямо запрещает удерживать мотор на прицепе штатным рычагом откидки. От толчков фиксатор может сорваться, и мотор упадёт. Рычаг рассчитан только на стоянку.": [
+"In its manual Suzuki expressly forbids using the tilt lock lever to hold the motor on a trailer. Bumps can release the lock and the motor will drop. The lever is meant only for a boat at rest.",
+"Suzuki手册明确禁止在拖车运输时用起翘锁杆固定发动机。颠簸可能使锁止脱开，发动机会落下。该锁杆仅供停泊时使用。"
+],
+"Как везти мотор на лодке": [
+"Moving the motor on the boat",
+"随船运输"
+],
+"{0}Есть просвет до дороги{1} — везите мотор опущенным, в рабочем положении. Это лучший вариант, упор не нужен.": [
+"{0}There is enough ground clearance{1} — carry the motor down, in its running position. This is best and needs no support.",
+"{0}离地间隙足够{1}：将发动机放下，保持工作位置。这是最佳方式，无需支撑杆。"
+],
+"{0}Просвета мало{1} — поднимите ровно настолько, насколько нужно, и поставьте упор между редуктором и рамой прицепа.": [
+"{0}Too little clearance{1} — raise it just as much as needed and fit a support between the gearcase and the trailer frame.",
+"{0}间隙不足{1}：只抬高到必要程度，并在齿轮箱与拖车车架之间安装支撑杆。"
+],
+"Притяните ногу к упору ремнём, чтобы она не подпрыгивала.": [
+"Strap the lower unit to the support so it cannot bounce.",
+"用绑带将下部固定在支撑杆上，防止跳动。"
+],
+"Зафиксируйте мотор от поворота.": [
+"Lock the motor so it cannot turn.",
+"锁定发动机，防止左右转动。"
+],
+"Лодку притяните к прицепу и за нос, и за транец.": [
+"Strap the boat to the trailer at both the bow and the transom.",
+"船头和艉板都要与拖车绑牢。"
+],
+"Через первые 10–20 км остановитесь и проверьте ремни.": [
+"Stop after the first 10–20 km and check the straps.",
+"行驶10–20公里后停车检查绑带。"
+],
+"Какой упор выбрать": [
+"Which support to choose",
+"选择哪种支撑"
+],
+"Минус": [
+"Drawback",
+"缺点"
+],
+"Штанга от редуктора к раме прицепа": [
+"Bar from gearcase to trailer frame",
+"齿轮箱至拖车车架的支撑杆"
+],
+"Моторы от 30 л.с.": [
+"Motors from 30 hp",
+"30马力以上"
+],
+"Нужна подходящая балка на прицепе": [
+"Needs a suitable cross-beam",
+"拖车需有合适横梁"
+],
+"Вставка на шток гидроподъёма": [
+"Sleeve on the trim ram",
+"液压起翘杆套"
+],
+"Моторы с гидроподъёмом": [
+"Motors with power tilt",
+"带液压起翘的发动机"
+],
+"Вес остаётся на транце": [
+"The weight stays on the transom",
+"重量仍由艉板承担"
+],
+"Брусок между струбциной и ногой": [
+"Wooden block between bracket and leg",
+"支架与机身间的木块"
+],
+"Лёгкие моторы, короткий путь": [
+"Light motors, short trips",
+"轻型机、短途"
+],
+"Может выпасть, нужен ремень": [
+"Can fall out, needs a strap",
+"可能脱落，需用绑带固定"
+],
+"Вставка защищает гидравлику, но не разгружает транец. Для тяжёлого мотора и плохих дорог берите штангу.": [
+"A sleeve protects the hydraulics but does not relieve the transom. For a heavy motor and bad roads choose a bar.",
+"杆套能保护液压系统，但不能减轻艉板负担。发动机较重或路况较差时应选支撑杆。"
+],
+"Как везти снятый мотор": [
+"Moving a motor off the boat",
+"拆下后运输"
+],
+"Лучше всего стоя, на стойке или в тележке. Если приходится класть, подготовьте мотор:": [
+"Upright on a stand or trolley is best. If you have to lay it down, prepare the motor:",
+"最好竖直放在支架或推车上。若必须放倒，请先做好准备："
+],
+"Дайте мотору постоять вертикально, пока не стечёт вода из системы охлаждения.": [
+"Let the motor stand upright until the cooling water has drained.",
+"让发动机竖直放置，直到冷却水排净。"
+],
+"Слейте бензин из карбюратора или пароотделителя, закройте сапун бака.": [
+"Drain the petrol from the carburettor or vapour separator and close the tank vent.",
+"放掉化油器或油气分离器中的汽油，关闭油箱通气孔。"
+],
+"Положите на мягкую подкладку на нужный бок.": [
+"Lay it on soft padding on the correct side.",
+"将正确的一侧朝下放在软垫上。"
+],
+"Следите, чтобы редуктор не оказался выше блока цилиндров: вода из ноги потечёт в двигатель.": [
+"Never let the gearcase be higher than the powerhead: water from the leg will run into the engine.",
+"切勿让齿轮箱高于机头，否则水会流入发动机。"
+],
+"Как класть": [
+"How to lay it",
+"放置方法"
+],
+"Двухтактный Suzuki DT9.9A, DT15A": [
+"Two-stroke Suzuki DT9.9A, DT15A",
+"二冲程 Suzuki DT9.9A、DT15A"
+],
+"На левый борт, румпель поднять": [
+"Port side down, tiller raised",
+"左侧朝下，抬起舵柄"
+],
+"Четырёхтактный Suzuki DF40A–DF60A": [
+"Four-stroke Suzuki DF40A–DF60A",
+"四冲程 Suzuki DF40A–DF60A"
+],
+"Слить моторное масло, затем на левый борт": [
+"Drain the engine oil, then port side down",
+"先放掉机油，再左侧朝下"
+],
+"Другие марки": [
+"Other makes",
+"其他品牌"
+],
+"Смотрите стрелку на корпусе или руководство": [
+"See the arrow on the casing or the manual",
+"查看机壳箭头或手册"
+],
+"Если четырёхтактный мотор положить не на тот бок, масло попадёт в цилиндры. При пуске поршень упрётся в жидкость — это гидроудар, который гнёт шатун. Если мотор полежал неправильно, не заводите его: поставьте вертикально, выкрутите свечи и медленно проверните маховик рукой.": [
+"If a four-stroke is laid on the wrong side, oil gets into the cylinders. On starting, the piston hits the liquid: this hydraulic lock bends the connecting rod. If the motor has lain wrongly, do not start it: stand it upright, take out the plugs and slowly turn the flywheel by hand.",
+"四冲程机放错侧，机油会流入气缸。启动时活塞撞上液体，即液锁，会弄弯连杆。若放置不当，请勿启动：先竖直放置，拆下火花塞，用手缓慢转动飞轮。"
+],
+"Мотор в салоне или багажнике везите только без топлива: пары бензина в закрытой машине ядовиты и взрывоопасны.": [
+"Carry a motor inside a car only without fuel: petrol vapour in a closed vehicle is toxic and explosive.",
+"发动机放在车内或后备厢时必须排空燃油：密闭车厢内的汽油蒸气有毒且易爆。"
+],
+"Проверка после дороги": [
+"Check after the journey",
+"运输后检查"
+],
+"Осмотрите болты и углы транца, ищите свежие трещины. Подтяните крепёж. Если транец «дышит» при покачивании мотора, на воду не выходите: его нужно усиливать.": [
+"Inspect the bolts and transom corners for fresh cracks. Tighten the fasteners. If the transom flexes when you rock the motor, do not go afloat: it needs reinforcing.",
+"检查螺栓和艉板角部有无新裂纹，紧固连接件。若晃动发动机时艉板有变形，请勿下水，需先加固。"
+],
+"Установка эхолота на лодку: где поставить датчик и как подключить": [
+"Installing a fishfinder: where to put the transducer and how to wire it",
+"安装探鱼仪：换能器装在哪里、如何接线"
+],
+"Место датчика на транце, высота и угол, особенности ПВХ и НДНД, питание без помех и причины, почему эхолот теряет дно на ходу.": [
+"Where the transducer goes on the transom, its height and angle, inflatables, clean power and why the bottom is lost at speed.",
+"换能器在艉板上的位置、高度与角度、充气艇的特点、无干扰供电，以及行驶中丢失水底信号的原因。"
+],
+"Нужно поставить эхолот или картплоттер?": [
+"Need a fishfinder or chartplotter fitted?",
+"需要安装探鱼仪或海图仪？"
+],
+"Где поставить датчик": [
+"Where to put the transducer",
+"换能器装在哪里"
+],
+"Датчику нужна ровная вода без пузырей. Воздух не пропускает звук, и вместо дна на экране появляется рябь. Производители сходятся в правилах:": [
+"The transducer needs smooth water without bubbles. Air blocks sound, and instead of the bottom the screen shows clutter. Makers agree on these rules:",
+"换能器需要平稳、无气泡的水流。空气会阻断声波，屏幕上会出现杂波而不是水底。各厂家的规则基本一致："
+],
+"ближе к килю, но не ближе {0}38 см{1} от винта;": [
+"close to the keel, but no closer than {0}38 cm{1} to the propeller;",
+"靠近龙骨，但距螺旋桨不小于 {0}38厘米{1}；"
+],
+"с той стороны, где лопасти идут вниз: при правом вращении винта это правый борт;": [
+"on the side where the blades move down: with a right-hand propeller, that is starboard;",
+"装在桨叶向下运动的一侧：右旋桨即为右舷；"
+],
+"не за продольными реданами, заклёпками, кингстонами и сливными отверстиями;": [
+"not behind strakes, rivets, seacocks or drain holes;",
+"不要装在导流条、铆钉、通海阀和排水孔后方；"
+],
+"не там, где лодка опирается на прицеп.": [
+"not where the boat rests on the trailer.",
+"不要装在船艇与拖车接触的位置。"
+],
+"Чтобы найти такое место, пройдите на средней скорости и посмотрите за транец: нужна полоса гладкой воды. Встаньте так, чтобы не вывалиться, а за руль посадите второго человека.": [
+"To find it, run at medium speed and look behind the transom for a strip of smooth water. Have someone else at the helm and hold on.",
+"以中速行驶并观察艉板后方，找到水流平滑的一条带。请由另一人驾驶，自己抓稳。"
+],
+"Высота и угол": [
+"Height and angle",
+"高度与角度"
+],
+"Рабочая поверхность датчика стоит вровень с днищем или чуть ниже. Для датчика Airmar TM54 указано 0–3 мм, для других моделей смотрите инструкцию. Выше — датчик окажется в пузырях, намного ниже — поднимет бурун и создаст сопротивление.": [
+"The face of the transducer sits flush with the bottom or slightly below. For the Airmar TM54 the figure is 0–3 mm; for others see the instructions. Higher, and it sits in bubbles; much lower, and it throws spray and adds drag.",
+"换能器工作面应与船底平齐或略低。Airmar TM54规定为0–3毫米，其他型号见说明书。过高会处于气泡中，过低会激起水花并增加阻力。"
+],
+"По длине датчик ставят параллельно воде на ходу. Если на скорости дно пропадает, опустите заднюю кромку на один-два градуса.": [
+"Lengthwise the transducer is set parallel to the water when under way. If the bottom disappears at speed, lower the rear edge by a degree or two.",
+"纵向应在行驶状态下与水面平行。若高速时丢失水底，可将后缘调低一两度。"
+],
+"Особенности разных лодок": [
+"Different boats",
+"不同船型的特点"
+],
+"Как крепить": [
+"How to mount",
+"安装方式"
+],
+"ПВХ с жёстким дном": [
+"Inflatable with a hard floor",
+"硬底充气艇"
+],
+"На транец через пластиковую площадку, чтобы не сверлить повторно": [
+"On the transom via a plastic plate, to avoid drilling again",
+"通过塑料底板固定在艉板上，避免重复钻孔"
+],
+"ПВХ с надувным дном (НДНД)": [
+"Inflatable with an air floor",
+"充气底艇"
+],
+"На поворотной штанге: транец узкий, а днище гуляет": [
+"On a swivel pole: the transom is narrow and the bottom flexes",
+"使用旋转支杆：艉板窄且船底会变形"
+],
+"Алюминиевый катер": [
+"Aluminium boat",
+"铝合金艇"
+],
+"На площадке с изоляцией от корпуса, иначе начнётся коррозия": [
+"On a plate insulated from the hull, or corrosion will start",
+"使用与船体绝缘的底板，否则会腐蚀"
+],
+"Пластиковый катер": [
+"Fibreglass boat",
+"玻璃钢艇"
+],
+"На транец или внутрь корпуса на эпоксидный клей": [
+"On the transom, or inside the hull on epoxy",
+"装在艉板上，或用环氧胶粘在船体内侧"
+],
+"Датчик внутри корпуса работает только через монолитный пластик. Если в днище пенопласт или бальза, сигнал не пройдёт. Датчики бокового и нижнего сканирования внутрь не ставят.": [
+"An in-hull transducer works only through solid fibreglass. If the bottom has a foam or balsa core, the signal will not pass. Side- and down-scan transducers are not fitted inside.",
+"船内安装的换能器只能透过实心玻璃钢工作。若船底有泡沫或轻木夹芯，信号无法穿透。侧扫和下扫换能器不能装在船内。"
+],
+"Каждое отверстие в транце герметизируйте морским герметиком. Вода, попавшая в фанеру через четыре маленьких самореза, за пару сезонов сгноит весь транец.": [
+"Seal every hole in the transom with marine sealant. Water getting into the plywood through four small screws can rot the whole transom in a couple of seasons.",
+"艉板上的每个孔都要用船用密封胶密封。水从四个小螺钉孔渗入胶合板，几个航季就能使整个艉板腐烂。"
+],
+"Питание без помех": [
+"Clean power",
+"无干扰供电"
+],
+"Ведите отдельную линию от аккумулятора, а не от ближайшей лампочки.": [
+"Run a separate line from the battery, not from the nearest light.",
+"从电池单独引线，不要就近接在灯具上。"
+],
+"Поставьте предохранитель у батареи: номинал указан в инструкции эхолота.": [
+"Fit a fuse at the battery, rated as the unit’s instructions say.",
+"在电池处安装保险丝，规格见说明书。"
+],
+"Кабель датчика не кладите рядом с проводами мотора и рации.": [
+"Keep the transducer cable away from the motor and radio wiring.",
+"换能器电缆应远离发动机和电台线路。"
+],
+"Не режьте и не укорачивайте кабель датчика. Излишек сверните свободной петлёй.": [
+"Do not cut or shorten the transducer cable. Coil the excess loosely.",
+"不要剪短换能器电缆，多余部分松散盘好。"
+],
+"Если помехи есть только при работающем моторе, проверьте свечи и массу. Быстрый тест — запитать эхолот от отдельной батареи: пропала рябь, значит, дело в бортовой сети.": [
+"If there is interference only with the motor running, check the plugs and earth. A quick test is to power the unit from a separate battery: if the clutter disappears, the boat’s wiring is to blame.",
+"若仅在发动机运转时有干扰，应检查火花塞和搭铁。快速测试：用独立电池供电，若杂波消失，则问题出在船上电路。"
+],
+"Почему эхолот теряет дно на ходу": [
+"Why the bottom is lost at speed",
+"为什么行驶中丢失水底"
+],
+"Датчик стоит в пузырях от винта или редана.": [
+"The transducer sits in bubbles from the propeller or a strake.",
+"换能器处在螺旋桨或导流条产生的气泡中。"
+],
+"Его сбило ударом или прицепом, и угол изменился.": [
+"It was knocked by an impact or the trailer and the angle has changed.",
+"因碰撞或拖车刮蹭导致角度改变。"
+],
+"Поверхность обросла или покрыта краской.": [
+"Its face is fouled or painted over.",
+"表面有附着物或被油漆覆盖。"
+],
+"В настройках выбран не тот тип датчика.": [
+"The wrong transducer type is selected in the settings.",
+"设置中选错了换能器类型。"
+],
+"Мы ставим эхолоты, картплоттеры и другую {0}электронику{1}, прокладываем питание и находим источники помех.": [
+"We fit fishfinders, chartplotters and other {0}electronics{1}, run the power supply and track down interference.",
+"我们安装探鱼仪、海图仪及其他{0}电子设备{1}，布置供电并排查干扰源。"
+],
+"Установка лодочного мотора на транец: порядок и ошибки": [
+"Fitting an outboard to the transom: procedure and mistakes",
+"将舷外机安装到艉板：步骤与常见错误"
+],
+"Как поставить мотор по центру и по высоте, чем герметизировать болты, как подключить топливо и питание и что проверить на первом выходе.": [
+"How to centre the motor and set its height, what to seal the bolts with, how to connect fuel and power and what to check on the first trip.",
+"如何居中并确定高度、螺栓用什么密封、如何连接燃油和电源，以及首次出航检查什么。"
+],
+"Нужно установить мотор?": [
+"Need a motor fitted?",
+"需要安装发动机？"
+],
+"Suzuki DT9.9A/DT15A: руководство владельца, раздел «Установка мотора»": [
+"Suzuki DT9.9A/DT15A: owner’s manual, installation section",
+"Suzuki DT9.9A/DT15A 用户手册“安装”章节"
+],
+"Honda BF50A: руководство, установка мотора": [
+"Honda BF50A: manual, motor installation",
+"Honda BF50A 手册：安装"
+],
+"Проверьте до установки": [
+"Check before you start",
+"安装前检查"
+],
+"{0}Мощность.{1} Она не должна превышать предел на табличке лодки. Suzuki прямо запрещает ставить более мощный мотор: корпус получит лишнюю нагрузку, а лодка станет хуже управляться.": [
+"{0}Power.{1} It must not exceed the limit on the boat’s plate. Suzuki expressly forbids a more powerful motor: the hull is overloaded and the boat handles worse.",
+"{0}功率。{1}不得超过船艇铭牌上的上限。Suzuki明确禁止安装更大功率的发动机：船体会超负荷，操控变差。"
+],
+"{0}Высота транца.{1} Она должна совпадать с длиной ноги. Размеры — в {2}таблице{3}.": [
+"{0}Transom height.{1} It must match the shaft length. See the {2}table{3}.",
+"{0}艉板高度。{1}必须与轴长匹配，尺寸见{2}对照表{3}。"
+],
+"{0}Состояние транца.{1} Постучите по нему: глухой звук и вода из отверстий говорят, что фанера внутри сгнила. На алюминии ищите трещины по углам.": [
+"{0}Transom condition.{1} Tap it: a dull sound and water from the holes mean the plywood inside is rotten. On aluminium, look for cracks in the corners.",
+"{0}艉板状况。{1}敲击检查：声音发闷、孔中渗水，说明内部胶合板已腐烂。铝艇应检查角部裂纹。"
+],
+"Найдите центр транца по днищу, а не по бортам: измерьте расстояние от скул и проведите линию.": [
+"Find the centre from the bottom, not the sides: measure from the chines and draw a line.",
+"以船底而不是船舷确定中心：从两侧折角线测量并画线。"
+],
+"Навесьте мотор на лебёдке или вдвоём. Мотор от 20 л.с. в одиночку не поднимают.": [
+"Hang the motor with a hoist or a helper. Never lift a motor of 20 hp or more alone.",
+"用吊机或两人合力挂装。20马力以上的发动机切勿独自搬抬。"
+],
+"Выставьте высоту: у большинства моторов плита над винтом стоит на 0–25 мм ниже днища.": [
+"Set the height: on most motors the plate above the propeller sits 0–25 mm below the bottom.",
+"调整高度：多数发动机螺旋桨上方的防涡流板应低于船底0–25毫米。"
+],
+"Наметьте и просверлите отверстия. Сверлите ровно, под прямым углом к транцу.": [
+"Mark and drill the holes. Drill straight, at right angles to the transom.",
+"标记并钻孔，钻头与艉板保持垂直。"
+],
+"Заполните отверстия и смажьте болты морским герметиком. Обычный санитарный силикон не держится под водой.": [
+"Fill the holes and coat the bolts with marine sealant. Ordinary bathroom silicone does not hold under water.",
+"在孔内和螺栓上涂船用密封胶。普通卫浴硅胶在水下不耐用。"
+],
+"Поставьте болты из нержавеющей стали с широкими шайбами изнутри и самоконтрящимися гайками.": [
+"Fit stainless steel bolts with large washers inside and self-locking nuts.",
+"使用不锈钢螺栓，内侧加大垫圈并配自锁螺母。"
+],
+"Затяните, дождитесь полимеризации герметика и подтяните ещё раз.": [
+"Tighten, let the sealant cure and tighten again.",
+"拧紧，待密封胶固化后再次紧固。"
+],
+"Небольшой мотор можно держать на струбцинах, но его обязательно привязывают страховочным тросом. Струбцины подтягивают перед каждым выходом.": [
+"A small motor can be held by its clamps, but it must be secured with a safety cable. Tighten the clamps before every trip.",
+"小型机可用夹具固定，但必须系安全绳，并在每次出航前拧紧夹具。"
+],
+"На алюминиевом корпусе изолируйте болты втулками и пастой. Нержавейка в паре с алюминием и солёной водой разъедает транец вокруг отверстий.": [
+"On an aluminium hull isolate the bolts with sleeves and paste. Stainless steel against aluminium in salt water eats away the transom around the holes.",
+"铝质船体应使用绝缘套和隔离膏。不锈钢与铝在盐水中接触会腐蚀孔周围的艉板。"
+],
+"Топливо и электрика": [
+"Fuel and electrics",
+"燃油与电气"
+],
+"Шланг ведите без перегибов, груша — стрелкой к мотору.": [
+"Run the hose without kinks, with the primer bulb arrow pointing to the motor.",
+"油管不得弯折，手油泵箭头指向发动机。"
+],
+"Поставьте фильтр-водоотделитель там, где его удобно осматривать.": [
+"Fit a water-separating filter where it is easy to inspect.",
+"在便于检查的位置安装油水分离滤清器。"
+],
+"Плюсовой провод защитите предохранителем у самого аккумулятора. Батарею закрепите в боксе.": [
+"Protect the positive cable with a fuse right at the battery. Fix the battery in a box.",
+"正极线在靠近电池处加装保险，电池固定在电池盒内。"
+],
+"Сечение проводов берите из руководства. Тонкий провод греется, и стартер крутит вяло.": [
+"Take the cable size from the manual. A thin cable heats up and the starter turns slowly.",
+"导线截面按手册选择。线太细会发热，起动机无力。"
+],
+"Как выбрать батарею, мы рассказали в статье {0}об аккумуляторе{1}, а о машинке и рулевом тросе — в статье {2}о дистанционном управлении{3}.": [
+"For choosing a battery see the article {0}on batteries{1}, and for the control box and steering cable see {2}remote control{3}.",
+"电池选择见{0}蓄电池{1}一文，操纵盒和转向拉索见{2}远程操控{3}一文。"
+],
+"Угол наклона": [
+"Trim angle",
+"倾角"
+],
+"Вал винта должен идти параллельно днищу или чуть вверх. Если нос на ходу зарывается, отклоните мотор от транца на одно отверстие. Если нос задирается и лодка подпрыгивает («дельфинирует»), прижмите мотор ближе.": [
+"The propeller shaft should run parallel to the bottom or slightly upwards. If the bow digs in, move the motor out by one hole. If the bow rises and the boat bounces (“porpoises”), bring the motor in.",
+"螺旋桨轴应与船底平行或略微上扬。若船头扎水，将发动机外移一孔；若船头上扬并上下跳动（“海豚跳”），则向内收。"
+],
+"Проверка на первом выходе": [
+"First-trip checks",
+"首次出航检查"
+],
+"Контрольная струя идёт сразу и ровно.": [
+"The tell-tale stream appears at once and is steady.",
+"观察水流立即出现且稳定。"
+],
+"Мотор поворачивается до упора в обе стороны, тросы и шланг не натягиваются.": [
+"The motor turns fully both ways without pulling the cables or hose.",
+"发动机可左右转到底，拉索和油管不被拉紧。"
+],
+"Аварийная чека глушит двигатель.": [
+"The kill-switch clip stops the engine.",
+"拔下熄火卡扣能使发动机停机。"
+],
+"На полном газу обороты попадают в диапазон из руководства. Если нет — {0}подберите винт{1}.": [
+"Full-throttle revs fall in the range given in the manual. If not, {0}choose another propeller{1}.",
+"全油门转速处于手册范围内；否则请{0}重新选配螺旋桨{1}。"
+],
+"После выхода болты подтянуты, под ними сухо.": [
+"After the trip the bolts are tight and dry underneath.",
+"返航后螺栓紧固，周围无渗水。"
+],
+"Водомёт на лодочный мотор: плюсы, потеря мощности и обслуживание": [
+"Jet drive for an outboard: benefits, power loss and maintenance",
+"舷外机喷水推进：优点、功率损失与保养"
+],
+"Кому нужна водомётная насадка, сколько сил теряется, какая лодка под неё подходит и почему водомёт вибрирует и теряет тягу.": [
+"Who needs a jet unit, how much power it loses, which boat suits it and why a jet vibrates and loses thrust.",
+"谁需要喷水推进装置、会损失多少功率、适合什么船型，以及为什么会振动和失去推力。"
+],
+"Водомёт потерял тягу или вибрирует?": [
+"Jet losing thrust or vibrating?",
+"喷水推进器推力下降或振动？"
+],
+"Как устроен водомёт": [
+"How a jet drive works",
+"工作原理"
+],
+"Вместо редуктора с винтом на мотор ставят насос. Он забирает воду через решётку под днищем, импеллер разгоняет её и выбрасывает назад через сопло. Реверс делает заслонка, которая разворачивает струю. Под днищем ничего не торчит, поэтому лодка проходит там, где винт разбился бы.": [
+"Instead of a gearcase with a propeller, the motor carries a pump. It takes in water through a grille under the bottom, the impeller accelerates it and throws it back through a nozzle. Reverse is made by a gate that turns the jet around. Nothing sticks out below the bottom, so the boat passes where a propeller would be smashed.",
+"发动机上以泵取代带螺旋桨的齿轮箱。水从船底格栅吸入，由叶轮加速后从喷口向后喷出；倒航由挡板改变水流方向实现。船底没有突出部件，因此能通过螺旋桨会被撞坏的地方。"
+],
+"Сколько мощности теряется": [
+"How much power is lost",
+"功率损失多少"
+],
+"Насос на небольшом моторе менее эффективен, чем винт. По данным Yamaha и дилеров, на насосе остаётся примерно две трети — три четверти мощности.": [
+"On a small motor a pump is less efficient than a propeller. According to Yamaha and dealers, about two-thirds to three-quarters of the power is left at the pump.",
+"在小型发动机上，泵的效率低于螺旋桨。据Yamaha和经销商的数据，泵端剩余功率约为三分之二至四分之三。"
+],
+"Мотор Yamaha": [
+"Yamaha motor",
+"Yamaha发动机"
+],
+"На валу": [
+"At the shaft",
+"轴功率"
+],
+"На насосе": [
+"At the pump",
+"泵端功率"
+],
+"90 л.с.": [
+"90 hp",
+"90马力"
+],
+"65 л.с.": [
+"65 hp",
+"65马力"
+],
+"115 л.с.": [
+"115 hp",
+"115马力"
+],
+"80 л.с.": [
+"80 hp",
+"80马力"
+],
+"Отсюда вывод: если с винтом вам хватало 30 л.с., под водомёт нужны 40–50. С мотором 9.9 насадка потянет только лёгкую лодку с одним человеком.": [
+"The conclusion: if 30 hp was enough with a propeller, a jet needs 40–50. With a 9.9 motor a jet will only push a light boat with one person.",
+"结论：若用螺旋桨30马力够用，喷水推进则需40–50马力。9.9马力机型加装后，只能推动载一人的轻型艇。"
+],
+"Кому он подходит": [
+"Who it suits",
+"适合谁"
+],
+"Подходит": [
+"Suits",
+"适合"
+],
+"Лучше оставить винт": [
+"Better keep the propeller",
+"建议保留螺旋桨"
+],
+"Мелкие реки, перекаты, камни": [
+"Shallow rivers, riffles, rocks",
+"浅河、急滩、多石水域"
+],
+"Глубокая вода, озёра, залив": [
+"Deep water, lakes, the gulf",
+"深水、湖泊、海湾"
+],
+"Лёгкая лодка с плоским днищем": [
+"A light boat with a flat bottom",
+"平底轻型艇"
+],
+"Тяжёлый катер с глубоким V": [
+"A heavy boat with a deep V",
+"深V重型艇"
+],
+"Рядом купаются люди": [
+"Swimmers nearby",
+"附近有人游泳"
+],
+"Буксировка, груз, дальние переходы": [
+"Towing, cargo, long passages",
+"拖带、载货、长途航行"
+],
+"Не путайте мелководье с заросшей водой. Траву, шугу и песок водомёт засасывает, и решётку приходится чистить.": [
+"Do not confuse shallow water with weedy water. A jet sucks in weed, slush ice and sand, and the grille has to be cleaned.",
+"浅水不等于多草水域。喷水推进会吸入水草、碎冰和泥沙，需要清理格栅。"
+],
+"Почему пропала тяга": [
+"Why thrust has gone",
+"推力为何消失"
+],
+"{0}Забита решётка.{1} Заглушите мотор, снимите чеку и только потом лезьте рукой к водозабору.": [
+"{0}Blocked grille.{1} Stop the motor and pull the kill-switch clip before you reach for the intake.",
+"{0}格栅堵塞。{1}先熄火并拔下熄火卡扣，再用手清理进水口。"
+],
+"{0}Вырос зазор{1} между импеллером и кольцом. Песок стачивает кромки, и вода проскакивает обратно. Зазор измеряют щупом и сравнивают с руководством, затем убирают шайбы или меняют кольцо.": [
+"{0}Clearance has grown{1} between the impeller and the liner. Sand wears the edges and water slips back. The gap is measured with a feeler gauge against the manual, then shims are removed or the liner replaced.",
+"{0}叶轮与衬套间隙变大。{1}泥沙磨损边缘，水发生回流。用塞尺测量并与手册对比，然后减少垫片或更换衬套。"
+],
+"{0}Затупился импеллер.{1} Входные кромки должны быть острыми.": [
+"{0}Blunt impeller.{1} The leading edges must be sharp.",
+"{0}叶轮变钝。{1}进水边必须锋利。"
+],
+"{0}Подсос воздуха.{1} Мотор стоит высоко, или днище перед решёткой гонит пузыри.": [
+"{0}Sucking air.{1} The motor is too high, or the bottom ahead of the grille feeds it bubbles.",
+"{0}吸入空气。{1}发动机安装过高，或格栅前的船底产生气泡。"
+],
+"Почему водомёт вибрирует": [
+"Why a jet vibrates",
+"为什么振动"
+],
+"Чаще всего в импеллере застрял камень или погнута лопасть, реже изношен подшипник вала. С вибрацией не ходят: кромка импеллера начнёт задевать кольцо, и ремонт подорожает.": [
+"Most often a stone is stuck in the impeller or a blade is bent; less often the shaft bearing is worn. Do not run with vibration: the impeller will start to touch the liner and the repair will cost more.",
+"最常见的是石子卡在叶轮中或叶片弯曲，其次是轴承磨损。不要带振动行驶：叶轮会刮擦衬套，维修费用会更高。"
+],
+"Смазывайте подшипник вала так часто, как требует руководство насадки. Это нужно делать намного чаще, чем менять масло в обычном редукторе.": [
+"Grease the shaft bearing as often as the unit’s manual says. This is needed far more often than an oil change in an ordinary gearcase.",
+"按装置手册规定的周期润滑轴承，其频率远高于普通齿轮箱换油。"
+],
+"После песчаных мест проверяйте импеллер и кольцо.": [
+"After sandy places check the impeller and liner.",
+"在多沙水域使用后检查叶轮和衬套。"
+],
+"Следите за {0}крыльчаткой охлаждения{1}: это другая деталь, хотя её тоже называют импеллером.": [
+"Watch the {0}cooling pump impeller{1}: it is a different part, although it has the same name.",
+"注意{0}冷却水泵叶轮{1}：它与推进叶轮名称相同，但不是同一零件。"
+],
+"Мы ремонтируем и подвесные насадки, и стационарные водомёты на катерах: меняем подшипники и уплотнения, восстанавливаем зазоры, правим импеллеры.": [
+"We repair both outboard jet units and inboard waterjets: we replace bearings and seals, restore clearances and straighten impellers.",
+"我们维修舷外喷水装置和船艇固定式喷水推进器：更换轴承和密封件，恢复间隙，修整叶轮。"
+],
+"Высота транца: таблица S, L, X и как подобрать мотор": [
+"Transom height: S, L and X table and how to match a motor",
+"艉板高度：S、L、X对照表与发动机选配"
+],
+"Как измерить транец, какая нога подходит под 381 и 508 мм, где должна быть антикавитационная плита и что будет, если мотор стоит не по высоте.": [
+"How to measure the transom, which shaft suits 381 and 508 mm, where the anti-cavitation plate should be and what happens if the height is wrong.",
+"如何测量艉板、381和508毫米对应哪种轴长、防涡流板应在什么位置，以及高度不对会怎样。"
+],
+"Мотор стоит не по высоте?": [
+"Motor at the wrong height?",
+"发动机高度不对？"
+],
+"Mercury ME F 4 M: руководство, высота транца": [
+"Mercury ME F 4 M: manual, transom height",
+"Mercury ME F 4 M 手册：艉板高度"
+],
+"Таблица размеров": [
+"Size table",
+"尺寸对照表"
+],
+"Обозначение": [
+"Code",
+"代号"
+],
+"Высота транца": [
+"Transom height",
+"艉板高度"
+],
+"В дюймах": [
+"Inches",
+"英寸"
+],
+"S (короткая нога)": [
+"S (short shaft)",
+"S（短轴）"
+],
+"381 мм": [
+"381 mm",
+"381毫米"
+],
+"Большинство надувных лодок, «Казанка», «Прогресс»": [
+"Most inflatables, older aluminium boats",
+"多数充气艇、老式铝艇"
+],
+"L (длинная нога)": [
+"L (long shaft)",
+"L（长轴）"
+],
+"508 мм": [
+"508 mm",
+"508毫米"
+],
+"Алюминиевые и пластиковые катера, моторы от 40 л.с.": [
+"Aluminium and fibreglass boats, motors from 40 hp",
+"铝合金与玻璃钢艇，40马力以上"
+],
+"X или UL": [
+"X or UL",
+"X或UL"
+],
+"635 мм": [
+"635 mm",
+"635毫米"
+],
+"Катера с высоким бортом, моторы от 90 л.с.": [
+"High-sided boats, motors from 90 hp",
+"高舷船艇，90马力以上"
+],
+"762 мм": [
+"762 mm",
+"762毫米"
+],
+"Большие морские катера": [
+"Large sea boats",
+"大型海上船艇"
+],
+"Реальный размер отличается на 10–30 мм: на старых лодках транец могли нарастить или подрезать. Поэтому измеряйте, а не верьте паспорту.": [
+"The real size may differ by 10–30 mm, and on old boats the transom may have been built up or cut down. So measure it instead of trusting the papers.",
+"实际尺寸可能相差10–30毫米，旧船的艉板还可能被加高或切低。因此请实测，不要只看资料。"
+],
+"Как измерить транец": [
+"How to measure the transom",
+"如何测量艉板"
+],
+"Поставьте лодку ровно, надувную накачайте до рабочего давления.": [
+"Set the boat level; inflate an inflatable to working pressure.",
+"将船放平；充气艇充至工作压力。"
+],
+"Измеряйте по центру, где будет стоять мотор: от верхней кромки до нижней точки днища.": [
+"Measure on the centreline where the motor will sit: from the top edge to the lowest point of the bottom.",
+"在安装发动机的中线处测量：从上缘到船底最低点。"
+],
+"Ведите рулетку вдоль транца, а не по вертикали: он наклонён.": [
+"Run the tape along the transom, not vertically: it is raked.",
+"卷尺沿艉板面测量，而不是垂直测量，因为艉板是倾斜的。"
+],
+"У лодки с килем учитывайте его: точка отсчёта — там, где проходит поток к винту.": [
+"If the boat has a keel, allow for it: the reference point is where the water flows to the propeller.",
+"若有龙骨应计入：基准点是水流到达螺旋桨的位置。"
+],
+"Где должна быть плита": [
+"Where the plate should be",
+"防涡流板的位置"
+],
+"Антикавитационная плита — горизонтальное «крыло» над винтом. От её положения относительно днища зависит всё остальное.": [
+"The anti-cavitation plate is the horizontal “wing” above the propeller. Everything else depends on where it sits relative to the bottom.",
+"防涡流板是螺旋桨上方的水平“翼板”，它与船底的相对位置决定一切。"
+],
+"Сколько ниже днища": [
+"How far below the bottom",
+"低于船底"
+],
+"0–25 мм": [
+"0–25 mm",
+"0–25毫米"
+],
+"0–50 мм": [
+"0–50 mm",
+"0–50毫米"
+],
+"25–50 мм": [
+"25–50 mm",
+"25–50毫米"
+],
+"Это отправная точка. Точную высоту находят пробными выходами: на быстрых лодках мотор поднимают чуть выше, если винт не хватает воздух, а охлаждение работает.": [
+"This is a starting point. The exact height is found by trial runs: on fast boats the motor is raised slightly as long as the propeller does not suck air and the cooling works.",
+"这只是起点，准确高度需通过试航确定：在螺旋桨不吸气、冷却正常的前提下，高速艇可将发动机略微抬高。"
+],
+"Что будет, если высота не та": [
+"What happens if the height is wrong",
+"高度不对的后果"
+],
+"{0}Мотор высоко{1} (нога S на транце L): винт хватает воздух, обороты подскакивают, а тяга пропадает. Водозабор оголяется, и мотор {2}перегревается{3}.": [
+"{0}Too high{1} (S shaft on an L transom): the propeller sucks air, the revs jump and thrust disappears. The water intake is uncovered and the motor {2}overheats{3}.",
+"{0}过高{1}（S轴装在L艉板上）：螺旋桨吸气，转速突升而推力消失；进水口露出水面，发动机{2}过热{3}。"
+],
+"{0}Мотор низко{1} (нога L на транце S): растёт сопротивление и расход, вода бьёт в поддон и заливает кокпит, на мелководье страдает винт.": [
+"{0}Too low{1} (L shaft on an S transom): drag and fuel use rise, water hits the lower cowl and floods the cockpit, and the propeller suffers in shallows.",
+"{0}过低{1}（L轴装在S艉板上）：阻力和油耗增加，水冲击下罩并涌入船舱，浅水区易伤螺旋桨。"
+],
+"Как исправить": [
+"How to fix it",
+"如何纠正"
+],
+"{0}Разница до 30 мм{1} — проставка под струбцины или перестановка болтов на другие отверстия.": [
+"{0}Up to 30 mm{1} — a spacer under the clamps, or moving the bolts to other holes.",
+"{0}相差30毫米以内{1}：在夹具下加垫块，或将螺栓移到其他孔位。"
+],
+"{0}Разница 50–130 мм вверх{1} — накладка на транец или подъёмная плита. Она отодвигает мотор назад и увеличивает нагрузку на транец, поэтому его сначала проверяют.": [
+"{0}50–130 mm higher{1} — a transom riser or a jack plate. It moves the motor back and loads the transom more, so the transom is checked first.",
+"{0}需升高50–130毫米{1}：加装艉板增高件或升降板。发动机后移会增大艉板受力，因此需先检查艉板。"
+],
+"{0}Транец слишком высок{1} — вырез с усилением. На алюминии это сварочная работа, на пластике — ламинирование. Просто выпиливать нельзя: ослабнет весь узел.": [
+"{0}Transom too high{1} — a cut-out with reinforcement. On aluminium that means welding, on fibreglass laminating. Never just saw it out: the whole structure will be weakened.",
+"{0}艉板过高{1}：开口并加强。铝艇需要焊接，玻璃钢艇需要重新积层。不能直接锯开，否则会削弱整体强度。"
+],
+"{0}Удлинить ногу{1} можно комплектом проставки дейдвуда, если он есть для вашей модели.": [
+"{0}Extending the shaft{1} is possible with an extension kit, if one exists for your model.",
+"{0}加长轴{1}：若您的机型有加长套件，可以加装。"
+],
+"Мы усиливаем и переделываем транцы на алюминиевых и пластиковых катерах, затем ставим мотор и проверяем его на ходу.": [
+"We reinforce and rebuild transoms on aluminium and fibreglass boats, then fit the motor and test it under way.",
+"我们可加固和改造铝合金及玻璃钢艇的艉板，随后安装发动机并进行试航。"
+],
+"Зажигание лодочного мотора: как проверить искру, катушку и коммутатор": [
+"Outboard ignition: checking the spark, coil and CDI unit",
+"舷外机点火系统：检查火花、线圈和点火模块"
+],
+"Как устроено зажигание, что проверить, если нет искры или мотор троит, и какие ошибки сжигают электронику.": [
+"How the ignition works, what to check when there is no spark or the motor misfires, and which mistakes burn out the electronics.",
+"点火系统如何工作、无火花或缺缸时检查什么，以及哪些错误会烧坏电子元件。"
+],
+"Пропала искра или мотор троит?": [
+"No spark or a misfire?",
+"没有火花或发动机缺缸？"
+],
+"Как это работает": [
+"How it works",
+"工作原理"
+],
+"Маховик с магнитами вращается вокруг катушек. В них возникает ток. Датчик сообщает, где находится поршень, а коммутатор (блок CDI) в нужный момент отдаёт импульс на катушку зажигания. Катушка поднимает напряжение до десятков тысяч вольт, и на свече проскакивает искра.": [
+"A flywheel with magnets spins around coils and generates current. A sensor reports the piston’s position, and the CDI unit sends a pulse to the ignition coil at the right moment. The coil raises the voltage to tens of thousands of volts and a spark jumps at the plug.",
+"带磁铁的飞轮绕线圈旋转并产生电流。传感器检测活塞位置，点火模块（CDI）在适当时刻向点火线圈发出脉冲，线圈将电压升至数万伏，火花塞产生火花。"
+],
+"Небольшие моторы с ручным пуском работают без аккумулятора. На впрысковых моторах зажиганием управляет электронный блок, и там к списку причин добавляются датчики и {0}бортовая электроника{1}.": [
+"Small motors with manual start need no battery. On fuel-injected motors an electronic unit controls the ignition, so sensors and the {0}onboard electronics{1} join the list of causes.",
+"手拉启动的小型机无需电池。电喷机型由电子控制单元管理点火，因此传感器和{0}车载电子系统{1}也可能是原因。"
+],
+"Начните с простого": [
+"Start with the simple things",
+"先从简单处查起"
+],
+"{0}Аварийная чека и кнопка «Стоп».{1} Часто «пропавшая искра» — это не вставленная чека или закисший контакт кнопки.": [
+"{0}Kill-switch clip and Stop button.{1} Many “lost sparks” are simply a missing clip or a corroded button contact.",
+"{0}熄火卡扣和停机按钮。{1}很多“没有火花”只是卡扣未插好或按钮触点锈蚀。"
+],
+"{0}Свечи.{1} Мокрые, с нагаром или пробитым изолятором замените. {2}Как читать свечу{3}.": [
+"{0}Spark plugs.{1} Replace them if wet, fouled or cracked. {2}How to read a plug{3}.",
+"{0}火花塞。{1}潮湿、积碳或绝缘体破裂的应更换。{2}如何判断火花塞{3}。"
+],
+"{0}Колпачки и провода.{1} Проверьте их в темноте: пробой виден как голубая искра на корпус.": [
+"{0}Caps and leads.{1} Check them in the dark: a leak shows as a blue spark to the engine.",
+"{0}火花塞帽和高压线。{1}在暗处检查：漏电会显示为击向机体的蓝色火花。"
+],
+"{0}Масса и разъёмы.{1} Зачистите точки соединения с двигателем, просушите разъёмы и обработайте контактной смазкой.": [
+"{0}Earth and connectors.{1} Clean the earth points, dry the connectors and treat them with contact grease.",
+"{0}搭铁与插头。{1}清洁搭铁点，烘干插头并涂触点保护脂。"
+],
+"Как проверить искру": [
+"How to check the spark",
+"如何检查火花"
+],
+"Возьмите искровой тестер: это разрядник с регулируемым зазором, он стоит недорого. Подключите его между колпачком и массой, вставьте чеку и крутите мотор. Хорошая искра голубая и щёлкает, слабая — жёлтая и тонкая.": [
+"Use a spark tester: an inexpensive device with an adjustable gap. Connect it between the cap and earth, fit the clip and crank. A good spark is blue and snaps, a weak one is yellow and thin.",
+"使用火花测试器（带可调间隙，价格不高）。将其接在火花塞帽与搭铁之间，插好卡扣并转动发动机。良好的火花呈蓝色并有噼啪声，弱火花则细而发黄。"
+],
+"Перед проверкой проветрите мотор и вытрите пролитый бензин. Искра рядом с открытым свечным отверстием может поджечь пары, поэтому тестер крепят подальше от него. Не держите провод рукой: удар болезненный, а для человека с кардиостимулятором опасный.": [
+"Air the motor and wipe up any petrol first. A spark near an open plug hole can ignite fuel vapour, so fix the tester well away from it. Do not hold the lead: the shock is painful, and dangerous for anyone with a pacemaker.",
+"检查前先通风并擦净洒出的汽油。火花靠近敞开的火花塞孔可能点燃燃油蒸气，测试器应远离该处。不要用手握高压线：电击很痛，对佩戴心脏起搏器的人更有危险。"
+],
+"Что говорит результат": [
+"What the result tells you",
+"结果说明什么"
+],
+"Картина": [
+"Pattern",
+"现象"
+],
+"Где искать": [
+"Where to look",
+"排查方向"
+],
+"Нет искры ни на одном цилиндре": [
+"No spark on any cylinder",
+"所有气缸均无火花"
+],
+"Чека, кнопка «Стоп», питающая катушка, датчик, коммутатор": [
+"Clip, Stop button, charge coil, sensor, CDI unit",
+"卡扣、停机按钮、充电线圈、传感器、点火模块"
+],
+"Нет искры на одном": [
+"No spark on one",
+"单个气缸无火花"
+],
+"Катушка зажигания, провод, колпачок этого цилиндра": [
+"That cylinder’s ignition coil, lead or cap",
+"该缸的点火线圈、高压线或火花塞帽"
+],
+"Искра есть холодным, пропадает после прогрева": [
+"Spark when cold, gone when warm",
+"冷机有火、热机消失"
+],
+"Катушка или коммутатор с внутренним обрывом": [
+"Coil or CDI unit with an internal break",
+"线圈或点火模块内部断路"
+],
+"Искра есть, но мотор стреляет в карбюратор": [
+"Spark present but it backfires into the carburettor",
+"有火花但化油器回火"
+],
+"Срезана шпонка маховика, сбит момент зажигания": [
+"Sheared flywheel key, timing is off",
+"飞轮键剪断，点火正时错乱"
+],
+"Искра хорошая, мотор не заводится": [
+"Good spark, will not start",
+"火花良好但不能启动"
+],
+"Топливо или {0}компрессия{1}": [
+"Fuel or {0}compression{1}",
+"燃油或{0}气缸压力{1}"
+],
+"Катушки проверяют омметром и сравнивают с цифрами из руководства: у каждой модели они свои. Есть приём быстрее: на двухцилиндровом моторе поменяйте одинаковые катушки местами. Если неисправность перешла на другой цилиндр, виновата катушка.": [
+"Coils are checked with an ohmmeter against the manual: every model has its own figures. A quicker way on a twin-cylinder motor is to swap identical coils. If the fault moves to the other cylinder, the coil is to blame.",
+"用欧姆表测量线圈并与手册对比，各机型数值不同。双缸机还有更快的方法：对调相同的线圈，若故障随之转移到另一气缸，则线圈有问题。"
+],
+"Почему мотор троит": [
+"Why the motor misfires",
+"为什么缺缸"
+],
+"Троит — значит, один цилиндр не работает. Снимайте колпачки по очереди инструментом с изоляцией: когда отключаете рабочий цилиндр, обороты падают, а нерабочий — ничего не меняется. На моторах с электронным блоком так делать нельзя, там цилиндры отключают сканером.": [
+"A misfire means one cylinder is not working. Pull the caps in turn with an insulated tool: the revs drop when you disconnect a working cylinder and stay the same with a dead one. Do not do this on motors with an electronic control unit: there the cylinders are switched off with a scan tool.",
+"缺缸即某一气缸不工作。用绝缘工具依次拔下火花塞帽：断开正常气缸时转速下降，断开故障气缸则无变化。带电子控制单元的机型不能这样做，应使用诊断仪断缸。"
+],
+"Что сжигает электронику": [
+"What burns out the electronics",
+"什么会烧坏电子元件"
+],
+"Прокрутка мотора со снятыми и не замкнутыми на массу проводами свечей.": [
+"Cranking with the plug leads off and not earthed.",
+"拆下高压线且未接地时转动发动机。"
+],
+"Перепутанная полярность аккумулятора — даже на секунду.": [
+"Reversed battery polarity, even for a second.",
+"电池极性接反，哪怕只有一秒。"
+],
+"Отключение батареи на работающем моторе.": [
+"Disconnecting the battery with the motor running.",
+"发动机运转时断开电池。"
+],
+"Сварка на корпусе с подключёнными блоками.": [
+"Welding on the hull with the units connected.",
+"未断开控制单元就在船体上焊接。"
+],
+"Мойка под колпаком струёй высокого давления.": [
+"High-pressure washing under the cowl.",
+"用高压水枪冲洗机罩内部。"
+],
+"Коммутатор не ремонтируют, а меняют, и стоит он дорого. Поэтому сначала исключите всё остальное. Если искра пропадает только на ходу или только на горячем моторе, привозите его к нам: проверим систему под нагрузкой.": [
+"A CDI unit is replaced, not repaired, and it is expensive. So rule out everything else first. If the spark disappears only under way or only when hot, bring the motor to us: we will test the system under load.",
+"点火模块无法维修，只能更换，而且价格较高，因此应先排除其他原因。若仅在行驶中或热机时失去火花，请送到我们这里进行带负荷检测。"
+],
+"Выбор": [
+"Choosing",
+"选购"
+],
+"Выбор мотора": [
+"Choosing a motor",
+"发动机选购"
+],
+"Установка": [
+"Fitting",
+"安装"
+],
+"Установка и оснащение": [
+"Fitting and equipment",
+"安装与装备"
 ]
 }

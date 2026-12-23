@@ -135,7 +135,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=5">
-<link rel="stylesheet" href="/assets/pages.css?v=52">
+<link rel="stylesheet" href="/assets/pages.css?v=53">
 <link rel="stylesheet" href="/assets/lang.css?v=2">
 {ld(*jsonld)}
 {METRIKA}
@@ -321,7 +321,7 @@ for old, new in {"remont-startera": "generator-podvesnogo-lodochnogo-motora"}.it
 META = json.load(open("tools/articles/_meta.json", encoding="utf-8"))
 def related(slug, m):
     g = m.get("cat", "").split("·")[0].strip()
-    rel = [(k, x) for k, x in META.items() if k != slug and x.get("cat", "").split("·")[0].strip() == g and os.path.exists(f"tools/articles/{k}.html")][:6]
+    rel = [(k, META[k]) for k in m.get("rel", [])] or [(k, x) for k, x in META.items() if k != slug and x.get("cat", "").split("·")[0].strip() == g and os.path.exists(f"tools/articles/{k}.html")][:6]
     if not rel: return ""
     return '<div class="box"><h2>Читайте также</h2><ul>' + "".join(f'<li><a href="/baza-znanij/{k}.html">{e(x["title"])}</a></li>' for k, x in rel) + '</ul><p><a href="/biblioteka/">Все статьи библиотеки →</a></p></div>'
 
@@ -644,24 +644,24 @@ for k in big:
     MOTORS[K] = {"cat": cat, "docs": len(rows_), "page": f"/dokumenty/{bslug(k)}.html" if k in big else "/dokumenty/prochie.html", "marki": f"/marki/{mk}.html" if mk else "", "models": models}
 
 # ═══ 4b. Библиотека (хаб) ═══
-SECS = [("НЕИСПРАВНОСТИ", "Неисправности"), ("ОБСЛУЖИВАНИЕ", "Обслуживание"), ("МЕХАНИКА", "Механика"), ("ДИАГНОСТИКА", "Диагностика"), ("ЭЛЕКТРИКА", "Электрика"), ("КОРПУС", "Корпус"), ("РЕГИСТРАЦИЯ", "Регистрация и надзор"), ("ДОКУМЕНТАЦИЯ", "Документация"), ("МАРКИ", "Марки")]
+SECS = [("НЕИСПРАВНОСТИ", "Неисправности"), ("ОБСЛУЖИВАНИЕ", "Обслуживание"), ("ВЫБОР", "Выбор мотора"), ("УСТАНОВКА", "Установка и оснащение"), ("МЕХАНИКА", "Механика"), ("ДИАГНОСТИКА", "Диагностика"), ("ЭЛЕКТРИКА", "Электрика"), ("КОРПУС", "Корпус"), ("РЕГИСТРАЦИЯ", "Регистрация и надзор"), ("ДОКУМЕНТАЦИЯ", "Документация"), ("МАРКИ", "Марки")]
 SEC_ORDER = {k: i for i, (k, _) in enumerate(SECS)}
 TOPICS = [("outboard", "Подвесные моторы"), ("inboard", "Стационарные двигатели"), ("season", "Сезонные работы"), ("welding", "Сварка"),
           ("painting", "Покраска и покрытия"), ("inspect", "Осмотр и контроль"), ("electric", "Электрика и генераторы"),
           ("reg", "Регистрация судна"), ("class", "Морской регистр и РКО")]
 TOPIC_MAP = {
-    "reg": ["reestry-sudov-rossii", "registraciya-katera-v-gims", "registraciya-sudna-v-portu"],
+    "reg": ["reestry-sudov-rossii", "registraciya-katera-v-gims", "registraciya-sudna-v-portu", "prava-na-lodku"],
     "class": ["morskoj-registr-sudohodstva", "rossijskoe-klassifikacionnoe-obshchestvo-rko", "reestry-sudov-rossii", "registraciya-sudna-v-portu", "zamena-listov-obshivki"],
-    "outboard": ["mozgi-morskih-dvigatelej", "motor-ne-zavoditsya", "motor-glohnet", "motor-ne-nabiraet-oboroty", "peregrev-lodochnogo-motora", "voda-v-reduktore", "maslo-v-reduktor", "svechi-lodochnogo-motora", "konservaciya-lodochnogo-motora", "raskonservaciya-lodochnogo-motora", "impeller-replacement"],
+    "outboard": ["mozgi-morskih-dvigatelej", "motor-ne-zavoditsya", "motor-glohnet", "motor-ne-nabiraet-oboroty", "peregrev-lodochnogo-motora", "voda-v-reduktore", "maslo-v-reduktor", "svechi-lodochnogo-motora", "konservaciya-lodochnogo-motora", "raskonservaciya-lodochnogo-motora", "impeller-replacement", "maslo-dlya-lodochnogo-motora", "obkatka-lodochnogo-motora", "reduktor-lodochnogo-motora", "kompressiya-lodochnogo-motora", "zazhiganie-lodochnogo-motora", "grebnoj-vint-dlya-lodochnogo-motora", "vysota-tranca", "ustanovka-lodochnogo-motora", "akkumulyator-dlya-lodochnogo-motora", "rashod-topliva-lodochnogo-motora", "vodomet-na-lodochnyj-motor", "distancionnoe-upravlenie-lodochnym-motorom", "gidrokrylo-i-trancevye-plity", "transportirovka-lodochnogo-motora", "kakoj-lodochnyj-motor-vybrat", "dvuhtaktnyj-ili-chetyrekhtaktnyj-motor"],
     "inboard": ["mozgi-morskih-dvigatelej", "impeller-replacement", "oil-analysis", "shaft-alignment", "volvo-penta-vodia-codes"],
-    "season": ["winterization-checklist", "konservaciya-lodochnogo-motora", "raskonservaciya-lodochnogo-motora", "maslo-v-reduktor"],
+    "season": ["winterization-checklist", "konservaciya-lodochnogo-motora", "raskonservaciya-lodochnogo-motora", "maslo-v-reduktor", "transportirovka-lodochnogo-motora"],
     "welding": ["svarka-alyuminievogo-katera", "zamena-listov-obshivki"],
-    "painting": ["pokraska-alyuminievogo-katera", "antifouling-dlya-alyuminiya", "kogda-mozhno-krasit", "aluminium-sandblasting"],
-    "inspect": ["mozgi-morskih-dvigatelej", "uzk-hull-survey", "oil-analysis", "thermal-imaging-electrics", "volvo-penta-vodia-codes", "zamena-listov-obshivki"],
-    "electric": ["mozgi-morskih-dvigatelej", "parallel-generators", "thermal-imaging-electrics"],
+    "painting": ["pokraska-alyuminievogo-katera", "antifouling-dlya-alyuminiya", "kogda-mozhno-krasit", "aluminium-sandblasting", "gelkout-remont"],
+    "inspect": ["mozgi-morskih-dvigatelej", "uzk-hull-survey", "oil-analysis", "thermal-imaging-electrics", "volvo-penta-vodia-codes", "zamena-listov-obshivki", "kompressiya-lodochnogo-motora"],
+    "electric": ["mozgi-morskih-dvigatelej", "parallel-generators", "thermal-imaging-electrics", "akkumulyator-dlya-lodochnogo-motora", "zazhiganie-lodochnogo-motora", "ustanovka-ekholota-na-lodku"],
 }
 def topics_of(slug): return " ".join(t for t, lst in TOPIC_MAP.items() if slug in lst)
-ART_BRANDS = {"maslo-v-reduktor": ["Yamaha", "Tohatsu", "Honda", "Mercury", "Suzuki"], "volvo-penta-vodia-codes": ["Volvo Penta"], "shaft-alignment": ["Volvo Penta", "MAN"]}
+ART_BRANDS = {"kompressiya-lodochnogo-motora": ["Yamaha"], "maslo-v-reduktor": ["Yamaha", "Tohatsu", "Honda", "Mercury", "Suzuki"], "volvo-penta-vodia-codes": ["Volvo Penta"], "shaft-alignment": ["Volvo Penta", "MAN"]}
 MARKI_BRAND = {s_: next((M for M in MOTORS if M.lower() == b_["doc_brand"]), b_["name"]) for s_, b_ in B.BRANDS.items()}
 SEC_NAME = dict(SECS)
 def q_words(s):   # строка для поиска: без разметки и знаков, ё → е, без повторов

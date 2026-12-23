@@ -47,7 +47,15 @@
  "motor-ne-zavoditsya": {
   "cat": "НЕИСПРАВНОСТИ · Подвесные моторы",
   "title": "Лодочный мотор не заводится: причины и что проверить",
-  "lead": "Не заводится на холодную, на горячую или после зимы — разбираем причины по порядку: от чеки и сапуна бака до искры, топлива и компрессии."
+  "lead": "Не заводится на холодную, на горячую или после зимы — разбираем причины по порядку: от чеки и сапуна бака до искры, топлива и компрессии.",
+  "rel": [
+   "zazhiganie-lodochnogo-motora",
+   "svechi-lodochnogo-motora",
+   "akkumulyator-dlya-lodochnogo-motora",
+   "kompressiya-lodochnogo-motora",
+   "motor-glohnet",
+   "motor-ne-nabiraet-oboroty"
+  ]
  },
  "motor-glohnet": {
   "cat": "НЕИСПРАВНОСТИ · Подвесные моторы",
@@ -57,27 +65,65 @@
  "motor-ne-nabiraet-oboroty": {
   "cat": "НЕИСПРАВНОСТИ · Подвесные моторы",
   "title": "Лодочный мотор не набирает обороты: причины",
-  "lead": "Двигатель, винт или лодка — как понять, где искать причину низких оборотов, и что можно проверить самостоятельно."
+  "lead": "Двигатель, винт или лодка — как понять, где искать причину низких оборотов, и что можно проверить самостоятельно.",
+  "rel": [
+   "grebnoj-vint-dlya-lodochnogo-motora",
+   "vysota-tranca",
+   "kompressiya-lodochnogo-motora",
+   "motor-glohnet",
+   "gidrokrylo-i-trancevye-plity",
+   "peregrev-lodochnogo-motora"
+  ]
  },
  "peregrev-lodochnogo-motora": {
   "cat": "НЕИСПРАВНОСТИ · Подвесные моторы",
   "title": "Перегрев лодочного мотора: признаки и причины",
-  "lead": "Пропала контрольная струйка, пищит сигнал, мотор сбрасывает обороты — что делать на воде и как не допустить перегрева."
+  "lead": "Пропала контрольная струйка, пищит сигнал, мотор сбрасывает обороты — что делать на воде и как не допустить перегрева.",
+  "rel": [
+   "impeller-replacement",
+   "vysota-tranca",
+   "kompressiya-lodochnogo-motora",
+   "motor-glohnet",
+   "motor-ne-nabiraet-oboroty"
+  ]
  },
  "voda-v-reduktore": {
   "cat": "НЕИСПРАВНОСТИ · Подвесные моторы",
   "title": "Вода в редукторе лодочного мотора: причины и ремонт",
-  "lead": "Молочное масло в редукторе — признак воды. Откуда она берётся, чем опасна и как найти негерметичное уплотнение."
+  "lead": "Молочное масло в редукторе — признак воды. Откуда она берётся, чем опасна и как найти негерметичное уплотнение.",
+  "rel": [
+   "reduktor-lodochnogo-motora",
+   "maslo-v-reduktor",
+   "transportirovka-lodochnogo-motora",
+   "konservaciya-lodochnogo-motora",
+   "grebnoj-vint-dlya-lodochnogo-motora"
+  ]
  },
  "maslo-v-reduktor": {
   "cat": "ОБСЛУЖИВАНИЕ · Подвесные моторы",
   "title": "Масло в редуктор лодочного мотора: какое, сколько и как менять",
-  "lead": "Какое масло требуют Yamaha, Tohatsu, Honda, сколько его нужно, как правильно залить снизу и что видно по слитому маслу."
+  "lead": "Какое масло требуют Yamaha, Tohatsu, Honda, сколько его нужно, как правильно залить снизу и что видно по слитому маслу.",
+  "rel": [
+   "voda-v-reduktore",
+   "reduktor-lodochnogo-motora",
+   "maslo-dlya-lodochnogo-motora",
+   "svechi-lodochnogo-motora",
+   "konservaciya-lodochnogo-motora",
+   "raskonservaciya-lodochnogo-motora"
+  ]
  },
  "svechi-lodochnogo-motora": {
   "cat": "ОБСЛУЖИВАНИЕ · Подвесные моторы",
   "title": "Свечи лодочного мотора: подбор, замена, что видно по нагару",
-  "lead": "Как подобрать свечи по руководству, когда менять и как по цвету нагара понять, что происходит в двигателе."
+  "lead": "Как подобрать свечи по руководству, когда менять и как по цвету нагара понять, что происходит в двигателе.",
+  "rel": [
+   "zazhiganie-lodochnogo-motora",
+   "kompressiya-lodochnogo-motora",
+   "motor-ne-zavoditsya",
+   "maslo-dlya-lodochnogo-motora",
+   "maslo-v-reduktor",
+   "raskonservaciya-lodochnogo-motora"
+  ]
  },
  "konservaciya-lodochnogo-motora": {
   "cat": "ОБСЛУЖИВАНИЕ · Подвесные моторы",
@@ -188,7 +234,15 @@
    ]
   ],
   "form_placeholder": "Какое судно, где стоит и какие документы есть",
-  "keys": "регистрация лодки ГИМС Госуслуги МЧС штраф КоАП госпошлина судовой билет бортовой номер документы на мотор право собственности гидроцикл ПВХ 200 кг 8 кВт техосмотр"
+  "keys": "регистрация лодки ГИМС Госуслуги МЧС штраф КоАП госпошлина судовой билет бортовой номер документы на мотор право собственности гидроцикл ПВХ 200 кг 8 кВт техосмотр",
+  "rel": [
+   "prava-na-lodku",
+   "reestry-sudov-rossii",
+   "registraciya-sudna-v-portu",
+   "morskoj-registr-sudohodstva",
+   "rossijskoe-klassifikacionnoe-obshchestvo-rko",
+   "kakoj-lodochnyj-motor-vybrat"
+  ]
  },
  "registraciya-sudna-v-portu": {
   "cat": "РЕГИСТРАЦИЯ · Морской порт",
@@ -290,5 +344,492 @@
     "https://meganorm.ru/mega_doc/norm_update_29032025/akt_forma/0/pravila_klassifikatsii_i_postroyki_sudov_pkps_utv_prikazom.html"
    ]
   ]
+ },
+ "akkumulyator-dlya-lodochnogo-motora": {
+  "cat": "ЭЛЕКТРИКА · Аккумуляторы",
+  "title": "Аккумулятор для лодочного мотора: какой нужен и как не посадить",
+  "lead": "Требования Suzuki по току и ёмкости, чем стартерный отличается от тягового, сколько проработает электромотор и как поставить две батареи.",
+  "keys": "аккумулятор для лодочного мотора 12 вольт тяговый стартерный lifepo4 agm гелевый ёмкость ампер час электромотор эхолот зарядка ямаха 30 40 60 меркури",
+  "rel": [
+   "ustanovka-lodochnogo-motora",
+   "zazhiganie-lodochnogo-motora",
+   "ustanovka-ekholota-na-lodku",
+   "konservaciya-lodochnogo-motora",
+   "motor-ne-zavoditsya"
+  ],
+  "form_title": "Не держит заряд или не крутит стартер?",
+  "sources": [
+   [
+    "Suzuki DT9.9A/DT15A, DF40A–DF60A, DF70A–DF100B, DF200AP: руководства владельца",
+    "https://remontkaterov.ru/dokumenty/suzuki.html"
+   ]
+  ]
+ },
+ "distancionnoe-upravlenie-lodochnym-motorom": {
+  "cat": "УСТАНОВКА · Управление",
+  "title": "Дистанционное управление лодочным мотором: комплект, тросы, установка",
+  "lead": "Что входит в комплект, как измерить длину тросов газа и руля, когда нужна гидравлика и какие ошибки опасны.",
+  "keys": "дистанционное управление дистанция машинка газ реверс трос рулевое управление редуктор рулевой штурвал гидравлика пвх казанка ямаха 30 тохатсу меркурий 9.9 комплект длина троса",
+  "rel": [
+   "ustanovka-lodochnogo-motora",
+   "vysota-tranca",
+   "akkumulyator-dlya-lodochnogo-motora",
+   "motor-glohnet"
+  ],
+  "form_title": "Поставить дистанцию или заменить тросы?",
+  "sources": [
+   [
+    "BRP: remote control installation, cable length",
+    "https://www.manualslib.com/manual/1112334/Brp-5006181.html?page=7"
+   ],
+   [
+    "SeaStar Solutions / Teleflex: steering cables",
+    "https://www.marineengine.com/parts/outboard-boat-steering-cable/how-to-measure-boat-steering-cable.html"
+   ],
+   [
+    "Dometic: mechanical steering FAQ",
+    "https://dometic.com/en-us/support/faq/mechanical-steering-06"
+   ]
+  ]
+ },
+ "dvuhtaktnyj-ili-chetyrekhtaktnyj-motor": {
+  "cat": "ВЫБОР · Подвесные моторы",
+  "title": "Двухтактный или четырёхтактный лодочный мотор: что лучше",
+  "lead": "Честное сравнение по весу, расходу, шуму, ремонту и хранению — и ответ, кому какой мотор подходит.",
+  "keys": "двухтактный или четырехтактный 2т 4т 2-х 4-х тактный лодочный мотор 9.9 9.8 какой лучше разница плюсы минусы вес расход шум",
+  "rel": [
+   "kakoj-lodochnyj-motor-vybrat",
+   "maslo-dlya-lodochnogo-motora",
+   "rashod-topliva-lodochnogo-motora",
+   "transportirovka-lodochnogo-motora",
+   "konservaciya-lodochnogo-motora"
+  ],
+  "form_title": "Нужен совет или ремонт мотора?"
+ },
+ "gelkout-remont": {
+  "cat": "КОРПУС · Стеклопластик",
+  "title": "Гелькоут: что это такое и как отремонтировать сколы и трещины",
+  "lead": "Чем гелькоут отличается от краски, какой выбрать для лодки, при какой температуре работать и как заделать скол, чтобы пятно не было видно.",
+  "keys": "гелькоут полиэфирный эпоксидный матричный топкоут отвердитель нанесение ремонт гелькоута лодка сколы паутина трещины осмос пузыри полировка меловой налёт",
+  "rel": [
+   "remont-katera-iz-stekloplastika",
+   "kogda-mozhno-krasit",
+   "pokraska-alyuminievogo-katera",
+   "antifouling-dlya-alyuminiya"
+  ],
+  "form_title": "Сколы, трещины или пузыри на корпусе?",
+  "form_placeholder": "Что за катер, где повреждение и какого размера",
+  "sources": [
+   [
+    "Scott Bader: Crystic Gelcoat GT-600",
+    "https://www.knowde.com/stores/scott-bader/products/crystic-isophthalic-brush-gelcoat-gt-600"
+   ],
+   [
+    "Scott Bader: spray gelcoat guidelines",
+    "https://jp.scottbader.com/uploads/files/1498_spray-gelcoat-guidelines-english.pdf"
+   ],
+   [
+    "TotalBoat: gelcoat with and without wax",
+    "https://www.totalboat.com/cdn/shop/files/totalboat-gelcoat-tds-all-colors-2.24.22.pdf"
+   ],
+   [
+    "West System: Gelcoat Blisters — Diagnosis, Repair and Prevention",
+    "https://eu.westsystem.com/app/uploads/2022/10/Gelcoat-Blisters-Diagnosis-Repair-and-Prevention.pdf"
+   ]
+  ]
+ },
+ "gidrokrylo-i-trancevye-plity": {
+  "cat": "УСТАНОВКА · Ходовые качества",
+  "title": "Гидрокрыло и транцевые плиты: что выбрать для лодки",
+  "lead": "Зачем нужны, чем отличаются, как подобрать размер плит и когда дело вовсе не в них.",
+  "keys": "гидрокрыло для лодочного мотора 9.9 9.8 плюсы минусы транцевые плиты lenco bennett глиссирование дельфинирование козлит нос задирает крен",
+  "rel": [
+   "grebnoj-vint-dlya-lodochnogo-motora",
+   "vysota-tranca",
+   "rashod-topliva-lodochnogo-motora",
+   "motor-ne-nabiraet-oboroty"
+  ],
+  "form_title": "Лодка плохо выходит на глиссирование?",
+  "sources": [
+   [
+    "Bennett Marine: Guide to Trim Tabs",
+    "https://bennetttrimtabs.com/guide-to-trim-tabs/"
+   ],
+   [
+    "West Marine: Selecting and Installing Trim Tabs",
+    "https://www.westmarine.com/west-advisor/Selecting-and-Installing-Trim-Tabs.html"
+   ],
+   [
+    "BoatUS: How To Use Trim Tabs",
+    "https://boatus.com/expert-advice/expert-advice-archive/2012/july/how-to-use-trim-tabs"
+   ]
+  ]
+ },
+ "grebnoj-vint-dlya-lodochnogo-motora": {
+  "cat": "МЕХАНИКА · Винты",
+  "title": "Винт для лодочного мотора: как подобрать шаг и диаметр",
+  "lead": "Что означают цифры на винте, как подобрать шаг по оборотам, чем отличаются алюминий и сталь и сколько лопастей нужно.",
+  "keys": "гребной винт шаг диаметр подбор винта скоростной грузовой стальной алюминиевый лопасти 9.9 9.8 15 30 ямаха тохатсу сузуки втулка шпонка кавитация",
+  "rel": [
+   "motor-ne-nabiraet-oboroty",
+   "vysota-tranca",
+   "rashod-topliva-lodochnogo-motora",
+   "reduktor-lodochnogo-motora",
+   "gidrokrylo-i-trancevye-plity"
+  ],
+  "form_title": "Мотор не выходит на обороты?",
+  "sources": [
+   [
+    "Suzuki DT9.9A/DT15A, DF40A–DF60A, DF70A–DF100B, DF200AP: руководства владельца",
+    "https://remontkaterov.ru/dokumenty/suzuki.html"
+   ]
+  ]
+ },
+ "kakoj-lodochnyj-motor-vybrat": {
+  "cat": "ВЫБОР · Подвесные моторы",
+  "title": "Какой лодочный мотор выбрать: мощность, марка, новый или б/у",
+  "lead": "Как посчитать нужную мощность, где проходит граница регистрации, чем отличаются японские и китайские моторы и как проверить подержанный.",
+  "keys": "какой лодочный мотор лучше выбрать 9.9 9.8 5 л.с. китайский двухтактный четырехтактный бу проверить без регистрации ямаха сузуки тохатсу хайди парсун ханкай гладиатор для лодки пвх",
+  "rel": [
+   "dvuhtaktnyj-ili-chetyrekhtaktnyj-motor",
+   "vysota-tranca",
+   "rashod-topliva-lodochnogo-motora",
+   "kompressiya-lodochnogo-motora",
+   "originalnye-i-neoriginalnye-zapchasti"
+  ],
+  "form_title": "Выбираете мотор? Подскажем",
+  "form_placeholder": "Какая лодка, сколько человек, где ходите",
+  "sources": [
+   [
+    "North Carolina Sea Grant: power needed to plane",
+    "https://ncseagrant.ncsu.edu/coastwatch/?p=863"
+   ]
+  ]
+ },
+ "kompressiya-lodochnogo-motora": {
+  "cat": "ДИАГНОСТИКА · Подвесные моторы",
+  "title": "Компрессия лодочного мотора: какая должна быть и как измерить",
+  "lead": "Нормы из сервисных руководств Yamaha, порядок замера, проба с маслом и что означает разница между цилиндрами.",
+  "keys": "компрессия лодочного мотора ямаха 9.9 какая должна быть норма компрессометр цилиндр кольца прокладка клапаны двухтактный замер покупка бу мотора",
+  "rel": [
+   "motor-ne-nabiraet-oboroty",
+   "motor-ne-zavoditsya",
+   "svechi-lodochnogo-motora",
+   "peregrev-lodochnogo-motora",
+   "kakoj-lodochnyj-motor-vybrat"
+  ],
+  "form_title": "Проверить мотор перед ремонтом или покупкой?",
+  "sources": [
+   [
+    "Yamaha F115A Service Manual",
+    "https://www.manualslib.com/manual/944057/Yamaha-F115a.html?page=120"
+   ],
+   [
+    "Yamaha F30A Service Manual",
+    "https://www.manualslib.com/manual/944116/Yamaha-F30a.html?page=96"
+   ],
+   [
+    "Yamaha F15B Service Manual",
+    "https://www.manualslib.com/manual/2813632/Yamaha-F15b.html"
+   ],
+   [
+    "Yamaha F80B Service Manual",
+    "https://www.manualslib.com/manual/915666/Yamaha-F80b.html"
+   ],
+   [
+    "Yamaha F200B Service Manual",
+    "https://www.manualslib.com/manual/1262554/Yamaha-F200b.html?page=260"
+   ]
+  ]
+ },
+ "maslo-dlya-lodochnogo-motora": {
+  "cat": "ОБСЛУЖИВАНИЕ · Подвесные моторы",
+  "title": "Масло для лодочного мотора: какое заливать в 2-тактный и 4-тактный",
+  "lead": "Чем отличаются TC-W3 и FC-W, как смешать бензин с маслом, сколько масла купить и почему автомобильное не подходит.",
+  "keys": "масло 2т 4т tc-w3 fc-w пропорция бензин соотношение 50:1 25:1 10w-30 10w-40 мотюль yamalube двухтактный четырехтактный обкатка",
+  "rel": [
+   "obkatka-lodochnogo-motora",
+   "maslo-v-reduktor",
+   "dvuhtaktnyj-ili-chetyrekhtaktnyj-motor",
+   "konservaciya-lodochnogo-motora",
+   "rashod-topliva-lodochnogo-motora"
+  ],
+  "form_title": "Нужно подобрать масло или сделать ТО?",
+  "sources": [
+   [
+    "Suzuki DT9.9A/DT15A, DF40A–DF60A, DF70A–DF100B, DF200AP: руководства владельца",
+    "https://remontkaterov.ru/dokumenty/suzuki.html"
+   ]
+  ]
+ },
+ "obkatka-lodochnogo-motora": {
+  "cat": "ОБСЛУЖИВАНИЕ · Подвесные моторы",
+  "title": "Обкатка лодочного мотора: режим по часам для 2-тактного и 4-тактного",
+  "lead": "Сколько часов обкатывать, какие обороты держать, сколько масла лить в бензин и можно ли обкатать мотор в бочке.",
+  "keys": "обкатка нового лодочного мотора 9.9 9.8 двухтактный четырехтактный сколько часов масла 25:1 в бочке ханкай гладиатор парсун тохатсу ямаха первое ТО",
+  "rel": [
+   "maslo-dlya-lodochnogo-motora",
+   "ustanovka-lodochnogo-motora",
+   "grebnoj-vint-dlya-lodochnogo-motora",
+   "kompressiya-lodochnogo-motora"
+  ],
+  "form_title": "Поставить и обкатать новый мотор?",
+  "sources": [
+   [
+    "Suzuki DT9.9A/DT15A, DF40A–DF60A: руководства владельца, раздел «Обкатка мотора»",
+    "https://remontkaterov.ru/dokumenty/suzuki.html"
+   ]
+  ]
+ },
+ "prava-na-lodku": {
+  "cat": "РЕГИСТРАЦИЯ · ГИМС",
+  "title": "Права на лодку с мотором: кому нужны и как получить в ГИМС",
+  "lead": "Когда можно без прав, какие документы собрать, сколько вопросов на экзамене, сколько стоит удостоверение и какой штраф за езду без него.",
+  "keys": "права на лодку катер гимс удостоверение экзамен вопросы медсправка 001-СВ/у госпошлина штраф без прав возраст 18 лет категории гидроцикл пвх замена прав",
+  "rel": [
+   "registraciya-katera-v-gims",
+   "reestry-sudov-rossii",
+   "kakoj-lodochnyj-motor-vybrat",
+   "registraciya-sudna-v-portu"
+  ],
+  "form_title": "Готовите катер к сезону или осмотру?",
+  "form_placeholder": "Какое судно и мотор, что нужно сделать",
+  "cta": [
+   "Подготовим катер, пока вы готовитесь к экзамену",
+   "Права мы не выдаём и к экзамену не готовим. Зато поможем зарегистрировать судно и подготовим его к осмотру: проверим двигатель, электрику, ходовые огни и корпус. Работаем в Санкт-Петербурге и Ленинградской области."
+  ],
+  "note": "Статья носит справочный характер и не заменяет консультацию юриста. Правила и пошлины меняются: перед подачей заявления сверьтесь с ГИМС или Госуслугами. Сведения проверены 23 декабря 2026 года.",
+  "sources": [
+   [
+    "Приказ МЧС России № 90 от 13.02.2026 (порядок аттестации)",
+    "https://pravo.ppt.ru/prikaz/mchs/n-90-335379"
+   ],
+   [
+    "Порядок аттестации: полный текст",
+    "https://gims-exams.ru/docs/library/pravila_attest_full"
+   ],
+   [
+    "Налоговый кодекс, статья 333.33 (пошлины)",
+    "https://www.consultant.ru/document/cons_doc_LAW_28165/7f6aa2a30ed6c4b39a5890e07c7494d9c278b8ea/"
+   ],
+   [
+    "Права на маломерное судно: документы и сроки",
+    "https://gogov.ru/boating-licence/murmansk"
+   ]
+  ]
+ },
+ "rashod-topliva-lodochnogo-motora": {
+  "cat": "ВЫБОР · Подвесные моторы",
+  "title": "Расход топлива лодочного мотора: таблица по мощности и расчёт",
+  "lead": "Сколько литров в час берут моторы от 5 до 150 л.с., как посчитать запас на маршрут и почему расход вырос.",
+  "keys": "расход топлива бензина лодочный мотор 9.9 9.8 15 20 30 40 50 60 100 150 л.с. в час на 100 км двухтактный четырехтактный ямаха сузуки",
+  "rel": [
+   "grebnoj-vint-dlya-lodochnogo-motora",
+   "dvuhtaktnyj-ili-chetyrekhtaktnyj-motor",
+   "kakoj-lodochnyj-motor-vybrat",
+   "maslo-dlya-lodochnogo-motora",
+   "motor-ne-nabiraet-oboroty"
+  ],
+  "form_title": "Вырос расход топлива?",
+  "sources": [
+   [
+    "Boating Magazine: Calculating Boat Fuel Consumption",
+    "https://www.boatingmag.com/story/how-to/calculating-boat-fuel-consumption/"
+   ],
+   [
+    "North Carolina Sea Grant: fuel use",
+    "https://ncseagrant.ncsu.edu/coastwatch/?p=863"
+   ],
+   [
+    "PDB Magazine: Cut Your Fuel Burn In Half",
+    "https://pdbmagazine.com/2025/02/cut-your-fuel-burn-in"
+   ]
+  ]
+ },
+ "reduktor-lodochnogo-motora": {
+  "cat": "МЕХАНИКА · Редукторы",
+  "title": "Редуктор лодочного мотора: устройство, неисправности и ремонт",
+  "lead": "Из чего состоит «нога», почему она гудит, стучит и теряет масло, какие сальники в ней стоят и когда редуктор ремонтируют, а когда меняют.",
+  "keys": "редуктор нога лодочного мотора сальник сальники замена гребной вал шестерни муфта подшипник опрессовка yamaha tohatsu suzuki 9.9 9.8 гудит стучит выбивает передачу дейдвуд",
+  "rel": [
+   "voda-v-reduktore",
+   "maslo-v-reduktor",
+   "grebnoj-vint-dlya-lodochnogo-motora",
+   "transportirovka-lodochnogo-motora",
+   "impeller-replacement"
+  ],
+  "form_title": "Гудит или течёт редуктор?"
+ },
+ "remont-katera-iz-stekloplastika": {
+  "cat": "КОРПУС · Стеклопластик",
+  "title": "Ремонт катера из стеклопластика: пробоины, расслоение, транец",
+  "lead": "Как оценить повреждение, почему заплатку делают на ус 12:1, чем эпоксидная смола лучше полиэфирной и что нельзя заделывать шпатлёвкой.",
+  "keys": "ремонт пластикового катера стеклопластиковый корпус пробоина трещина расслоение транец стрингер эпоксидная полиэфирная смола стеклоткань заплатка ламинирование сэндвич лодка",
+  "rel": [
+   "gelkout-remont",
+   "vysota-tranca",
+   "kogda-mozhno-krasit",
+   "svarka-alyuminievogo-katera",
+   "uzk-hull-survey"
+  ],
+  "form_title": "Повреждён пластиковый корпус?",
+  "form_placeholder": "Что за катер, где повреждение и какого размера",
+  "sources": [
+   [
+    "West System: determining laminate thickness",
+    "https://www.westsystem.com/determining-laminate-thickness/"
+   ],
+   [
+    "Epoxyworks: Common Errors in Fiberglass Laminate Repair",
+    "https://www.epoxyworks.com/common-errors-in-fiberglass-laminate-repair/"
+   ],
+   [
+    "FAO: Training Manual on the construction of FRP beach landing boats",
+    "https://fao.org/4/al360e/al360e04.pdf"
+   ]
+  ]
+ },
+ "transportirovka-lodochnogo-motora": {
+  "cat": "УСТАНОВКА · Перевозка",
+  "title": "Транспортировочный упор и перевозка лодочного мотора",
+  "lead": "Нужен ли упор на прицепе, почему нельзя везти мотор на штатном фиксаторе, на какой бок класть 2-тактный и 4-тактный.",
+  "keys": "транспортировочный упор для лодочного мотора прицеп перевозка лежа на каком боку четырехтактный двухтактный в багажнике фиксатор откидки транец тележка",
+  "rel": [
+   "vysota-tranca",
+   "ustanovka-lodochnogo-motora",
+   "konservaciya-lodochnogo-motora",
+   "reduktor-lodochnogo-motora"
+  ],
+  "form_title": "Мотор повредили при перевозке?",
+  "sources": [
+   [
+    "Suzuki DT9.9A/DT15A, DF40A–DF60A: руководства владельца, раздел «Транспортировка»",
+    "https://remontkaterov.ru/dokumenty/suzuki.html"
+   ]
+  ]
+ },
+ "ustanovka-ekholota-na-lodku": {
+  "cat": "УСТАНОВКА · Электроника",
+  "title": "Установка эхолота на лодку: где поставить датчик и как подключить",
+  "lead": "Место датчика на транце, высота и угол, особенности ПВХ и НДНД, питание без помех и причины, почему эхолот теряет дно на ходу.",
+  "keys": "установка эхолота датчик транец пвх нднд garmin lowrance humminbird помехи питание аккумулятор струбцина кавитация картплоттер",
+  "rel": [
+   "akkumulyator-dlya-lodochnogo-motora",
+   "ustanovka-lodochnogo-motora",
+   "grebnoj-vint-dlya-lodochnogo-motora",
+   "remont-katera-iz-stekloplastika"
+  ],
+  "form_title": "Нужно поставить эхолот или картплоттер?",
+  "sources": [
+   [
+    "Garmin: Transom/Trolling Mount Transducer Installation Instructions",
+    "https://static.garmin.com/pumac/TransomTrolling_Mount_Transducer_Install_Instructions_EN-US.pdf"
+   ],
+   [
+    "Garmin: Transducer Placement Guide",
+    "https://static.garmin.com/pumac/Transducer_Placement_Guide_EN-US.pdf"
+   ],
+   [
+    "Airmar / Furuno: TM54 transom-mount transducer",
+    "https://www.manualslib.com/manual/1340234/Furuno-Dff-3d.html?page=64"
+   ]
+  ]
+ },
+ "ustanovka-lodochnogo-motora": {
+  "cat": "УСТАНОВКА · Подвесные моторы",
+  "title": "Установка лодочного мотора на транец: порядок и ошибки",
+  "lead": "Как поставить мотор по центру и по высоте, чем герметизировать болты, как подключить топливо и питание и что проверить на первом выходе.",
+  "keys": "установка лодочного мотора на лодку транец пвх болты герметик крепление угол наклона дифферент подключение топливо электростартер правильно",
+  "rel": [
+   "vysota-tranca",
+   "distancionnoe-upravlenie-lodochnym-motorom",
+   "akkumulyator-dlya-lodochnogo-motora",
+   "obkatka-lodochnogo-motora",
+   "grebnoj-vint-dlya-lodochnogo-motora"
+  ],
+  "form_title": "Нужно установить мотор?",
+  "sources": [
+   [
+    "Suzuki DT9.9A/DT15A: руководство владельца, раздел «Установка мотора»",
+    "https://remontkaterov.ru/dokumenty/suzuki.html"
+   ],
+   [
+    "Honda BF50A: руководство, установка мотора",
+    "https://mcgrp.ru/files/viewer/10175/46"
+   ]
+  ]
+ },
+ "vodomet-na-lodochnyj-motor": {
+  "cat": "МЕХАНИКА · Водомёты",
+  "title": "Водомёт на лодочный мотор: плюсы, потеря мощности и обслуживание",
+  "lead": "Кому нужна водомётная насадка, сколько сил теряется, какая лодка под неё подходит и почему водомёт вибрирует и теряет тягу.",
+  "keys": "водомет водомётная насадка импеллер лодочный мотор 9.9 20 30 40 60 мелководье река камни ямаха меркурий тяга зазор",
+  "rel": [
+   "grebnoj-vint-dlya-lodochnogo-motora",
+   "kakoj-lodochnyj-motor-vybrat",
+   "rashod-topliva-lodochnogo-motora",
+   "impeller-replacement",
+   "vysota-tranca"
+  ],
+  "form_title": "Водомёт потерял тягу или вибрирует?",
+  "sources": [
+   [
+    "Yamaha Outboards: Jet Drive",
+    "https://yamahaoutboards.com/outboards/jet-drive-high-thrust/jet-drive"
+   ],
+   [
+    "OB Parts: Drop the prop",
+    "https://obparts.com/marine-tech-tips/drop-the-prop"
+   ],
+   [
+    "Pennsylvania Fish and Boat Commission: outboard jets",
+    "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/boating/basics/05invsout.pdf"
+   ]
+  ]
+ },
+ "vysota-tranca": {
+  "cat": "УСТАНОВКА · Подвесные моторы",
+  "title": "Высота транца: таблица S, L, X и как подобрать мотор",
+  "lead": "Как измерить транец, какая нога подходит под 381 и 508 мм, где должна быть антикавитационная плита и что будет, если мотор стоит не по высоте.",
+  "keys": "высота транца лодки пвх 381 508 мм нога s l дейдвуд короткая длинная антикавитационная плита казанка прогресс нднд транцевая накладка",
+  "rel": [
+   "ustanovka-lodochnogo-motora",
+   "grebnoj-vint-dlya-lodochnogo-motora",
+   "peregrev-lodochnogo-motora",
+   "gidrokrylo-i-trancevye-plity"
+  ],
+  "form_title": "Мотор стоит не по высоте?",
+  "sources": [
+   [
+    "Honda BF50A: руководство, установка мотора",
+    "https://mcgrp.ru/files/viewer/10175/46"
+   ],
+   [
+    "Yamaha F15 Owner’s Manual",
+    "https://www.manualslib.com/manual/1162972/Yamaha-F15.html?page=44"
+   ],
+   [
+    "Mercury ME F 4 M: руководство, высота транца",
+    "https://mcgrp.ru/files/viewer/99839/32"
+   ],
+   [
+    "Boats.com: outboard engine height",
+    "https://www.boats.com/how-to/the-outboard-expert-boost-speed-with-outboard-engine-height-adjustments/"
+   ]
+  ]
+ },
+ "zazhiganie-lodochnogo-motora": {
+  "cat": "НЕИСПРАВНОСТИ · Подвесные моторы",
+  "title": "Зажигание лодочного мотора: как проверить искру, катушку и коммутатор",
+  "lead": "Как устроено зажигание, что проверить, если нет искры или мотор троит, и какие ошибки сжигают электронику.",
+  "keys": "зажигание катушка коммутатор cdi магнето маховик нет искры троит на холостых ямаха сузуки тохатсу ветерок вихрь регулировка электронное датчик",
+  "rel": [
+   "motor-ne-zavoditsya",
+   "svechi-lodochnogo-motora",
+   "motor-glohnet",
+   "mozgi-morskih-dvigatelej",
+   "akkumulyator-dlya-lodochnogo-motora"
+  ],
+  "form_title": "Пропала искра или мотор троит?"
  }
 }
