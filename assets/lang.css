@@ -1,27 +1,2 @@
-/* Выбор языка: флажки в правом углу шапки */
-.lang-sw{display:flex;align-items:center;gap:2px;flex-shrink:0;margin-left:12px}
-.lang-sw a{display:flex;padding:8px 5px;border-radius:4px;opacity:.88;transition:opacity .2s}
-.lang-sw a:hover,.lang-sw a.on{opacity:1}
-.lang-sw img{display:block;width:24px;height:16px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-.lang-sw a.on img{box-shadow:0 0 0 2px #f07a20}
-.lang-sw a:focus-visible{outline:2px solid #fff;outline-offset:1px}
-@media(min-width:861px){
-  #mainNav .nav-phone-center{position:static;transform:none;flex-shrink:0;margin-left:auto}#mainNav .nav-links{margin-left:auto}
-}
-@media(min-width:861px) and (max-width:1500px){
-  #mainNav .logo-name{font-size:17px;letter-spacing:2px}#mainNav .logo-sub{font-size:8px;letter-spacing:3px}
-}
-@media(min-width:861px) and (max-width:1290px){#mainNav .logo-sub{display:none}#mainNav .logo-name{font-size:15px;letter-spacing:1.5px}}
-@media(min-width:861px) and (max-width:1060px){
-  nav#mainNav{padding:0 14px}.lang-sw{margin-left:6px}.lang-sw a.on{display:none}.lang-sw a{padding:8px 4px}
-  #mainNav .logo{gap:8px}#mainNav .logo-icon,#mainNav .logo-icon img{width:40px;height:40px}#mainNav .logo-name{font-size:13px;letter-spacing:1px}
-  #mainNav .nav-links>li>a,#mainNav .nav-services-trigger{padding:8px 7px;letter-spacing:.5px}
-}
-@media(max-width:860px){
-  .lang-sw{margin-left:auto;margin-right:4px}.lang-sw a.on{display:none}.lang-sw a{padding:12px 5px}
-  #mainNav .nav-burger{order:3}#mainNav .logo{min-width:0;flex-shrink:1}
-}
-@media(max-width:420px){nav#mainNav{padding:0 12px}#mainNav .logo{gap:8px}#mainNav .logo-icon,#mainNav .logo-icon img{width:40px;height:40px}#mainNav .logo-name{font-size:14px;letter-spacing:1px}}
-@media(max-width:385px){#mainNav .logo-name{font-size:12px;letter-spacing:.4px}.lang-sw a{padding:12px 4px}}
-@media(max-width:345px){#mainNav .logo-name{display:none}}
+/* Выбор языка оформлен в site.css */
 body.has-cbar .mobile-phone-bar{display:none}

@@ -4064,7 +4064,7 @@
 "装船之前，在台架上就能发现泄漏、异响和温度问题。在敞开的发动机上整改比在机舱内容易。"
 ],
 "ТО": [
-"MAINTENANCE",
+"Maintenance",
 "保养"
 ],
 "Заменили ремень ГРМ и ролики, а также приводные ремни.": [
@@ -20966,5 +20966,341 @@
 "Установка и оснащение": [
 "Fitting and equipment",
 "安装与装备"
+],
+"Все работы с ценами": [
+"All jobs with prices",
+"全部案例与价格"
+],
+"Сроки и цены даны для похожей задачи. Точную смету составляем после диагностики.": [
+"Times and prices are for a similar job. We give an exact estimate after diagnostics.",
+"工期和价格以类似工作为准。准确报价在检测后给出。"
+],
+"Расскажите, что с лодкой": [
+"Tell us what’s wrong with your boat",
+"告诉我们您的船出了什么问题"
+],
+"Напишите тип судна, марку мотора и что случилось. Фото и видео можно прикрепить прямо в чате.": [
+"Write the type of vessel, the engine make and what happened. You can attach photos and video right in the chat.",
+"请写明船型、发动机品牌和故障情况。照片和视频可以直接在聊天中发送。"
+],
+"Проспект Крузенштерна, 18. Мастерская и хранение. {0}На карте{1}": [
+"18 Kruzenshterna Ave. Workshop and storage. {0}On the map{1}",
+"克鲁森施滕大街 18 号。维修车间和存船。{0}查看地图{1}"
+],
+"Приморское шоссе, 140, лит. АХ. Хранение, подъём краном, весь комплекс работ. {0}На карте{1}": [
+"140 Primorskoe Highway, bldg. AKh. Storage, crane lifting and the full range of work. {0}On the map{1}",
+"滨海公路 140 号 АХ 栋。存船、吊车起吊及全部维修服务。{0}查看地图{1}"
+],
+"Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее. По договорённости работаем в других регионах и за рубежом.": [
+"We work from 9:00 to 18:00. We are often out on calls, so please phone ahead. By arrangement we also work in other regions and abroad.",
+"工作时间 9:00–18:00。我们经常外出作业，请提前致电。经商定也可在其他地区和国外工作。"
+],
+"Ремонт и ТО:": [
+"Repair and service:",
+"维修保养："
+],
+"ООО «Маньяна Менеджмент» · ИНН 7814833438 · ОГРН 1247800002890 · Санкт-Петербург": [
+"Manyana Management LLC · INN 7814833438 · OGRN 1247800002890 · St Petersburg",
+"Manyana Management LLC · INN 7814833438 · OGRN 1247800002890 · 圣彼得堡"
+],
+"Механик судовой": [
+"Marine mechanic",
+"船舶机械师"
+],
+"Электрик судовой": [
+"Marine electrician",
+"船舶电工"
+],
+"Маляр по лодкам и катерам": [
+"Boat painter",
+"船艇油漆工"
+],
+"Сварщик": [
+"Welder",
+"焊工"
+],
+"Все": [
+"All",
+"全部"
+],
+"Замер компрессии на судовом двигателе": [
+"Compression test on a marine engine",
+"船用发动机压缩压力测量"
+],
+"Как проходит диагностика": [
+"How diagnostics works",
+"检测流程"
+],
+"Щит управления дизель-генератора": [
+"Diesel generator control panel",
+"柴油发电机控制屏"
+],
+"Отделка интерьера яхт": [
+"Yacht interior fit-out",
+"游艇内饰装修"
+],
+"Набор корпуса изнутри, вварены новые листы": [
+"Hull framing from inside, new plates welded in",
+"船体内部骨架，已焊入新板"
+],
+"Ремонт моторов и двигателей": [
+"Outboard and inboard engine repair",
+"舷外机与内置发动机维修"
+],
+"Маховик и ролики мотора Mercury Verado": [
+"Flywheel and pulleys of a Mercury Verado",
+"Mercury Verado 发动机的飞轮和皮带轮"
+],
+"Как проходит ремонт": [
+"How a repair works",
+"维修流程"
+],
+"Проектирование и документация": [
+"Design and documentation",
+"设计与技术文件"
+],
+"Ремонт судна под ключ": [
+"Turnkey vessel repair",
+"船舶维修全程总包"
+],
+"Подбираем и поставляем запчасти и оборудование для лодочных моторов, стационарных двигателей и колонок.": [
+"We select and supply parts and equipment for outboards, inboard engines and sterndrives.",
+"为舷外机、内置发动机和尾机选配并供应配件和设备。"
+],
+"Топливные фильтры Volvo Penta": [
+"Volvo Penta fuel filters",
+"Volvo Penta 燃油滤清器"
+],
+"Катер на прицепе, упакованный в термоусадочную плёнку": [
+"Boat on a trailer, shrink-wrapped",
+"拖车上用热缩膜包装的快艇"
+],
+"Два двигателя Volvo Penta D6 в моторном отсеке": [
+"Two Volvo Penta D6 engines in the engine bay",
+"机舱内两台 Volvo Penta D6 发动机"
+],
+"Головка блока Yamaha 300 на верстаке": [
+"Yamaha 300 cylinder head on the bench",
+"工作台上的 Yamaha 300 气缸盖"
+],
+"Вваренный лист в алюминиевом корпусе": [
+"New plate welded into an aluminium hull",
+"铝制船体中焊入的新板"
+],
+"Алюминиевый катер после покраски в ангаре": [
+"Aluminium boat after painting in the hangar",
+"厂房内喷漆后的铝艇"
+],
+"Алюминиевый катер до покраски, голый металл": [
+"Aluminium boat before painting, bare metal",
+"喷漆前的铝艇，裸露金属"
+],
+"Ремонт катеров и яхт в Петербурге": [
+"Boat and yacht repair in St Petersburg",
+"圣彼得堡快艇与游艇维修"
+],
+"Моторы, корпус, электрика и хранение. Мастерская в порту «Морской фасад» и площадка в Лисьем Носу.": [
+"Engines, hulls, electrics and storage. A workshop in the Marine Facade port and a second site in Lisy Nos.",
+"发动机、船体、电气和存船。车间位于“海洋立面”港，另有利西诺斯场地。"
+],
+"Наши работы и цены": [
+"Our work and prices",
+"案例与价格"
+],
+"Один катер, четыре снимка": [
+"One boat, four photos",
+"一艘快艇，四张照片"
+],
+"Грунтовка и покраска алюминиевого катера.": [
+"Priming and painting an aluminium boat.",
+"铝艇底漆与喷漆。"
+],
+"До покраски": [
+"Before",
+"喷漆前"
+],
+"Грунт": [
+"Primer",
+"底漆"
+],
+"Цвет": [
+"Colour",
+"上色"
+],
+"Готово": [
+"Done",
+"完工"
+],
+"Голый алюминий в пятнах": [
+"Bare, stained aluminium",
+"带斑迹的裸铝"
+],
+"Лишнее закрыли, борт загрунтовали": [
+"Masked off, topsides primed",
+"遮蔽后船舷上底漆"
+],
+"Покрасили борт в ангаре": [
+"Topsides painted in the hangar",
+"在厂房内喷涂船舷"
+],
+"Катер снова на прицепе": [
+"Back on her trailer",
+"快艇重新上拖车"
+],
+"Катер до покраски, голый металл в пятнах": [
+"Boat before painting, bare stained metal",
+"喷漆前的快艇，带斑迹的裸金属"
+],
+"Борт в сером грунте, остальное закрыто бумагой": [
+"Topsides in grey primer, the rest masked with paper",
+"船舷涂灰色底漆，其余用纸遮蔽"
+],
+"Борт окрашен в синий, катер в ангаре": [
+"Topsides painted blue, boat in the hangar",
+"船舷喷成蓝色，快艇在厂房内"
+],
+"Готовый катер на прицепе": [
+"Finished boat on a trailer",
+"拖车上的完工快艇"
+],
+"Что мы ремонтируем": [
+"What we repair",
+"维修范围"
+],
+"Ещё делаем:": [
+"We also do:",
+"其他服务："
+],
+"Сначала разбираем и смотрим, потом называем цену": [
+"First we open it up and look, then we name the price",
+"先拆检，再报价"
+],
+"Головка блока Yamaha 300 на дефектации. Объём работ и сумму согласуем до начала ремонта.": [
+"A Yamaha 300 cylinder head under inspection. We agree the scope and the sum before repair starts.",
+"正在检验的 Yamaha 300 气缸盖。维修开始前商定工作范围和金额。"
+],
+"Все цены и расчёт сезона": [
+"All prices and season calculator",
+"全部价格与季度费用计算"
+],
+"Работа механика, час": [
+"Mechanic’s work, per hour",
+"机械师工时，每小时"
+],
+"Диагностика двигателя и систем": [
+"Engine and systems diagnostics",
+"发动机和系统检测"
+],
+"Техническое обслуживание мотора": [
+"Engine service",
+"发动机保养"
+],
+"Хранение в порту «Морской фасад», м² в месяц": [
+"Storage in the Marine Facade port, m² per month",
+"“海洋立面”港存船，每平方米每月"
+],
+"Новые моторы": [
+"New engines",
+"全新发动机"
+],
+"Подвесные Suzuki от 40 до 325 л.с. Под заказ привозим Volvo Penta, Mercury, Yamaha и Weichai. Гарантия 12 месяцев, установка в мастерской.": [
+"Suzuki outboards from 40 to 325 hp. Volvo Penta, Mercury, Yamaha and Weichai to order. 12-month warranty, fitted in our workshop.",
+"Suzuki 舷外机 40 至 325 马力。Volvo Penta、Mercury、Yamaha 和潍柴可订购。保修 12 个月，车间安装。"
+],
+"Открыть магазин": [
+"Open the shop",
+"进入商店"
+],
+"Выберите марку и модель мотора и получите номера фильтров, свечей и крыльчаток с регламентом ТО. Данные справочные, сверяйте с механиком.": [
+"Choose the engine make and model to get part numbers for filters, plugs and impellers with the service schedule. For reference only, please check with a mechanic.",
+"选择发动机品牌和型号，即可查看滤清器、火花塞、叶轮的零件编号和保养周期。数据仅供参考，请与机械师核对。"
+],
+"Что обычно спрашивают": [
+"What people usually ask",
+"常见问题"
+],
+"Рейтинг 4,2 на Яндекс Карты, 8 оценок. {0}Все отзывы и оставить свой{1}": [
+"Rated 4.2 on Yandex Maps, 8 ratings. {0}All reviews and leave yours{1}",
+"Yandex 地图评分 4.2，共 8 个评分。{0}查看全部评价并留言{1}"
+],
+"Компания основана в 2024 году командой профессионалов с большим практическим опытом работы с коммерческими и прогулочными судами.": [
+"The company was founded in 2024 by a team of professionals with extensive hands-on experience of commercial and pleasure vessels.",
+"公司由一支在商用船和游艇方面拥有丰富实践经验的专业团队于 2024 年创立。"
+],
+"Серая моторная яхта в море": [
+"Grey motor yacht at sea",
+"海上的灰色机动游艇"
+],
+"Ремонт и ТО Volvo Penta": [
+"Volvo Penta repair and service",
+"Volvo Penta 维修保养"
+],
+"Ремонт и ТО Yamaha": [
+"Yamaha repair and service",
+"Yamaha 维修保养"
+],
+"Ремонт и ТО Suzuki": [
+"Suzuki repair and service",
+"Suzuki 维修保养"
+],
+"Ремонт и ТО Tohatsu": [
+"Tohatsu repair and service",
+"Tohatsu 维修保养"
+],
+"Ремонт и ТО Honda": [
+"Honda repair and service",
+"Honda 维修保养"
+],
+"Ремонт и ТО Parsun": [
+"Parsun repair and service",
+"Parsun 维修保养"
+],
+"Ремонт и ТО Yanmar": [
+"Yanmar repair and service",
+"Yanmar 维修保养"
+],
+"Ремонт и ТО Nanni": [
+"Nanni repair and service",
+"Nanni 维修保养"
+],
+"Ремонт и ТО MAN": [
+"MAN repair and service",
+"MAN 维修保养"
+],
+"Ремонт и ТО Mercury": [
+"Mercury repair and service",
+"Mercury 维修保养"
+],
+"Регламент обслуживания, запчасти и наши работы: {0}Mercury{1}, {2}Volvo Penta{3}, {4}Yamaha{5}, {6}Suzuki{7}, {8}Tohatsu{9}, {10}Honda{11}, {12}Parsun{13}, {14}Yanmar{15}, {16}Nanni{17}, {18}MAN{19}.": [
+"Service schedules, parts and our jobs: {0}Mercury{1}, {2}Volvo Penta{3}, {4}Yamaha{5}, {6}Suzuki{7}, {8}Tohatsu{9}, {10}Honda{11}, {12}Parsun{13}, {14}Yanmar{15}, {16}Nanni{17}, {18}MAN{19}.",
+"保养周期、零件与案例：{0}Mercury{1}、{2}Volvo Penta{3}、{4}Yamaha{5}、{6}Suzuki{7}、{8}Tohatsu{9}、{10}Honda{11}、{12}Parsun{13}、{14}Yanmar{15}、{16}Nanni{17}、{18}MAN{19}。"
+],
+"Запчасти, масла и материалы считаем отдельно, по факту.": [
+"Parts, oils and materials are charged separately, at actual cost.",
+"配件、机油和材料按实际另计。"
+],
+"Спросить кибермеханика": [
+"Ask the cyber-mechanic",
+"询问机器机械师"
+],
+"Задайте вопрос о моторе, коде ошибки или обслуживании. Отвечает сразу, без звонка.": [
+"Ask about an engine, a fault code or servicing. It answers at once, no phone call needed.",
+"可询问发动机、故障代码或保养问题。立即回答，无需致电。"
+],
+"Мастерская на карте": [
+"The workshop on the map",
+"车间位置"
+],
+"Виды работ": [
+"Types of work",
+"工作类型"
+],
+"Выполненные работы": [
+"Completed work",
+"已完成的工作"
+],
+"Оборудование": [
+"Equipment",
+"设备"
 ]
 }

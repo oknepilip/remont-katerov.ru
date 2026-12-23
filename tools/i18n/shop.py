@@ -51,16 +51,13 @@ def build(t, L):
     for k, v in (("og:title", x["title"]), ("og:description", x["desc"]), ("og:url", u)): t = re.sub(rf'(<meta property="{k}" content=")[^"]*', lambda m: m.group(1) + e(v), t)
     t = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + u, t)
     t = t.replace("</head>", '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script></head>", 1)
-    t = re.sub(r'(<div class="page-eyebrow">).*?(</div>)', lambda m: m.group(1) + x["name"] + m.group(2), t, count=1, flags=re.S)
-    t = re.sub(r'(<h1 class="page-hero-h1"[^>]*>).*?(</h1>)', lambda m: m.group(1) + a(x["h1"], '<em style="font-style:normal;color:var(--accent2);">') + m.group(2), t, count=1, flags=re.S)
-    t = re.sub(r'(<p class="page-hero-desc">).*?(</p>)', lambda m: m.group(1) + e(x["lead"]) + m.group(2), t, count=1, flags=re.S)
-    t = re.sub(r'(class="hero-scroll-cta">.*?</svg>).*?(</a>)', lambda m: m.group(1) + x["see"] + m.group(2), t, count=1, flags=re.S)
+    t = re.sub(r'(<h1>).*?(</h1>)', lambda m: m.group(1) + re.sub("</?em[^>]*>", "", a(x["h1"], "<em>")) + m.group(2), t, count=1, flags=re.S)
+    t = re.sub(r'(<p class="lead">).*?(</p>)', lambda m: m.group(1) + e(x["lead"]) + m.group(2), t, count=1, flags=re.S)
     t = t.replace(f'<a href="/{x["lg"]}/ceny/" class="active">', f'<a href="/{x["lg"]}/ceny/">').replace(f'<li><a href="/{x["lg"]}/magazin/">', f'<li><a href="/{x["lg"]}/magazin/" class="active">')
     boty = f'<a href="/{x["lg"]}/boty/">'
-    box = re.search(r'<div class="box"><h2>.*?</div>\s*</article>', t, re.S).group(0)
+    box = re.search(r'<div class="box map-box"><h2>.*?</div>\s*</article>', t, re.S).group(0)
     rows = "".join(f"<tr><td><b>{b}</b></td><td>{a(e(s), boty)}</td></tr>" for b, s in x["rows"])
     main = f'''<main id="main">
-<div class="crumbs" role="navigation" aria-label="{x["crumbs_l"]}"><a href="/{x["lg"]}/">{x["home"]}</a> <span>›</span> <span>{x["name"]}</span></div>
 <article class="text">
   <h2>{x["h2"]}</h2>
   <div class="tbl"><table><tr><th>{x["brand"]}</th><th>{x["what"]}</th></tr>{rows}</table></div>

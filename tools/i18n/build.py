@@ -202,7 +202,7 @@ def flags(u, cur):
         ok = f == "ru" or u in OKP[LANGS[f]]
         x = u if f == "ru" else f"/{f}{u}" if ok else f"/{f}/magazin/" if u.startswith("/magazin/") else f"/{f}/"
         c = ' class="on" aria-current="true"' if f == cur else ""
-        o.append(f'<a href="{x}"{c} lang="{h}" hreflang="{h}" aria-label="{n}" title="{n}"><img src="/assets/flags/{f}.svg" width="24" height="16" alt=""></a>')
+        o.append(f'<a href="{x}"{c} lang="{h}" hreflang="{h}" title="{n}">{dict(ru="RU", en="EN", zh="中文")[f]}</a>')
     return f'<div class="lang-sw" role="group" aria-label="{dict(ru="Язык сайта / Language", en="Site language", zh="网站语言")[cur]}">\n    ' + "\n    ".join(o) + "\n  </div>"
 LSW = re.compile(r'<div class="lang-sw".*?</div>', re.S)
 def head(t, u, own):
@@ -334,7 +334,7 @@ def main():
     open("sitemap.xml", "w", encoding="utf-8").write(s.replace("</urlset>", "".join(add) + "</urlset>"))
     json.dump({k: D8[k] for k in sorted(D8) if k in live or not re.match("/(en|zh)/", k)}, open(DF, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print("i18n: en", len(OKP[0]), "zh", len(OKP[1]), "| без перевода:", sorted(BAD[0] | BAD[1])[:20], "| фраз без перевода на опубликованных страницах:", len(left))
-    for k in list(left)[:30]: print("  нет в tm.json:", k[:160])
+    for k in list(left): print("  нет в tm.json:", k)
 def boty_js(s, L):
     """Подбор расходников: данные общие с русской версией, перевод деталей — словарём на странице."""
     d = {k: v[L] for k, v in PARTS.items()}

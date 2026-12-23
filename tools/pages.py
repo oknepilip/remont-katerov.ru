@@ -26,7 +26,7 @@ PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1
 
 ORG_ID = SITE + "/#business"   # то же описание, что на главной (index.html)
 ORG = {"@type": "LocalBusiness", "@id": ORG_ID, "name": "Маньяна Менеджмент", "alternateName": "remontkaterov.ru",
-       "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "logo": SITE + "/logo.jpg", "image": SITE + "/hero-photo.png",
+       "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "logo": SITE + "/logo.jpg", "image": SITE + "/images/v3/b3.webp",
        "telephone": PHONE_TXT, "email": "info@mmgmt.ru",
        "address": {"@type": "PostalAddress", "streetAddress": "проспект Крузенштерна, 18, пассажирский порт «Морской фасад»", "addressLocality": "Санкт-Петербург", "addressRegion": "Санкт-Петербург", "addressCountry": "RU"},
        "geo": {"@type": "GeoCoordinates", "latitude": 59.944534, "longitude": 30.178689}, "hasMap": "https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map",
@@ -92,37 +92,57 @@ def hero_split(body):
     if m2 and m2.start() - m.start() < 400:
         lead = m2.group(1); body = body[:m2.start()] + body[m2.end():]
     return h1, lead, tag, body
-def h1_size(h):
-    n = len(re.sub(r"<[^>]+>", "", h))
-    return "clamp(44px,6vw,92px)" if n <= 24 else ("clamp(34px,4.4vw,66px)" if n <= 50 else "clamp(28px,3.5vw,52px)")
+def nt(tag): return tag if tag == "ТО" else tag.capitalize()   # «МЕХАНИКА» → «Механика»
 
-CTA_LABELS = [("/boty/kibermehanik/", "Задать вопрос"), ("/podbor-personala/", "Кого подбираем"), ("/boty/", "Открыть подбор"), ("/magazin/index.html", "Смотреть предложения"), ("/magazin/usloviya", "Смотреть условия"), ("/magazin/pod-zakaz", "Смотреть условия"), ("/magazin/komplekty", "Смотреть комплекты"), ("/magazin/rashodniki", "Подобрать расходники"), ("/magazin/", "Смотреть характеристики"),
-              ("/biblioteka/", "Смотреть материалы"), ("/baza-znanij/", "Читать статью"), ("/raboty/", "Смотреть работу"),
-              ("/dokumenty/", "Смотреть документы"), ("/marki/", "Смотреть регламенты"), ("/ceny/", "Смотреть цены"),
-              ("/hranenie/", "Смотреть условия"), ("/termousadochnaya-plenka/", "Смотреть услугу"), ("/organizaciyam/", "Смотреть условия"), ("/politika/", "Читать документ"),
-              ("/soglasie/", "Читать документ"), ("/remont-lodochnyh-motorov/", "Смотреть услуги"), ("/obsluzhivanie-lodochnyh-motorov/", "Смотреть услуги"), ("/svarka-", "Смотреть услуги"), ("/pokraska-", "Смотреть услуги"), ("/peskostruj-", "Смотреть услуги")]
-def cta_label(path):
-    return next((l for pre, l in CTA_LABELS if path.startswith(pre)), "Смотреть подробнее")
-def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority="0.6"):
-    canon = SITE + re.sub(r"index\.html$", "", path)   # адрес раздела — без index.html, как в sitemap и ссылках
-    og = f'<meta property="og:image" content="{SITE}/{image}">' if image else ''
-    sec = next((x for x in SECTIONS if path.startswith(x[0])), ("", "remontkaterov.ru", None))
-    navh = SITE_NAV
-    if sec[2]: navh = navh.replace(f'<a href="{sec[2]}">', f'<a href="{sec[2]}" class="active">', 1)
-    h1, lead, tag, body = hero_split(body)
-    hub = path.endswith("index.html")
-    hero = f"""<div class="page-hero gen-hero{' gen-hub' if hub else ''}">
-  <div class="page-hero-grid"></div>
-  <div class="page-hero-inner">
-    <div class="page-hero-left">
-      <div class="page-eyebrow">{e(sec[1])}{(" · " + tag) if tag else ""}</div>
-      <h1 class="page-hero-h1" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;font-size:{h1_size(h1 or '')};line-height:0.98;letter-spacing:1px;color:#fff;margin-bottom:24px;text-transform:uppercase;animation:fadeUp 0.3s 0.175s both;">{(h1 or e(title)).replace('<em>', '<em style="font-style:normal;color:var(--accent2);">')}</h1>
-      {f'<p class="page-hero-desc">{lead}</p>' if lead else ''}
-      <a href="#main" class="hero-scroll-cta"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>{cta_label(path)}</a>
-    </div>
+# Фото под заголовком на страницах услуг: только снимки своих работ
+PHOTO = {"/service-diagnostika.html": ("diag", "Замер компрессии на судовом двигателе"), "/service-mechanika.html": ("motor", "Маховик и ролики мотора Mercury Verado"),
+         "/service-elektrika.html": ("elec", "Щит управления дизель-генератора"), "/service-korpus.html": ("hull", "Набор корпуса изнутри, вварены новые листы"),
+         "/service-zapchasti.html": ("parts", "Топливные фильтры Volvo Penta"), "/remont-lodochnyh-motorov/": ("w2", "Головка блока Yamaha 300 на верстаке"),
+         "/obsluzhivanie-lodochnyh-motorov/": ("motor", "Маховик и ролики мотора Mercury Verado"), "/svarka-alyuminievyh-katerov/": ("weld", "Вваренный лист в алюминиевом корпусе"),
+         "/pokraska-alyuminievyh-katerov/": ("paint", "Алюминиевый катер после покраски в ангаре"), "/peskostruj-korpusa/": ("metal", "Алюминиевый катер до покраски, голый металл"),
+         "/hranenie/": ("storage", "Катер на прицепе, упакованный в термоусадочную плёнку"), "/organizaciyam/": ("d6", "Два двигателя Volvo Penta D6 в моторном отсеке")}
+CALL = f"""<section class="call" id="kontakty">
+<img src="/images/v3/night.webp" alt="" loading="lazy" width="1600" height="900">
+<div class="wrap call-in"><div class="call-b">
+  <h2 class="h-xl">Расскажите, что с&nbsp;лодкой</h2>
+  <p>Напишите тип судна, марку мотора и что случилось. Фото и видео можно прикрепить прямо в чате.</p>
+  <a class="call-phone" href="tel:{PHONE}">{PHONE_TXT}</a>
+  <!--form-->
+  <div class="call-pl">
+    <div><b>Порт «Морской фасад»</b><span>Проспект Крузенштерна, 18. Мастерская и хранение. <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">На карте</a></span></div>
+    <div><b>Посёлок Лисий Нос</b><span>Приморское шоссе, 140, лит. АХ. Хранение, подъём краном, весь комплекс работ. <a href="https://yandex.ru/maps/org/remont_katerov_ru/192773985219/" target="_blank" rel="noopener">На карте</a></span></div>
   </div>
-  <div class="page-hero-waterline"><svg viewBox="0 0 1200 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,7 C100,2 200,12 300,7 C400,2 500,12 600,7 C700,2 800,12 900,7 C1000,2 1100,12 1200,7" stroke="rgba(212,90,0,0.45)" stroke-width="1.5" fill="none"/></svg></div>
-</div>"""
+  <p class="small">Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее. По договорённости работаем в других регионах и за рубежом.</p>
+  <p class="small">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
+  <p class="call-links"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2ГИС</a></p>
+</div></div>
+</section>"""
+def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority="0.6", home=False, head="", acts="", form="", adds=""):
+    canon = SITE + re.sub(r"index\.html$", "", path)   # адрес раздела — без index.html, как в sitemap и ссылках
+    og = f'<meta property="og:image" content="{SITE}/{image or "images/v3/b3.webp"}">'
+    sec = next((x for x in SECTIONS if path.startswith(x[0])), ("", "", None))
+    navh = SITE_NAV
+    if path == "/works.html": sec = ("", "", "/works.html")
+    if sec[2]: navh = navh.replace(f'<li><a href="{sec[2]}">', f'<li><a href="{sec[2]}" class="active">', 1)
+    hero = ""
+    if not home:
+        h1, lead, tag, body = hero_split(body)
+        cr = re.search(r'<div class="crumbs".*?</div>', body, re.S)
+        if cr: body = body.replace(cr.group(0), "", 1)
+        h1 = re.sub(r"</?(?:em|span)\b[^>]*>", "", h1 or e(title)); n = len(re.sub(r"<[^>]+>", "", h1))
+        hero = f'''<div class="ph wrap{"" if n <= 34 else " ph-m" if n <= 62 else " ph-s"}">
+  {cr.group(0) if cr else ""}
+  <h1>{h1}</h1>
+  {f'<p class="lead">{lead}</p>' if lead else ""}
+  {f'<div class="ph-acts">{acts}</div>' if acts else ""}
+</div>'''
+        ph = PHOTO.get(re.sub(r"index\.html$", "", path))
+        if ph: hero += f'\n<div class="ph-img"><img src="/images/v3/{ph[0]}.webp" alt="{ph[1]}"></div>\n<div style="height:clamp(36px,5vw,72px)"></div>'
+        body = f'<main id="main">\n{body}\n</main>'
+    has_form = 'class="lead-form"' in body
+    call = CALL.replace("<!--form-->", form or ("" if has_form else f'<div class="lead-form" data-type="page" data-topic="{e(re.sub("<[^>]+>", "", h1 if not home else "Главная"))}"></div>'))
+    if adds: call = call.replace("<p>Напишите тип судна, марку мотора и что случилось. Фото и видео можно прикрепить прямо в чате.</p>", f"<p>{e(adds)}</p>")
+    if home: call = call.replace('id="kontakty"', 'id="zayavka"')
     doc = f"""<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -131,37 +151,24 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
-{'<meta name="robots" content="noindex">' if noindex else ''}
+{'<meta name="robots" content="noindex">' if noindex else ''}{head}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" type="image/jpeg" href="/logo.jpg">
-<link rel="stylesheet" href="/assets/site.css?v=5">
-<link rel="stylesheet" href="/assets/pages.css?v=53">
-<link rel="stylesheet" href="/assets/lang.css?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/noto-serif-display-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/pages.css?v=60">
 {ld(*jsonld)}
 {METRIKA}
 </head>
-<body class="gen">
+<body class="{"home" if home else "gen"}">
 {navh}
 {hero}
-<main id="main">
 {body}
-</main>
-<section class="call">
-  <p>Позвоните или напишите в Telegram или MAX на этот номер — инженер ответит и проконсультирует.</p>
-  <a class="call-phone" href="tel:{PHONE}">{PHONE_SVG}<span>{PHONE_TXT}</span></a>
-  <p class="call-mail"><a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a></p>
-  <div class="call-info">
-    <div><span>Часы работы</span><b>9:00–18:00</b><small>Мы часто на выездах — звоните заранее</small></div>
-    <div><span>Две площадки</span><b>Порт «Морской фасад»</b><small>пр. Крузенштерна, 18 · <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Точка на карте</a></small><b class="call-b2">Посёлок Лисий Нос</b><small>Приморское шоссе, 140, лит. АХ · <a href="https://yandex.ru/maps/org/remont_katerov_ru/192773985219/" target="_blank" rel="noopener">Точка на карте</a></small></div>
-    <div><span>География</span><b>СПб и Ленобласть</b><small>По договорённости — другие регионы и страны</small></div>
-  </div>
-  <p class="call-links"><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2ГИС</a></p>
-  <p class="call-clients">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
-</section>
+{call}
 {SITE_FOOTER}
 {SITE_MODALS}
-<script src="/assets/site.js?v=2"></script>
-<script src="/assets/lead.js?v=8" defer></script>
+<script src="/assets/site.js?v=10"></script>
+<script src="/assets/lead.js?v=10" defer></script>
 </body>
 </html>
 """
@@ -174,7 +181,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     open(out, "w", encoding="utf-8").write(doc)
     if not noindex:
-        SITEMAP.append((path, priority))
+        SITEMAP.append(("/" if path == "/index.html" else path, priority))
 
 
 def render_blocks(blocks):
@@ -256,7 +263,7 @@ def work_text(p):
     t = WT.W.get(p["slug"])
     if not t: return "", []
     see = next((q for q in projects if q["slug"] == WT.SEE.get(p["slug"])), None)
-    h = "<h2>Что сделали</h2><ul style=\"padding-left:22px;margin-bottom:14px\">" + "".join(f"<li>{e(x)}</li>" for x in t["did"]) + "</ul>"
+    h = "<h2>Что сделали</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in t["did"]) + "</ul>"
     if see: h += f'<p>Другая страница об этой технике: <a href="/raboty/{see["slug"]}.html">{e(see["title"])}</a>.</p>'
     h += f'<h2>Когда это нужно</h2><p>{e(t["when"])}</p><h2>Как делаем и что проверяем</h2><p>{e(t["how"])}</p>'
     h += "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p>" for q, a in t["qa"])
@@ -285,14 +292,13 @@ for p in projects:
             gallery.append(f'<figure><img src="/{u}" alt="{e(title_txt)} — фото {i}" loading="{"eager" if i == 1 else "lazy"}"></figure>')
     same = [q for q in projects if q is not p and q["tag"] == p["tag"]][:3]
     others = same + [q for q in projects if q is not p and q not in same][:3 - len(same)]
-    rel = "".join(f'<a class="card" href="/raboty/{q["slug"]}.html"><img src="/{q.get("thumb") or q["cover"]}" alt="" loading="lazy"><span>{e(q["tag"])}</span><b>{e(q["title"])}</b></a>' for q in others if not VIDEO.search(q.get("thumb") or q["cover"]))
+    rel = "".join(f'<a class="card" href="/raboty/{q["slug"]}.html"><img src="/{q.get("thumb") or q["cover"]}" alt="" loading="lazy"><span>{e(nt(q["tag"]))}</span><b>{e(q["title"])}</b></a>' for q in others if not VIDEO.search(q.get("thumb") or q["cover"]))
     b = brand_of(p["title"] + " " + p["sub"])
     brand_link = f'<p>Подробнее о ремонте и обслуживании: <a href="/marki/{b}.html">{B.BRANDS[b]["name"]}</a>.</p>' if b else ""
     nav, crumbs_ld = crumbs([("Работы", "/works.html"), (title_txt, None)])
     body = f"""{nav}
 <article class="work">
-  <span class="tag">{e(p['tag'])}</span>
-  <h1>{e(title_txt)}</h1>
+    <h1>{e(title_txt)}</h1>
   <p class="lead">{e(p['sub'])}</p>
   {facts(p)}
   <div class="gallery">{''.join(gallery)}</div>
@@ -571,7 +577,7 @@ def brand_body(body):
 INBOARD_BRANDS = {"volvo-penta", "yanmar", "nanni", "man"}
 for slug, b in B.BRANDS.items():
     works = [p for p in projects if brand_of(p["title"] + " " + p["sub"]) == slug]
-    wk = "".join(f'<a class="card" href="/raboty/{q["slug"]}.html"><img src="/{q.get("thumb") or q["cover"]}" alt="" loading="lazy"><span>{e(q["tag"])}</span><b>{e(q["title"])}</b></a>' for q in works if not VIDEO.search(q.get("thumb") or q["cover"]))
+    wk = "".join(f'<a class="card" href="/raboty/{q["slug"]}.html"><img src="/{q.get("thumb") or q["cover"]}" alt="" loading="lazy"><span>{e(nt(q["tag"]))}</span><b>{e(q["title"])}</b></a>' for q in works if not VIDEO.search(q.get("thumb") or q["cover"]))
     works_html = f'<section class="related"><h2>Наши работы с {e(b["name"])}</h2><div class="cards">{wk}</div></section>' if wk else ""
     dk = next((p for k, n, c, p in DOC_PAGES if k == b["doc_brand"]), None)
     dcount = next((c for k, n, c, p in DOC_PAGES if k == b["doc_brand"]), 0)
@@ -916,7 +922,7 @@ PRICES = [("Нормо-час работы механика", "от 3 000 ₽"),
           ("Хранение на берегу в порту «Морской фасад», на охраняемой территории (площадь с прицепом)", "600 ₽ за м² в месяц"), ("Хранение и подъём судна краном в посёлке Лисий Нос", "по договорённости"), ("Выезд мастера к судну по Санкт-Петербургу и Ленинградской области", "по договорённости"), ("Работа в других регионах и за рубежом", "по договорённости")]
 def price_table(rows):
     return '<div class="tbl"><table class="price-tbl"><tr><th>Услуга</th><th>Цена</th></tr>' + "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in rows) + "</table></div>"
-CONTACT_BOX = f'<div class="box"><h2>Как с нами связаться</h2><p>Телефон, Telegram и MAX: <a href="tel:{PHONE}">{PHONE_TXT}</a>. Почта для заявок: <a href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>.</p><p>Мастерская и хранение: {ADDR} — <a href="{MAP_URL}" target="_blank" rel="noopener">как добраться</a>. {HOURS}</p><p>Вторая площадка: {ADDR2} — <a href="{MAP_URL2}" target="_blank" rel="noopener">как добраться</a>. Хранение судов и весь комплекс работ.</p>{MAP_FRAME}{REV}</div>'
+CONTACT_BOX = f'<div class="box map-box"><h2>Мастерская на карте</h2>{MAP_FRAME}{REV}</div>'   # телефон, адреса и часы — в блоке контактов под текстом
 
 nav, cl = crumbs([("Цены", None)])
 body = f"""{nav}
@@ -1490,27 +1496,8 @@ page("/magazin/rashodniki/index.html", "Подбор расходников дл
 SITEMAP[-1] = ("/magazin/rashodniki/", "0.8")
 
 # ═══ 4i. Разметка страниц, которые правятся вручную (услуги, «Наши работы») ═══
-def inject_ld(f, *objs):
-    t = open(f, encoding="utf-8").read()
-    t = re.sub(r"<!-- ld:auto -->.*?<!-- /ld:auto -->\n?", "", t, flags=re.S)
-    t = t.replace("</head>", f"<!-- ld:auto -->{ld(*objs)}<!-- /ld:auto -->\n</head>", 1)
-    open(f, "w", encoding="utf-8").write(t)
-def head_of(f):
-    t = open(f, encoding="utf-8").read()
-    return tuple(html.unescape(re.search(r, t).group(1)) for r in (r"<title>([^<]*)</title>", r'<meta name="description" content="([^"]*)"'))
-SERVICES = {"service-diagnostika.html": "Диагностика катеров и яхт", "service-mechanika.html": "Ремонт лодочных моторов и судовых двигателей",
-            "service-elektrika.html": "Ремонт судовой электрики", "service-korpus.html": "Ремонт корпуса катеров и яхт",
-            "service-interer.html": "Ремонт интерьера катеров и яхт", "service-proektirovanie.html": "Проектирование и документация для судов",
-            "service-upravlenie.html": "Управление проектом ремонта судна", "service-zapchasti.html": "Подбор и поставка запчастей и оборудования"}
-for f, name in SERVICES.items():
-    inject_ld(f, crumbs([(name, None)])[1], dict(svc_ld(name, "/" + f), description=head_of(f)[1]))
-_w = open("works.html", encoding="utf-8").read()   # список всех работ ссылками — всегда по projects.json
-_items = "".join(f'<li><a href="/raboty/{p["slug"]}.html">{e(p["title"])}</a> — {e(p["sub"].rstrip("."))}</li>' for p in projects)
-_w = re.sub(r'(<section class="works-all"[^>]*><h2>[^<]*</h2><ul>).*?(</ul>)', lambda m: m.group(1) + _items + m.group(2), _w, count=1, flags=re.S)
-open("works.html", "w", encoding="utf-8").write(_w)
-inject_ld("works.html", crumbs([("Наши работы", None)])[1],
-          {"@type": "CollectionPage", "name": head_of("works.html")[0], "url": SITE + "/works.html", "inLanguage": "ru",
-           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": SITE + f"/raboty/{p['slug']}.html"} for i, p in enumerate(projects)]}})
+import site_pages
+site_pages.build(globals())
 
 # ═══ Подбор персонала ═══
 CREW = [("Капитан", "Управляет судном, отвечает за людей на борту, маршрут и документы."),
