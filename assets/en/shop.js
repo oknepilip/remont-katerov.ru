@@ -7,7 +7,7 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
   var B = document.getElementById('rB'), Q = document.getElementById('rQ'), M = document.getElementById('rM'),
     H = document.getElementById('rH'), R = document.getElementById('rRes');
   if (!B) return;
-  var data = [], src = [], cur = null, picked = {}, rows = [];
+  var data = [], src = [], cur = null, brand = '', picked = {}, rows = [];
   var TYPES = [['oil', 'Oil filter'], ['fuel', 'Fuel filter'], ['fuel_element', 'Fuel filter insert'],
     ['separator', 'Separator filter'], ['separator_element', 'Separator insert'], ['spark', 'Spark plugs'],
     ['glow', 'Glow plugs'], ['impeller', 'Pump impeller'], ['belt', 'Belt'], ['thermostat', 'Thermostat'], ['anode', 'Anodes']];
@@ -38,7 +38,7 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
   };
   Q.oninput = list;
   M.onchange = function () { cur = +M.value; prepare(); };
-  H.onchange = show;
+  H.onchange = function () { picked = {}; show(); };
   function list() {
     var q = norm(Q.value), out = [];
     data.forEach(function (e, i) { if (!q || norm(e.m + ' ' + e.a.join(' ') + ' ' + e.sn).indexOf(q) > -1) out.push(i); });
@@ -82,7 +82,7 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
   }
   function show() {
     var x = model(), e = x.e, all = H.value === 'all', h = +H.value;
-    var brand = B.options[B.selectedIndex].text.split(' — ')[0];
+    brand = B.options[B.selectedIndex].text.split(' — ')[0];
     var title = e.m.toUpperCase().indexOf(brand.toUpperCase()) === 0 ? e.m : brand + ' ' + e.m;
     rows = [];
     TYPES.forEach(function (t) {
@@ -94,38 +94,48 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
       rows.push({ key: t[0], name: t[1], op: all ? '' : (OPS[op] || ''), need: !all && op === 'replace', rules: rs, parts: ps });
     });
     var kits = x.parts.filter(function (p) { return !p[10]; });
-    var info = all ? 'all units' : (rows.length ? 'Service ' + h + ' h — ' + rows.length + ' ' + plural(rows.length, 'unit', 'units', 'units') : '');
-    var t = '<div class="rs-head"><h2>' + esc(title) + '</h2><span class="muted">' + (e.sn ? 's/n ' + esc(e.sn) + ' · ' : '') + info + '</span></div>';
-    t += '<div class="tbl"><table class="rs-tbl"><thead><tr><th></th><th>Unit</th><th>' + (all ? 'Interval' : 'What to do') + '</th><th>Part number</th></tr></thead><tbody>';
+    
+    var noInt = all && !rows.some(function (r) { return r.rules.length; }), seen = {};
+    rows.forEach(function (r) { r.parts.forEach(function (p) { seen[p[1]] = 1; }); });
+    var nn = Object.keys(seen).length;
+    var cnt = rows.length ? rows.length + '\u00a0' + plural(rows.length, 'unit', 'units', 'units') + ', ' + nn + '\u00a0' + plural(nn, 'part number', 'part numbers', 'part numbers') : '';
+    var info = all ? (cnt ? 'All units: ' + cnt : '') : 'Service at ' + h + ' running hours' + (cnt ? ': ' + cnt : '');
+    var t = '<section class="rs-box"><header class="rs-head"><div class="rs-ttl"><p class="rs-over">Service parts for your engine</p><h2>' + esc(title) + '</h2><p class="rs-info">' + info + (e.sn ? '<span>s/n ' + esc(e.sn) + '</span>' : '') + '</p></div>' +
+      '<div class="rs-acts"><button type="button" class="rs-btn" data-k="pdf">Download PDF</button><button type="button" class="rs-btn rs-main" id="rSend" aria-expanded="false" aria-controls="rVia">Send to the workshop</button></div>' +
+      '<div class="rs-via" id="rVia" hidden><span>Send the list via:</span><button type="button" class="rs-btn" data-k="tg">Telegram</button><button type="button" class="rs-btn" data-k="wa">WhatsApp</button><button type="button" class="rs-btn" data-k="max">MAX</button><button type="button" class="rs-btn" data-k="mail">Email</button></div>' +
+      '<p class="rs-note" id="rNote" role="status" hidden></p></header>';
+    t += '<table class="rs-tbl' + (noInt ? ' rs-noint' : '') + '"><thead><tr><th scope="col">Unit</th>' + (noInt ? '' : '<th scope="col">' + (all ? 'Interval' : 'What to do') + '</th>') + '<th scope="col">Part number</th></tr></thead><tbody>';
     rows.forEach(function (row, i) {
       if (picked[row.key] === undefined) picked[row.key] = !all;
       var per = row.rules.map(function (r) {
-        return '<span class="rs-int" title="' + esc([r[8], r[7]].filter(Boolean).join(' · ')) + '">' + (all ? esc(OPS[r[1]] || '') + ' ' : '') + esc(interval(r)) + ' ' + srcLink(r[9], r[10]) +
+        return '<span class="rs-int" title="' + esc([r[8], r[7]].filter(Boolean).join(' · ')) + '">' + (all ? '<b>' + esc(OPS[r[1]] || '') + '</b> ' : '') + esc(interval(r)) + ' ' + srcLink(r[9], r[10]) +
           (r[11] ? ' <i class="rs-an" title="by analogy with ' + esc(r[11]) + '">≈</i>' : '') + '</span>';
-      }).join('');
-      var nums = row.parts.length ? row.parts.map(partHtml).join('') : '<span class="muted">we will find it by serial number</span>';
-      t += '<tr><td><input type="checkbox" data-i="' + i + '"' + (picked[row.key] ? ' checked' : '') + '></td><td class="rs-type">' + row.name + '</td><td>' +
-        (all ? per : '<b>' + esc(row.op) + '</b><span class="rs-why">' + per + '</span>') + '</td><td class="rs-nums">' + nums + '</td></tr>';
+      }).filter(function (q, k, l) { return l.map(bare).indexOf(bare(q)) === k; }).join('');
+      var nums = row.parts.length ? row.parts.map(partHtml).join('') : '<span class="rs-ask">We will find it by serial number</span>';
+      t += '<tr><th scope="row"><label><input type="checkbox" data-i="' + i + '"' + (picked[row.key] ? ' checked' : '') + '><span>' + row.name + '</span></label></th>' +
+        (noInt ? '' : '<td class="rs-do">' + (all ? per || '<span class="rs-ask">A technician will confirm</span>' : '<b>' + esc(row.op) + '</b>' + per) + '</td>') + '<td class="rs-nums"><div>' + nums + '</div></td></tr>';
     });
-    if (!rows.length) t += '<tr><td colspan="4" class="muted">' + (x.rules.length ? 'The manual changes nothing at this interval — choose another.' : 'There is no schedule for this model in the database yet — numbers are below, a technician will confirm the intervals.') + '</td></tr>';
-    t += '</tbody></table></div>';
+    if (!rows.length) t += '<tr><td colspan="3" class="rs-empty">' + (x.rules.length ? 'The manual changes nothing at this interval — choose another.' : kits.length ? 'There is no schedule for this model in the database yet — numbers are below, a technician will confirm the intervals.' : 'There is no data for this model in the database yet — message us and we will find the parts by serial number.') + '</td></tr>';
+    t += '</tbody></table>';
     if (kits.length) {
       var g = {}; kits.forEach(function (p) { (g[p[0]] = g[p[0]] || []).push(p); });
       t += '<div class="rs-kits">' + Object.keys(g).sort(function (a, b) { var ia = CAT.indexOf(a), ib = CAT.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b); })
-        .map(function (c) { return '<div><b>' + esc(c) + ':</b> ' + g[c].map(partHtml).join('') + '</div>'; }).join('') + '</div>';
+        .map(function (c) { return '<div' + (c === CAT[0] ? ' class="rs-kit"' : '') + '><b>' + esc(c) + '</b><div>' + g[c].map(partHtml).join('') + '</div></div>'; }).join('') + '</div>';
     }
-    t += '<div class="rs-acts"><button type="button" class="rs-btn rs-main" data-k="pdf">Download PDF</button><span class="rs-sendlbl">Send to us:</span>' +
-      '<button type="button" class="rs-btn rs-tg" data-k="tg">Telegram</button><button type="button" class="rs-btn rs-wa" data-k="wa">WhatsApp</button><button type="button" class="rs-btn rs-mail" data-k="mail">Email</button></div>' +
-      '<p class="rs-note" id="rNote" hidden></p><p class="muted rs-hint">The PDF will contain the ticked rows. ≈ means by analogy with a model of the same family; we check the number by serial number. If both hours and months are given, whichever comes first.</p>';
+    t += '</section>' + (noInt && rows.length ? '<p class="muted rs-hint">There are no replacement intervals for this model in the database yet — a technician will confirm them.</p>' : '') +
+      '<p class="muted rs-hint">The PDF will contain the ticked rows, or all rows if none are ticked. ≈ means by analogy with a model of the same family; we check the number by serial number. If both hours and months are given, whichever comes first.</p>';
     R.innerHTML = t;
     [].forEach.call(R.querySelectorAll('input[type=checkbox]'), function (c) { c.onchange = function () { picked[rows[+c.dataset.i].key] = c.checked; }; });
-    [].forEach.call(R.querySelectorAll('.rs-btn'), function (bt) { bt.onclick = function () { act(bt.dataset.k, title, e, all, h, kits); }; });
+    var sb = document.getElementById('rSend'), via = document.getElementById('rVia');
+    sb.onclick = function () { via.hidden = !via.hidden; sb.setAttribute('aria-expanded', String(!via.hidden)); };
+    [].forEach.call(R.querySelectorAll('.rs-btn[data-k]'), function (bt) { bt.onclick = function () { act(bt.dataset.k, title, e, all, h, kits); }; });
   }
   function partHtml(p) {
     var note = [p[3], p[4], p[5] ? 'years: ' + p[5] : '', p[6] ? 'former numbers: ' + p[6] : '', p[7] ? 'replaces: ' + p[7] : ''].filter(Boolean).join('; ');
-    return '<span class="rs-num" title="' + esc(note) + '"><code>' + esc(p[1]) + '</code>' + (p[2] ? ' <small>' + esc(p[2]) + '</small>' : '') + ' ' + srcLink(p[8], p[9]) +
+    return '<span class="rs-num" title="' + esc(note) + '"><code>' + esc(p[1]) + '</code>' + (p[2] && p[2] !== brand ? ' <small>' + esc(p[2]) + '</small>' : '') + ' ' + srcLink(p[8], p[9]) +
       (p[11] ? ' <i class="rs-an" title="by analogy with ' + esc(p[11]) + '">≈</i>' : '') + '</span>';
   }
+  function bare(q) { return q.replace(/ title="[^"]*"/g, ''); }   
   function chosen() { return rows.filter(function (r) { return picked[r.key]; }); }
   function fill(title) {
     var t = document.querySelector('#order [name=message]'), m = document.querySelector('#order [name=motor]');

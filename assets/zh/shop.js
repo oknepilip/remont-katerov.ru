@@ -7,7 +7,7 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
   var B = document.getElementById('rB'), Q = document.getElementById('rQ'), M = document.getElementById('rM'),
     H = document.getElementById('rH'), R = document.getElementById('rRes');
   if (!B) return;
-  var data = [], src = [], cur = null, picked = {}, rows = [];
+  var data = [], src = [], cur = null, brand = '', picked = {}, rows = [];
   var TYPES = [['oil', '机油滤清器'], ['fuel', '燃油滤清器'], ['fuel_element', '燃油滤芯'],
     ['separator', '分离滤清器'], ['separator_element', '分离器滤芯'], ['spark', '火花塞'],
     ['glow', '预热塞'], ['impeller', '水泵叶轮'], ['belt', '皮带'], ['thermostat', '节温器'], ['anode', '阳极']];
@@ -38,7 +38,7 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
   };
   Q.oninput = list;
   M.onchange = function () { cur = +M.value; prepare(); };
-  H.onchange = show;
+  H.onchange = function () { picked = {}; show(); };
   function list() {
     var q = norm(Q.value), out = [];
     data.forEach(function (e, i) { if (!q || norm(e.m + ' ' + e.a.join(' ') + ' ' + e.sn).indexOf(q) > -1) out.push(i); });
@@ -82,7 +82,7 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
   }
   function show() {
     var x = model(), e = x.e, all = H.value === 'all', h = +H.value;
-    var brand = B.options[B.selectedIndex].text.split(' — ')[0];
+    brand = B.options[B.selectedIndex].text.split(' — ')[0];
     var title = e.m.toUpperCase().indexOf(brand.toUpperCase()) === 0 ? e.m : brand + ' ' + e.m;
     rows = [];
     TYPES.forEach(function (t) {
@@ -94,38 +94,48 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
       rows.push({ key: t[0], name: t[1], op: all ? '' : (OPS[op] || ''), need: !all && op === 'replace', rules: rs, parts: ps });
     });
     var kits = x.parts.filter(function (p) { return !p[10]; });
-    var info = all ? '所有部件' : (rows.length ? '保养 ' + h + ' 小时—— ' + rows.length + ' ' + plural(rows.length, '个部件', '个部件', '个部件') : '');
-    var t = '<div class="rs-head"><h2>' + esc(title) + '</h2><span class="muted">' + (e.sn ? '序列号 ' + esc(e.sn) + ' · ' : '') + info + '</span></div>';
-    t += '<div class="tbl"><table class="rs-tbl"><thead><tr><th></th><th>部件</th><th>' + (all ? '周期' : '操作') + '</th><th>零件编号</th></tr></thead><tbody>';
+    
+    var noInt = all && !rows.some(function (r) { return r.rules.length; }), seen = {};
+    rows.forEach(function (r) { r.parts.forEach(function (p) { seen[p[1]] = 1; }); });
+    var nn = Object.keys(seen).length;
+    var cnt = rows.length ? rows.length + '\u00a0' + plural(rows.length, '个部件', '个部件', '个部件') + ', ' + nn + '\u00a0' + plural(nn, '个零件编号', '个零件编号', '个零件编号') : '';
+    var info = all ? (cnt ? '所有部件： ' + cnt : '') : '保养： ' + h + ' 运行小时' + (cnt ? ': ' + cnt : '');
+    var t = '<section class="rs-box"><header class="rs-head"><div class="rs-ttl"><p class="rs-over">适用于您发动机的耗材</p><h2>' + esc(title) + '</h2><p class="rs-info">' + info + (e.sn ? '<span>序列号 ' + esc(e.sn) + '</span>' : '') + '</p></div>' +
+      '<div class="rs-acts"><button type="button" class="rs-btn" data-k="pdf">下载 PDF</button><button type="button" class="rs-btn rs-main" id="rSend" aria-expanded="false" aria-controls="rVia">发送给维修车间</button></div>' +
+      '<div class="rs-via" id="rVia" hidden><span>通过以下方式发送清单：</span><button type="button" class="rs-btn" data-k="tg">Telegram</button><button type="button" class="rs-btn" data-k="wa">WhatsApp</button><button type="button" class="rs-btn" data-k="max">MAX</button><button type="button" class="rs-btn" data-k="mail">邮件</button></div>' +
+      '<p class="rs-note" id="rNote" role="status" hidden></p></header>';
+    t += '<table class="rs-tbl' + (noInt ? ' rs-noint' : '') + '"><thead><tr><th scope="col">部件</th>' + (noInt ? '' : '<th scope="col">' + (all ? '周期' : '操作') + '</th>') + '<th scope="col">零件编号</th></tr></thead><tbody>';
     rows.forEach(function (row, i) {
       if (picked[row.key] === undefined) picked[row.key] = !all;
       var per = row.rules.map(function (r) {
-        return '<span class="rs-int" title="' + esc([r[8], r[7]].filter(Boolean).join(' · ')) + '">' + (all ? esc(OPS[r[1]] || '') + ' ' : '') + esc(interval(r)) + ' ' + srcLink(r[9], r[10]) +
+        return '<span class="rs-int" title="' + esc([r[8], r[7]].filter(Boolean).join(' · ')) + '">' + (all ? '<b>' + esc(OPS[r[1]] || '') + '</b> ' : '') + esc(interval(r)) + ' ' + srcLink(r[9], r[10]) +
           (r[11] ? ' <i class="rs-an" title="参照 ' + esc(r[11]) + '">≈</i>' : '') + '</span>';
-      }).join('');
-      var nums = row.parts.length ? row.parts.map(partHtml).join('') : '<span class="muted">我们按序列号查找</span>';
-      t += '<tr><td><input type="checkbox" data-i="' + i + '"' + (picked[row.key] ? ' checked' : '') + '></td><td class="rs-type">' + row.name + '</td><td>' +
-        (all ? per : '<b>' + esc(row.op) + '</b><span class="rs-why">' + per + '</span>') + '</td><td class="rs-nums">' + nums + '</td></tr>';
+      }).filter(function (q, k, l) { return l.map(bare).indexOf(bare(q)) === k; }).join('');
+      var nums = row.parts.length ? row.parts.map(partHtml).join('') : '<span class="rs-ask">我们按序列号查找</span>';
+      t += '<tr><th scope="row"><label><input type="checkbox" data-i="' + i + '"' + (picked[row.key] ? ' checked' : '') + '><span>' + row.name + '</span></label></th>' +
+        (noInt ? '' : '<td class="rs-do">' + (all ? per || '<span class="rs-ask">由技师确认</span>' : '<b>' + esc(row.op) + '</b>' + per) + '</td>') + '<td class="rs-nums"><div>' + nums + '</div></td></tr>';
     });
-    if (!rows.length) t += '<tr><td colspan="4" class="muted">' + (x.rules.length ? '手册中此周期无更换项目——请选择其他周期。' : '数据库中暂无该型号规程——编号见下，周期由技师确认。') + '</td></tr>';
-    t += '</tbody></table></div>';
+    if (!rows.length) t += '<tr><td colspan="3" class="rs-empty">' + (x.rules.length ? '手册中此周期无更换项目——请选择其他周期。' : kits.length ? '数据库中暂无该型号规程——编号见下，周期由技师确认。' : '数据库中暂无该型号数据——请联系我们，我们按序列号查找。') + '</td></tr>';
+    t += '</tbody></table>';
     if (kits.length) {
       var g = {}; kits.forEach(function (p) { (g[p[0]] = g[p[0]] || []).push(p); });
       t += '<div class="rs-kits">' + Object.keys(g).sort(function (a, b) { var ia = CAT.indexOf(a), ib = CAT.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b); })
-        .map(function (c) { return '<div><b>' + esc(c) + ':</b> ' + g[c].map(partHtml).join('') + '</div>'; }).join('') + '</div>';
+        .map(function (c) { return '<div' + (c === CAT[0] ? ' class="rs-kit"' : '') + '><b>' + esc(c) + '</b><div>' + g[c].map(partHtml).join('') + '</div></div>'; }).join('') + '</div>';
     }
-    t += '<div class="rs-acts"><button type="button" class="rs-btn rs-main" data-k="pdf">下载 PDF</button><span class="rs-sendlbl">发送给我们：</span>' +
-      '<button type="button" class="rs-btn rs-tg" data-k="tg">Telegram</button><button type="button" class="rs-btn rs-wa" data-k="wa">WhatsApp</button><button type="button" class="rs-btn rs-mail" data-k="mail">邮件</button></div>' +
-      '<p class="rs-note" id="rNote" hidden></p><p class="muted rs-hint">PDF 包含已勾选的行。≈ 表示参照同系列型号，编号按序列号核对。如同时标明小时和月份，以先到者为准。</p>';
+    t += '</section>' + (noInt && rows.length ? '<p class="muted rs-hint">数据库中暂无该型号的更换周期——由技师确认。</p>' : '') +
+      '<p class="muted rs-hint">PDF 包含已勾选的行；如未勾选，则包含全部。≈ 表示参照同系列型号，编号按序列号核对。如同时标明小时和月份，以先到者为准。</p>';
     R.innerHTML = t;
     [].forEach.call(R.querySelectorAll('input[type=checkbox]'), function (c) { c.onchange = function () { picked[rows[+c.dataset.i].key] = c.checked; }; });
-    [].forEach.call(R.querySelectorAll('.rs-btn'), function (bt) { bt.onclick = function () { act(bt.dataset.k, title, e, all, h, kits); }; });
+    var sb = document.getElementById('rSend'), via = document.getElementById('rVia');
+    sb.onclick = function () { via.hidden = !via.hidden; sb.setAttribute('aria-expanded', String(!via.hidden)); };
+    [].forEach.call(R.querySelectorAll('.rs-btn[data-k]'), function (bt) { bt.onclick = function () { act(bt.dataset.k, title, e, all, h, kits); }; });
   }
   function partHtml(p) {
     var note = [p[3], p[4], p[5] ? '年份： ' + p[5] : '', p[6] ? '旧编号： ' + p[6] : '', p[7] ? '替代： ' + p[7] : ''].filter(Boolean).join('; ');
-    return '<span class="rs-num" title="' + esc(note) + '"><code>' + esc(p[1]) + '</code>' + (p[2] ? ' <small>' + esc(p[2]) + '</small>' : '') + ' ' + srcLink(p[8], p[9]) +
+    return '<span class="rs-num" title="' + esc(note) + '"><code>' + esc(p[1]) + '</code>' + (p[2] && p[2] !== brand ? ' <small>' + esc(p[2]) + '</small>' : '') + ' ' + srcLink(p[8], p[9]) +
       (p[11] ? ' <i class="rs-an" title="参照 ' + esc(p[11]) + '">≈</i>' : '') + '</span>';
   }
+  function bare(q) { return q.replace(/ title="[^"]*"/g, ''); }   
   function chosen() { return rows.filter(function (r) { return picked[r.key]; }); }
   function fill(title) {
     var t = document.querySelector('#order [name=message]'), m = document.querySelector('#order [name=motor]');

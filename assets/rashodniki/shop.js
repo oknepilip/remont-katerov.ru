@@ -6,7 +6,7 @@
   var B = document.getElementById('rB'), Q = document.getElementById('rQ'), M = document.getElementById('rM'),
     H = document.getElementById('rH'), R = document.getElementById('rRes');
   if (!B) return;
-  var data = [], src = [], cur = null, picked = {}, rows = [];
+  var data = [], src = [], cur = null, brand = '', picked = {}, rows = [];
   var TYPES = [['oil', 'Масляный фильтр'], ['fuel', 'Топливный фильтр'], ['fuel_element', 'Вставка топливного фильтра'],
     ['separator', 'Фильтр-сепаратор'], ['separator_element', 'Вставка сепаратора'], ['spark', 'Свечи зажигания'],
     ['glow', 'Свечи накаливания'], ['impeller', 'Крыльчатка помпы'], ['belt', 'Ремень'], ['thermostat', 'Термостат'], ['anode', 'Аноды']];
@@ -37,7 +37,7 @@
   };
   Q.oninput = list;
   M.onchange = function () { cur = +M.value; prepare(); };
-  H.onchange = show;
+  H.onchange = function () { picked = {}; show(); };
   function list() {
     var q = norm(Q.value), out = [];
     data.forEach(function (e, i) { if (!q || norm(e.m + ' ' + e.a.join(' ') + ' ' + e.sn).indexOf(q) > -1) out.push(i); });
@@ -81,7 +81,7 @@
   }
   function show() {
     var x = model(), e = x.e, all = H.value === 'all', h = +H.value;
-    var brand = B.options[B.selectedIndex].text.split(' — ')[0];
+    brand = B.options[B.selectedIndex].text.split(' — ')[0];
     var title = e.m.toUpperCase().indexOf(brand.toUpperCase()) === 0 ? e.m : brand + ' ' + e.m;
     rows = [];
     TYPES.forEach(function (t) {
@@ -93,38 +93,48 @@
       rows.push({ key: t[0], name: t[1], op: all ? '' : (OPS[op] || ''), need: !all && op === 'replace', rules: rs, parts: ps });
     });
     var kits = x.parts.filter(function (p) { return !p[10]; });
-    var info = all ? 'все узлы' : (rows.length ? 'ТО ' + h + ' мч — ' + rows.length + ' ' + plural(rows.length, 'узел', 'узла', 'узлов') : '');
-    var t = '<div class="rs-head"><h2>' + esc(title) + '</h2><span class="muted">' + (e.sn ? 'с/н ' + esc(e.sn) + ' · ' : '') + info + '</span></div>';
-    t += '<div class="tbl"><table class="rs-tbl"><thead><tr><th></th><th>Узел</th><th>' + (all ? 'Периодичность' : 'Что сделать') + '</th><th>Номер детали</th></tr></thead><tbody>';
+    // Если у модели нет регламента, столбец с периодичностью не показываем.
+    var noInt = all && !rows.some(function (r) { return r.rules.length; }), seen = {};
+    rows.forEach(function (r) { r.parts.forEach(function (p) { seen[p[1]] = 1; }); });
+    var nn = Object.keys(seen).length;
+    var cnt = rows.length ? rows.length + '\u00a0' + plural(rows.length, 'узел', 'узла', 'узлов') + ', ' + nn + '\u00a0' + plural(nn, 'номер детали', 'номера деталей', 'номеров деталей') : '';
+    var info = all ? (cnt ? 'Все узлы: ' + cnt : '') : 'ТО на ' + h + ' моточасов' + (cnt ? ': ' + cnt : '');
+    var t = '<section class="rs-box"><header class="rs-head"><div class="rs-ttl"><p class="rs-over">Расходники для вашего мотора</p><h2>' + esc(title) + '</h2><p class="rs-info">' + info + (e.sn ? '<span>с/н ' + esc(e.sn) + '</span>' : '') + '</p></div>' +
+      '<div class="rs-acts"><button type="button" class="rs-btn" data-k="pdf">Скачать PDF</button><button type="button" class="rs-btn rs-main" id="rSend" aria-expanded="false" aria-controls="rVia">Отправить в мастерскую</button></div>' +
+      '<div class="rs-via" id="rVia" hidden><span>Куда отправить список:</span><button type="button" class="rs-btn" data-k="tg">Telegram</button><button type="button" class="rs-btn" data-k="wa">WhatsApp</button><button type="button" class="rs-btn" data-k="max">MAX</button><button type="button" class="rs-btn" data-k="mail">Почта</button></div>' +
+      '<p class="rs-note" id="rNote" role="status" hidden></p></header>';
+    t += '<table class="rs-tbl' + (noInt ? ' rs-noint' : '') + '"><thead><tr><th scope="col">Узел</th>' + (noInt ? '' : '<th scope="col">' + (all ? 'Периодичность' : 'Что сделать') + '</th>') + '<th scope="col">Номер детали</th></tr></thead><tbody>';
     rows.forEach(function (row, i) {
       if (picked[row.key] === undefined) picked[row.key] = !all;
       var per = row.rules.map(function (r) {
-        return '<span class="rs-int" title="' + esc([r[8], r[7]].filter(Boolean).join(' · ')) + '">' + (all ? esc(OPS[r[1]] || '') + ' ' : '') + esc(interval(r)) + ' ' + srcLink(r[9], r[10]) +
+        return '<span class="rs-int" title="' + esc([r[8], r[7]].filter(Boolean).join(' · ')) + '">' + (all ? '<b>' + esc(OPS[r[1]] || '') + '</b> ' : '') + esc(interval(r)) + ' ' + srcLink(r[9], r[10]) +
           (r[11] ? ' <i class="rs-an" title="по аналогии с ' + esc(r[11]) + '">≈</i>' : '') + '</span>';
-      }).join('');
-      var nums = row.parts.length ? row.parts.map(partHtml).join('') : '<span class="muted">подберём по серийному номеру</span>';
-      t += '<tr><td><input type="checkbox" data-i="' + i + '"' + (picked[row.key] ? ' checked' : '') + '></td><td class="rs-type">' + row.name + '</td><td>' +
-        (all ? per : '<b>' + esc(row.op) + '</b><span class="rs-why">' + per + '</span>') + '</td><td class="rs-nums">' + nums + '</td></tr>';
+      }).filter(function (q, k, l) { return l.map(bare).indexOf(bare(q)) === k; }).join('');
+      var nums = row.parts.length ? row.parts.map(partHtml).join('') : '<span class="rs-ask">Подберём по серийному номеру</span>';
+      t += '<tr><th scope="row"><label><input type="checkbox" data-i="' + i + '"' + (picked[row.key] ? ' checked' : '') + '><span>' + row.name + '</span></label></th>' +
+        (noInt ? '' : '<td class="rs-do">' + (all ? per || '<span class="rs-ask">Уточнит мастер</span>' : '<b>' + esc(row.op) + '</b>' + per) + '</td>') + '<td class="rs-nums"><div>' + nums + '</div></td></tr>';
     });
-    if (!rows.length) t += '<tr><td colspan="4" class="muted">' + (x.rules.length ? 'На этом интервале по руководству ничего не меняют — выберите другой.' : 'Регламента для этой модели в базе пока нет — номера ниже, интервалы уточнит мастер.') + '</td></tr>';
-    t += '</tbody></table></div>';
+    if (!rows.length) t += '<tr><td colspan="3" class="rs-empty">' + (x.rules.length ? 'На этом интервале по руководству ничего не меняют — выберите другой.' : kits.length ? 'Регламента для этой модели в базе пока нет — номера ниже, интервалы уточнит мастер.' : 'Данных по этой модели в базе пока нет — напишите нам, подберём по серийному номеру.') + '</td></tr>';
+    t += '</tbody></table>';
     if (kits.length) {
       var g = {}; kits.forEach(function (p) { (g[p[0]] = g[p[0]] || []).push(p); });
       t += '<div class="rs-kits">' + Object.keys(g).sort(function (a, b) { var ia = CAT.indexOf(a), ib = CAT.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b); })
-        .map(function (c) { return '<div><b>' + esc(c) + ':</b> ' + g[c].map(partHtml).join('') + '</div>'; }).join('') + '</div>';
+        .map(function (c) { return '<div' + (c === CAT[0] ? ' class="rs-kit"' : '') + '><b>' + esc(c) + '</b><div>' + g[c].map(partHtml).join('') + '</div></div>'; }).join('') + '</div>';
     }
-    t += '<div class="rs-acts"><button type="button" class="rs-btn rs-main" data-k="pdf">Скачать PDF</button><span class="rs-sendlbl">Отправить нам:</span>' +
-      '<button type="button" class="rs-btn rs-tg" data-k="tg">Telegram</button><button type="button" class="rs-btn rs-wa" data-k="wa">WhatsApp</button><button type="button" class="rs-btn rs-mail" data-k="mail">Почта</button></div>' +
-      '<p class="rs-note" id="rNote" hidden></p><p class="muted rs-hint">В PDF попадут отмеченные строки. ≈ — по аналогии с моделью того же семейства, номер сверяем по серийному номеру. Если указаны часы и месяцы — что наступит раньше.</p>';
+    t += '</section>' + (noInt && rows.length ? '<p class="muted rs-hint">Периодичности замены для этой модели в базе пока нет — интервалы уточнит мастер.</p>' : '') +
+      '<p class="muted rs-hint">В PDF попадут отмеченные строки, а если отметок нет — все. ≈ — по аналогии с моделью того же семейства, номер сверяем по серийному номеру. Если указаны часы и месяцы — что наступит раньше.</p>';
     R.innerHTML = t;
     [].forEach.call(R.querySelectorAll('input[type=checkbox]'), function (c) { c.onchange = function () { picked[rows[+c.dataset.i].key] = c.checked; }; });
-    [].forEach.call(R.querySelectorAll('.rs-btn'), function (bt) { bt.onclick = function () { act(bt.dataset.k, title, e, all, h, kits); }; });
+    var sb = document.getElementById('rSend'), via = document.getElementById('rVia');
+    sb.onclick = function () { via.hidden = !via.hidden; sb.setAttribute('aria-expanded', String(!via.hidden)); };
+    [].forEach.call(R.querySelectorAll('.rs-btn[data-k]'), function (bt) { bt.onclick = function () { act(bt.dataset.k, title, e, all, h, kits); }; });
   }
   function partHtml(p) {
     var note = [p[3], p[4], p[5] ? 'годы: ' + p[5] : '', p[6] ? 'прежние номера: ' + p[6] : '', p[7] ? 'заменяет: ' + p[7] : ''].filter(Boolean).join('; ');
-    return '<span class="rs-num" title="' + esc(note) + '"><code>' + esc(p[1]) + '</code>' + (p[2] ? ' <small>' + esc(p[2]) + '</small>' : '') + ' ' + srcLink(p[8], p[9]) +
+    return '<span class="rs-num" title="' + esc(note) + '"><code>' + esc(p[1]) + '</code>' + (p[2] && p[2] !== brand ? ' <small>' + esc(p[2]) + '</small>' : '') + ' ' + srcLink(p[8], p[9]) +
       (p[11] ? ' <i class="rs-an" title="по аналогии с ' + esc(p[11]) + '">≈</i>' : '') + '</span>';
   }
+  function bare(q) { return q.replace(/ title="[^"]*"/g, ''); }   // одинаковые на вид строки показываем один раз
   function chosen() { return rows.filter(function (r) { return picked[r.key]; }); }
   function fill(title) {
     var t = document.querySelector('#order [name=message]'), m = document.querySelector('#order [name=motor]');

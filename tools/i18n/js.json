@@ -750,5 +750,57 @@
 "RAW:function words(t){return (t.toLowerCase().replace(/ё/g,'е').match(/[a-zа-я0-9]+/g)||[]).map(function(w){return w.length<5?w:w.replace(/(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|ии|ия|ию|ие|ов|ев|ей|ой|ий|ый|ая|яя|ое|ее|ые|ых|их|ую|ам|ям|ах|ях|ом|ем|а|я|ы|и|о|е|у|ю|ь)$/,'')})}": [
 "function words(t){return (t.toLowerCase().match(/[a-z0-9]+/g)||[]).map(function(w){return w.length<5?w:w.replace(/(ing|ies|ed|s)$/,'')})}",
 "function words(t){return t.toLowerCase().match(/[a-z0-9]+|[\\u4e00-\\u9fff]+/g)||[]}"
+],
+"Расходники для вашего мотора": [
+"Service parts for your engine",
+"适用于您发动机的耗材"
+],
+"Все узлы:": [
+"All units:",
+"所有部件："
+],
+"ТО на": [
+"Service at",
+"保养："
+],
+"номер детали": [
+"part number",
+"个零件编号"
+],
+"номера деталей": [
+"part numbers",
+"个零件编号"
+],
+"номеров деталей": [
+"part numbers",
+"个零件编号"
+],
+"Отправить в мастерскую": [
+"Send to the workshop",
+"发送给维修车间"
+],
+"Куда отправить список:": [
+"Send the list via:",
+"通过以下方式发送清单："
+],
+"Подберём по серийному номеру": [
+"We will find it by serial number",
+"我们按序列号查找"
+],
+"Уточнит мастер": [
+"A technician will confirm",
+"由技师确认"
+],
+"Данных по этой модели в базе пока нет — напишите нам, подберём по серийному номеру.": [
+"There is no data for this model in the database yet — message us and we will find the parts by serial number.",
+"数据库中暂无该型号数据——请联系我们，我们按序列号查找。"
+],
+"Периодичности замены для этой модели в базе пока нет — интервалы уточнит мастер.": [
+"There are no replacement intervals for this model in the database yet — a technician will confirm them.",
+"数据库中暂无该型号的更换周期——由技师确认。"
+],
+"В PDF попадут отмеченные строки, а если отметок нет — все. ≈ — по аналогии с моделью того же семейства, номер сверяем по серийному номеру. Если указаны часы и месяцы — что наступит раньше.": [
+"The PDF will contain the ticked rows, or all rows if none are ticked. ≈ means by analogy with a model of the same family; we check the number by serial number. If both hours and months are given, whichever comes first.",
+"PDF 包含已勾选的行；如未勾选，则包含全部。≈ 表示参照同系列型号，编号按序列号核对。如同时标明小时和月份，以先到者为准。"
 ]
 }
