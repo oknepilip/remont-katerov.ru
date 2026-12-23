@@ -110,12 +110,12 @@ CALL = f"""<section class="call" id="kontakty">
   <a class="call-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>
   <!--form-->
   <div class="call-pl">
-    <div><b>Порт «Морской фасад»</b><span>Проспект Крузенштерна, 18. Мастерская и хранение. <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">На карте</a></span></div>
-    <div><b>Посёлок Лисий Нос</b><span>Приморское шоссе, 140, лит. АХ. Хранение, подъём краном, весь комплекс работ. <a href="https://yandex.ru/maps/org/remont_katerov_ru/192773985219/" target="_blank" rel="noopener">На карте</a></span></div>
+    <div><b>Порт «Морской фасад»</b><span>Проспект Крузенштерна, 18. Мастерская и хранение. <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Яндекс Карты</a> · <a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2ГИС</a></span></div>
+    <div><b>Посёлок Лисий Нос</b><span>Приморское шоссе, 140, лит. АХ. Хранение, подъём краном, весь комплекс работ. <a href="https://yandex.ru/maps/org/remont_katerov_ru/192773985219/" target="_blank" rel="noopener">Яндекс Карты</a> · <a href="https://2gis.ru/spb/firm/70000001110960431" target="_blank" rel="noopener">2ГИС</a></span></div>
   </div>
   <p class="small">Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее. По договорённости работаем в других регионах и за рубежом.</p>
   <p class="small">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
-  <p class="call-links"><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2ГИС</a></p>
+  <p class="call-links"><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a></p>
 </div></div>
 </section>"""
 def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority="0.6", home=False, head="", acts="", form="", adds=""):
@@ -963,7 +963,7 @@ body = f"""{nav}
   <h2>Условия</h2>
   <ul>
     <li><b>Порт «Морской фасад»:</b> судно стоит на берегу, на охраняемой территории рядом с мастерской. Доставка — только на прицепе.</li>
-    <li><b>Посёлок Лисий Нос:</b> судно можно поднять из воды краном с причальной стенки. Цена — по договорённости. Адрес: {ADDR2} — <a href="{MAP_URL2}" target="_blank" rel="noopener">на карте</a>.</li>
+    <li><b>Посёлок Лисий Нос:</b> судно можно поднять из воды краном с причальной стенки. Цена — по договорённости. Адрес: {ADDR2} — <a href="{MAP_URL2}" target="_blank" rel="noopener">Яндекс Карты</a> · <a href="https://2gis.ru/spb/firm/70000001110960431" target="_blank" rel="noopener">2ГИС</a>.</li>
     <li>В порту «Морской фасад» стоимость считается по площади, которую занимает судно вместе с прицепом, за каждый месяц хранения. Пример: судно с прицепом 7 × 2,5 м = 17,5 м² — 10 500 ₽ в месяц.</li>
     <li><b>Сезон под ключ:</b> консервация осенью, хранение, расконсервация и ТО весной одним заказом — сумма по прайсу, считается в калькуляторе выше.</li>
     <li>Пока судно стоит у нас, можно сделать консервацию, ремонт и обслуживание — без перевозок между стоянкой и мастерской.</li>
