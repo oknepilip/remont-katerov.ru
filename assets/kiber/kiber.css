@@ -25,6 +25,8 @@ main:has(.kb){max-width:1240px}
 .kb-pop button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #d3dbe5;color:#1e4d8c;font:inherit;font-size:16px;padding:12px 0;min-height:44px;cursor:pointer}.kb-pop button:hover{color:#c25200}
 .kb-note{font-size:14px;line-height:1.5;max-width:95ch}
 .kb-t{font-size:clamp(26px,3vw,36px);margin:44px 0 6px;color:#0d1b2a}
+.kb-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.kb-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #b9c5d4;border-radius:4px;color:#1e4d8c;text-decoration:none;font-size:16px}.kb-nav a:hover{border-color:#c25200;color:#c25200}
+.kb-all section{scroll-margin-top:80px}
 .kb-all section h2{font-size:22px;margin:28px 0 8px;color:#0d1b2a}
 .kb-all details{border-top:1px solid #d3dbe5;scroll-margin-top:90px}.kb-all section details:last-child{border-bottom:1px solid #d3dbe5}
 .kb-all summary{cursor:pointer;padding:12px 0;min-height:44px}.kb-all summary h3{display:inline;font-size:17px;font-weight:600;margin:0;color:#0d1b2a}.kb-all summary:hover h3{color:#c25200}

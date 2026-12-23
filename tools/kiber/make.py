@@ -3,7 +3,7 @@
 import glob, hashlib, html, json, os, re
 e = html.escape
 OUT = "assets/kiber"
-CATS = ["Ремонт и поломки", "Обслуживание", "Выбор и установка", "Зима", "Документы", "Корпус и покраска", "Мастерская"]
+CATS = ["Ремонт и поломки", "Обслуживание", "Выбор и установка", "Зима", "Документы", "Корпус и покраска", "Лодки ПВХ", "Мастерская"]
 # вопросы со страниц сайта, на которые в базе уже есть свой ответ
 SKIP = ["Как часто нужно обслуживать", "Сколько стоит ТО?", "Что входит в консервацию", "Сколько стоит упаковка", "Сколько стоит ремонт лодочного", "Какое масло заливать в Yamaha",
         "Выезжаете ли вы на судно", "Что показывает масло", "Что делать сразу после подъёма", "Как понять, что виноват не аккумулятор", "Когда пора менять аноды", "Можно ли варить алюминиевый",
@@ -68,8 +68,14 @@ def parts():
         open(f"{OUT}/parts/{n}", "w", encoding="utf-8").write("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in rows) + "\n]\n")
 
 
+def load():
+    """База с подставленными ценами: {to:u30} — поле to класса u30 из tools/prices.json."""
+    pr = {c["id"]: c for c in json.load(open("tools/prices.json", encoding="utf-8"))["classes"]}
+    return json.loads(re.sub(r"\{(to|kons|raskons):(\w+)\}", lambda m: f"{pr[m[2]][m[1]]:,}".replace(",", "\u00a0"), open("tools/kiber/qa.json", encoding="utf-8").read()))
+
+
 def build(site):
-    qa = json.load(open("tools/kiber/qa.json", encoding="utf-8")); parts()
+    qa = load(); parts()
     pg = from_pages([x["q"] for x in qa])
     pub = [{k: v for k, v in x.items() if v not in ("", [], None)} for x in qa] + pg
     for x in pub:
@@ -84,7 +90,8 @@ def build(site):
         return (f'<details id="{x["id"]}"><summary><h3>{e(x["q"])}</h3></summary><p>{e(x["s"])}</p>' + (f'<p class="kb-bad">{e(x["w"])}</p>' if x["w"] else "")
                 + ("<ul>" + "".join(f"<li>{e(l)}</li>" for l in x["l"]) + "</ul>" if x["l"] else "") + (f'<p><b>К мастеру, если:</b> {e(x["m"][0].lower() + x["m"][1:])}</p>' if x["m"] else "")
                 + (f'<p><a href="{e(u)}">Подробнее: {e(x["ut"])}</a></p>' if u else "") + (f'<p class="kb-src">Источник:{src}</p>' if src else "") + "</details>")
-    lists = "".join(f'<section><h2>{e(c)}</h2>' + "".join(item(x) for x in sorted((y for y in ans if y["cat"] == c), key=lambda y: -(y["n"] or 0))) + "</section>" for c in CATS)
+    nav = '<div class="kb-nav" role="group" aria-label="Разделы ответов">' + "".join(f'<a href="#r{i}">{e(c)}</a>' for i, c in enumerate(CATS)) + "</div>"
+    lists = "".join(f'<section id="r{CATS.index(c)}"><h2>{e(c)}</h2>' + "".join(item(x) for x in sorted((y for y in ans if y["cat"] == c), key=lambda y: -(y["n"] or 0))) + "</section>" for c in CATS)
     assert not {x["cat"] for x in ans} - set(CATS)
     pop = "".join(f'<button type="button" data-id="{x["id"]}">{e(x["q"])}</button>' for i in ("oil", "gear-oil", "engine-qty", "choose", "carry", "breakin", "stall", "winter") for x in ans if x["id"] == i)
     page = f"""<link rel="stylesheet" href="/assets/kiber/kiber.css?v={ver}">
@@ -94,7 +101,7 @@ def build(site):
   <aside class="kb-pop"><h2>Чаще всего спрашивают</h2>{pop}</aside>
 </div>
 <p class="muted kb-note">Ответы готовые, из базы мастерской, статей сайта и руководств производителей. Они справочные: перед ремонтом и покупкой деталей сверьтесь с руководством своего мотора. Вопросы, на которые ответа нет, попадают в статистику без имени и контактов, чтобы мы дополнили базу.</p>
-<div class="kb-all"><h2 class="kb-t">Все ответы</h2>{lists}</div>
+<div class="kb-all"><h2 class="kb-t">Все ответы</h2>{nav}{lists}</div>
 <script>window.KIBER_V="{ver}"</script><script src="/assets/kiber/engine.js?v={ver}" defer></script><script src="/assets/kiber/kiber.js?v={ver}" defer></script>"""
     ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": " ".join([x["s"]] + ([x["w"]] if x["w"] else []) + x["l"])}} for x in ans]}
     return page, ld, len(ans), len(pg)
