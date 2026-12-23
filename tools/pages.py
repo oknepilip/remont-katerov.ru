@@ -1355,7 +1355,7 @@ page("/magazin/komplekty-to.html", "Комплекты для ТО лодочн�
 sys.path.insert(0, "tools/rashodniki"); import extra_brands; extra_brands.main()   # марки, которых нет в базе sqlite (Mercury Diesel QSD)
 RASH = json.load(open("assets/rashodniki/index.json", encoding="utf-8"))
 RASH_V = hashlib.md5(open("assets/rashodniki/index.json", "rb").read() + open("assets/rashodniki/shop.js", "rb").read()).hexdigest()[:8]
-RASH_ORDER = ["Suzuki", "Yamaha", "Mercury", "Tohatsu", "Honda", "Parsun", "Volvo Penta", "MerCruiser", "Yanmar"]
+RASH_ORDER = ["Suzuki", "Yamaha", "Mercury", "Mercury Diesel", "Tohatsu", "Honda", "Parsun", "Volvo Penta", "MerCruiser", "Yanmar"]
 RASH["brands"].sort(key=lambda b: (RASH_ORDER.index(b["b"]) if b["b"] in RASH_ORDER else 99, b["b"]))
 RASH_TOTAL = sum(b["k"] for b in RASH["brands"])
 RASH_MODELS = sum(b["n"] for b in RASH["brands"])
