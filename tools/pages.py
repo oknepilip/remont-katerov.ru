@@ -104,7 +104,7 @@ PHOTO = {"/service-diagnostika.html": ("diag", "Замер компрессии 
 CALL = f"""<section class="call" id="kontakty">
 <img src="/images/v3/night.webp" alt="" loading="lazy" width="1600" height="900">
 <div class="wrap call-in"><div class="call-b">
-  <h2 class="h-xl">Расскажите, что с&nbsp;лодкой</h2>
+  <h2 class="h-xl">Расскажите, что с&nbsp;судном</h2>
   <p>Напишите тип судна, марку мотора и что случилось. Фото и видео можно прикрепить прямо в чате.</p>
   <a class="call-phone" href="tel:{PHONE}">{PHONE_TXT}</a>
   <!--form-->
