@@ -128,7 +128,7 @@ def build(g):
 </div></section>
 <section class="soft" id="faq"><div class="sec wrap qa">
   <div class="qa-l"><h2 class="h-l">Что обычно спрашивают</h2><div class="acc">{faq}</div></div>
-  <div class="qa-r"><h2 class="h-l">Отзывы клиентов</h2>{qs}<p class="rv-sum">Рейтинг 4,3 на Яндекс Карты, 8 оценок. <a href="{R["url"]}" target="_blank" rel="noopener">Все отзывы и оставить свой</a></p></div>
+  <div class="qa-r"><h2 class="h-l">Отзывы клиентов</h2>{qs}<p class="rv-sum">Отзывы наших клиентов на Яндекс Картах. <a href="{R["url"]}" target="_blank" rel="noopener">Все отзывы и оставить свой</a></p></div>
 </div></section>
 <section class="sec wrap about" id="about">
   <img src="/images/v3/mayak.webp" alt="Корабль у красного маяка" width="1280" height="852" loading="lazy">
