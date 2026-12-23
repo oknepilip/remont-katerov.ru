@@ -3,7 +3,7 @@
 import glob, hashlib, html, json, os, re
 e = html.escape
 OUT = "assets/kiber"
-CATS = ["Ремонт и поломки", "Обслуживание", "Выбор и установка", "Зима", "Документы", "Корпус и покраска", "Лодки ПВХ", "Мастерская"]
+CATS = ["Ремонт и поломки", "Обслуживание", "Отопление и Webasto", "Генераторы", "Кондиционеры", "Помпы и вода", "Брашпили и лебёдки", "Корпус и покраска", "Выбор и установка", "Зима", "Документы", "Лодки ПВХ", "Мастерская"]
 # вопросы со страниц сайта, на которые в базе уже есть свой ответ
 SKIP = ["Как часто нужно обслуживать", "Сколько стоит ТО?", "Что входит в консервацию", "Сколько стоит упаковка", "Сколько стоит ремонт лодочного", "Какое масло заливать в Yamaha",
         "Выезжаете ли вы на судно", "Что показывает масло", "Что делать сразу после подъёма", "Как понять, что виноват не аккумулятор", "Когда пора менять аноды", "Можно ли варить алюминиевый",
@@ -91,8 +91,8 @@ def codes_html(c):
     for b in c["sig"]:
         cs, ss = c["codes"].get(b, []), c["sig"][b]
         o += f'<details><summary><h3>{e(b)}: {"коды ошибок и сигналы" if cs else "сигналы"}</h3></summary><p>{e(c["how"][b])}</p>'
-        if cs: o += '<div class="kb-tb"><table><thead><tr><th>Код</th><th>Что значит</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(x["c"])}</td><td>{e(x["t"])}<small>{e(x["m"])}</small></td></tr>' for x in cs) + "</tbody></table></div>"
-        o += '<div class="kb-tb"><table><thead><tr><th>Сигнал</th><th>Что значит</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(x["q"])}</td><td>{e(x["t"])}. {e(x["d"])}</td></tr>' for x in ss) + "</tbody></table></div>"
+        if cs: o += '<div class="kb-tb"><table><thead><tr><th>Код</th><th>Что значит</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(x["c"])}</td><td>{e(x["t"])}{f'<small>{e(x["m"])}</small>' if x["m"] else ""}</td></tr>' for x in cs) + "</tbody></table></div>"
+        o += '<div class="kb-tb"><table><thead><tr><th>Сигнал</th><th>Что значит</th></tr></thead><tbody>' + "".join(f'<tr><td>{e(x["q"])}</td><td>{e((x["t"] + ". " + x["d"]).strip())}</td></tr>' for x in ss) + "</tbody></table></div>"
         src = dict.fromkeys(z for x in cs + ss for z in x["s"].split())
         o += '<p class="kb-src">Источник: ' + "; ".join(e(c["src"][z]) for z in src) + ".</p></details>"
     return o + "</section>"
@@ -118,19 +118,19 @@ def build(site):
     ans = [x for x in qa if x["st"] != "gap"]
     def item(x):
         u = x["u"].replace(site, "")
-        src = "".join(f' <a href="{e(l)}" target="_blank" rel="noopener">{e(t)}</a>;' for t, l in x["src"]).rstrip(";")
+        src = "".join(f' <a href="{e(l)}" target="_blank" rel="noopener">{e(t)}</a>;' if l else f" {e(t)};" for t, l in x["src"]).rstrip(";")
         return (f'<details id="{x["id"]}"><summary><h3>{e(x["q"])}</h3></summary><p>{e(x["s"])}</p>' + (f'<p class="kb-bad">{e(x["w"])}</p>' if x["w"] else "")
                 + ("<ul>" + "".join(f"<li>{e(l)}</li>" for l in x["l"]) + "</ul>" if x["l"] else "") + (f'<p><b>К мастеру, если:</b> {e(x["m"][0].lower() + x["m"][1:])}</p>' if x["m"] else "")
                 + (f'<p><a href="{e(u)}">Подробнее: {e(x["ut"])}</a></p>' if u else "") + (f'<p class="kb-src">Источник:{src}</p>' if src else "") + "</details>")
     nav = '<div class="kb-nav" role="group" aria-label="Разделы ответов"><a href="#kody">Коды ошибок</a>' + "".join(f'<a href="#r{i}">{e(c)}</a>' for i, c in enumerate(CATS)) + "</div>"
     lists = codes_html(codes) + "".join(f'<section id="r{CATS.index(c)}"><h2>{e(c)}</h2>' + "".join(item(x) for x in sorted((y for y in ans if y["cat"] == c), key=lambda y: -(y["n"] or 0))) + "</section>" for c in CATS)
     assert not {x["cat"] for x in ans} - set(CATS)
-    pop = "".join(f'<button type="button" data-id="{x["id"]}">{e(x["q"])}</button>' for i in ("oil", "gear-oil", "engine-qty", "choose", "carry", "breakin", "stall", "winter") for x in ans if x["id"] == i)
+    pop = "".join(f'<button type="button" data-id="{x["id"]}">{e(x["q"])}</button>' for i in ("oil", "gear-oil", "engine-qty", "choose", "carry", "breakin", "stall", "winter", "wb-start", "gen-start") for x in ans if x["id"] == i)
     page = f"""<link rel="stylesheet" href="/assets/kiber/kiber.css?v={ver}">
 <div class="kb" id="chat">
   <section class="kb-app" aria-label="Кибермеханик">
     <div class="kb-bar"><button type="button" id="kBack" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>Назад</button><span id="kName">Кибермеханик</span><button type="button" id="kMot" data-v="motor">Указать мотор</button></div>
-    <div id="kScr" class="kb-scr"><div class="kb-hi"><h2 tabindex="-1">Что с&nbsp;мотором?</h2><img src="/assets/kiber/meh-orange.webp" width="60" height="60" alt=""></div><div class="kb-st"><button type="button" data-t="start"><span><b>Не заводится</b><small>Стартер молчит или крутит впустую</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="stall"><span><b>Глохнет</b><small>На холостых, под газом, на ходу</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="heat"><span><b>Греется</b><small>Нет струйки воды</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="other"><span><b>Другая поломка</b><small>Троит, нет тяги, трим, зарядка, редуктор</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-v="codes"><span><b>Код ошибки или сигнал</b><small>Мигает лампа, пищит, код на экране</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button></div><div class="kb-2"><button type="button" class="kb-b" data-v="parts">Нужна деталь</button><button type="button" class="kb-b" data-v="service">ТО по моточасам</button></div></div>
+    <div id="kScr" class="kb-scr"><div class="kb-hi"><h2 tabindex="-1">Что случилось?</h2><img src="/assets/kiber/meh-orange.webp" width="60" height="60" alt=""></div><div class="kb-st"><button type="button" data-t="start"><span><b>Мотор не заводится</b><small>Стартер молчит или крутит впустую</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="stall"><span><b>Мотор глохнет</b><small>На холостых, под газом, на ходу</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="heat"><span><b>Мотор греется</b><small>Нет струйки воды</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="other"><span><b>Другая поломка мотора</b><small>Троит, нет тяги, трим, зарядка, редуктор</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-t="sys"><span><b>Другая система на судне</b><small>Webasto, генератор, кондиционер, помпы, брашпиль, корпус</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" data-v="codes"><span><b>Код ошибки или сигнал</b><small>Мигает лампа, пищит, код на экране</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button></div><div class="kb-2"><button type="button" class="kb-b" data-v="parts">Нужна деталь</button><button type="button" class="kb-b" data-v="service">ТО по моточасам</button></div></div>
     <div class="kb-dock"><form id="kForm"><div id="kSug" hidden></div><input id="kQ" autocomplete="off" maxlength="300" enterkeyhint="search" placeholder="Или своими словами" aria-label="Ваш вопрос"><button aria-label="Спросить"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form><button type="button" id="kFast" class="kb-l" data-v="hand">Сразу написать механику</button></div>
   </section>
   <dialog id="kPic"><img id="kPi" alt=""><form method="dialog"><span id="kPt"></span><button class="kb-b">Закрыть</button></form></dialog>

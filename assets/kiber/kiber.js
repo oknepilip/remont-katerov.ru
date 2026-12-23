@@ -48,6 +48,7 @@
   function h(t) { return '<h2 tabindex="-1">' + E(t) + '</h2>'; }
   function trail(s) { return s.path && s.path.length ? '<p class="kb-tr">' + s.path.map(E).join(' → ') + '</p>' : s.asked ? '<p class="kb-tr">Вы спросили: «' + E(s.asked) + '»</p>' : ''; }
   function opt(t, d) { return '<button type="button" class="kb-o" ' + d + '>' + E(t) + '</button>'; }
+  function fx(e) { return e.ch || e.cat === 'Ремонт и поломки'; } // ответ — список проверок
   function qbtn(x) { return opt(x.q, 'data-id="' + E(x.id) + '"'); }
   function bad(w) { return w ? '<p class="kb-bad">' + E(w) + '</p>' : ''; }
   function checks(l, id) {
@@ -58,23 +59,23 @@
 
   var VIEW = {
     start: function () { return START; },
-    step: function (s) { var n = TREE[s.id]; return trail(s) + h(n.q) + bad(n.w) + '<div class="kb-os">' + n.o.map(function (o) { return opt(o[0], 'data-t="' + o[1] + '"'); }).join('') + '</div><button type="button" class="kb-l" data-v="hand">Не могу определить</button>'; },
+    step: function (s) { var n = TREE[s.id]; return trail(s) + h(n.q) + bad(n.w) + '<div class="kb-os">' + n.o.map(function (o) { return o[2] ? '<button type="button" class="kb-o" data-t="' + o[1] + '" data-l="' + E(o[0]) + '">' + E(o[0]) + '<small>' + E(o[2]) + '</small></button>' : opt(o[0], 'data-t="' + o[1] + '"'); }).join('') + '</div><button type="button" class="kb-l" data-v="hand">Не могу определить</button>'; },
     tree: function (s) { var n = TREE[s.id]; return trail(s) + h(n.a[0]) + bad(n.w) + checks(n.a[1], s.id) + yesno(true); },
     qa: function (s) {
-      var e = byId(s.id), fix = e.cat === 'Ремонт и поломки' && e.l && e.l.length, b = trail(s) + h(e.q) + bad(e.w) + '<p class="kb-s">' + T(e.s) + '</p>';
+      var e = byId(s.id), fix = fx(e) && e.l && e.l.length, b = trail(s) + h(e.q) + bad(e.w) + '<p class="kb-s">' + T(e.s) + '</p>';
       if (e.l && e.l.length) b += fix ? checks(e.l, '#' + e.id) : '<ul>' + e.l.map(function (x) { return '<li>' + T(x) + '</li>'; }).join('') + '</ul>';
       if (e.m) b += '<p><b>К мастеру, если:</b> ' + E(e.m.charAt(0).toLowerCase() + e.m.slice(1)) + '</p>';
-      if (/codes$/.test(e.id)) b += '<button type="button" class="kb-b kb-go kb-w" data-v="codes">Расшифровать код</button>';
+      if (e.cb) b += '<button type="button" class="kb-b kb-go kb-w" data-t="!codes:' + E(e.cb) + '">Расшифровать код</button>'; else if (/codes$/.test(e.id)) b += '<button type="button" class="kb-b kb-go kb-w" data-v="codes">Расшифровать код</button>';
       b += yesno(fix);
       if (e.u) b += '<p class="kb-more"><a href="' + E(e.u) + '">Подробнее: ' + E(e.ut) + '</a></p>';
-      if (e.src) b += '<p class="kb-n">Источник: ' + e.src.map(function (x) { return '<a target="_blank" rel="noopener" href="' + E(x[1]) + '">' + E(x[0]) + '</a>'; }).join('; ') + '</p>';
+      if (e.src) b += '<p class="kb-n">Источник: ' + e.src.map(function (x) { return x[1] ? '<a target="_blank" rel="noopener" href="' + E(x[1]) + '">' + E(x[0]) + '</a>' : E(x[0]); }).join('; ') + '</p>';
       if (s.more && s.more.length) b += '<h3>Похожие вопросы</h3><div class="kb-os">' + s.more.map(byId).map(qbtn).join('') + '</div>';
       return b;
     },
-    ok: function (s) { return h(s.fix ? 'Отлично, что получилось' : 'Рады, что помогло') + '<p>' + (s.fix ? 'Если неисправность вернётся, откройте кибермеханика снова' + (motor ? ': ваш мотор он запомнил.' : '.') : 'Появится ещё вопрос — спрашивайте.') + '</p><button type="button" class="kb-b" data-v="start">Задать другой вопрос</button>'; },
+    ok: function (s) { return h(s.fix ? 'Отлично, что получилось' : 'Рады, что помогло') + '<p>' + (s.fix ? 'Если неисправность вернётся, откройте кибермеханика снова' + (motor && !s.sys ? ': ваш мотор он запомнил.' : '.') : 'Появится ещё вопрос — спрашивайте.') + '</p><button type="button" class="kb-b" data-v="start">Задать другой вопрос</button>'; },
     ask: function (s) {
       return (s.hi ? '' : trail(s)) + h(s.hi ? 'Здравствуйте! О чём вопрос?' : s.gap ? 'На этот вопрос ответа пока нет' : 'Уточните, пожалуйста, о чём вопрос') + '<div class="kb-os">' + (s.near || []).map(byId).map(qbtn).join('') +
-        ((s.near || []).length > 1 ? '' : opt('Мотор не заводится', 'data-t="start"') + opt('Мотор глохнет', 'data-t="stall"') + opt('Мотор греется', 'data-t="heat"') + opt('Нужна деталь', 'data-v="parts"')) + '</div>' +
+        ((s.near || []).length > 1 ? '' : opt('Мотор не заводится', 'data-t="start"') + opt('Мотор глохнет', 'data-t="stall"') + opt('Мотор греется', 'data-t="heat"') + opt('Другая система на судне', 'data-t="sys"') + opt('Нужна деталь', 'data-v="parts"')) + '</div>' +
         (s.hi ? '' : '<p>Ничего не подходит? Механик ответит сам, ваш вопрос мы ему передадим.</p><button type="button" class="kb-b kb-go kb-w" data-v="hand">Написать механику</button>');
     },
     spec: function (s) {
@@ -92,14 +93,15 @@
     nomodel: function (s) { return trail(s) + h('Такой модели ' + s.b + ' нет в базе') + '<p>Пришлите фото таблички с серийным номером, механик подберёт детали.</p><button type="button" class="kb-b kb-go kb-w" data-v="hand">Написать механику</button><button type="button" class="kb-l" data-v="motor">Изменить мотор</button>'; },
     codes: function (s) {
       var l = CODES.codes[s.b] || [], g = CODES.sig[s.b] || [];
-      return h('Код ошибки или сигнал') + '<div class="kb-br" role="group" aria-label="Марка">' + Object.keys(CODES.sig).map(function (b) { return '<button type="button" class="kb-b" data-cb="' + E(b) + '" aria-pressed="' + (s.b === b) + '">' + E(b) + '</button>'; }).join('') + '</div>' + (!s.b ? '<p class="kb-n">Выберите марку. Для других моторов напишите механику: код и что происходит.</p>' :
+      var br = function (eq) { return '<div class="kb-br" role="group" aria-label="' + (eq ? 'Отопление, генераторы, кондиционеры' : 'Моторы') + '">' + Object.keys(CODES.sig).filter(function (b) { return !!CODES.eq[b] === eq; }).map(function (b) { return '<button type="button" class="kb-b" data-cb="' + E(b) + '" aria-pressed="' + (s.b === b) + '">' + E(b) + '</button>'; }).join('') + '</div>'; };
+      return h('Код ошибки или сигнал') + (CODES.eq[s.b] ? br(true) : '<p class="kb-f">Моторы</p>' + br(false) + '<p class="kb-f">Отопление, генераторы, кондиционеры</p>' + br(true)) + (!s.b ? '<p class="kb-n">Выберите марку. Нет вашей — напишите механику: марка, код и что происходит.</p>' :
         '<p class="kb-n">' + E(CODES.how[s.b]) + '</p>' + (l.length ? '<label class="kb-f" for="kCd">Код</label><div class="kb-in"><input id="kCd" autocomplete="off" maxlength="24" value="' + E(s.c || '') + '" placeholder="Например, ' + E(CODES.ex[s.b]) + '"><button type="button" class="kb-b kb-go" data-v="code">Показать</button></div><p id="kCe" class="kb-bad" role="alert" hidden></p>' : '') +
         '<h3>' + (l.length ? 'Или выберите сигнал' : 'Какой сигнал?') + '</h3><div class="kb-os">' + g.map(function (x, i) { return opt(x.q, 'data-sg="' + i + '"'); }).join('') + '</div>');
     },
     code: function (s) {
       return '<p class="kb-tr">' + E(s.b + (s.c ? ', код ' + s.c : '')) + '</p>' + s.x.map(function (x, n) {
         var l = [].concat.apply([], x.f.split('+').map(function (k) { return CODES.fix[k]; }));
-        return '<div class="kb-cd">' + (n ? '<h3>' + E(x.t) + '</h3>' : h(x.t)) + (x.m ? '<p class="kb-n">Моторы: ' + E(x.m) + '</p>' : '') + (x.d ? '<p>' + T(x.d) + '</p>' : '') + (/hot|oil/.test(x.f) ? bad('Не ходите дальше с этим сигналом: мотор может заклинить.') : '') + (l.length ? checks(l, s.b + x.t) : '') + '<p class="kb-n">Источник: ' + x.s.split(' ').map(function (k) { return E(CODES.src[k]); }).join('; ') + '</p></div>';
+        return '<div class="kb-cd">' + (n ? '<h3>' + E(x.t) + '</h3>' : h(x.t)) + (x.m ? '<p class="kb-n">' + (CODES.eq[s.b] ? 'Модели: ' : 'Моторы: ') + E(x.m) + '</p>' : '') + (x.d ? '<p>' + T(x.d) + '</p>' : '') + (/hot|oil/.test(x.f) ? bad('Не ходите дальше с этим сигналом: мотор может заклинить.') : '') + (l.length ? checks(l, s.b + x.t) : '') + '<p class="kb-n">Источник: ' + x.s.split(' ').map(function (k) { return E(CODES.src[k]); }).join('; ') + '</p></div>';
       }).join('') + (s.c ? '<p>Код показывает, где искать. Причину подтверждают замерами.</p>' : '') + yesno(s.x.some(function (x) { return x.f !== 'ok'; }));
     },
     service: function (s) {
@@ -145,25 +147,25 @@
   // ── Что показать
   function byId(i) { return QA.filter(function (x) { return x.id === i; })[0]; }
   function step(k, label, asked) {
-    if (k === '!codes') return codes();
-    var s = S(), n = TREE[k], path = n && n.k ? [n.k] : (s.path || []).concat(label ? [label] : []);
+    if (k.indexOf('!codes') === 0) return codes(k.slice(7));
+    var s = S(), n = TREE[k], sy = n && n.k ? n.sys || '' : s.sys || '', path = n && n.k ? [n.k] : (s.path || []).concat(label ? [label] : []);
     if (n && n.k) done = {};
     goal('kiber_step', { step: k });
-    if (k.charAt(0) === '#') return go({ v: 'qa', id: k.slice(1), path: path });
-    go({ v: n.q ? 'step' : 'tree', id: k, path: path, asked: asked });
+    if (k.charAt(0) === '#') return go({ v: 'qa', id: k.slice(1), path: path, sys: sy });
+    go({ v: n.q ? 'step' : 'tree', id: k, path: path, asked: asked, sys: sy });
   }
   function answer(e, asked, more) {
     if (e.st === 'gap') { stat(e.q); goal('kiber_unknown'); return go({ v: 'ask', gap: true, asked: asked || e.q, near: [] }); }
     if (e.go) return step(e.go, '', asked);
-    done = {}; goal('kiber_answer', { id: e.id }); go({ v: 'qa', id: e.id, asked: asked, more: more });
+    done = {}; goal('kiber_answer', { id: e.id }); go({ v: 'qa', id: e.id, asked: asked, more: more, sys: (Kiber.SYS.filter(function (x) { return x[0] === e.cat; })[0] ? e.cat : '') });
   }
   function letter() {
     var s = S(), l = [], c = Object.keys(done).map(function (k) { return done[k]; });
-    l.push('Здравствуйте!'); l.push('Мотор: ' + (mname() || ''));
+    l.push('Здравствуйте!'); l.push(s.sys ? s.sys + ', марка и модель: ' : 'Мотор: ' + (mname() || ''));
     if (s.v === 'parts') { var r = s.hits[s.i || 0]; l[1] = 'Мотор: ' + r[0] + ' ' + r[1]; l.push(s.kind && r[2][s.kind] ? 'Нужна деталь: ' + NAME[s.kind].toLowerCase() + ', ' + r[2][s.kind].join(', ') + '.' : 'Нужны детали: ' + Object.keys(r[2]).map(function (k) { return NAME[k].toLowerCase() + ' ' + r[2][k].join(', '); }).join('; ') + '.'); l.push('Подскажите цену и срок.'); return l.join('\n'); }
     if (s.v === 'service') { l[1] = 'Мотор: ' + s.b + ' ' + s.mm + ', ' + s.n + ' мч' + (s.l ? ', последнее ТО на ' + s.l + ' мч' : ''); l.push('Хочу записаться на ТО. Подскажите цену и время.'); return l.join('\n'); }
-    if (s.v === 'code') { l[1] = 'Мотор: ' + (motor && motor.b === s.b ? mname() : s.b); l.push(s.c ? 'Код ошибки: ' + s.c + ', ' + s.x.map(function (x) { return x.t.charAt(0).toLowerCase() + x.t.slice(1); }).join(' / ') + '.' : 'Сигнал: ' + s.x[0].q.charAt(0).toLowerCase() + s.x[0].q.slice(1) + '.'); }
-    else if (s.v === 'codes') { l[1] = 'Мотор: ' + (motor ? mname() : s.b || ''); l.push('Код или сигнал: ' + (s.c || '')); }
+    if (s.v === 'code') { l[1] = CODES.eq[s.b] ? 'Оборудование: ' + s.b + ', модель: ' : 'Мотор: ' + (motor && motor.b === s.b ? mname() : s.b); l.push(s.c ? 'Код ошибки: ' + s.c + ', ' + s.x.map(function (x) { return x.t.charAt(0).toLowerCase() + x.t.slice(1); }).join(' / ') + '.' : 'Сигнал: ' + s.x[0].q.charAt(0).toLowerCase() + s.x[0].q.slice(1) + '.'); }
+    else if (s.v === 'codes') { l[1] = CODES.eq[s.b] ? 'Оборудование: ' + s.b + ', модель: ' : 'Мотор: ' + (motor ? mname() : s.b || ''); l.push('Код или сигнал: ' + (s.c || '')); }
     else if (s.path && s.path.length) l.push('Что случилось: ' + s.path.map(function (x, i) { return x.charAt(0).toLowerCase() + x.slice(1); }).join(', ') + '.');
     else if (s.asked) l.push('Вопрос: ' + s.asked);
     else if (s.v === 'qa') l.push('Вопрос: ' + byId(s.id).q);
@@ -189,10 +191,12 @@
   function codes(b, asked) { goal('kiber_codes', { b: b || '' }); go({ v: 'codes', b: b || (motor && CODES.sig[motor.b] ? motor.b : ''), asked: asked }); }
   function CN(s) { return String(s).toUpperCase().replace(/[–—_.,/]/g, '-').replace(/[^A-Z0-9-]/g, '').replace(/^-+|-+$/g, ''); }
   function code(b, c, asked) { // ищет код; '' — если такого нет
+    if (CODES.eq[b]) c = String(c).toUpperCase().replace(/Ф/g, 'F').replace(/А/g, 'A').replace(/Е/g, 'E');
     var l = CODES.codes[b] || [], n = CN(c), num = n.replace(/\D/g, '');
     var x = l.filter(function (r) { return CN(r.c) === n; });
     if (!x.length && b === 'Suzuki' && /^\d\d$/.test(num)) x = l.filter(function (r) { return r.c.replace('-', '') === num; });
     if (!x.length && b === 'Volvo Penta') { var k = (n.match(/(PSID|PPID|SID|PID)-?(\d+)/) || []), q = k[2] || n; x = l.filter(function (r) { var z = r.c.split(' '); return z[1] === q && (!k[1] || z[0] === k[1]); }); }
+    if (!x.length && CODES.eq[b]) { var P = /^([A-Z]*)-?0*(\d+)$/, z = n.match(P); if (z) x = l.filter(function (r) { var w = r.c.match(P); return w && +w[2] === +z[2] && (!z[1] || w[1] === z[1]); }); }
     if (!x.length) return false;
     done = {}; goal('kiber_code', { b: b, c: n }); go({ v: 'code', b: b, c: x[0].c, x: x, asked: asked }); return true;
   }
@@ -219,6 +223,8 @@
     q = q.trim(); if (!q) return; $('kSug').hidden = true;
     if (/^(привет|здрав|добр(ый|ое|ого)|хай|hello|hi|спасибо)[\s!.,а-яё]{0,14}$/i.test(q)) return go({ v: 'ask', hi: true, near: [] });
     ready.then(function () {
+      var sy = Kiber.sys(q), eq = Kiber.equip(q);
+      if (sy || eq) return system(q, sy, eq);
       var cb = Kiber.brand(q), cq = q.toLowerCase(), cd = (cq.match(/(?:^|[^\d])(\d{1,2}\s?[-–]\s?\d)(?!\d)/) || cq.match(/(p?s?id\s*\d+)/) || (/код|ошибк|мига|вспыш/.test(cq) ? cq.replace(/[a-zа-я]{1,4}-?\d{2,3}[a-z]*/g, ' ').match(/(?:^|\s)(\d{1,2})(?=\s|$)/) : null) || [])[1];
       cb = cb && CODES.sig[cb] ? cb : !cb && motor && CODES.sig[motor.b] ? motor.b : '';
       if (cd && cb && code(cb, cd.replace(/\s/g, ''), q)) return;
@@ -239,12 +245,22 @@
         if (!mm && kd && !how && low.split(/\s+/).length < 5) return showParts(motor ? motor.b : '', motor ? motor.m : '', kd[1], q);
       }
       var r = Kiber.search(IX, sick ? Kiber.clean(q) : q);
-      if (sick && !/генератор|электростанц/.test(low)) r = r.filter(function (x) { return !/генератор/i.test(x.e.q); }).sort(function (a, b) { var f = function (x) { return x.s + (x.e.cat === 'Ремонт и поломки' ? 0.12 : 0); }; return f(b) - f(a); });
-      if (/генератор|электростанц/.test(low)) { var ge = r.filter(function (x) { return /генератор/i.test(x.e.q); }); if (ge.length) r = ge; }
+      r = r.filter(function (x) { return !Kiber.SYS.some(function (y) { return y[0] === x.e.cat; }) && !/генератор/i.test(x.e.q); });
+      if (sick) r = r.sort(function (a, b) { var f = function (x) { return x.s + (x.e.cat === 'Ремонт и поломки' ? 0.12 : 0); }; return f(b) - f(a); });
       var good = r[0] && r[0].s >= (sick ? 0.36 : Kiber.OK);
       if (good) return answer(r[0].e, q, r.slice(1).filter(function (x) { return x.s > 0.45 && x.e.st !== 'gap' && x.e.cat === r[0].e.cat; }).slice(0, 2).map(function (x) { return x.e.id; }));
       stat(q); goal('kiber_unknown'); go({ v: 'ask', asked: q, near: r.filter(function (x) { return x.s > 0.35 && x.e.st !== 'gap'; }).slice(0, 3).map(function (x) { return x.e.id; }) });
     }).catch(function () { go({ v: 'fail', asked: q }); });
+  }
+  // отопитель, генератор, кондиционер, помпы, брашпиль: ищем только в своём разделе
+  function system(q, sy, eq) {
+    var ec = eq && Kiber.eqcode(q), cat = sy && sy[0]; goal('kiber_system', { s: cat || eq });
+    if (ec && code(eq, ec, q)) return;
+    if (eq && /код|ошибк/.test(q.toLowerCase()) && !/сброс|сбит|снять|как /.test(q.toLowerCase())) return codes(eq, q);
+    var r = sy ? Kiber.sysfind(IX, q, sy) : [], top = r[0];
+    if (top && top.s >= 0.4) return answer(top.e, q, r.slice(1).filter(function (x) { return x.s > 0.4 && x.e.cat === cat; }).slice(0, 2).map(function (x) { return x.e.id; }));
+    if (sy) { if (q.split(/\s+/).length > 2) stat(q); return step(sy[1], '', q); }
+    codes(eq, q);
   }
   function models() { // подсказки моделей под полем
     var s = S(), v = $('kMd'); if (!v || !s.b || s.b === '—' || s.b === 'Другая') return;
@@ -307,7 +323,7 @@
     var b = ev.target.closest('.kb button'); if (!b) { $('kSug').hidden = true; return; }
     var d = b.dataset;
     if (d.id) { $('kSug').hidden = true; $('kQ').value = ''; ready.then(function () { answer(byId(d.id)); }).catch(function () { go({ v: 'fail' }); }); }
-    else if (d.t) ready.then(function () { step(d.t, b.textContent); }).catch(function () { go({ v: 'fail' }); });
+    else if (d.t) ready.then(function () { step(d.t, d.l || b.textContent); }).catch(function () { go({ v: 'fail' }); });
     else if (d.v) act(d.v);
     else if (d.cb) { S().b = d.cb; S().c = ''; draw(); box.querySelector('[data-cb="' + d.cb + '"]').focus(); }
     else if (d.sg) { var cs = S(); done = {}; goal('kiber_signal', { b: cs.b }); go({ v: 'code', b: cs.b, x: [CODES.sig[cs.b][+d.sg]], asked: cs.asked }); }
@@ -316,7 +332,7 @@
     else if (d.md) { $('kMd').value = S().m = d.md; models(); }
     else if (d.copy) copy(d.copy).then(function (ok) { b.textContent = ok ? 'Скопировано' : 'Не вышло'; setTimeout(function () { b.textContent = 'Копировать'; }, 2000); });
     else if (d.y) {
-      var s = S(), fix = s.v === 'tree' || s.v === 'code' ? s.v === 'tree' || s.x[0].f !== 'ok' : byId(s.id).cat === 'Ремонт и поломки'; goal('kiber_helped', { id: s.id, ok: d.y });
+      var s = S(), fix = s.v === 'tree' || s.v === 'code' ? s.v === 'tree' || s.x[0].f !== 'ok' : fx(byId(s.id)); goal('kiber_helped', { id: s.id, ok: d.y });
       if (d.y === '1') return go({ v: 'ok', fix: fix });
       if (s.v === 'tree' && TREE[s.id].n) return step(TREE[s.id].n);
       act('hand');
