@@ -7,7 +7,7 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
   var B = document.getElementById('rB'), Q = document.getElementById('rQ'), M = document.getElementById('rM'),
     H = document.getElementById('rH'), R = document.getElementById('rRes');
   if (!B) return;
-  var data = [], src = [], cur = null, brand = '', picked = {}, rows = [];
+  var data = [], src = [], cur = null, brand = '', kitNo = {}, picked = {}, rows = [];
   var TYPES = [['oil', '机油滤清器'], ['fuel', '燃油滤清器'], ['fuel_element', '燃油滤芯'],
     ['separator', '分离滤清器'], ['separator_element', '分离器滤芯'], ['spark', '火花塞'],
     ['glow', '预热塞'], ['impeller', '水泵叶轮'], ['belt', '皮带'], ['thermostat', '节温器'], ['anode', '阳极']];
@@ -94,6 +94,7 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
       rows.push({ key: t[0], name: t[1], op: all ? '' : (OPS[op] || ''), need: !all && op === 'replace', rules: rs, parts: ps });
     });
     var kits = x.parts.filter(function (p) { return !p[10]; });
+    kitNo = {}; kits.forEach(function (p) { if (p[0] === CAT[0]) kitNo[p[1]] = 1; });   
     
     var noInt = all && !rows.some(function (r) { return r.rules.length; }), seen = {};
     rows.forEach(function (r) { r.parts.forEach(function (p) { seen[p[1]] = 1; }); });
@@ -132,7 +133,7 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
   }
   function partHtml(p) {
     var note = [p[3], p[4], p[5] ? '年份： ' + p[5] : '', p[6] ? '旧编号： ' + p[6] : '', p[7] ? '替代： ' + p[7] : ''].filter(Boolean).join('; ');
-    return '<span class="rs-num" title="' + esc(note) + '"><code>' + esc(p[1]) + '</code>' + (p[2] && p[2] !== brand ? ' <small>' + esc(p[2]) + '</small>' : '') + ' ' + srcLink(p[8], p[9]) +
+    return '<span class="rs-num" title="' + esc(note) + '"><code>' + esc(p[1]) + '</code>' + (p[2] && p[2] !== brand ? ' <small>' + esc(p[2]) + '</small>' : '') + (p[10] && kitNo[p[1]] ? ' <small class="rs-inkit">包含在保养套件中</small>' : '') + ' ' + srcLink(p[8], p[9]) +
       (p[11] ? ' <i class="rs-an" title="参照 ' + esc(p[11]) + '">≈</i>' : '') + '</span>';
   }
   function bare(q) { return q.replace(/ title="[^"]*"/g, ''); }   
@@ -155,7 +156,7 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
       head: all ? '耗材与保养周期' : '保养计划： ' + h + ' 运行小时', title: PT(title), sn: PT(e.sn), date: date,
       rows: list.map(function (r) {
         return [r.name, (r.op || '') + (r.rules.length ? '\n' + r.rules.map(function (x) { return (all ? (OPS[x[1]] || '') + ' ' : '') + interval(x); }).join('; ') : ''),
-          r.parts.length ? r.parts.map(function (p) { return p[1] + (p[2] ? ' ' + p[2] : '') + (p[11] ? ' ≈' : ''); }).join('\n') : '按序列号选配'];
+          r.parts.length ? r.parts.map(function (p) { return p[1] + (p[2] ? ' ' + p[2] : '') + (kitNo[p[1]] ? ' （包含在保养套件中）' : '') + (p[11] ? ' ≈' : ''); }).join('\n') : '按序列号选配'];
       }),
       kits: kits.map(function (p) { return PT(p[0]) + ' ' + p[1]; }),
       srcs: Object.keys(srcs).filter(function (i) { return src[i]; }).map(function (i) { return PT(src[i][0]); }),

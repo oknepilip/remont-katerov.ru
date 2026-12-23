@@ -6,7 +6,7 @@
   var B = document.getElementById('rB'), Q = document.getElementById('rQ'), M = document.getElementById('rM'),
     H = document.getElementById('rH'), R = document.getElementById('rRes');
   if (!B) return;
-  var data = [], src = [], cur = null, brand = '', picked = {}, rows = [];
+  var data = [], src = [], cur = null, brand = '', kitNo = {}, picked = {}, rows = [];
   var TYPES = [['oil', 'Масляный фильтр'], ['fuel', 'Топливный фильтр'], ['fuel_element', 'Вставка топливного фильтра'],
     ['separator', 'Фильтр-сепаратор'], ['separator_element', 'Вставка сепаратора'], ['spark', 'Свечи зажигания'],
     ['glow', 'Свечи накаливания'], ['impeller', 'Крыльчатка помпы'], ['belt', 'Ремень'], ['thermostat', 'Термостат'], ['anode', 'Аноды']];
@@ -93,6 +93,7 @@
       rows.push({ key: t[0], name: t[1], op: all ? '' : (OPS[op] || ''), need: !all && op === 'replace', rules: rs, parts: ps });
     });
     var kits = x.parts.filter(function (p) { return !p[10]; });
+    kitNo = {}; kits.forEach(function (p) { if (p[0] === CAT[0]) kitNo[p[1]] = 1; });   // номер целого комплекта у отдельного узла подписываем
     // Если у модели нет регламента, столбец с периодичностью не показываем.
     var noInt = all && !rows.some(function (r) { return r.rules.length; }), seen = {};
     rows.forEach(function (r) { r.parts.forEach(function (p) { seen[p[1]] = 1; }); });
@@ -131,7 +132,7 @@
   }
   function partHtml(p) {
     var note = [p[3], p[4], p[5] ? 'годы: ' + p[5] : '', p[6] ? 'прежние номера: ' + p[6] : '', p[7] ? 'заменяет: ' + p[7] : ''].filter(Boolean).join('; ');
-    return '<span class="rs-num" title="' + esc(note) + '"><code>' + esc(p[1]) + '</code>' + (p[2] && p[2] !== brand ? ' <small>' + esc(p[2]) + '</small>' : '') + ' ' + srcLink(p[8], p[9]) +
+    return '<span class="rs-num" title="' + esc(note) + '"><code>' + esc(p[1]) + '</code>' + (p[2] && p[2] !== brand ? ' <small>' + esc(p[2]) + '</small>' : '') + (p[10] && kitNo[p[1]] ? ' <small class="rs-inkit">в комплекте ТО</small>' : '') + ' ' + srcLink(p[8], p[9]) +
       (p[11] ? ' <i class="rs-an" title="по аналогии с ' + esc(p[11]) + '">≈</i>' : '') + '</span>';
   }
   function bare(q) { return q.replace(/ title="[^"]*"/g, ''); }   // одинаковые на вид строки показываем один раз
@@ -154,7 +155,7 @@
       head: all ? 'Расходники и периодичность обслуживания' : 'План ТО на ' + h + ' моточасов', title: title, sn: e.sn, date: date,
       rows: list.map(function (r) {
         return [r.name, (r.op || '') + (r.rules.length ? '\n' + r.rules.map(function (x) { return (all ? (OPS[x[1]] || '') + ' ' : '') + interval(x); }).join('; ') : ''),
-          r.parts.length ? r.parts.map(function (p) { return p[1] + (p[2] ? ' ' + p[2] : '') + (p[11] ? ' ≈' : ''); }).join('\n') : 'подобрать по с/н'];
+          r.parts.length ? r.parts.map(function (p) { return p[1] + (p[2] ? ' ' + p[2] : '') + (kitNo[p[1]] ? ' (в комплекте ТО)' : '') + (p[11] ? ' ≈' : ''); }).join('\n') : 'подобрать по с/н'];
       }),
       kits: kits.map(function (p) { return p[0] + ' ' + p[1]; }),
       srcs: Object.keys(srcs).filter(function (i) { return src[i]; }).map(function (i) { return src[i][0]; }),
