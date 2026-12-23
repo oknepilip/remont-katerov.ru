@@ -71,7 +71,7 @@ def build(g):
     paint = BY["gruntovka-i-pokraska-alyuminiya"]
     faq = "".join(f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(H["faq"]))
     R = json.load(open("tools/reviews.json", encoding="utf-8"))
-    qs = "".join(f'<figure class="q"><blockquote>{e(x["text"])}</blockquote><figcaption><b>{e(x["name"])}</b> · Яндекс Карты</figcaption></figure>' for x in R["items"][::-1][:0] or R["items"])
+    qs = "".join(f'<figure class="rv-card"><div class="rv-stars">★★★★★</div><blockquote>{e(x["text"])}</blockquote><figcaption><b>{e(x["name"])}</b> · Яндекс Карты</figcaption></figure>' for x in R["items"][::-1][:0] or R["items"])
     st = [("До покраски", "Голый алюминий в пятнах", "Катер до покраски, голый металл в пятнах"), ("Грунт", "Лишнее закрыли, борт загрунтовали", "Борт в сером грунте, остальное закрыто бумагой"),
           ("Цвет", "Покрасили борт в ангаре", "Борт окрашен в синий, катер в ангаре"), ("Готово", "Катер снова на прицепе", "Готовый катер на прицепе")]
     body = f'''<main id="main">

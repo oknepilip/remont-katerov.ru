@@ -488,3 +488,8 @@ main tr:has(td)>th{border-bottom-color:var(--line)!important}
 @media(max-width:600px){.price-tbl td:last-child{min-width:128px;hyphens:none!important;-webkit-hyphens:none!important}}
 @media(max-width:760px){table.docs,table.docs td{overflow-wrap:anywhere;word-break:normal}table.docs button{white-space:normal}table.docs{width:100%}}
 @media(max-width:900px){html{scroll-padding-top:76px}}
+.rv-card{background:var(--soft);border-top:3px solid var(--orange);padding:22px 24px;display:flex;flex-direction:column;margin:0}
+.rv-stars{color:var(--orange);letter-spacing:3px;font-size:15px;line-height:1}
+.rv-card blockquote{margin:12px 0 14px;font-size:17px;line-height:1.6;color:var(--ink)}
+.rv-card figcaption{margin-top:auto;font-size:14px;color:var(--mid)}
+.rv-card figcaption b{color:var(--ink);font-weight:500}
