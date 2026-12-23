@@ -496,6 +496,6 @@ main tr:has(td)>th{border-bottom-color:var(--line)!important}
 .tl section{grid-row:auto;grid-template:none/56px minmax(0,1fr);gap:0 18px;align-items:center;padding:26px 0 34px;border-top:1px solid var(--line)}
 .tl img,.tl svg{width:56px;height:56px;margin:0}
 .text .tl h2{font-size:28px;margin:0}
-.text .tl p{grid-column:1/3;margin:18px 0 0}.text .tl .tl-n{margin:10px 0 20px}
+.text .tl p{grid-column:1/3;margin:18px 0 0}.text .tl h2+p{margin-top:14px}.text .tl .tl-n{margin:10px 0 20px}
 .tl .btn{grid-column:1/3;justify-self:stretch}
 }
