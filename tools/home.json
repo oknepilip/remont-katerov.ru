@@ -129,6 +129,14 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
+       "name": "Пошив тентов и чехлов для катеров и яхт",
+       "url": "https://remontkaterov.ru/poshiv-tentov-i-chehlov/"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
        "name": "Подбор персонала на суда",
        "url": "https://remontkaterov.ru/podbor-personala/"
       }
