@@ -21538,5 +21538,13 @@
 "Что нужно сшить и где стоит судно": [
 "What you need sewn and where the boat is",
 "需要制作什么、船在哪里"
+],
+"Лаборатория CAN": [
+"CAN Lab",
+"CAN 实验室"
+],
+"Диагностика мотора по шине CAN на телефоне": [
+"Engine diagnostics over the CAN bus, on your phone",
+"在手机上通过 CAN 总线诊断发动机"
 ]
 }

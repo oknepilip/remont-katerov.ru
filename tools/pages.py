@@ -1394,6 +1394,67 @@ body = f"""{nav}
 </article>"""
 page("/magazin/komplekty-to.html", "Комплекты для ТО лодочных моторов Suzuki, Yamaha, Mercury, Volvo Penta — СПб", "Комплекты для ТО лодочных моторов на 100 часов: масло, фильтры, крыльчатка, свечи, аноды. Подбор по серийному номеру, ТО под ключ в Санкт-Петербурге.", body, [cl], priority="0.6")
 
+CANLAB_TEMPLATE = r"""
+<article class="text wide">
+  <h1>Лаборатория <em>CAN</em></h1>
+  <p class="lead">Наша программа для диагностики: читает данные мотора напрямую с шины CAN — обороты, температуры, давления, напряжение и ошибки — на телефоне, планшете или компьютере. Блок мотора только читается, в него ничего не пишется.</p>
+<style>
+.cl-head{display:flex;gap:30px;align-items:flex-start;margin:30px 0 10px}
+.cl-icon{flex:0 0 auto;width:112px;height:112px;border-radius:24px;box-shadow:0 12px 32px rgba(10,20,44,.18)}
+.cl-head>div{flex:1;min-width:0}
+.cl-btn{display:inline-flex;flex-direction:column;align-items:flex-start;min-height:54px;padding:12px 30px;margin:16px 0 8px;background:var(--orange);color:#fff;font:600 19px/1.15 var(--sans);text-decoration:none}
+.cl-btn:hover{background:var(--orange-d)}
+.cl-btn span{font-weight:400;font-size:14px;opacity:.9;margin-top:4px}
+.cl-need{list-style:none;padding:0;margin:20px 0 10px}
+.cl-need li{padding:14px 0;border-top:1px solid var(--line)}
+.cl-need li:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:640px){.cl-head{flex-direction:column;gap:18px}.cl-icon{width:96px;height:96px}.cl-btn{display:flex}}
+</style>
+  <div class="cl-head">
+    <img class="cl-icon" src="/boty/canlab/canlab.webp" width="112" height="112" alt="Лаборатория CAN">
+    <div>
+      <p>Мы сделали её для своей работы и открываем для механиков и владельцев. Подключаете адаптер к шине мотора — программа сама определяет скорость шины, подбирает мотор и показывает живые приборы, ведёт запись выезда и разбирает её: где проседают обороты, какие ошибки в блоке, что проверить.</p>
+      <a class="cl-btn" href="/boty/canlab/CanLab.apk" download>Скачать для Android<span>APK · версия {VER} · {MB} МБ</span></a>
+      <p class="muted">Только Android — телефон или планшет. iPhone не поддерживается. Для компьютера (Mac) программа ставится отдельно — напишите нам.</p>
+    </div>
+  </div>
+
+  <h2>Что показывает</h2>
+  <ul>
+    <li>Живые приборы: обороты, температура охлаждающей жидкости и воздуха на впуске, давления, напряжение, положение дросселя, расход — то, что отдаёт блок мотора.</li>
+    <li>Ошибки и параметры из блока по OBD — там, где мотор это поддерживает.</li>
+    <li>Запись выезда и её разбор: провалы оборотов, тренды, вероятные причины и чем их проверить.</li>
+  </ul>
+
+  <h2>Для каких моторов</h2>
+  <ul>
+    <li>Бензиновые GM и Marine Power (блок E38 и похожие).</li>
+    <li>Mercury SmartCraft.</li>
+    <li>Дизели по стандарту J1939: FPT / IVECO, Cummins, Volvo Penta, Yanmar и другие.</li>
+    <li>Моторы, выведенные в NMEA 2000 через шлюз (Yamaha, Mercury, Honda).</li>
+    <li>Незнакомый мотор — режим «Новый мотор»: программа помогает найти обороты и другие датчики по показаниям штатных приборов.</li>
+  </ul>
+
+  <section class="bot-card">
+    <h2>Что нужно: переходник и подключение</h2>
+    <p class="bot-lead">Сама программа шину не «видит» — ей нужен адаптер, который снимает шину CAN мотора и отдаёт её на телефон или компьютер.</p>
+    <ul class="cl-need">
+      <li><b>Адаптер CANalyst-II</b> — USB-анализатор шины CAN (два канала). Это и есть переходник между мотором и телефоном.</li>
+      <li><b>Кабель-переходник USB-OTG</b> для телефона или планшета Android: с USB-C или micro-USB на USB-A, чтобы подключить адаптер к телефону. При подключении Android спросит разрешение на USB — нажмите «Разрешить».</li>
+      <li><b>Подключение к мотору</b> — к диагностическому разъёму или шине CAN. На адаптере канал CAN1: контакт&nbsp;1 — CAN-H, контакт&nbsp;2 — масса (GND), контакт&nbsp;3 — CAN-L. Скорость шины 250 или 500 кбит/с программа подбирает сама.</li>
+      <li><b>Компьютер</b> (Mac или Windows): адаптер подключается в USB напрямую, программа ставится отдельно.</li>
+    </ul>
+    <p class="muted">Где взять адаптер и как подключиться именно к вашему мотору — подскажем. Для некоторых моторов нужен ещё переходник с диагностического разъёма мотора на клеммы CAN; он зависит от марки.</p>
+  </section>
+
+  <h2>Безопасно для мотора</h2>
+  <p>Программа блок мотора только читает: ничего не пишет в память, не меняет настройки и не сбрасывает ошибки. Для моторов Mercury есть отдельная кнопка обмена с блоком, чтобы он начал отдавать данные, — она отправляет только известную последовательность Mercury, в память блока не пишет и останавливается на первом непонятном ответе.</p>
+
+  <p class="bot-disclaimer"><b>Инструмент для специалистов, носит справочный характер.</b> Расшифровка данных и определение моторов могут содержать неточности; на разных моторах одной марки раскладка данных может отличаться. Показания программы — не основание для ремонта без проверки. Подключайтесь к мотору аккуратно и не отвлекайтесь на управление судном на ходу. ООО «Маньяна Менеджмент» не несёт ответственности за последствия использования программы и подключения к мотору.</p>
+
+  <p class="muted">Нужна диагностика руками наших механиков? <a href="/service-diagnostika.html">Диагностика</a> · <a href="/ceny/">цены</a>.</p>
+</article>"""
+
 # ═══ Общий блок подбора расходников (магазин и «Инструменты») ═══
 sys.path.insert(0, "tools/rashodniki"); import extra_brands; extra_brands.main()   # марки, которых нет в базе sqlite (Mercury Diesel QSD)
 RASH = json.load(open("assets/rashodniki/index.json", encoding="utf-8"))
@@ -1505,7 +1566,7 @@ body = f"""{nav}
 <article class="text wide">
   <h1><em>Инструменты</em></h1>
   <p class="lead">Выберите марку и модель мотора — покажем номера расходников по каталогам производителей и регламент ТО: операции и периодичность.</p>
-  <div class="tool-sw"><a href="#podbor-rashodnikov"><b>Подбор запчастей</b><span>Номера деталей и регламент ТО по марке и модели</span></a><a class="tool-km ru-only" href="/boty/kibermehanik/#chat"><img src="/assets/kiber/meh-orange.webp" width="64" height="64" alt=""><b>Кибермеханик</b><span>Отвечает на вопросы о моторах и помогает найти причину поломки</span></a></div>
+  <div class="tool-sw"><a href="#podbor-rashodnikov"><b>Подбор запчастей</b><span>Номера деталей и регламент ТО по марке и модели</span></a><a class="tool-km ru-only" href="/boty/kibermehanik/#chat"><img src="/assets/kiber/meh-orange.webp" width="64" height="64" alt=""><b>Кибермеханик</b><span>Отвечает на вопросы о моторах и помогает найти причину поломки</span></a><a class="tool-cl ru-only" href="/boty/canlab/"><img src="/boty/canlab/canlab.webp" width="64" height="64" alt=""><b>Лаборатория CAN</b><span>Диагностика мотора по шине CAN на телефоне</span></a></div>
   <section class="bot-card rash" id="podbor-rashodnikov">
     <h2>Подбор расходников</h2>
     <p class="bot-lead">Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник. Фильтры, свечи, крыльчатки, аноды, ремни, термостаты и комплекты ТО — {RASH_MODELS} моделей.</p>
@@ -1526,6 +1587,19 @@ open("magazin/podbor-rashodnikov.html", "w", encoding="utf-8").write(f"""<!DOCTY
 <script>location.replace("/boty/" + location.hash)</script></head>
 <body><p>Подбор расходников теперь в разделе <a href="/boty/">«Инструменты»</a>.</p></body></html>
 """)
+
+# ═══ 4g. Лаборатория CAN (адрес /boty/canlab/): приложение диагностики по шине CAN ═══
+CANLAB_VER = "1.0.14"
+CANLAB_MB = os.path.getsize("boty/canlab/CanLab.apk") // (1024 * 1024)
+nav, cl = crumbs([("Инструменты", "/boty/"), ("Лаборатория CAN", None)])
+body = nav + CANLAB_TEMPLATE.replace("{VER}", CANLAB_VER).replace("{MB}", str(CANLAB_MB))
+CANLAB_LD = {"@type": "SoftwareApplication", "name": "Лаборатория CAN", "operatingSystem": "Android",
+             "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"},
+             "publisher": {"@id": ORG_ID}, "downloadUrl": SITE + "/boty/canlab/CanLab.apk", "softwareVersion": CANLAB_VER}
+page("/boty/canlab/index.html", "Лаборатория CAN — программа диагностики лодочных моторов по шине CAN (Android)",
+     "Программа мастерской remontkaterov.ru: читает данные лодочного мотора с шины CAN — обороты, температуры, давления, ошибки — на Android через адаптер CANalyst-II. Для GM, Marine Power, Mercury SmartCraft, дизелей J1939 и NMEA 2000.",
+     body, [cl, CANLAB_LD], image="boty/canlab/canlab.webp", priority="0.6")
+SITEMAP[-1] = ("/boty/canlab/", "0.6")
 
 # ═══ 4h. Подбор расходников по модели мотора ═══
 nav, cl = crumbs([("Магазин", "/magazin/"), ("Подбор расходников", None)])
