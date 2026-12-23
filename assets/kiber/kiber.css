@@ -1,6 +1,6 @@
 /* Кибермеханик: чат и список ответов */
 
-.kb{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px;margin:20px 0 14px;scroll-margin-top:86px;color:var(--ink)}
+.kb{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px;margin:20px 0 14px;color:var(--ink)}
 .kb-chat{display:flex;flex-direction:column;height:min(680px,82vh);border:2px solid var(--ink);background:#fff}
 #kLog{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
 .kb-me{align-self:flex-end;max-width:85%;background:var(--ink);color:#fff;padding:10px 15px;overflow-wrap:anywhere}
@@ -37,9 +37,9 @@
 .kb-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .kb-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #aab3c6;color:var(--accent);text-decoration:none;font-size:16px}
 .kb-nav a:hover{border-color:var(--orange);color:var(--orange)}
-.kb-all section{scroll-margin-top:80px}
+.kb-all section{}
 .kb-all section h2{font-size:22px;margin:28px 0 8px;color:var(--ink)}
-.kb-all details{border-top:1px solid var(--line);scroll-margin-top:90px}
+.kb-all details{border-top:1px solid var(--line);}
 .kb-all section details:last-child{border-bottom:1px solid var(--line)}
 .kb-all summary{cursor:pointer;padding:12px 0;min-height:44px}
 .kb-all summary h3{display:inline;font-size:17px;font-weight:600;margin:0;color:var(--ink)}
@@ -49,7 +49,9 @@
 .kb-src{font-size:14px;color:var(--mid)}
 @media(max-width:860px){
 .kb{grid-template-columns:minmax(0,1fr);gap:22px}
-.kb-chat{height:76vh;min-height:440px}
+.kb-chat{height:calc(100vh - 100px);height:calc(100dvh - 100px);min-height:340px}
+.kb-h{gap:10px;margin-bottom:6px}.kb-h img{width:38px;height:38px}
 #kLog{padding:12px}
 .kb-m{padding:12px 14px 14px}
 }
+@media(max-width:760px){.kb-chat{height:calc(100vh - 146px);height:calc(100dvh - 146px)}.kb-m h3{text-wrap:wrap}}

@@ -35,6 +35,13 @@
     d.innerHTML = '<div class="kb-h"><img src="/assets/kiber/meh-' + color + '.webp" width="44" height="44" alt=""><h3>' + E(head) + '</h3></div>' + body; log.append(d);
     var to = p && p.className === 'kb-me' ? p : d;
     log.scrollTo({ top: to.offsetTop - log.offsetTop - 10, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    fit();
+  }
+  // телефон: окно чата встаёт на экран целиком, между шапкой и нижней панелью
+  function fit() {
+    if (innerWidth > 860) return;
+    var r = document.querySelector('.kb-chat').getBoundingClientRect();
+    if (r.top < 60 || r.bottom > innerHeight - (innerWidth <= 760 ? 58 : 0)) $('chat').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function ul(l) { return l && l.length ? '<ul>' + l.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul>' : ''; }
   function btn(x) { return '<button type="button" data-id="' + x.id + '">' + E(x.q) + '</button>'; }

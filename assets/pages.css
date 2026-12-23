@@ -296,7 +296,6 @@ body.gen .text .crew p{margin:0;font-size:16px;line-height:1.5}
 @media(max-width:520px){
 .crew{grid-template-columns:minmax(0,1fr)}
 }
-#podbor-rashodnikov{scroll-margin-top:90px}
 .rash-ctl{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin:18px 0}
 .rash-ctl label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mid)}
 .rash-ctl select,.rash-ctl input{border:1px solid #aab3c6;background:#fff;padding:11px 12px;font:inherit;font-size:16px;color:var(--ink);min-width:0}
@@ -381,7 +380,6 @@ main:has(.rash){max-width:1560px}
 .rs-kits{padding:4px 16px}
 .rs-kits>div{grid-template-columns:1fr}
 }
-.text h2[id],.quiz,.svc-cta[id]{scroll-margin-top:110px}
 .quiz{background:#fff;border:1px solid var(--line);padding:26px 28px;margin:44px 0 36px}
 body.gen .text .quiz h2{margin-top:0}
 .qz-q{border:0;border-top:1px solid var(--line);margin:0;padding:22px 0 20px;min-width:0}
@@ -489,3 +487,4 @@ main article:has(.shop-item),main .rash{max-width:none}
 main tr:has(td)>th{border-bottom-color:var(--line)!important}
 @media(max-width:600px){.price-tbl td:last-child{min-width:128px;hyphens:none!important;-webkit-hyphens:none!important}}
 @media(max-width:760px){table.docs,table.docs td{overflow-wrap:anywhere;word-break:normal}table.docs button{white-space:normal}table.docs{width:100%}}
+@media(max-width:900px){html{scroll-padding-top:76px}}
