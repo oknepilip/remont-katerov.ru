@@ -199,10 +199,6 @@
 "Prices",
 "价格"
 ],
-"Боты": [
-"Tools",
-"工具"
-],
 "Услуги": [
 "Services",
 "服务"
@@ -12619,17 +12615,9 @@
 "{0}For reference only.{1} Parts for one model may differ by year and version. Before buying and fitting, check the number against the engine’s serial number with the mechanic doing the work. Manyana Management LLC is not liable for the consequences of using this data.",
 "{0}信息仅供参考。{1}同一型号不同年份和规格的零件可能不同。购买和安装前，请与施工机械师按发动机序列号核对编号。Manyana Management 有限责任公司对使用这些数据的后果不承担责任。"
 ],
-"Боты мастерской: подбор расходников для лодочных моторов по марке и модели": [
-"Workshop tools: outboard and inboard consumables finder by make and model",
-"车间工具：按品牌和型号查询发动机耗材"
-],
 "Подбор расходников для лодочных моторов Mercury, Yamaha, Volvo Penta, Suzuki, Lombardini Marine, Indmar, Crusader, Hyundai SeasAll, Tohatsu, ЯМЗ, Honda, Hidea, Selva, Parsun, Marine Power, FNM Marine, MerCruiser, PCM, Yanmar, MAN: номера масляных и топливных фильтров, свечей, крыльчаток, ремкомплектов помпы и анодов, регламент и периодичность ТО по марке и модели.": [
 "Consumables finder for Mercury, Yamaha, Volvo Penta, Suzuki, Lombardini Marine, Indmar, Crusader, Hyundai SeasAll, Tohatsu, YaMZ, Honda, Hidea, Selva, Parsun, Marine Power, FNM Marine, MerCruiser, PCM, Yanmar and MAN marine engines: numbers of oil and fuel filters, plugs, impellers, pump kits and anodes, service schedule and intervals by make and model.",
 "Mercury、Yamaha、Volvo Penta、Suzuki、Lombardini Marine、Indmar、Crusader、Hyundai SeasAll、Tohatsu、YaMZ、Honda、Hidea、Selva、Parsun、Marine Power、FNM Marine、MerCruiser、PCM、Yanmar、MAN 船用发动机耗材查询：机油和燃油滤清器、火花塞、叶轮、水泵维修包和阳极编号，按品牌和型号的保养规程及周期。"
-],
-"Помощники мастерской, которые работают сами: выберите марку и модель мотора — бот покажет номера расходников по каталогам производителей и регламент ТО — операции и периодичность.": [
-"A self-service workshop helper: choose the engine make and model and it shows consumable numbers from makers’ catalogues and the service schedule — jobs and intervals.",
-"车间自助工具：选择发动机品牌和型号，即可查看厂家目录中的耗材编号和保养规程——项目与周期。"
 ],
 "Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник. Фильтры, свечи, крыльчатки, аноды, ремни, термостаты и комплекты ТО — 1630 моделей.": [
 "For each unit you get the part number and the service interval from the maker’s manual with a link to the source. Filters, plugs, impellers, anodes, belts, thermostats and service kits for 1630 models.",
@@ -17454,5 +17442,21 @@
 "В порту «Морской фасад» стоимость считается по площади, которую занимает судно вместе с прицепом, за каждый месяц хранения. Пример: судно с прицепом 7 × 2,5 м = 17,5 м² — 10 500 ₽ в месяц.": [
 "In the Marine Facade port the price is based on the area taken up by the boat with its trailer, for each month of storage. Example: a boat with a trailer 7 × 2.5 m = 17.5 m² — 10 500 ₽ a month.",
 "在“海洋立面”港，费用按船舶连拖车占地面积、按月计算。示例：船舶连拖车 7 × 2.5 米 = 17.5 ㎡——每月 10 500 ₽。"
+],
+"Инструменты": [
+"Tools",
+"工具"
+],
+"Подбор расходников для лодочных моторов по марке и модели — инструменты мастерской": [
+"Boat engine consumables finder by make and model — workshop tools",
+"按品牌和型号查询船用发动机耗材——车间工具"
+],
+"Выберите марку и модель мотора — покажем номера расходников по каталогам производителей и регламент ТО: операции и периодичность.": [
+"Choose the engine make and model and we will show consumable numbers from makers’ catalogues and the service schedule: jobs and intervals.",
+"选择发动机品牌和型号，即可查看厂家目录中的耗材编号和保养规程：项目与周期。"
+],
+"Подобрать запчасти": [
+"Find parts",
+"查找配件"
 ]
 }

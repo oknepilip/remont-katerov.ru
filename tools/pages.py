@@ -75,7 +75,7 @@ def crumbs(items):
 SITE_NAV = open("tools/site_nav.html", encoding="utf-8").read()
 SITE_FOOTER = open('tools/site_footer.html', encoding='utf-8').read()
 SITE_MODALS = open("tools/site_modals.html", encoding="utf-8").read()
-SECTIONS = [("/boty/", "Боты", "/boty/"), ("/raboty/", "Наши работы", "/works.html"), ("/biblioteka/", "Библиотека", "/biblioteka/"), ("/baza-znanij/", "Библиотека", "/biblioteka/"),
+SECTIONS = [("/boty/", "Инструменты", "/boty/"), ("/raboty/", "Наши работы", "/works.html"), ("/biblioteka/", "Библиотека", "/biblioteka/"), ("/baza-znanij/", "Библиотека", "/biblioteka/"),
             ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/termousadochnaya-plenka/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None), ("/remont-lodochnyh-motorov/", "Услуги", None), ("/obsluzhivanie-lodochnyh-motorov/", "Услуги", None), ("/svarka-alyuminievyh-katerov/", "Услуги", None), ("/pokraska-alyuminievyh-katerov/", "Услуги", None), ("/peskostruj-korpusa/", "Услуги", None)]
 def hero_split(body):
     m = re.search(r"<h1>(.*?)</h1>", body, re.S)
@@ -135,7 +135,7 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <link rel="stylesheet" href="/assets/site.css?v=5">
-<link rel="stylesheet" href="/assets/pages.css?v=50">
+<link rel="stylesheet" href="/assets/pages.css?v=51">
 <link rel="stylesheet" href="/assets/lang.css?v=2">
 {ld(*jsonld)}
 {METRIKA}
@@ -1338,14 +1338,14 @@ body = f"""{nav}
   <h1>Комплекты <em>для ТО</em></h1>
   <p class="lead">Всё для планового обслуживания на 100 часов или сезон одним заказом. Состав уточняем по серийному номеру мотора — у одной модели разных лет детали могут отличаться. Номера деталей для своей модели можно посмотреть в <a href="/magazin/rashodniki/">подборе расходников</a>.</p>
   <div class="tbl"><table class="price-tbl"><tr><th>Мотор</th><th>Состав комплекта</th></tr>{kit_rows}</table></div>
-  <p>Номера фильтров, свечей, крыльчаток и анодов для своей модели можно найти в <a href="/boty/">подборе расходников</a> (раздел «Боты»).</p>
+  <p>Номера фильтров, свечей, крыльчаток и анодов для своей модели можно найти в <a href="/boty/">подборе расходников</a> (раздел «Инструменты»).</p>
   <p>Стоимость комплекта называем после подбора по серийному номеру. Можно заказать <b>ТО под ключ</b> — комплект и работу: <a href="/obsluzhivanie-lodochnyh-motorov/">обслуживание лодочных моторов</a>, цены работ — на странице <a href="/ceny/">цены</a>.</p>
   <div class="lead-form" data-type="kit" data-topic="Комплект ТО" data-title="Заказать комплект для ТО" data-no-vessel="1" data-motor-label="Марка, модель и серийный номер мотора" data-placeholder="Только комплект или ТО под ключ"></div>
   {CONTACT_BOX}
 </article>"""
 page("/magazin/komplekty-to.html", "Комплекты для ТО лодочных моторов Suzuki, Yamaha, Mercury, Volvo Penta — СПб", "Комплекты для ТО лодочных моторов на 100 часов: масло, фильтры, крыльчатка, свечи, аноды. Подбор по серийному номеру, ТО под ключ в Санкт-Петербурге.", body, [cl], priority="0.6")
 
-# ═══ Общий блок подбора расходников (магазин и «Боты») ═══
+# ═══ Общий блок подбора расходников (магазин и «Инструменты») ═══
 RASH = json.load(open("assets/rashodniki/index.json", encoding="utf-8"))
 RASH_V = hashlib.md5(open("assets/rashodniki/index.json", "rb").read() + open("assets/rashodniki/shop.js", "rb").read()).hexdigest()[:8]
 RASH_ORDER = ["Suzuki", "Yamaha", "Mercury", "Tohatsu", "Honda", "Parsun", "Volvo Penta", "MerCruiser", "Yanmar"]
@@ -1429,7 +1429,7 @@ for br in RASH["brands"]:
                     + (f'<p class="muted">Источник: {e("; ".join(srcs[:3]))}{" и другие" if len(srcs) > 3 else ""}.</p>' if srcs else "") + "</section>")
     path = f"/boty/rashodniki-{bslug}.html"
     what = ", ".join(c.lower() for c, _ in ncat.most_common(5))
-    nav, cl = crumbs([("Боты", "/boty/"), (f"Расходники {bname}", None)])
+    nav, cl = crumbs([("Инструменты", "/boty/"), (f"Расходники {bname}", None)])
     mk_link = f' Ремонт и обслуживание — на странице <a href="/marki/{bslug}.html">{e(bname)}</a>.' if bslug in B.BRANDS else ""
     body = f"""{nav}
 <article class="text wide">
@@ -1446,15 +1446,15 @@ for br in RASH["brands"]:
 RD_LINKS = " · ".join(f'<a href="{p_}">{e(n)}</a>' for n, p_, _, _ in RD_PAGES)
 print("расходники:", [(n, m, g, os.path.getsize(p_.lstrip("/")) // 1024) for n, p_, m, g in RD_PAGES])
 
-# ═══ 4b. Боты: подбор расходников (данные: tools/rashodniki/export.py → assets/rashodniki/data.json) ═══
+# ═══ 4b. Инструменты (адрес /boty/): подбор расходников (данные: tools/rashodniki/export.py → assets/rashodniki/data.json) ═══
 RM = json.load(open("tools/rashodniki/meta.json", encoding="utf-8"))
 RV = f'{RM["snapshot"]}-{RM["fits"]}-{RM.get("rules", 0)}-ui4'
-nav, cl = crumbs([("Боты", None)])
+nav, cl = crumbs([("Инструменты", None)])
 rm_brands = ", ".join(b["name"] for b in RM["brands"])
 body = f"""{nav}
 <article class="text wide">
-  <h1><em>Боты</em></h1>
-  <p class="lead">Помощники мастерской, которые работают сами: выберите марку и модель мотора — бот покажет номера расходников по каталогам производителей и регламент ТО — операции и периодичность.</p>
+  <h1><em>Инструменты</em></h1>
+  <p class="lead">Выберите марку и модель мотора — покажем номера расходников по каталогам производителей и регламент ТО: операции и периодичность.</p>
   <section class="bot-card rash" id="podbor-rashodnikov">
     <h2>Подбор расходников</h2>
     <p class="bot-lead">Для каждого узла — номер детали и периодичность обслуживания по руководству производителя со ссылкой на источник. Фильтры, свечи, крыльчатки, аноды, ремни, термостаты и комплекты ТО — {RASH_MODELS} моделей.</p>
@@ -1463,7 +1463,7 @@ body = f"""{nav}
   <p class="bot-disclaimer"><b>Сервис носит справочный характер.</b> Номера и интервалы обслуживания собраны из каталогов и руководств производителей и дилеров и могут содержать неточности или устареть; у одной модели разных лет и исполнений детали могут отличаться. Перед покупкой и установкой сверяйте детали по серийному номеру мотора с механиком, который выполняет работы. ООО «Маньяна Менеджмент» не несёт ответственности за последствия использования этих данных.</p>
 </article>
 {RASH_JS}"""
-page("/boty/index.html", "Боты мастерской: подбор расходников для лодочных моторов по марке и модели",
+page("/boty/index.html", "Подбор расходников для лодочных моторов по марке и модели — инструменты мастерской",
      f"Подбор расходников для лодочных моторов {rm_brands}: номера масляных и топливных фильтров, свечей, крыльчаток, ремкомплектов помпы и анодов, регламент и периодичность ТО по марке и модели.",
      body, [cl], priority="0.7")
 SITEMAP[-1] = ("/boty/", "0.7")
@@ -1471,9 +1471,9 @@ SITEMAP[-1] = ("/boty/", "0.7")
 os.makedirs("magazin", exist_ok=True)
 open("magazin/podbor-rashodnikov.html", "w", encoding="utf-8").write(f"""<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}/boty/">
-<meta http-equiv="refresh" content="0; url=/boty/"><title>Подбор расходников — переехал в раздел «Боты»</title>
+<meta http-equiv="refresh" content="0; url=/boty/"><title>Подбор расходников — переехал в раздел «Инструменты»</title>
 <script>location.replace("/boty/" + location.hash)</script></head>
-<body><p>Подбор расходников теперь в разделе <a href="/boty/">«Боты»</a>.</p></body></html>
+<body><p>Подбор расходников теперь в разделе <a href="/boty/">«Инструменты»</a>.</p></body></html>
 """)
 
 # ═══ 4h. Подбор расходников по модели мотора ═══

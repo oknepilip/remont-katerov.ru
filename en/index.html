@@ -334,6 +334,19 @@
       transition: border-color 0.3s, color 0.3s, background 0.3s;
       display: inline-block; background: transparent;
     }
+    
+    .hero-left .hero-buttons { width: 100%; align-items: flex-end; }
+    .btn-parts {
+      margin-left: auto; margin-right: clamp(0px, 9vw, 170px);
+      width: 216px; min-height: 80px; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      background: #c25200; color: #fff; text-decoration: none;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 16px; font-weight: 700; line-height: 1.35;
+      letter-spacing: 2px; text-transform: uppercase;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-parts:hover { background: #a84700; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
     .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); background: rgba(255,255,255,0.06); }
 
     
@@ -1111,7 +1124,9 @@
       font-weight: 900; font-size: clamp(48px, 13vw, 72px); }
       .hero-sub { font-size: 15px; max-width: 100%; }
       .hero-buttons { flex-direction: column; align-items: stretch; gap: 10px; padding: 0 16px; }
+      .hero-left .hero-buttons { align-items: stretch; }
       .btn-primary, .btn-ghost { text-align: center; width: 100%; }
+      .btn-parts { width: 100%; margin: 0; min-height: 56px; }
 
       .stats-bar { flex-direction: column; }
       .stat-item { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); padding: 16px 20px; flex-direction: row; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -1798,6 +1813,7 @@
     <div class="hero-buttons">
       <a href="#zayavka" class="btn-primary">Send a request</a>
       <a href="#services" class="btn-ghost">Our services</a>
+      <a href="/en/boty/#podbor-rashodnikov" class="btn-parts">Find parts</a>
     </div>
   </div>
 

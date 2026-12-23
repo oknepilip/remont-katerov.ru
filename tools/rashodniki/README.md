@@ -1,6 +1,6 @@
 # Подбор расходников
 
-Страница: https://remontkaterov.ru/boty/ (раздел «Боты» в главном меню; старый адрес /magazin/podbor-rashodnikov.html перенаправляет туда)
+Страница: https://remontkaterov.ru/boty/ (раздел «Инструменты» в главном меню; старый адрес /magazin/podbor-rashodnikov.html перенаправляет туда)
 
 Обновление базы:
 1. `python3 tools/rashodniki/export.py путь/к/Расходники_лодочных_моторов.sqlite`
