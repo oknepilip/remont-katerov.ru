@@ -6,7 +6,7 @@ import json, os, re, html
 
 e = html.escape
 ROOT = "/kody-oshibok/"
-CALLOUT = {"eng": ("/remont-lodochnyh-motorov/", "Ремонт лодочных моторов"), "inb": ("/service-mechanika.html", "Ремонт судовых двигателей"), "heat": ("/remont-webasto/", "Ремонт отопителей"),
+CALLOUT = {"eng": ("/remont-lodochnyh-motorov/", "Ремонт лодочных моторов"), "inb": ("/service-mechanika.html", "Ремонт судовых двигателей"), "heat": ("/remont-webasto/", "Ремонт и установка отопителей"),
            "gen": ("/service-diagnostika.html", "Диагностика двигателя и систем"), "el": ("/service-elektrika.html", "Судовая электрика")}
 # адрес, марки из codes.json, заголовок, title, примеры кодов для описания, вид, ответы целиком, ссылки на ответы, другие страницы сайта
 PAGES = [

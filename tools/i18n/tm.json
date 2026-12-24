@@ -11511,10 +11511,6 @@
 "Price",
 "价格"
 ],
-"Стоимость запчастей, масел и материалов не входит в цену работ и рассчитывается отдельно. Объём работ и итоговую сумму согласуем с вами до начала ремонта. Цены на 13.12.2026.": [
-"Parts, oils and materials are not included in labour prices and are calculated separately. We agree the scope of work and the total with you before the repair starts. Prices as of 13.12.2026.",
-"配件、机油和材料不含在工时价格内，另行计算。维修开始前与您确认工作范围和总额。价格截至 2026 年 12 月 13 日。"
-],
 "ТО и сезонные работы по мощности мотора": [
 "Service and seasonal work by engine power",
 "按发动机功率的保养和季节工作"
@@ -21595,34 +21591,6 @@
 "Heaters",
 "加热器"
 ],
-"Ремонт отопителей": [
-"Heater repair",
-"加热器维修"
-],
-"Ремонт отопителя": [
-"Heater repair",
-"加热器维修"
-],
-"Ремонт отопителей на катерах и яхтах": [
-"Heater repair on boats and yachts",
-"快艇与游艇加热器维修"
-],
-"Ремонт Webasto и других отопителей на катерах и яхтах в Санкт-Петербурге": [
-"Webasto and other heater repair on boats and yachts in St Petersburg",
-"圣彼得堡快艇与游艇 Webasto 等加热器维修"
-],
-"Ремонт воздушных и жидкостных отопителей на катерах и яхтах: Webasto, Eberspächer, Планар, Бинар, китайские автономки. Не запускается, дымит, показывает ошибку. Санкт-Петербург и область.": [
-"Repair of air and water heaters on boats and yachts: Webasto, Eberspächer, Planar, Binar and Chinese diesel heaters. Will not start, smokes or shows an error. St Petersburg and the region.",
-"维修快艇和游艇上的空气加热器与液体加热器：Webasto、Eberspächer、Planar、Binar 及国产柴油加热器。无法启动、冒烟、报故障码。圣彼得堡及周边地区。"
-],
-"Ремонт Webasto и других отопителей": [
-"Webasto and other heater repair",
-"Webasto 等加热器维修"
-],
-"Чиним воздушные и жидкостные отопители на катерах и яхтах: Webasto, Eberspächer, Планар, Бинар и китайские автономки. Сначала находим причину, потом называем цену.": [
-"We repair air and water heaters on boats and yachts: Webasto, Eberspächer, Planar, Binar and Chinese diesel heaters. First we find the cause, then we name the price.",
-"我们维修快艇和游艇上的空气加热器与液体加热器：Webasto、Eberspächer、Planar、Binar 及国产柴油加热器。先查明原因，再报价。"
-],
 "Свеча, сетка, прокладки, насос и другие детали": [
 "Glow plug, screen, gaskets, pump and other parts",
 "电热塞、滤网、垫片、油泵及其他配件"
@@ -21635,13 +21603,9 @@
 "Call-out to the vessel in St Petersburg and the Leningrad Region",
 "圣彼得堡及列宁格勒州上船服务"
 ],
-"Проверку отопителя считаем отдельно. Её цену называем заранее: она зависит от модели и от того, как отопитель стоит на судне.": [
-"Checking the heater is charged separately. We tell you the price in advance: it depends on the model and on how the heater is installed on board.",
-"加热器检查单独计费。费用会提前告知，取决于型号以及加热器在船上的安装方式。"
-],
 "С чем обращаются": [
 "Typical problems",
-"常见问题"
+"常见故障"
 ],
 "{0}Не запускается или гаснет.{1} Чаще всего дело в топливе, просевшем напряжении, свече или забитом выхлопе.": [
 "{0}Will not start or goes out.{1} The usual causes are fuel, low voltage, the glow plug or a blocked exhaust.",
@@ -21703,10 +21667,6 @@
 "How much does Webasto repair cost?",
 "维修 Webasto 加热器多少钱？"
 ],
-"Работа от 3 000 ₽ за нормо-час, запчасти отдельно. Точную сумму называем, когда нашли причину, до начала ремонта.": [
-"Labour is from 3 000 ₽ per hour, parts are charged separately. We name the exact amount once we have found the cause, before the repair starts.",
-"工时费 3 000 ₽ 起/小时，配件另计。查明原因后、维修开始前告知准确金额。"
-],
 "Можно ли починить отопитель, не снимая его с катера?": [
 "Can the heater be repaired without removing it from the boat?",
 "能否不拆下加热器直接在船上维修？"
@@ -21718,10 +21678,6 @@
 "Стоит ли чинить старый отопитель?": [
 "Is an old heater worth repairing?",
 "旧加热器值得修吗？"
-],
-"Свечу, сетку, прокладки, насос и вентилятор меняют по отдельности. Если прогорел теплообменник или вышел из строя блок управления, сравним цену ремонта с ценой нового отопителя.": [
-"The glow plug, screen, gaskets, pump and fan can each be replaced separately. If the heat exchanger has burned through or the control unit has failed, we will compare the cost of repair with the price of a new heater.",
-"电热塞、滤网、垫片、油泵和风机都可以单独更换。如果换热器烧穿或控制单元损坏，我们会把维修费用与新加热器的价格作比较。"
 ],
 "Как часто обслуживать отопитель?": [
 "How often should a heater be serviced?",
@@ -21739,16 +21695,120 @@
 "Yes, if the exhaust is gas-tight along its full length and there is a working carbon monoxide alarm in the cabin.",
 "可以，前提是排气管全程密封，且舱内装有工作正常的一氧化碳报警器。"
 ],
-"Заявка на ремонт отопителя": [
-"Request heater repair",
-"加热器维修申请"
-],
 "Марка и модель отопителя": [
 "Heater make and model",
 "加热器品牌和型号"
 ],
-"Код на пульте и что происходит": [
-"Code on the control panel and what is happening",
-"控制面板上的代码及故障现象"
+"Проверка отопителя: Webasto, Планар и другие": [
+"Heater check: Webasto, Planar and others",
+"加热器检查：Webasto、Planar 等"
+],
+"{0}Отопители{1} — чиним Webasto, Планар и другие, ставим новые. Подробнее — {2}ремонт и установка отопителей{3}.": [
+"{0}Heaters{1} — we repair Webasto, Planar and others and install new ones. More: {2}heater repair and installation{3}.",
+"{0}加热器{1}——维修 Webasto、Planar 等品牌，并安装新加热器。详情：{2}加热器维修与安装{3}。"
+],
+"Ремонт и установка Webasto и других отопителей на катерах в СПб": [
+"Webasto and other boat heaters: repair and installation in St Petersburg",
+"圣彼得堡 Webasto 等船用加热器维修与安装"
+],
+"Ремонт и установка отопителей на катерах и яхтах: Webasto, Eberspächer, Планар, Бинар, китайские автономки. Проверка 12 000 ₽, нормо-час от 3 000 ₽. Санкт-Петербург и область.": [
+"Repair and installation of heaters on boats and yachts: Webasto, Eberspächer, Planar, Binar and Chinese diesel heaters. Heater check 12 000 ₽, labour from 3 000 ₽ per hour. St Petersburg and the region.",
+"快艇和游艇加热器维修与安装：Webasto、Eberspächer、Planar、Binar 及国产柴油加热器。检查 12 000 ₽，工时 3 000 ₽ 起/小时。圣彼得堡及周边地区。"
+],
+"Ремонт и установка отопителей на катерах и яхтах": [
+"Heater repair and installation on boats and yachts",
+"快艇与游艇加热器维修与安装"
+],
+"Проверка стоит 12 000 ₽, работа от 3 000 ₽ за нормо-час, запчасти отдельно. Точную сумму называем, когда нашли причину, до начала ремонта.": [
+"The check costs 12 000 ₽, labour is from 3 000 ₽ per hour, parts are charged separately. We name the exact amount once we have found the cause, before the repair starts.",
+"检查费 12 000 ₽，工时费 3 000 ₽ 起/小时，配件另计。查明原因后、维修开始前告知准确金额。"
+],
+"Сколько стоит установка отопителя?": [
+"How much does heater installation cost?",
+"安装加热器多少钱？"
+],
+"Цену называем после осмотра судна: она зависит от модели, места для отопителя и длины труб. Сам отопитель и материалы считаем отдельно.": [
+"We name the price after inspecting the boat: it depends on the model, the place for the heater and the length of the pipes. The heater itself and materials are charged separately.",
+"查看船只后报价：费用取决于型号、安装位置和管路长度。加热器本身及材料另计。"
+],
+"Свечу, сетку, прокладки, насос и вентилятор меняют по отдельности. Если прогорел теплообменник или вышел из строя блок управления, сравним цену ремонта с ценой нового отопителя. Новый тоже поставим.": [
+"The glow plug, screen, gaskets, pump and fan can each be replaced separately. If the heat exchanger has burned through or the control unit has failed, we will compare the cost of repair with the price of a new heater. We can install the new one too.",
+"电热塞、滤网、垫片、油泵和风机都可以单独更换。如果换热器烧穿或控制单元损坏，我们会把维修费用与新加热器的价格作比较。新加热器我们也可以安装。"
+],
+"Ремонт и установка Webasto и других отопителей": [
+"Webasto and other heaters: repair and installation",
+"Webasto 等加热器维修与安装"
+],
+"Чиним воздушные и жидкостные отопители на катерах и яхтах: Webasto, Eberspächer, Планар, Бинар и китайские автономки. Ставим новые.": [
+"We repair air and water heaters on boats and yachts: Webasto, Eberspächer, Planar, Binar and Chinese diesel heaters. We also install new ones.",
+"我们维修快艇和游艇上的空气加热器与液体加热器：Webasto、Eberspächer、Planar、Binar 及国产柴油加热器，并安装新加热器。"
+],
+"Проверка отопителя": [
+"Heater check",
+"加热器检查"
+],
+"Установка нового отопителя": [
+"Installation of a new heater",
+"安装新加热器"
+],
+"по смете после осмотра": [
+"by estimate after inspection",
+"查看后报价"
+],
+"Что делаем при ремонте": [
+"What we do during repair",
+"维修内容"
+],
+"Ставим новые отопители": [
+"We install new heaters",
+"安装新加热器"
+],
+"Сначала помогаем выбрать. Для одной-двух кают проще воздушный отопитель. Для нескольких кают, горячей воды и радиаторов нужен жидкостный. Мощность считаем по объёму кают и утеплению: слишком мощный отопитель быстро зарастает сажей.": [
+"First we help you choose. For one or two cabins an air heater is simpler. For several cabins, hot water and radiators you need a water heater. We work out the output from the cabin volume and insulation: an oversized heater soon fills with soot.",
+"我们先帮您选型。一两个舱室用空气加热器更简单；多个舱室、热水和散热器则需要液体加热器。功率按舱室容积和保温情况计算：功率过大的加热器很快就会积碳。"
+],
+"{0}Выхлоп.{1} Выводим через борт выше волны, трубу ведём петлёй вверх и закрываем теплоизоляцией.": [
+"{0}Exhaust.{1} We take it out through the hull above the waves, run the pipe in an upward loop and insulate it.",
+"{0}排气。{1}从船舷高于波浪处引出，管路向上绕环并包覆隔热层。"
+],
+"{0}Воздух для горения.{1} Берём не из каюты и подальше от выхлопа.": [
+"{0}Combustion air.{1} We take it from outside the cabin, away from the exhaust.",
+"{0}助燃空气。{1}不从舱内取气，并远离排气口。"
+],
+"{0}Топливо.{1} Ставим заборник в баке, фильтр и насос.": [
+"{0}Fuel.{1} We fit a pick-up in the tank, a filter and a pump.",
+"{0}燃油。{1}在油箱内安装吸油口，并安装滤清器和油泵。"
+],
+"{0}Питание.{1} Ведём отдельный провод с предохранителем у аккумулятора.": [
+"{0}Power.{1} We run a separate cable with a fuse at the battery.",
+"{0}供电。{1}铺设独立线路，并在蓄电池处安装保险丝。"
+],
+"{0}Тепло.{1} Прокладываем шланги тёплого воздуха или подключаем радиаторы.": [
+"{0}Heat.{1} We lay warm-air ducts or connect radiators.",
+"{0}供暖。{1}铺设暖风管或连接散热器。"
+],
+"{0}Запуск.{1} Проверяем отопитель в работе и показываем, как им пользоваться.": [
+"{0}Start-up.{1} We check the heater running and show you how to use it.",
+"{0}启动。{1}检查加热器运行情况，并演示使用方法。"
+],
+"Чтобы мы подобрали отопитель, напишите тип судна, сколько на нём кают и нужна ли горячая вода.": [
+"So that we can choose a heater, tell us the type of boat, how many cabins it has and whether you need hot water.",
+"为便于选型，请告诉我们船型、舱室数量以及是否需要热水。"
+],
+"Отопитель": [
+"Heater",
+"加热器"
+],
+"Заявка на ремонт или установку": [
+"Request repair or installation",
+"维修或安装申请"
+],
+"Код на пульте и что происходит, а для установки число кают": [
+"Code on the control panel and what is happening; for installation, the number of cabins",
+"控制面板上的代码及故障现象；如需安装，请注明舱室数量"
+],
+"Стоимость запчастей, масел и материалов не входит в цену работ и рассчитывается отдельно. Объём работ и итоговую сумму согласуем с вами до начала ремонта. Цены на 24.12.2026.": [
+"Parts, oils and materials are not included in labour prices and are calculated separately. We agree the scope of work and the total with you before the repair starts. Prices as of 24.12.2026.",
+"配件、机油和材料不含在工时价格内，另行计算。维修开始前与您确认工作范围和总额。价格截至 2026 年 12 月 24 日。"
 ]
 }

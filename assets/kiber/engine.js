@@ -205,7 +205,9 @@
     if (/^ремонт\S*( (катер|лодк|яхт|судн|суд|мотор|двигател|лодочн)\S*){0,2}[\s!.?]*$/.test(t)) return { do: 'qa', id: 'what-fix' };
     if (!c.at && /^помп[аы]?$|^насос$/.test(t)) return { do: 'topic', near: ['impeller', 'bilge', 'pw-dry', 'pw-nostop', 'pw-pulse', 'bilge-choose'] };
     var sy = sys(q), eq = equip(q), at = c.at ? section(c.at) : null, br = brand(q), soft = !!(sy && sy[3]), f;
-    if ((sy || eq || at) && !br && PRICE.test(t)) return { do: 'qa', id: (sy || at || [])[1] === 'wb' && /ремонт|почин|диагност|провер|чистк|обслуж|замен/.test(t) ? 'wb-price' : 'price' };
+    var heat = (sy || at || [])[1] === 'wb';
+    if ((sy || eq || at) && !br && PRICE.test(t)) return { do: 'qa', id: !heat ? 'price' : /ремонт|почин|диагност|провер|чистк|обслуж|замен/.test(t) ? 'wb-price' : /запчаст|свеч|насос|блок|датчик|горелк|камер|сетк|проклад|вентилят/.test(t) ? 'wb-parts' : sy ? 'wb-mount' : 'wb-price' };
+    if (heat && /(^|\s)(вы|можете|сможете|возьмет\S*|берет\S*)(\s|$)/.test(t) && /устан[оа]в|(^|\s)(по)?став[иь]?|(^|\s)монт/.test(t)) return { do: 'qa', id: 'wb-mount' };
     if (/масл|бензин|смес|пропорц/.test(t) && /(^|\D)1\s?(к|:|\/)\s?(25|30|50|100)(\D|$)|(^|\D)(25|30|50|100)\s?(к|:|\/)\s?1(\D|$)/.test(t)) return { do: 'qa', id: 'mix' };
     if (/^(какой|какие|какую марку) (\S+ )?(мотор|двигател)\S* (лучше|выбрать|купить|взять|брать|посоветуе)/.test(t)) return { do: 'qa', id: 'choose' };
     if (/инструкци|руководств|мануал/.test(t) && !/масл|шаг/.test(t) && (br || /мотор|двигател/.test(t))) return { do: 'qa', id: 'manual' };
