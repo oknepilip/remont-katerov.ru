@@ -22,7 +22,7 @@ def build(g):
     P = g["projects"]; BY = {p["slug"]: p for p in P}
     PR = json.load(open("tools/prices.json", encoding="utf-8")); rub = lambda n: f"{n:,}".replace(",", "&nbsp;") + "&nbsp;₽"
     upd = ".".join(reversed(PR["updated"].split("-")))
-    rev = open("tools/reviews_block.html", encoding="utf-8").read()
+    rev = g["RV_BLOCK"]
     pic = lambda p: next((x for x in ([p["cover"]] + [m["dataUrl"] for m in p["media"]]) if not VID.search(x)), None)
     def job(p, src=None, sub=False, full=False):
         pr = ", ".join(x for x in (p.get("term"), p.get("price")) if x)
@@ -72,7 +72,7 @@ def build(g):
     paint = BY["gruntovka-i-pokraska-alyuminiya"]
     faq = "".join(f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(H["faq"]))
     R = json.load(open("tools/reviews.json", encoding="utf-8"))
-    qs = "".join(f'<a class="rv-card" href="{R["url"]}" target="_blank" rel="noopener"><span class="rv-stars">★★★★★</span><span class="rv-q">{e(x["text"])}</span><span class="rv-by"><b>{e(x["name"])}</b> · Яндекс Карты</span></a>' for x in R["items"][::-1][:0] or R["items"])
+    qs = g["RV_CARDS"]
     st = [("До покраски", "Голый алюминий в пятнах", "Катер до покраски, голый металл в пятнах"), ("Грунт", "Лишнее закрыли, борт загрунтовали", "Борт в сером грунте, остальное закрыто бумагой"),
           ("Цвет", "Покрасили борт в ангаре", "Борт окрашен в синий, катер в ангаре"), ("Готово", "Катер снова на прицепе", "Готовый катер на прицепе")]
     # Блок «Один катер, четыре снимка» скрыт 24.12.2026 до новых фотографий. Вернуть: заменить images/v3/b1.webp … b4.webp, поправить подписи в st и поставить BOAT = True

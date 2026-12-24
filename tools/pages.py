@@ -214,7 +214,11 @@ def class_table():
     return ('<div class="tbl"><table class="price-tbl price-cls"><tr><th>Мотор</th><th>ТО</th><th>Консервация</th><th>Расконсервация</th></tr>'
             + rows + f'</table></div><p class="muted">Цены за работу по одному мотору, на {PR_UPD}. Масла, фильтры, крыльчатки и другие запчасти — отдельно, по факту. Для двух моторов работа считается по каждому.</p>')
 
-REVIEWS = open("tools/reviews_block.html", encoding="utf-8").read().replace('class="rv"', 'class="rv rv-inl"')
+# отзывы: один список на все страницы — tools/reviews.json
+RV = json.load(open("tools/reviews.json", encoding="utf-8"))
+RV_CARDS = "".join(f'<a class="rv-card" href="{RV["url"]}" target="_blank" rel="noopener"><span class="rv-stars">★★★★★</span><span class="rv-q">{e(x["text"])}</span><span class="rv-by"><b>{e(x["name"])}</b> · Яндекс Карты</span></a>' for x in RV["items"])
+RV_BLOCK = f'<section class="rv"><h2>Отзывы клиентов</h2><p class="rv-sum">Отзывы наших клиентов на Яндекс Картах. <a href="{RV["url"]}" target="_blank" rel="noopener">Все отзывы и оставить свой →</a></p><div class="rv-grid">{RV_CARDS}</div></section>\n'
+REVIEWS = RV_BLOCK.replace('class="rv"', 'class="rv rv-inl"')
 # ═══ 1. Работы ═══
 def facts(p):
     if not p.get("term"): return ""
