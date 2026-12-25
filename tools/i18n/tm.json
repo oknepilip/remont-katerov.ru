@@ -21151,14 +21151,6 @@
 "We also do:",
 "其他服务："
 ],
-"Сначала разбираем и смотрим, потом называем цену": [
-"First we open it up and look, then we name the price",
-"先拆检，再报价"
-],
-"Головка блока Yamaha 300 на дефектации. Объём работ и сумму согласуем до начала ремонта.": [
-"A Yamaha 300 cylinder head under inspection. We agree the scope and the sum before repair starts.",
-"正在检验的 Yamaha 300 气缸盖。维修开始前商定工作范围和金额。"
-],
 "Все цены и расчёт сезона": [
 "All prices and season calculator",
 "全部价格与季度费用计算"
@@ -21886,5 +21878,13 @@
 "с 9:00 до 18:00": [
 "9:00 to 18:00, Moscow time",
 "9:00 至 18:00（莫斯科时间）"
+],
+"Сначала смета, потом ремонт": [
+"First the estimate, then the repair",
+"先报价，后维修"
+],
+"Проводим диагностику и даём письменную смету: что нужно сделать, сколько это стоит и сколько займёт. Начинаем только после вашего согласия.": [
+"We run diagnostics and give you a written estimate: what needs doing, what it costs and how long it takes. We start only after you agree.",
+"我们先进行诊断，再提供书面报价单：需要做哪些工作、费用多少、需要多长时间。经您同意后才开始维修。"
 ]
 }

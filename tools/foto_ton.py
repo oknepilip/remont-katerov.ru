@@ -60,7 +60,6 @@ if __name__ == '__main__':
         im = cover(cv2.imread('images/' + src), fr, ar); W = min(W, im.shape[1]); im = cv2.resize(im, (W, round(W / ar)), interpolation=cv2.INTER_AREA)
         cv2.imwrite(f'images/v4/{n}.webp', steel(im, sat, tg, **({'top': 262, 'curve': 0} if n == 'h-storage' else {})), [cv2.IMWRITE_WEBP_QUALITY, 82])
     # картинка для ссылок в мессенджерах и соцсетях
-    im = cover(cv2.imread('images/raboty/v6-golovki-6.webp'), (.045, .04, .885, .8), 1200/630); cv2.imwrite('images/v4/og.jpg', steel(cv2.resize(im, (1200, 630), interpolation=cv2.INTER_AREA), .4, 104), [cv2.IMWRITE_JPEG_QUALITY, 86])
     # широкие снимки под заголовками услуг
     for n in ('elec', 'diag', 'parts', 'w2', 'weld', 'paint', 'metal'):
         cv2.imwrite(f'images/v4/h-{n}.webp', steel(cv2.imread(f'images/v3/{n}.webp'), .5, 104), [cv2.IMWRITE_WEBP_QUALITY, 82])
