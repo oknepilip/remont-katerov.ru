@@ -436,8 +436,7 @@ main>:first-child,main article>:first-child{margin-top:0}
 .svc-cta{border:0;background:var(--navy);padding:34px 36px}.svc-cta h2,.text .svc-cta h2{color:#fff}
 .svc-btn,.shop-order-btn,.qz-bar button,.order-brands>a{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px;font-weight:600}
 .work-facts{gap:20px 40px;margin:0 0 14px;display:flex;flex-wrap:wrap}.work-facts div{background:none;border:0;padding:0}.work-facts span{font-size:16px;color:var(--mid)}.work-facts b{font:400 30px/1.2 var(--serif);color:var(--ink)}
-.gallery{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:16px;margin:34px 0 44px}.gallery figure{background:var(--navy)}
-.gallery figure:first-child:not(:only-child){grid-column:span 2}@media(max-width:900px){.gallery figure:first-child:not(:only-child){grid-column:auto}}
+.gallery{gap:16px;margin:34px 0 44px}.gallery figure{background:var(--navy)}
 .cards{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:34px 28px}.card{border:0}.card img{aspect-ratio:3/2}.card span{padding:16px 0 0;font-size:15px;color:var(--mid);font-weight:400}.card b{padding:4px 0 0;font-weight:500;font-size:20px;line-height:1.35}.card:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .lc{padding:24px;border:1px solid var(--line)}.lc:hover{border-color:var(--ink)}.lc-sec,.sc-brand{font-size:15px;color:var(--mid);font-weight:400}.lc b{font:400 24px/1.25 var(--serif)}.lc-lead{font-size:16px}.lc-go{font-weight:500}
 .lc-dark{border-color:var(--navy)}.lib-card:hover,.shop-card:hover{border-color:var(--ink)}
@@ -470,7 +469,7 @@ main article:has(.shop-item),main .rash{max-width:none}
 .text .rv-inl .q blockquote{font-size:20px}.text .rv-inl{padding:0!important}
 .map-box{padding:0;background:none}.map-box h2{margin:52px 0 18px!important}
 .text table:has(td) tr:has(td) th{border-bottom-color:var(--line)}
-@media(min-width:760px){.text table:not(.docs){display:table;overflow:visible}.gallery figure:first-child:not(:only-child){grid-row:span 2}.gallery figure:first-child:not(:only-child) img,.gallery figure:first-child:not(:only-child) video{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}}
+@media(min-width:760px){.text table:not(.docs){display:table;overflow:visible}}
 main tr:has(td)>th{border-bottom-color:var(--line)!important}
 @media(max-width:600px){.price-tbl td:last-child{min-width:128px;hyphens:none!important;-webkit-hyphens:none!important}}
 @media(max-width:760px){table.docs,table.docs td{overflow-wrap:anywhere;word-break:normal}table.docs button{white-space:normal}table.docs{width:100%}}
@@ -535,3 +534,118 @@ body.gen .text ul.kd-l li{margin:0;border-top:1px solid var(--line)}
 @media(min-width:1001px) and (min-height:900px){.kd-a{position:sticky;top:104px}}
 @media(max-width:1000px){.kd-g{grid-template-columns:minmax(0,1fr)}.kd-a{margin-top:44px;max-width:880px}}
 @media(max-width:600px){.cd summary{grid-template-columns:86px minmax(0,1fr) 18px;gap:0 12px;font-size:17px}.cd-w summary{grid-template-columns:minmax(0,1fr) 18px}.cd-b{padding:0 0 6px}.kd-f input{max-width:none}.kd-r a{grid-template-columns:minmax(0,1fr)}.kd-b{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.kd-b a{font-size:18px}.kd-b small{display:none}}
+
+/* ═══ Вид от 25.12.2026 ═══ */
+/* 1. Мелкие заголовки и цены: Golos Text. Тонкая антиква остаётся с 32 px и крупнее */
+.feats b,.prc b,.steps b,.crewb li b,.text .crew h3,.wt .g td,.wt .g td:last-child,.lc b,.f-head b,.lf-title,.order-brands b{font-family:var(--sans);font-weight:600;letter-spacing:-.005em}
+.feats b,.prc b,.crewb li b,.text .crew h3{font-size:20px;line-height:1.35;margin-bottom:6px}
+.wt .g td,.wt .g td:last-child{font-size:22px;line-height:1.3;padding-top:44px}
+.lc b{font-size:19px;line-height:1.35}.f-head b{font-size:20px}.lf-title{font-size:22px;line-height:1.3}.order-brands b{font-size:22px;line-height:1.35}
+.price-tbl td:last-child,.price-cls td:not(:first-child),.sc-price,.calc-out b,.work-facts b,.plist dd{font-family:var(--sans);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.price-tbl td:last-child,.price-cls td:not(:first-child){font-size:18px;line-height:1.5}.price-tbl td b{font-weight:inherit}.price-tbl td.pd:last-child{font-weight:400;font-size:16px;line-height:1.65;color:var(--mid)}
+.sc-price{font-size:21px;line-height:1.3}.calc-out b{font-size:22px;line-height:1.3}.work-facts b{font-size:24px;line-height:1.3}.plist dd{font-size:24px;line-height:1.3}
+main .calc h2,.box h2{font-size:clamp(28px,2.4vw,34px)}
+.q blockquote{font-family:var(--sans)}
+
+/* 2. Снимки: одна высота кадра, без разнобоя */
+.dirs img{height:auto;aspect-ratio:4/5;max-height:520px}
+.jobs.mos{grid-template-columns:repeat(6,minmax(0,1fr));gap:56px 28px}
+.mos>a{grid-column:span 2}.mos>a:first-child{grid-column:span 4}
+.mos>a:nth-child(-n+2) img{height:clamp(340px,37vw,540px);aspect-ratio:auto}
+
+/* 3. Главная */
+.more2{margin-top:72px}.home main .more2 h3{margin:0 0 18px;font:600 20px/1.35 var(--sans)}
+.more2 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:0 28px}
+.more2 a{display:flex;align-items:center;min-height:58px;padding:8px 0;border-top:1px solid var(--line);color:inherit;font-weight:500;line-height:1.35;text-decoration:none}.more2 a:hover{border-color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.prices{background:var(--navy)}.plist div{flex-wrap:nowrap}.plist dd{flex:none;text-align:right}.plist,.plist div{border-color:rgba(255,255,255,.24)}.plist div{padding:21px 0}.prices .l p{color:#c6cee0}
+.trio{gap:52px 28px}.trio>div{display:flex;flex-direction:column;align-items:flex-start}
+.trio .pic{display:block;width:100%;height:clamp(240px,21vw,300px);margin-bottom:28px;overflow:hidden;background:var(--soft)}.trio .pic>img{width:100%;height:100%;object-fit:cover}
+.trio .pic-m{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:20px 20px 0}.trio .pic-m>img{width:auto;height:92%;object-fit:contain;mix-blend-mode:multiply}.trio .pic-m>img:nth-child(1){height:78%}.trio .pic-m>img:nth-child(3){height:84%}
+.trio .pic-k{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:22px 26px;background:var(--navy);color:#fff;text-decoration:none;font-size:16px;line-height:1.45}
+.k-q{align-self:flex-end;max-width:84%;padding:11px 16px;background:#fff;color:var(--ink)}.k-a{display:flex;gap:14px;align-items:flex-start;max-width:96%}.k-a img{width:44px;height:44px;border-radius:50%;flex:none}.k-a>span{padding:11px 16px;background:#1a2747}
+.home main .trio h2{margin:0 0 12px;font:300 clamp(30px,2.7vw,38px)/1.15 var(--serif)}.trio p{margin:0 0 22px}.trio .ln{margin-top:auto}
+.crew2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px clamp(40px,7vw,110px);padding-top:clamp(56px,6vw,84px);padding-bottom:clamp(56px,6vw,84px);align-items:start}
+.crew2 p{margin:18px 0 24px;max-width:460px;color:var(--mid)}.crewb .crew2 ul{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.crew2 li{padding:20px 0;border-top:1px solid var(--line)}
+.qa-r,.rv-row{min-width:0;max-width:100%}.rv-row{display:flex;flex-direction:column;gap:16px}.soft .rv-card{background:#fff}.soft .rv-card:hover{background:#f6f7fa}.qa-r{gap:16px}.qa-r h2{margin-bottom:12px!important}
+.partners-bar{border-top:1px solid var(--line);padding-top:30px;padding-bottom:30px}
+
+/* 4. Внутренние страницы: снимок рядом с заголовком, справа содержание и связь */
+.ph2{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:clamp(400px,35vw,560px);margin-bottom:clamp(40px,5vw,72px);background:var(--soft)}
+.ph2 .ph{width:100%;max-width:none;margin:0;padding-left:max(var(--gut),calc((100vw - 1440px)/2 + var(--gut)));padding-right:clamp(24px,4vw,64px);padding-bottom:48px}.ph2 .ph h1{font-size:clamp(36px,4vw,58px)}.ph2 .ph .lead{font-size:18px}.ph2 .ph-img{height:auto;position:relative}.ph2 .ph-img img{position:absolute;inset:0}
+.side nav+.side-c{margin-top:34px}.work-t>:first-child{margin-top:0}
+.cols{display:grid;grid-template-columns:minmax(0,860px) 320px;justify-content:space-between;gap:0 64px;align-items:start}
+.side{position:sticky;top:112px;padding-top:6px;font-size:16px}.side b{display:block;font-weight:600}
+.side nav{border-top:1px solid var(--ink);padding-top:16px}.side nav ul{list-style:none;margin:10px 0 0;padding:0;max-height:calc(100vh - 470px);min-height:150px;overflow-y:auto;scrollbar-width:thin}.side li a{display:block;padding:7px 0;color:var(--mid);text-decoration:none;line-height:1.4}.side li a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.side-c{padding:24px 26px 28px;background:var(--navy);color:#fff}.side-t{display:block;margin:12px 0 2px;color:#fff;font:300 32px/1.2 var(--serif);text-decoration:none;white-space:nowrap}.side-c span{color:#c6cee0;font-size:15px}.side-c .btn{display:flex;justify-content:center;margin-top:20px}
+@media(max-width:1180px){.cols{display:block}.side{display:none}.work-t{max-width:860px}}
+
+/* 5. Наши работы: две крупные, дальше сетка */
+.jobs.all.big2{grid-template-columns:repeat(6,minmax(0,1fr));gap:52px 28px}.big2>a{grid-column:span 2}.big2>a:first-child{grid-column:span 4}
+.big2>a:nth-child(-n+2) img{height:clamp(340px,37vw,540px);aspect-ratio:auto}
+.big2.flt>a{grid-column:span 2!important}.big2.flt>a img{height:auto!important;aspect-ratio:3/2!important}
+
+.works-more{display:none}.btn.works-more{background:none;color:var(--ink);border:1px solid var(--ink)}.btn.works-more:hover{background:var(--ink);color:#fff}
+
+/* 6. Библиотека: разделы и строки вместо 62 рамок */
+.lib-layout .lc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.lib-layout .lc{padding:20px 0 22px;border:0;border-top:1px solid var(--line);gap:6px}.lib-layout .lc:hover{border-top-color:var(--ink)}.lib-layout .lc:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.lib-layout .lc-sec,.lib-layout .lc-go{display:none}.lib-layout .lc-lead{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.lc-h{grid-column:1/-1;margin:44px 0 18px!important;font:300 clamp(28px,2.6vw,36px)/1.15 var(--serif)!important}.lc-h:first-child{margin-top:0!important}.lc-h span{font:400 16px/1 var(--sans);color:var(--mid);margin-left:10px}
+.lib-layout .lc-dark{grid-column:1/-1;padding:24px 28px;color:#fff;border:0}.lib-layout .lc-dark .lc-go{display:block;padding-top:4px}
+
+/* 7. Контакты: меньше текста, снимок светлее */
+.call>img{opacity:1;width:56%;object-position:50% 40%}
+.call::before{background:linear-gradient(90deg,rgba(8,14,30,0) 20%,#080e1e 55%),linear-gradient(180deg,rgba(8,14,30,0) 70%,#080e1e)}
+.call,.sf{background:#080e1e}
+.call-pl{border-top:1px solid rgba(255,255,255,.22);padding-top:26px;margin-top:38px!important}.call-pl span{display:block}.call-pl .pl-l{display:flex;gap:18px;margin-top:8px}
+.call .lf-note{display:none}.call .lead-form{margin:22px 0 0}.call .small{margin:0 0 6px;color:#c6cee0}
+
+/* Магазин: мотор крупнее, рамка тише */
+.sc-img{overflow:hidden;border-color:transparent!important;background:#f5f6f9;padding:22px 14px 14px}.sc-img img{mix-blend-mode:multiply;height:240px;width:auto;object-fit:contain;transform:scale(1.16)}
+/* страница мотора: снимок на той же подложке, характеристики в две колонки */
+.shop-item-img{border:0;background:#f5f6f9}
+/* снимки внутри работы без пустых мест: сетка зависит от того, сколько их. Один снимок показываем целиком, без обрезки */
+.gallery figure:only-child{aspect-ratio:auto;width:fit-content;max-width:100%}.gallery figure:only-child img,.gallery figure:only-child video{display:block;width:auto;height:auto;max-width:100%;max-height:640px}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery figure:first-child:nth-last-child(odd){grid-column:span 2}}
+@media(min-width:1100px){.work .gallery{grid-template-columns:repeat(6,minmax(0,1fr))}.work .gallery figure{grid-column:span 2}
+ .work .gallery figure:first-child:nth-last-child(3n){grid-column:span 4;grid-row:span 2;aspect-ratio:auto}.work .gallery figure:first-child:nth-last-child(3n)>*{position:absolute;inset:0}
+ .work .gallery figure:first-child:nth-last-child(3n+2),.work .gallery figure:first-child:nth-last-child(3n+2)+figure,.work .gallery figure:first-child:nth-last-child(3n+4),.work .gallery figure:first-child:nth-last-child(3n+4)~figure:nth-child(-n+4){grid-column:span 3}
+ .work .gallery figure:only-child{grid-column:1/-1}}
+/* комплекты для ТО: мотор слева, состав справа обычным текстом; на телефоне состав под мотором */
+.text table.kit-tbl{display:table}.kit-tbl th:first-child{width:250px}.kit-tbl td:first-child b{font-weight:600}
+@media(max-width:700px){.text table.kit-tbl,.kit-tbl tbody,.kit-tbl tr{display:block}.kit-tbl tr:first-child{display:none}.kit-tbl tr:nth-child(2){border-top:1px solid var(--ink)}.text table.kit-tbl td{display:block;padding:0;border:0;hyphens:none;-webkit-hyphens:none;font-size:16px}.kit-tbl tr{padding:14px 0;border-bottom:1px solid var(--line)}.text table.kit-tbl td+td{margin-top:4px;color:var(--mid)}}
+@media(min-width:1000px){main:has(.shop-item) .tbl{max-width:none}main:has(.shop-item) .tbl tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}main:has(.shop-item) .tbl tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Раскрывающиеся вопросы везде как на главной */
+.text details:not([class]){border:0;border-top:1px solid var(--line);padding:0;margin:0;background:none}.text details:not([class])>summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:62px;padding:8px 0;font-weight:500;font-size:18px;list-style:none;cursor:pointer}.text details:not([class])>summary::-webkit-details-marker{display:none}.text details:not([class])>summary::after{content:"+";font-size:26px;font-weight:400;line-height:1}.text details:not([class])[open]>summary::after{transform:rotate(45deg)}
+
+@media(min-width:640px) and (max-width:1100px){.dirs{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .ph2{display:block;background:none;margin-bottom:36px}.ph2 .ph{padding:clamp(26px,3vw,40px) var(--gut) 30px}.ph2 .ph-img img{position:static}.ph2 .ph-img{height:auto;aspect-ratio:3/2}
+ .dirs img{aspect-ratio:3/2;max-height:none}.home main .dirs h3{font-size:32px}
+ .jobs.row.mos{display:flex}.jobs.row.mos>a img,.jobs.row.mos>a:nth-child(-n+2) img{height:auto;aspect-ratio:3/2}
+ .more2{margin-top:44px}.more2 ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:0 18px}.more2 a{min-height:60px;font-size:16px}
+ .trio{gap:0}.trio>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 18px;padding:24px 0;border-top:1px solid var(--line)}.trio>div:first-child{border-top:0;padding-top:0}
+ .trio .pic{grid-row:1/4;width:104px;height:132px;margin:0}.trio .pic-m{padding:10px 0 0}.trio .pic-m>img:nth-child(1),.trio .pic-m>img:nth-child(3){display:none}
+ .trio .pic-k{align-items:center;padding:0}.trio .k-q,.trio .k-a>span{display:none}.k-a img{width:64px;height:64px}
+ .home main .trio h2{font-size:28px;margin-bottom:6px}.trio p{margin:0 0 12px;font-size:16px;line-height:1.5}.trio .ln{justify-self:start;margin-top:0}
+ .rv-row{flex-direction:row;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(var(--gut)*-1);max-width:none}.rv-row .rv-card{flex:0 0 86%;scroll-snap-align:start}
+ .crew2{grid-template-columns:minmax(0,1fr);gap:26px}.crewb .crew2 ul{gap:0 18px}.crew2 li{padding:16px 0}.crew2 li span{font-size:16px;line-height:1.45;display:block}
+ .jobs.all.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.big2>a,.big2.flt>a{grid-column:span 1!important}.big2>a:first-child{grid-column:1/-1!important}.big2>a img,.big2>a:nth-child(-n+2) img{height:auto;aspect-ratio:4/3}.big2 h3{font-size:16px!important;line-height:1.35!important;margin:12px 0 4px!important}.big2 p{font-size:15px;line-height:1.45}.big2 .d{display:none}
+ .big2>a:first-child h3{font-size:20px!important}.big2:not(.open):not(.flt)>a:nth-child(n+12){display:none}
+ .works-more:not([hidden]){display:flex;justify-content:center;width:100%;margin-top:30px}
+ .lib-layout .lc-grid{grid-template-columns:minmax(0,1fr)}.lib-layout .lc{padding:15px 0}.lib-layout .lc-lead{display:none}.lib-layout .lc b{font-size:18px}.lib-layout .lc-dark .lc-lead{display:block}
+ .call::before{background:linear-gradient(180deg,rgba(8,14,30,.55),#080e1e 46%)}.call>img{width:100%;height:56%;object-position:50% 40%}
+ .sc-img img{height:150px}.shop-item-img{padding:14px}.shop-item-img img,main:has(.shop-item) .shop-item-img img{max-height:330px}
+ .wt .g td,.wt .g td:last-child{padding-top:28px;font-size:20px}
+ .calc label:has(input[type=checkbox]){display:flex!important;align-items:flex-start;gap:12px}.calc label input[type=checkbox]{flex:none;width:20px;height:20px;margin:3px 0 0}
+ .calc-out{grid-template-columns:repeat(2,minmax(0,1fr))!important}.calc-out .tot{grid-column:1/-1}.calc-out b{font-size:17px}.calc-out .tot b{font-size:20px}
+ /* цены по мощности: мотор строкой, под ним три цены */
+ .price-cls,.price-cls tbody{display:block!important}.price-cls tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);border-bottom:1px solid var(--line);padding:12px 0}.price-cls tr:first-child{padding:0 0 8px;border-color:var(--ink)}
+ .text .price-cls tr>*{padding:0!important;border:0!important;text-align:left!important;min-width:0!important;hyphens:none!important}.price-cls tr>:first-child{grid-column:1/-1;font-weight:500;margin-bottom:4px}.price-cls tr:first-child>:first-child{display:none}.text .price-cls th{font-size:14px;letter-spacing:-.01em;overflow-wrap:normal;word-break:normal}.price-cls td:not(:first-child){white-space:nowrap;font-size:16px}
+}
+/* планшет: магазин, расходники и кибермеханик — три в ряд, как на компьютере; отзывы тоже по три */
+@media(max-width:699px){.trio{grid-template-columns:minmax(0,1fr)}}@media(min-width:700px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:700px) and (max-width:900px){.trio{gap:20px}.trio>div,.trio>div:first-child{display:flex;padding:0;border:0}.trio .pic{width:100%;height:200px;margin:0 0 18px}.trio .pic-m{padding:16px 0 0}.trio .pic-k{align-items:center;justify-content:center}.home main .trio h2{font-size:27px}}
+@media(min-width:901px) and (max-width:1180px){.trio .pic-m{padding:16px 12px 0;gap:8px}.trio .pic-m>img{min-width:0;max-width:calc(33.3% - 6px);object-position:50% 100%}.trio .pic-k{padding:14px 16px;gap:10px;font-size:14px;line-height:1.4}}
+@media(min-width:700px){.rv-grid:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:700px) and (max-width:1000px){.rv-grid:has(>:nth-child(3):last-child){gap:16px}}

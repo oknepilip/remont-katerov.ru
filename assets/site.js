@@ -52,5 +52,8 @@
     var b = e.target.closest('button'); if (!b) return;
     [].forEach.call(wf.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     [].forEach.call(document.querySelectorAll('.jobs.all a'), function (a) { a.hidden = b.dataset.f !== 'all' && a.dataset.f !== b.dataset.f; });
+    var g = document.querySelector('.big2'); if (g) g.classList.toggle('flt', b.dataset.f !== 'all'); if (wm) wm.hidden = b.dataset.f !== 'all' || g.classList.contains('open');
   });
+  var wm = document.getElementById('worksMore');
+  if (wm) wm.addEventListener('click', function () { document.querySelector('.big2').classList.add('open'); wm.hidden = true; });
 })();

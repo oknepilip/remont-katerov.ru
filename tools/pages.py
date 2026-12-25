@@ -27,7 +27,7 @@ PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1
 
 ORG_ID = SITE + "/#business"   # то же описание, что на главной (index.html)
 ORG = {"@type": "LocalBusiness", "@id": ORG_ID, "name": "Маньяна Менеджмент", "alternateName": "remontkaterov.ru",
-       "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "logo": SITE + "/logo.jpg", "image": SITE + "/images/v3/b3.webp",
+       "legalName": "ООО «Маньяна Менеджмент»", "url": SITE + "/", "logo": SITE + "/logo.jpg", "image": SITE + "/images/v4/og.jpg",
        "telephone": PHONE_TXT, "email": "info@mmgmt.ru",
        "address": {"@type": "PostalAddress", "streetAddress": "проспект Крузенштерна, 18, пассажирский порт «Морской фасад»", "addressLocality": "Санкт-Петербург", "addressRegion": "Санкт-Петербург", "addressCountry": "RU"},
        "geo": {"@type": "GeoCoordinates", "latitude": 59.944534, "longitude": 30.178689}, "hasMap": "https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map",
@@ -46,7 +46,7 @@ def text_print(doc):
     t = m.group(0) if m else doc[doc.find("<body"):]
     h = re.search(r"<h1.*?</h1>", doc, re.S)
     t = (h.group(0) if h else "") + t
-    t = re.sub(r"<(script|style|noscript|nav|footer)\b.*?</\1>", " ", t, flags=re.S)
+    t = re.sub(r"<(script|style|noscript|nav|footer)\b.*?</\1>|<aside class=\"side\">.*?</aside>", " ", t, flags=re.S)
     t = re.sub(r'<p class="updated[^"]*">.*?</p>', " ", t, flags=re.S)
     return hashlib.md5(re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", t)).encode()).hexdigest()[:12]
 def touch(path, doc):
@@ -76,6 +76,7 @@ def crumbs(items):
 SITE_NAV = open("tools/site_nav.html", encoding="utf-8").read()
 SITE_FOOTER = open('tools/site_footer.html', encoding='utf-8').read()
 SITE_MODALS = open("tools/site_modals.html", encoding="utf-8").read()
+PARTNERS = SITE_FOOTER[SITE_FOOTER.index('<div class="partners-bar">'):]; SITE_FOOTER = SITE_FOOTER.replace(PARTNERS, "")
 SECTIONS = [("/boty/", "Инструменты", "/boty/"), ("/raboty/", "Наши работы", "/works.html"), ("/biblioteka/", "Библиотека", "/biblioteka/"), ("/baza-znanij/", "Библиотека", "/biblioteka/"),
             ("/dokumenty/", "Документация", "/biblioteka/"), ("/magazin/", "Магазин", "/magazin/"), ("/marki/", "Марки", None), ("/ceny/", "Цены", "/ceny/"), ("/hranenie/", "Услуги", None), ("/termousadochnaya-plenka/", "Услуги", None), ("/poshiv-tentov-i-chehlov/", "Услуги", None), ("/podbor-personala/", "Услуги", None), ("/organizaciyam/", "Организациям", None), ("/politika/", "Документы", None), ("/soglasie/", "Документы", None), ("/remont-lodochnyh-motorov/", "Услуги", None), ("/obsluzhivanie-lodochnyh-motorov/", "Услуги", None), ("/svarka-alyuminievyh-katerov/", "Услуги", None), ("/pokraska-alyuminievyh-katerov/", "Услуги", None), ("/peskostruj-korpusa/", "Услуги", None), ("/remont-webasto/", "Услуги", None), ("/kody-oshibok/", "Инструменты", "/boty/")]
 def hero_split(body):
@@ -103,7 +104,7 @@ PHOTO = {"/service-diagnostika.html": ("diag", "Замер компрессии 
          "/pokraska-alyuminievyh-katerov/": ("paint", "Алюминиевый катер после покраски в ангаре"), "/peskostruj-korpusa/": ("metal", "Алюминиевый катер до покраски, голый металл"),
          "/hranenie/": ("storage", "Катер на прицепе, упакованный в термоусадочную плёнку"), "/organizaciyam/": ("d6", "Два двигателя Volvo Penta D6 в моторном отсеке")}
 CALL = f"""<section class="call" id="kontakty">
-<img src="/images/v3/night.webp" alt="" loading="lazy" width="1600" height="900">
+<img src="/images/v4/night.webp" alt="" loading="lazy" width="992" height="992">
 <div class="wrap call-in"><div class="call-b">
   <h2 class="h-xl">Расскажите, что с&nbsp;судном</h2>
   <p>Напишите тип судна, марку мотора и что случилось. Фото и видео можно прикрепить прямо в чате.</p>
@@ -111,17 +112,44 @@ CALL = f"""<section class="call" id="kontakty">
   <a class="call-mail" href="mailto:info@mmgmt.ru">info@mmgmt.ru</a>
   <!--form-->
   <div class="call-pl">
-    <div><b>Порт «Морской фасад»</b><span>Проспект Крузенштерна, 18. Мастерская и хранение. <a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Яндекс Карты</a> · <a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2ГИС</a></span></div>
-    <div><b>Посёлок Лисий Нос</b><span>Приморское шоссе, 140, лит. АХ. Хранение, подъём краном, весь комплекс работ. <a href="https://yandex.ru/maps/org/remont_katerov_ru/192773985219/" target="_blank" rel="noopener">Яндекс Карты</a> · <a href="https://2gis.ru/spb/firm/70000001110960431" target="_blank" rel="noopener">2ГИС</a></span></div>
+    <div><b>Порт «Морской фасад»</b><span>Проспект Крузенштерна, 18</span><span>Мастерская и хранение</span><span class="pl-l"><a href="https://yandex.ru/maps/?pt=30.178689,59.944534&z=17&l=map" target="_blank" rel="noopener">Яндекс Карты</a><a href="https://2gis.ru/spb/firm/70000001111131394" target="_blank" rel="noopener">2ГИС</a></span></div>
+    <div><b>Посёлок Лисий Нос</b><span>Приморское шоссе, 140, лит. АХ</span><span>Хранение, подъём краном, все работы</span><span class="pl-l"><a href="https://yandex.ru/maps/org/remont_katerov_ru/192773985219/" target="_blank" rel="noopener">Яндекс Карты</a><a href="https://2gis.ru/spb/firm/70000001110960431" target="_blank" rel="noopener">2ГИС</a></span></div>
   </div>
-  <p class="small">Работаем с 9:00 до 18:00. Мы часто на выездах — пожалуйста, звоните заранее. По договорённости работаем в других регионах и за рубежом.</p>
-  <p class="small">Работаем с физическими и юридическими лицами. Участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ, в том числе на площадке АСТ&nbsp;ГОЗ.</p>
-  <p class="call-links"><a href="/ceny/">Цены</a><a href="https://yandex.ru/maps/org/remont_katerov_ru/139491783887/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a></p>
+  <p class="small">Работаем с 9:00 до 18:00. Часто бываем на выездах, поэтому звоните заранее.</p>
+  <p class="small">Обслуживаем частных владельцев и <a href="/organizaciyam/">организации</a>, участвуем в закупках по 44&#8209;ФЗ и 223&#8209;ФЗ.</p>
 </div></div>
 </section>"""
+
+def side_col(items, form):
+    """Правая колонка: содержание и телефон. form — id формы на этой же странице, без неё ведём в контакты."""
+    only = ' class="ru-only"'
+    nav = "".join(f'<li{only if ru else ""}><a href="#{i}">{e(html.unescape(t))}</a></li>' for i, t, ru in items)
+    return f'''<aside class="side">{f'<nav aria-label="Содержание"><b>На странице</b><ul>{nav}</ul></nav>' if len(items) > 2 else ""}
+<div class="side-c"><b>Позвоните или напишите</b><a class="side-t" href="tel:{PHONE}">{PHONE_TXT}</a><span>с 9:00 до 18:00</span><a class="btn" href="#{form or "kontakty"}">Оставить заявку</a></div></aside>'''
+def mark_h2(body):
+    """Даёт разделам id и возвращает (страница, список разделов)."""
+    items = []; ru = [m.span() for m in re.finditer(r'<section class="[^"]*ru-only[^"]*">.*?</section>', body, re.S)]   # эти разделы есть только на русском
+    def mark(h):
+        attrs, inner = h.group(1), h.group(2); t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", inner)).strip()
+        if not t: return h.group(0)
+        i = re.search(r'id="([^"]+)"', attrs); i = i.group(1) if i else f"p{len(items) + 1}"
+        items.append((i, t, any(a <= h.start() < b for a, b in ru))); return f"<h2{attrs if 'id=' in attrs else attrs + f' id=\"{i}\"'}>{inner}</h2>"
+    return re.sub(r"<h2([^>]*)>(.*?)</h2>", mark, body, flags=re.S), items
+def form_id(body):
+    m = re.search(r'<div (?:id="([^"]+)" )?class="lead-form"', body)
+    if not m: return body, None
+    return (body, m.group(1)) if m.group(1) else (body.replace('<div class="lead-form"', '<div id="forma" class="lead-form"', 1), "forma")
+def side(body):
+    """Правая колонка на текстовых страницах. Не нужна там, где справа уже есть своё: таблицы, магазин, библиотека, коды."""
+    m = re.search(r'<article class="text(?: [^"]*)?">', body)
+    if not m or re.search(r'class="text[^"]*(?:wide|has-notes)|class="(?:rash|kb|shop-layout|shop-item|tl)\b', body): return body
+    body, items = mark_h2(body)
+    if len(items) < 3 and 'class="lead-form"' not in body: return body   # короткая страница без заявки — без колонки; с заявкой — только телефон и кнопка
+    body, form = form_id(body); k = body.rindex("</article>") + 10
+    return body[:m.start()] + '<div class="cols">' + body[m.start():k] + side_col(items, form) + "</div>" + body[k:]
 def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority="0.6", home=False, head="", acts="", form="", adds=""):
     canon = SITE + re.sub(r"index\.html$", "", path)   # адрес раздела — без index.html, как в sitemap и ссылках
-    og = f'<meta property="og:image" content="{SITE}/{image or "images/v3/b3.webp"}">'
+    og = f'<meta property="og:image" content="{SITE}/{image or "images/v4/og.jpg"}">'
     sec = next((x for x in SECTIONS if path.startswith(x[0])), ("", "", None))
     navh = SITE_NAV
     if path == "/works.html": sec = ("", "", "/works.html")
@@ -139,7 +167,10 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
   {f'<div class="ph-acts">{acts}</div>' if acts else ""}
 </div>'''
         ph = PHOTO.get(re.sub(r"index\.html$", "", path))
-        if ph: hero += f'\n<div class="ph-img"><img src="/images/v3/{ph[0]}.webp" alt="{ph[1]}"></div>\n<div style="height:clamp(36px,5vw,72px)"></div>'
+        if ph: hero = f'<div class="ph2">{hero}<div class="ph-img"><img src="/images/v4/h-{ph[0]}.webp" alt="{ph[1]}"></div></div>'
+        # цена без цифр («по договорённости», «по смете») — обычным начертанием, чтобы не спорила с настоящими ценами
+        body = re.sub(r'<table class="price-tbl[^"]*">.*?</table>', lambda t: re.sub(r"<td>(?:<b>)?([^<\d]+)(?:</b>)?</td></tr>", r'<td class="pd">\1</td></tr>', t.group(0)), body, flags=re.S)
+        body = side(body)
         body = f'<main id="main">\n{body}\n</main>'
     has_form = 'class="lead-form"' in body
     call = CALL.replace("<!--form-->", form or ("" if has_form else f'<div class="lead-form" data-type="page" data-topic="{e(re.sub("<[^>]+>", "", h1 if not home else "Главная"))}"></div>'))
@@ -157,8 +188,8 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/noto-serif-display-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=13">
-<link rel="stylesheet" href="/assets/pages.css?v=66">
+<link rel="stylesheet" href="/assets/site.css?v=14">
+<link rel="stylesheet" href="/assets/pages.css?v=67">
 {ld(*jsonld)}
 {METRIKA}
 </head>
@@ -166,10 +197,11 @@ def page(path, title, desc, body, jsonld=(), image=None, noindex=False, priority
 {navh}
 {hero}
 {body}
+{PARTNERS}
 {call}
 {SITE_FOOTER}
 {SITE_MODALS}
-<script src="/assets/site.js?v=11"></script>
+<script src="/assets/site.js?v=12"></script>
 <script src="/assets/lead.js?v=10" defer></script>
 </body>
 </html>
@@ -251,6 +283,11 @@ TAG_SERVICE = {"МЕХАНИКА": ("/service-mechanika.html", "Ремонт л�
                "СИСТЕМЫ": ("/service-mechanika.html", "Ремонт судовых систем")}
 VIDEO = re.compile(r"\.(mp4|webm|mov|ogg)$", re.I)
 
+def thumb(q):
+    """Обложка работы: снимок в общем тоне (tools/foto_ton.py), если его нет — обычная."""
+    t = f"images/v4/t-{q['slug']}.webp"
+    return "/" + (t if os.path.exists(t) else q.get("thumb") or q["cover"])
+
 projects = json.load(open("projects.json", encoding="utf-8"))
 used = set()
 for p in projects:
@@ -298,20 +335,20 @@ for p in projects:
             gallery.append(f'<figure><img src="/{u}" alt="{e(title_txt)} — фото {i}" loading="{"eager" if i == 1 else "lazy"}"></figure>')
     same = [q for q in projects if q is not p and q["tag"] == p["tag"]][:3]
     others = same + [q for q in projects if q is not p and q not in same][:3 - len(same)]
-    rel = "".join(f'<a class="card" href="/raboty/{q["slug"]}.html"><img src="/{q.get("thumb") or q["cover"]}" alt="" loading="lazy"><span>{e(nt(q["tag"]))}</span><b>{e(q["title"])}</b></a>' for q in others if not VIDEO.search(q.get("thumb") or q["cover"]))
+    rel = "".join(f'<a class="card" href="/raboty/{q["slug"]}.html"><img src="{thumb(q)}" alt="" loading="lazy"><span>{e(nt(q["tag"]))}</span><b>{e(q["title"])}</b></a>' for q in others if not VIDEO.search(thumb(q)))
     b = brand_of(p["title"] + " " + p["sub"])
     brand_link = f'<p>Подробнее о ремонте и обслуживании: <a href="/marki/{b}.html">{B.BRANDS[b]["name"]}</a>.</p>' if b else ""
-    nav, crumbs_ld = crumbs([("Работы", "/works.html"), (title_txt, None)])
+    nav, crumbs_ld = crumbs([("Работы", "/works.html"), (title_txt, None)]); wt, wh = mark_h2(work_text(p)[0])
     body = f"""{nav}
 <article class="work">
     <h1>{e(title_txt)}</h1>
   <p class="lead">{e(p['sub'])}</p>
   {facts(p)}
   <div class="gallery">{''.join(gallery)}</div>
-  {work_text(p)[0]}
-  <div class="lead-form" data-type="work" data-topic="Похожая работа: {e(title_txt)}" data-title="Нужна похожая работа?"></div>
+  <div class="cols"><div class="work-t">{wt}
+  <div id="forma" class="lead-form" data-type="work" data-topic="Похожая работа: {e(title_txt)}" data-title="Нужна похожая работа?"></div>
   <p>Работу выполнили инженеры remontkaterov.ru в Санкт-Петербурге. Похожие задачи решаем в мастерской и с выездом на борт: <a href="{svc_url}">{svc_name.lower()}</a>.</p>
-  {brand_link}
+  {brand_link}</div>{side_col(wh, "forma")}</div>
 </article>
 <section class="related"><h2>Другие работы</h2><div class="cards">{rel}</div><p><a href="/works.html">Все выполненные работы →</a></p></section>{LB_JS}"""
     img = None if VIDEO.search(p["cover"]) else p["cover"]
@@ -583,7 +620,7 @@ def brand_body(body):
 INBOARD_BRANDS = {"volvo-penta", "yanmar", "nanni", "man"}
 for slug, b in B.BRANDS.items():
     works = [p for p in projects if brand_of(p["title"] + " " + p["sub"]) == slug]
-    wk = "".join(f'<a class="card" href="/raboty/{q["slug"]}.html"><img src="/{q.get("thumb") or q["cover"]}" alt="" loading="lazy"><span>{e(nt(q["tag"]))}</span><b>{e(q["title"])}</b></a>' for q in works if not VIDEO.search(q.get("thumb") or q["cover"]))
+    wk = "".join(f'<a class="card" href="/raboty/{q["slug"]}.html"><img src="{thumb(q)}" alt="" loading="lazy"><span>{e(nt(q["tag"]))}</span><b>{e(q["title"])}</b></a>' for q in works if not VIDEO.search(thumb(q)))
     works_html = f'<section class="related"><h2>Наши работы с {e(b["name"])}</h2><div class="cards">{wk}</div></section>' if wk else ""
     dk = next((p for k, n, c, p in DOC_PAGES if k == b["doc_brand"]), None)
     dcount = next((c for k, n, c, p in DOC_PAGES if k == b["doc_brand"]), 0)
@@ -696,6 +733,9 @@ for s, b in B.BRANDS.items():
     cards.append(lib_card(f"/marki/{s}.html", "МАРКИ", f'{b["name"]}: ремонт и ТО', "Что делаем с моторами марки, регламент обслуживания, оригинальные и неоригинальные запчасти.", ("inboard" if s in ("yanmar", "nanni", "man") else "outboard inboard" if s == "volvo-penta" else "outboard"), brands=MARKI_BRAND[s]))
 cards.append(lib_card("/kody-oshibok/", "ДИАГНОСТИКА", "Коды ошибок по маркам", "Что значит код на приборе или пульте и что проверить самому: моторы, отопители, генераторы, кондиционеры.", "outboard inboard electric", " ru-only", brands="|".join(k for k in MOTORS if k in kody.URL), keys="ошибка код неисправности лампа сигнал зуммер " + " ".join(kody.URL)).replace("Читать →", "Открыть →"))
 present = {c.split('data-sec="')[1].split('"')[0] for c in cards}
+cnt_sec = collections.Counter(c.split('data-sec="')[1].split('"')[0] for c in cards)
+heads = "".join(f'<h2 class="lc-h" data-h="{k}" data-order="{SEC_ORDER[k]}">{n} <span>{cnt_sec[k]}</span></h2>' for k, n in SECS if k in present)
+cards.sort(key=lambda c: int(c.split('data-order="')[1].split('"')[0]))
 def chk(name, val, label): return f'<label class="fc"><input type="checkbox" name="{name}" value="{val}"><span>{label}</span></label>'
 filters = f"""<aside class="filters" id="filters">
   <div class="f-head"><b>Фильтры</b><button type="button" class="f-reset" id="fReset">Сбросить</button></div>
@@ -710,7 +750,7 @@ filters = f"""<aside class="filters" id="filters">
 script = r"""<script>
 (function(){
   var M=__MOTORS__,fb=document.getElementById('fBrand'),fm=document.getElementById('fModel'),dyn=null;
-  var f=document.getElementById('filters'),grid=document.getElementById('grid'),cards=[].slice.call(grid.children),cnt=document.getElementById('cnt'),q=document.getElementById('fQ'),sort=document.getElementById('sort'),empty=document.getElementById('empty');
+  var f=document.getElementById('filters'),grid=document.getElementById('grid'),heads=[].slice.call(grid.querySelectorAll('.lc-h')),cards=[].slice.call(grid.querySelectorAll('.lc')),cnt=document.getElementById('cnt'),q=document.getElementById('fQ'),sort=document.getElementById('sort'),empty=document.getElementById('empty');
   function vals(n){return [].slice.call(f.querySelectorAll('input[name='+n+']:checked')).map(function(i){return i.value})}
   // слова запроса без окончаний: «документов» находит «документы»; ищем с начала слова
   function words(t){return (t.toLowerCase().replace(/ё/g,'е').match(/[a-zа-я0-9]+/g)||[]).map(function(w){return w.length<5?w:w.replace(/(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|ии|ия|ию|ие|ов|ев|ей|ой|ий|ый|ая|яя|ое|ее|ые|ых|их|ую|ам|ям|ах|ях|ом|ем|а|я|ы|и|о|е|у|ю|ь)$/,'')})}
@@ -726,7 +766,8 @@ script = r"""<script>
       var t1=mm?('Документация '+b+' '+mm[0]):('Документация '+b),t2=mm?('Руководства, каталоги деталей и бюллетени по модели — около '+mm[2]+' док.'):('В библиотеке мастерской — '+mb.docs+' документов: руководства по эксплуатации и ремонту, каталоги деталей.');
       dyn.innerHTML='<span class="lc-sec">Документация</span><b></b><span class="lc-lead"></span><span class="lc-go">Открыть →</span>';dyn.querySelector('b').textContent=t1;dyn.querySelector('.lc-lead').textContent=t2;
       grid.insertBefore(dyn,grid.firstChild);n++}
-    var m=sort.value;cards.slice().sort(function(a,b){return m==='az'?a.dataset.title.localeCompare(b.dataset.title,'ru'):(a.dataset.order-b.dataset.order)}).forEach(function(el){grid.appendChild(el)});
+    var m=sort.value;heads.forEach(function(h){var k=0;cards.forEach(function(el){if(!el.hidden&&el.dataset.sec===h.dataset.h)k++});h.hidden=!k||m==='az';h.lastElementChild.textContent=k});
+    heads.concat(cards).sort(function(a,b){return m==='az'?(a.dataset.title||'').localeCompare(b.dataset.title||'','ru'):(a.dataset.order-b.dataset.order)}).forEach(function(el){grid.appendChild(el)});
     cnt.textContent=n;empty.hidden=n>0;
   }
   function fillModels(){var mb=M[fb.value];fm.innerHTML='';if(!mb){fm.disabled=true;fm.innerHTML='<option value="">Сначала выберите марку</option>';return}
@@ -752,7 +793,7 @@ body = f"""{nav}
     <div class="shop-main">
       <div class="shop-bar"><button type="button" class="f-toggle" id="fToggle">Фильтры</button><span>Найдено: <b id="cnt">{len(cards)}</b></span>
         <label class="sort">Сортировка <select id="sort"><option value="sec">по разделам</option><option value="az">по алфавиту</option></select></label></div>
-      <div class="lc-grid" id="grid">{"".join(cards)}</div>
+      <div class="lc-grid" id="grid">{heads}{"".join(cards)}</div>
       <p class="shop-empty" id="empty" hidden>Ничего не найдено. Измените условия фильтра или поиск.</p>
     </div>
   </div>
@@ -1462,7 +1503,7 @@ body = f"""{nav}
 <article class="text">
   <h1>Комплекты <em>для ТО</em></h1>
   <p class="lead">Всё для планового обслуживания на 100 часов или сезон одним заказом. Состав уточняем по серийному номеру мотора — у одной модели разных лет детали могут отличаться. Номера деталей для своей модели можно посмотреть в <a href="/magazin/rashodniki/">подборе расходников</a>.</p>
-  <div class="tbl"><table class="price-tbl"><tr><th>Мотор</th><th>Состав комплекта</th></tr>{kit_rows}</table></div>
+  <div class="tbl"><table class="kit-tbl"><tr><th>Мотор</th><th>Состав комплекта</th></tr>{kit_rows}</table></div>
   <p>Номера фильтров, свечей, крыльчаток и анодов для своей модели можно найти в <a href="/boty/podbor-zapchastej/">подборе расходников</a> (раздел «Инструменты»).</p>
   <p>Стоимость комплекта называем после подбора по серийному номеру. Можно заказать <b>ТО под ключ</b> — комплект и работу: <a href="/obsluzhivanie-lodochnyh-motorov/">обслуживание лодочных моторов</a>, цены работ — на странице <a href="/ceny/">цены</a>.</p>
   <div class="lead-form" data-type="kit" data-topic="Комплект ТО" data-title="Заказать комплект для ТО" data-no-vessel="1" data-motor-label="Марка, модель и серийный номер мотора" data-placeholder="Только комплект или ТО под ключ"></div>

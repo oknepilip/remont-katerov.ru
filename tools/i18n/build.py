@@ -210,6 +210,12 @@ def no_ru(t):
         assert not n, t[m.start():m.start() + 200]
         t = t[:m.start()] + t[m.end() + x.end():]
     return t
+def text_fp(d):
+    """Отпечаток текста страницы: заголовок и основная часть, как в tools/pages.py. Шапка, контакты и боковая колонка не считаются."""
+    m, h = re.search(r"<main.*?</main>", d, re.S), re.search(r"<h1.*?</h1>", d, re.S)
+    t = (h.group(0) if h else "") + (m.group(0) if m else LSW.sub("", d[max(d.find("<body"), 0):]))
+    t = re.sub(r"<(script|style|noscript|nav|footer)\b.*?</\1>|<aside class=\"side\">.*?</aside>", " ", t, flags=re.S)
+    return hashlib.md5(" ".join(html.unescape(re.sub("<[^>]+>", " ", t)).split()).encode()).hexdigest()[:12]
 def path(u): return u.lstrip("/") + ("index.html" if u.endswith("/") else "")
 WORD = {0: re.compile(r"[a-z0-9][a-z0-9.+-]*"), 1: re.compile(r"[a-z0-9][a-z0-9.+-]*|[\u4e00-\u9fff]+")}
 def alts(u):
@@ -351,9 +357,7 @@ def main():
     # даты изменения текста переводов — в tools/dates.json: по ним .github/scripts/indexnow.py сообщает поисковикам о страницах
     DF = "tools/dates.json"; D8 = json.load(open(DF, encoding="utf-8")); today = datetime.date.today().isoformat(); live = set()
     def mod(u):
-        t = open(path(u), encoding="utf-8").read(); t = LSW.sub("", t[max(t.find("<body"), 0):])
-        t = " ".join(html.unescape(re.sub("<[^>]+>", " ", re.sub(r"<(script|style|noscript|nav|footer)\b.*?</\1>", " ", t, flags=re.S))).split())
-        fp = hashlib.md5(t.encode()).hexdigest()[:12]; old = D8.get(u); live.add(u)
+        fp = text_fp(open(path(u), encoding="utf-8").read()); old = D8.get(u); live.add(u)
         if not old or old[0] != fp: D8[u] = [fp, old[1] if old else today, today]
         return f"<lastmod>{D8[u][2]}</lastmod>"
     for m in re.finditer(r"  <url><loc>" + SITE + r"([^<]*)</loc>(<lastmod>[^<]*</lastmod>)", s):

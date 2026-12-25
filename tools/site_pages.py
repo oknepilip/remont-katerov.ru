@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Главная, страницы услуг и «Наши работы». Тексты: tools/home.json, tools/services.json, projects.json, prices.json."""
-import json, re, html
+import json, os, re, html
 
 NAMES = {"diagnostika": ("Диагностика", "Диагностика катеров и яхт"), "mechanika": ("Механика", "Ремонт моторов и двигателей"),
          "elektrika": ("Электрика", "Ремонт судовой электрики"), "korpus": ("Корпусные работы", "Ремонт корпуса катеров и яхт"),
@@ -14,7 +14,7 @@ H2 = {"diagnostika": ("Виды диагностики", "Как проходи�
       "upravlenie": ("Состав услуги", "Этапы проекта")}
 INTRO = {"mechanika", "korpus"}   # на остальных страницах вступление повторяет текст под заголовком
 SVC_TAGS = {"diagnostika": ["ДИАГНОСТИКА"], "mechanika": ["МЕХАНИКА", "ТО"], "elektrika": ["ЭЛЕКТРИКА"], "korpus": ["КОРПУС"], "zapchasti": ["ЗАПЧАСТИ"]}
-SVC_PICK = {"mechanika": ["kapremont-povorotno-otkidnoj-kolonki", "yamaha-300-v6-golovki-bloka", "nanni-z6-300"]}
+SVC_PICK = {"mechanika": ["kapremont-povorotno-otkidnoj-kolonki", "yamaha-300-v6-golovki-bloka", "nanni-z6-300"], "korpus": ["zamena-uchastkov-obshivki", "remont-alyuminievogo-korpusa-i-redanov", "osmotr-i-zachistka-cisterny"]}
 VID = re.compile(r"\.(mp4|webm|mov|ogg)$", re.I)
 
 def build(g):
@@ -26,7 +26,8 @@ def build(g):
     pic = lambda p: next((x for x in ([p["cover"]] + [m["dataUrl"] for m in p["media"]]) if not VID.search(x)), None)
     def job(p, src=None, sub=False, full=False):
         pr = ", ".join(x for x in (p.get("term"), p.get("price")) if x)
-        im = src or (p.get("thumb") if p.get("thumb") and not VID.search(p["thumb"]) and not full else pic(p))
+        t4 = f"images/v4/t-{p['slug']}.webp"   # обложка в общем тоне: tools/foto_ton.py
+        im = src or (t4 if os.path.exists(t4) else p.get("thumb") if p.get("thumb") and not VID.search(p["thumb"]) and not full else pic(p))
         if im and im[0] != "/": im = "/" + im
         d = f'<p class="d">{e(p["sub"].rstrip("."))}</p>' if sub else ""
         m = f'<img src="{im}" alt="" loading="lazy">' if im else f'<video src="/{p["media"][0]["dataUrl"]}#t=0.1" muted playsinline preload="metadata"></video>'
@@ -59,16 +60,20 @@ def build(g):
         page(path, d["title"], d["desc"], body, [cl, dict(svc_ld(LDN[k], path), description=d["desc"])], priority="0.8",
              acts='<a class="btn" href="#kontakty">Оставить заявку</a><a class="ln" href="/ceny/">Цены</a>', form=d["form"] if k != "zapchasti" else "",
              image={"diagnostika": "images/v3/diag.webp", "mechanika": "images/v3/motor.webp", "elektrika": "images/v3/elec.webp", "korpus": "images/v3/hull.webp"}.get(k), adds=d.get("cta") if k != "zapchasti" else "")
-    # ── наши работы
+    # ── наши работы: сначала самые наглядные, дальше остальные
+    BEST = ["yamaha-300-v6-golovki-bloka", "mercury-verado-remni-i-generator", "tnvd-dizel-generatora", "kapremont-povorotno-otkidnoj-kolonki", "to-sudovogo-dizelya", "zamena-uchastkov-obshivki", "volvo-penta-d4", "yamz-238-nd4-4", "ks110-rulevoe-ustrojstvo", "chervyachnyj-reduktor", "to-volvo-penta-d6", "remont-alyuminievogo-korpusa-i-redanov", "generator-whisper-power", "zamer-kompressii", "dizel-generator-10-kvt", "nanni-z6-300", "gruntovka-i-pokraska-alyuminiya", "elektromotor-trima", "osmotr-i-zachistka-cisterny"]
+    LAST = ["smesiteli-kambuz-sanuzel", "sezonnoe-to-podvesnyh-motorov", "volvo-penta-dph-c", "mercury-verado-i-tohatsu", "udalenie-starogo-lkp"]
+    rank = lambda p: BEST.index(p["slug"]) if p["slug"] in BEST else 200 + LAST.index(p["slug"]) if p["slug"] in LAST else 100
+    PW = sorted(P, key=rank); BIG = {"yamaha-300-v6-golovki-bloka": "golovka", "mercury-verado-remni-i-generator": "verado"}
     nav, cl = crumbs([("Наши работы", None)]); tags = list(dict.fromkeys(nt(p["tag"]) for p in P))
     wf = '<div class="wf" id="worksFilter" role="group" aria-label="Вид работ"><button type="button" data-f="all" aria-pressed="true">Все</button>' + "".join(f'<button type="button" data-f="{e(t)}" aria-pressed="false">{e(t)}</button>' for t in tags) + "</div>"
     wd = json.load(open("tools/home.json", encoding="utf-8"))["works"]
-    page("/works.html", wd["title"], wd["desc"], f'{nav}\n<h1>Выполненные работы</h1>\n<p class="lead">Реализованные проекты по ремонту и обслуживанию катеров, яхт и маломерных судов.</p>\n{wf}\n<div class="jobs all">' + "".join(job(p, sub=True) for p in P) +
-         "</div>\n" + '<p class="fine">Сроки и цены даны для похожей задачи. Точную смету составляем после диагностики.</p>\n' + rev.replace('class="rv"', 'class="rv rv-inl"'),
+    page("/works.html", wd["title"], wd["desc"], f'{nav}\n<h1>Выполненные работы</h1>\n<p class="lead">Реализованные проекты по ремонту и обслуживанию катеров, яхт и маломерных судов.</p>\n{wf}\n<div class="jobs all big2">' + "".join(job(p, f"/images/v4/{BIG[p['slug']]}.webp" if p["slug"] in BIG else None, sub=True) for p in PW) +
+         "</div>\n" + '<button type="button" class="btn works-more" id="worksMore">Показать ещё</button>\n<p class="fine">Сроки и цены даны для похожей задачи. Точную смету составляем после диагностики.</p>\n' + rev.replace('class="rv"', 'class="rv rv-inl"'),
          [cl, {"@type": "CollectionPage", "name": wd["title"], "url": SITE + "/works.html", "inLanguage": "ru",
-               "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": SITE + f"/raboty/{p['slug']}.html"} for i, p in enumerate(P)]}}], priority="0.8")
+               "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": SITE + f"/raboty/{p['slug']}.html"} for i, p in enumerate(PW)]}}], priority="0.8")
     # ── главная
-    H = json.load(open("tools/home.json", encoding="utf-8")); W4 = [("kapremont-povorotno-otkidnoj-kolonki", "w1"), ("yamaha-300-v6-golovki-bloka", "w2"), ("nanni-z6-300", "w3"), ("zamena-uchastkov-obshivki", "w4")]
+    H = json.load(open("tools/home.json", encoding="utf-8")); W4 = [("yamaha-300-v6-golovki-bloka", "golovka"), ("mercury-verado-remni-i-generator", "verado"), ("kapremont-povorotno-otkidnoj-kolonki", "kolonka"), ("zamena-uchastkov-obshivki", "list"), ("tnvd-dizel-generatora", "tnvd")]
     paint = BY["gruntovka-i-pokraska-alyuminiya"]
     faq = "".join(f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(H["faq"]))
     R = json.load(open("tools/reviews.json", encoding="utf-8"))
@@ -98,16 +103,16 @@ def build(g):
 {boat}<section class="sec wrap" id="services">
   <h2 class="h-xl">Что мы ремонтируем</h2>
   <div class="dirs">
-    <a href="/service-mechanika.html"><img src="/images/v3/motor.webp" alt="" loading="lazy" style="object-position:42% 50%"><h3>Моторы</h3><p>Ремонт двигателей, редукторов, валовых линий, водомётов и вспомогательного оборудования.</p></a>
-    <a href="/service-korpus.html"><img src="/images/v3/hull.webp" alt="" loading="lazy"><h3>Корпус</h3><p>Восстановление конструкций, антикоррозионная защита, правка деформаций, замена листов обшивки.</p></a>
-    <a href="/service-elektrika.html"><img src="/images/v3/elec.webp" alt="" loading="lazy"><h3>Электрика</h3><p>Диагностика и ремонт электросистем, генераторов, распределительных щитов, навигационного оборудования.</p></a>
+    <a href="/service-mechanika.html"><img src="/images/v4/motor.webp" alt="" loading="lazy"><h3>Моторы</h3><p>Ремонт двигателей, редукторов, валовых линий, водомётов и вспомогательного оборудования.</p></a>
+    <a href="/service-korpus.html"><picture><source media="(max-width:900px)" srcset="/images/v4/t-remont-alyuminievogo-korpusa-i-redanov.webp"><img src="/images/v4/hull.webp" alt="" loading="lazy"></picture><h3>Корпус</h3><p>Восстановление конструкций, антикоррозионная защита, правка деформаций, замена листов обшивки.</p></a>
+    <a href="/service-elektrika.html"><img src="/images/v4/elec.webp" alt="" loading="lazy"><h3>Электрика</h3><p>Диагностика и ремонт электросистем, генераторов, распределительных щитов, навигационного оборудования.</p></a>
   </div>
-  <div class="more"><span>Ещё делаем:</span><a href="/service-diagnostika.html">Диагностика</a><a href="/obsluzhivanie-lodochnyh-motorov/">Обслуживание моторов</a><a href="/remont-webasto/">Отопители</a><a href="/service-interer.html">Интерьер</a><a href="/service-proektirovanie.html">Проектирование</a><a href="/service-upravlenie.html">Управление проектом</a><a href="/service-zapchasti.html">Оборудование и поставки</a><a href="/hranenie/">Хранение</a><a href="/termousadochnaya-plenka/">Упаковка в плёнку</a><a href="/poshiv-tentov-i-chehlov/">Тенты и чехлы</a><a href="/podbor-personala/">Подбор персонала</a><a href="/organizaciyam/">Организациям</a></div>
+  <div class="more2"><h3>Ещё делаем</h3><ul><li><a href="/service-diagnostika.html">Диагностика</a></li><li><a href="/obsluzhivanie-lodochnyh-motorov/">Обслуживание моторов</a></li><li><a href="/remont-webasto/">Отопители</a></li><li><a href="/service-interer.html">Интерьер</a></li><li><a href="/service-proektirovanie.html">Проектирование</a></li><li><a href="/service-upravlenie.html">Управление проектом</a></li><li><a href="/service-zapchasti.html">Оборудование и поставки</a></li><li><a href="/hranenie/">Хранение</a></li><li><a href="/termousadochnaya-plenka/">Упаковка в плёнку</a></li><li><a href="/poshiv-tentov-i-chehlov/">Тенты и чехлы</a></li><li><a href="/podbor-personala/">Подбор персонала</a></li><li><a href="/organizaciyam/">Организациям</a></li></ul></div>
 </section>
 <section class="macro"><img src="/images/v3/macro.webp" alt="" loading="lazy"><div class="wrap"><h2 class="h-xl">Сначала разбираем и&nbsp;смотрим, потом называем цену</h2><p>Головка блока Yamaha 300 на дефектации. Объём работ и сумму согласуем до начала ремонта.</p></div></section>
 <section class="sec wrap" id="raboty">
   <div class="sec-h"><h2 class="h-xl">Наши работы</h2><a class="ln" href="/works.html">Все работы с ценами</a></div>
-  <div class="jobs row">{"".join(job(BY[s], f"/images/v3/{i}.webp") for s, i in W4)}</div>
+  <div class="jobs row mos">{"".join(job(BY[s], f"/images/v4/{i}.webp") for s, i in W4)}</div>
   <p class="fine">Сроки и цены даны для похожей задачи. Точную смету составляем после диагностики.</p>
 </section>
 <section class="prices" id="ceny"><div class="wrap">
@@ -121,18 +126,17 @@ def build(g):
   </dl>
 </div></section>
 <section class="sec wrap trio">
-  <div><h2 class="h-l">Новые моторы</h2><p>Подвесные Suzuki от 40 до 325 л.с. Под заказ привозим Volvo Penta, Mercury, Yamaha и Weichai. Гарантия 12 месяцев, установка в мастерской.</p><a class="ln" href="/magazin/">Открыть магазин</a></div>
-  <div><h2 class="h-l">Подбор расходников</h2><p>Выберите марку и модель мотора и получите номера фильтров, свечей и крыльчаток с регламентом ТО. Данные справочные, сверяйте с механиком.</p><a class="ln" href="/boty/podbor-zapchastej/">Подобрать запчасти</a></div>
-  <div class="ru-only"><h2 class="h-l">Кибермеханик</h2><div class="km"><img src="/assets/kiber/meh-orange.webp" width="64" height="64" alt=""><div><p>Задайте вопрос о моторе, коде ошибки или обслуживании. Отвечает сразу, без звонка.</p><a class="ln" href="/boty/kibermehanik/#chat">Спросить кибермеханика</a></div></div></div>
+  <div><a class="pic pic-m" href="/magazin/" tabindex="-1" aria-hidden="true"><img src="/assets/shop/suzuki-df140btl.jpg" alt="" loading="lazy"><img src="/assets/shop/suzuki-df325atx.jpg" alt="" loading="lazy"><img src="/assets/shop/suzuki-df200apx-white.jpg" alt="" loading="lazy"></a><h2>Новые моторы</h2><p>Подвесные Suzuki от 40 до 325 л.с. в магазине. Volvo Penta, Mercury, Yamaha и Weichai привозим под заказ. Гарантия 12 месяцев.</p><a class="ln" href="/magazin/">Открыть магазин</a></div>
+  <div><a class="pic" href="/boty/podbor-zapchastej/" tabindex="-1" aria-hidden="true"><img src="/images/v4/filtry.webp" alt="" loading="lazy"></a><h2>Расходники</h2><p>Номера фильтров, свечей и крыльчаток по марке и модели мотора, с регламентом ТО. Данные справочные, сверяйте с механиком.</p><a class="ln" href="/boty/podbor-zapchastej/">Подобрать запчасти</a></div>
+  <div class="ru-only"><a class="pic pic-k" href="/boty/kibermehanik/#chat" tabindex="-1" aria-hidden="true"><span class="k-q">Мотор не заводится на горячую</span><span class="k-a"><img src="/assets/kiber/meh-orange.webp" width="44" height="44" alt=""><span>Скорее всего, мотор залит топливом или сработала защита от перегрева.</span></span></a><h2>Кибермеханик</h2><p>Задайте вопрос о моторе, коде ошибки или обслуживании. Отвечает сразу, без звонка.</p><a class="ln" href="/boty/kibermehanik/#chat">Спросить кибермеханика</a></div>
 </section>
-<section class="crewb" id="personal"><div class="sec wrap">
-  <div class="sec-h"><h2 class="h-l">Подбор персонала</h2><p>Найдём человека на катер, яхту или рабочее судно: на один выход, на сезон или на постоянную работу.</p></div>
+<section class="crewb" id="personal"><div class="wrap crew2">
+  <div><h2 class="h-l">Подбор персонала</h2><p>Найдём человека на катер, яхту или рабочее судно: на один выход, на сезон или на постоянную работу.</p><a class="ln" href="/podbor-personala/">Подобрать персонал</a></div>
   <ul><li><b>Капитаны</b><span>Управление судном и безопасность на борту</span></li><li><b>Механики</b><span>Двигатели, системы и мелкий ремонт</span></li><li><b>Матросы</b><span>Швартовка, палуба и порядок на судне</span></li><li><b>Стюарды</b><span>Гости, питание, каюты и салон</span></li></ul>
-  <a class="ln" href="/podbor-personala/">Подобрать персонал</a>
 </div></section>
 <section class="soft" id="faq"><div class="sec wrap qa">
   <div class="qa-l"><h2 class="h-l">Что обычно спрашивают</h2><div class="acc">{faq}</div></div>
-  <div class="qa-r"><h2 class="h-l">Отзывы клиентов</h2>{qs}<p class="rv-sum">Отзывы наших клиентов на Яндекс Картах. <a href="{R["url"]}" target="_blank" rel="noopener">Все отзывы и оставить свой</a></p></div>
+  <div class="qa-r"><h2 class="h-l">Отзывы клиентов</h2><div class="rv-row">{qs}</div><p class="rv-sum">Отзывы наших клиентов на Яндекс Картах. <a href="{R["url"]}" target="_blank" rel="noopener">Все отзывы и оставить свой</a></p></div>
 </div></section>
 <section class="sec wrap about" id="about">
   <img src="/images/v3/mayak.webp" alt="Корабль у красного маяка" width="1280" height="852" loading="lazy">

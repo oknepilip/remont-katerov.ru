@@ -56,18 +56,22 @@ def build(t, L):
     t = re.sub(r'(<p class="lead">).*?(</p>)', lambda m: m.group(1) + e(x["lead"]) + m.group(2), t, count=1, flags=re.S)
     t = t.replace(f'<a href="/{x["lg"]}/ceny/" class="active">', f'<a href="/{x["lg"]}/ceny/">').replace(f'<li><a href="/{x["lg"]}/magazin/">', f'<li><a href="/{x["lg"]}/magazin/" class="active">')
     boty = f'<a href="/{x["lg"]}/boty/podbor-zapchastej/">'
-    box = re.search(r'<div class="box map-box"><h2>.*?</div>\s*</article>', t, re.S).group(0)
+    box = re.search(r'<div class="box map-box"><h2[^>]*>.*?</div>\s*</article>', t, re.S).group(0)
     rows = "".join(f"<tr><td><b>{b}</b></td><td>{a(e(s), boty)}</td></tr>" for b, s in x["rows"])
+    # правая колонка: та же карточка связи, что на странице цен, и содержание этой страницы
+    side = re.search(r'<aside class="side"><nav aria-label="([^"]*)"><b>([^<]*)</b>.*?(<div class="side-c">.*?</div>)</aside>', t, re.S)
+    here = [("p1", x["h2"]), ("p2", x["how"]), ("p3", x["terms"]), re.search(r'<h2[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', box, re.S).groups()]
+    aside = f'''<aside class="side"><nav aria-label="{side[1]}"><b>{side[2]}</b><ul>{"".join(f'<li><a href="#{i}">{h}</a></li>' for i, h in here)}</ul></nav>\n{side[3]}</aside>'''
     main = f'''<main id="main">
-<article class="text">
-  <h2>{x["h2"]}</h2>
+<div class="cols"><article class="text">
+  <h2 id="p1">{x["h2"]}</h2>
   <div class="tbl"><table><tr><th>{x["brand"]}</th><th>{x["what"]}</th></tr>{rows}</table></div>
-  <h2>{x["how"]}</h2>
+  <h2 id="p2">{x["how"]}</h2>
   <ol>{"".join(f"<li>{e(s)}</li>" for s in x["steps"])}</ol>
-  <h2>{x["terms"]}</h2>
+  <h2 id="p3">{x["terms"]}</h2>
   <ul>{"".join(f"<li>{e(s)}</li>" for s in x["tl"])}</ul>
   <p>{a(x["ru"], '<a href="/magazin/" hreflang="ru">')}</p>
-  <div class="lead-form" data-type="shop" data-topic="{x["topic"]}" data-title="{x["form"]}" data-motor-label="{x["ml"]}" data-placeholder="{x["ph"]}"></div>
-  {box}
+  <div id="forma" class="lead-form" data-type="shop" data-topic="{x["topic"]}" data-title="{x["form"]}" data-motor-label="{x["ml"]}" data-placeholder="{x["ph"]}"></div>
+  {box}{aside}</div>
 </main>'''
     return re.sub(r'<main id="main">.*?</main>', lambda m: main, t, count=1, flags=re.S)
