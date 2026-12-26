@@ -84,8 +84,13 @@ var PC={},PT0=PT;PT=function(s){s=s==null?'':String(s);return PC[s]||(PC[s]=PT0(
     H.innerHTML = hs.map(function (h) { return '<option value="' + h + '">' + (first[h] ? '首次保养—— ' : '保养 ') + h + ' 小时</option>'; }).join('') +
       '<option value="all">所有部件和周期</option>';
     H.disabled = false;
-    var regular = hs.filter(function (h) { return !first[h]; });
-    H.value = hs.indexOf(100) > -1 ? '100' : (regular.length ? String(regular[0]) : (hs.length ? String(hs[0]) : 'all'));
+    
+    var regular = hs.filter(function (h) { return !first[h]; }), best = 'all', most = 0;
+    (regular.length ? regular : hs).forEach(function (h) {
+      var n = TYPES.filter(function (t) { return x.rules.some(function (r) { return r[0] === t[0] && due(r, h); }); }).length;
+      if (n >= most) { most = n; best = String(h); }
+    });
+    H.value = best;
     picked = {}; show();
     if (window.leadGoal) leadGoal('parts_db_model');
   }

@@ -649,3 +649,7 @@ main .calc h2,.box h2{font-size:clamp(28px,2.4vw,34px)}
 @media(min-width:901px) and (max-width:1180px){.trio .pic-m{padding:16px 12px 0;gap:8px}.trio .pic-m>img{min-width:0;max-width:calc(33.3% - 6px);object-position:50% 100%}.trio .pic-k{padding:14px 16px;gap:10px;font-size:14px;line-height:1.4}}
 @media(min-width:700px){.rv-grid:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:700px) and (max-width:1000px){.rv-grid:has(>:nth-child(3):last-child){gap:16px}}
+/* подбор расходников: поле «Модель» шире, чтобы название помещалось; на телефоне модель и ТО во всю ширину */
+@media(min-width:900px){.rash-ctl{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,2fr) minmax(0,.9fr)!important}}
+@media(max-width:899px){.rash-ctl{grid-template-columns:repeat(2,minmax(0,1fr))!important}.rash-ctl label:nth-child(n+3){grid-column:1/-1}}
+.rash-ctl select{text-overflow:ellipsis}
